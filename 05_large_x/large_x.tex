@@ -30,6 +30,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -103,7 +104,26 @@ Let $0<s<1$, $\beta>0$ and $\delta<\min(1,4/\beta)$. Then
 \begin{proof}[Proof of the corollaries]
 For Corollary~\ref{cor:parity} take $b=\frac12$ in~\eqref{eq:full} and note that $c_1(\kappa,b)$ is odd in $b$. For Corollary~\ref{cor:derivative}, $s^{-x}(2\pi x)^{4b^2/\beta}F_\beta(x;s)-C_\beta(b)^2$, continued to complex $\beta$ near a point of $(0,\infty)$, is analytic and $\calO(x^{-\delta})$ uniformly by Theorem~\ref{thm:full}. Apply Cauchy's formula.
 \end{proof}
-Section~\ref{sec:expansion} proves~\eqref{eq:full} with unknown amplitudes, which satisfy a shift rule in $b$. Section~\ref{sec:constant} finds the leading amplitude. The analytic estimates are in the appendices.
+
+\subsection{A conjecture for the soft edge}\label{sec:edge}
+Let $\mathrm{Airy}_\beta$ be the limit of the points $N^{1/6}(\lambda_j-2\sqrt N)$ as $N\to\infty$, where $\lambda_1,\dots,\lambda_N$ have the density proportional to $\prod_{i<j}|\lambda_i-\lambda_j|^\beta\prod_j\rme^{-\beta\lambda_j^2/4}$~\cite{RRV}. For $t\in\bbR$ let $X_t$ be the number of its points in $(t,\infty)$.
+
+For $\beta=2$ the function $\bbE[s^{X_t}]=\det\bigl(1-(1-s)K_{\mathrm{Ai}}|_{[t,\infty)}\bigr)$ is a determinant of the Airy kernel. Bogatskiy, Claeys and Its~\cite[Conjecture 3]{BCI} conjectured its asymptotics as $t\to-\infty$ for $|\Re b|<\frac14$, with the constant $G(1+b)G(1-b)=C_2(b)$, from the Hankel determinant of a Gaussian weight with a jump. Bothner and Buckingham~\cite{BoBu} proved it for fixed $0<s\le1$ and found the corresponding constants for $\beta=1$ and $\beta=4$. In the bulk the constant of the leading term in~\eqref{eq:full} is $C_\beta(b)^2$, one factor for each end of the interval. This suggests the following extension to all $\beta$.
+\begin{conjecture}\label{conj:edge}
+Let $\beta>0$, $|\Re b|<\frac12$, $\Im b\le0$ and $s=\rme^{-2\pi\rmi b}$. As $t\to-\infty$,
+\begin{equation}\label{eq:edge}
+\bbE\left[s^{X_t}\right]=\exp\Bigl(-2\pi\rmi b\Bigl(\tfrac2{3\pi}(-t)^{3/2}+\tfrac14\bigl(\tfrac2\beta-1\bigr)\Bigr)\Bigr)\bigl(8(-t)^{3/2}\bigr)^{-2b^2/\beta}\bigl(C_\beta(b)+o(1)\bigr).
+\end{equation}
+\end{conjecture}
+The exponent of $8(-t)^{3/2}$ is half of the exponent of $2\pi x$ in~\eqref{eq:full}. The term $\frac14(\frac2\beta-1)$ is the mass at the edge in the correction of order $1$ to the mean density of the Gaussian $\beta$-ensemble~\cite{Johansson}. As in~\eqref{eq:full}, we expect that the further terms contain the same expressions with $b+k$, $k\in\bbZ$, in place of $b$.
+
+\paragraph{Remark.} For $\beta=1,2,4$ and $0<s\le1$ the conjecture holds by~\cite[Theorems 1.2, 1.3]{BoBu}, where the variable for $\beta=4$ is $2^{2/3}t$. For $\beta=2$ the formulas coincide. For $\beta=1$ and $\beta=4$ they agree by
+\begin{equation}\label{eq:C14}
+C_1(b)^2=\frac{C_2(2b)}{\cos\pi b},\qquad C_4(b)^2=2^{-b^2}\,C_2(b)\cos\frac{\pi b}2 .
+\end{equation}
+Indeed, let $f_j$ be the factors in~\eqref{eq:constant}. For $\beta=1$ the duplication formula gives $f_jf_{j+1}=\Gamma(2+j)^2/\bigl(\Gamma(2+j+2b)\Gamma(2+j-2b)\bigr)$, which is the factor $j+1$ of $C_2(2b)$. The product of the $f_j^2$ is that of the $f_jf_{j+1}$ times $f_0=\frac{\sin\pi b}{\pi b}$, and the missing factor $j=0$ of $C_2(2b)$ is $\frac{\sin2\pi b}{2\pi b}$. For $\beta=4$ the $f_j$ are the even factors $g_{2j}$ of $C_2(b)=\lim N^{b^2}\prod_{j<N}g_j$, and $\prod_jg_{2j}/g_{2j+1}=\prod_j\bigl(1-\frac{b^2}{(2j+1)^2}\bigr)=\cos\frac{\pi b}2$.
+
+\paragraph{Organization.} Section~\ref{sec:expansion} proves~\eqref{eq:full} with unknown amplitudes, which satisfy a shift rule in $b$. Section~\ref{sec:constant} finds the leading amplitude. The analytic estimates are in the appendices, and Appendix~\ref{app:scripts} lists verification scripts.
 
 \section{The expansion}\label{sec:expansion}
 \subsection{Data}
@@ -432,8 +452,10 @@ Since $K_{h_J}$ is periodic, $Q(h_J)=\iint\partial_x\partial_tK_{h_J}\,(Y(x)-Y(0
 \end{equation}
 \end{proof}
 
-\section{Verification script}\label{app:scripts}
+\section{Verification scripts}\label{app:scripts}
 The script \texttt{scripts/long\_intervals.py} checks Theorem~\ref{thm:full} at $\beta=2,4,6$ and $s=0.1,0.4,0.7$. It computes $F_\beta$ from the sine kernel problem and the linear equations of~\cite{EvenBeta}, fits the amplitudes by linear least squares, and compares those of $k=0,\pm1$ with $C_\beta(b+k)^2$, and the coefficient of $1/(2\pi x)$ with $c_1$. It uses \texttt{01\_even\_beta/scripts/even\_beta.py} of the same repository.
+
+The script \texttt{scripts/edge\_constant.py} checks~\eqref{eq:C14}, compares~\eqref{eq:edge} for $\beta=1,2,4$ with the formulas of~\cite{BoBu}, and compares it for $\beta=1,2,3,4$ and $s=0.2,0.4,0.7$ with a simulation of the tridiagonal model of the Gaussian $\beta$-ensemble, with and without the terms $b\pm1$.
 
 \printbibliography
 \end{document}

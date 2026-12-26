@@ -138,7 +138,7 @@ P_\beta(\cdot\,;\rme^{\rmi\pi}x)=\hat\calS_\beta\,P_\beta(\cdot\,;x),\qquad \hat
 \end{equation}
 The operator $\Xi=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,T^{-j}T_1^{-l}$ diagonalizes $\hat\calS_\beta$, i.e.\ $\hat\calS_\beta=\Xi D\Xi^{-1}$.
 \end{theorem}
-So $\Xi^{-1}P_\beta$ is multiplied by $\rme^{\rmi\pi E_u}$ under the half-turn, as $x^{E_u}$ times an even function of $x$. In the variable $c$ the half-turn is the integral transform $\calS_\beta$ of~\cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
+These operators act on functions on lines $\Im u=y\ne0$ which decay sufficiently fast as $\Re u\to+\infty$ (the spaces $\calH_Y$ of Section~\ref{sec:rule} with large $Y$). So $\Xi^{-1}P_\beta$ is multiplied by $\rme^{\rmi\pi E_u}$ under the half-turn, as $x^{E_u}$ times an even function of $x$. In the variable $c$ the half-turn is the integral transform $\calS_\beta$ of~\cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So on the modes $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
 
 \paragraph{Organization.} Section~\ref{sec:alg} contains the algebra: an operator with three terms which commutes with $\hat\calS_\beta$, and the coefficients~\eqref{eq:rec} as its eigenvectors. Section~\ref{sec:rule} proves Theorem~\ref{thm:rule}. Section~\ref{sec:blocks} shows that each component of $\Xi^{-1}P_\beta$ is one term $\gamma_vx^{E_v}g_v$, and Section~\ref{sec:int} treats integers. Appendix~\ref{app:small} estimates the modes as $x\to0$, Appendix~\ref{app:block} proves Theorem~\ref{thm:block}, Appendix~\ref{app:scripts} lists verification scripts.
 
@@ -250,7 +250,7 @@ By Lemma~\ref{lem:rel}(c) $\hat\calS_\beta P_\beta=\frac1nA_1^{-1}A\Lambda\hat\c
 
 \emph{Step 4: $\alpha=1$.} At $z=\infty$ we have $\hat\calS_\beta P_\beta(\cdot\,;x)=\alpha P_\beta(\cdot\,;\rme^{\rmi\pi}x)$. The coefficients of $T^{-k}T_1^{-l}$ in $D^{-1}\hat\calS_\beta$ are entire in $u$ and bounded by $C^{k+l}$ locally uniformly, so the left side is entire in $u$. Let $u=i$ be an integer. The coefficients with $l\ge1$ vanish, since $\varOmega_1=\tilde\omega$. So
 \[(\hat\calS_\beta P_\beta)(i;x)=\sum_{k\ge i}U_{ik}\,\bbP(X=k),\]
-where $U_{ik}$ is the matrix of $DK^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $T$ is the multiplication by $s$, $(\varOmega f)(s)=f(\omega s)$, $U1=1$ and $UT=T'U$. Since $(T'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. By Poisson's formula $\alpha F_\beta(\rme^{\rmi\pi}x;s)=\sum_{i\ge0}s^i(\hat\calS_\beta P_\beta)(i;x)$, first for large $|s|$ and then for all $s$. At $s=1$ the right side is $\sum_{i,k}U_{ik}\bbP(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE|s|^X<\infty$. On the left $F_\beta(x;1)=1$ for all $x$. So $\alpha=1$.
+where $U_{ik}$ is the matrix of $DK^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $T$ is the multiplication by $s$, $(\varOmega f)(s)=f(\omega s)$, $U1=1$ and $UT=T'U$. Since $(T'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. It follows that $\alpha\sum_{i\ge0}P_\beta(i;\rme^{\rmi\pi}x)=\sum_{i\ge0}(\hat\calS_\beta P_\beta)(i;x)$, and the right side is $\sum_{i,k}U_{ik}\bbP(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE|s|^X<\infty$. For the left side we apply~\cite[Theorem 2]{Stokes} to $(P,R)$ itself. The operators $T$, $T'$, $1-T$, $1-T'$ are invertible on $\calH_Y$ for large $Y$, so $P_\beta(\cdot\,;\rme^{\rmi\theta}x)$, $0\le\theta\le\pi$, is continuous in $\theta$ with values in $\calH_Y$, for both signs of $y$. By the maximum principle in the strip $|\Im u|\le|y|$ we get $|P_\beta(i;\rme^{\rmi\theta}x)|\le C(Y)\,\rme^{-2\pi Yi}$ for $i\ge0$, uniformly in $\theta$ and locally uniformly in $x$. Hence $\sum_{i\ge0}P_\beta(i;\rme^{\rmi\theta}x)$ is the analytic continuation of $\sum_{i\ge0}\bbP(X=i)=1$, and it is equal to $1$. So $\alpha=1$.
 
 \emph{Step 5: finite $z$.} By~\cite[Theorem 2]{Stokes} the column at $\lambda'$ is $(P^\dn,-\varOmega'^{-1}M_\up^{-1}R)$ at $(\rme^{\rmi\pi}\lambda',-z')$, where $M_\up$ is the continuation $\up$. So $\hat\calS_\beta P|_{\lambda'}=P^\dn$ and $-\varOmega'\hat\calS_\beta R|_{\lambda'}=-\hat\calS_\beta\varOmega R|_{\lambda'}=M_\up^{-1}R$. In the proof of that theorem it is shown that $P^\dn$ and $M_\up^{-1}R$, as functions of $z'$ near the ends of the rays $\lambda'z'\to\pm\infty$, are the continuations of $P$ and $R$ at fixed $t=\lambda'z'$ in the sectors stated here. This is~\eqref{eq:PR}. The operators in it are invertible, so~\eqref{eq:PR} continues the family to all $\arg\lambda$.
 \end{proof}
@@ -309,7 +309,7 @@ h_m(u;t)=\phi(u)\sum_{|k|\le2m}c^{(m)}_k(u)\,\psi_{nu+k}(t),
 where $c_k^{(m)}(u)$ are the coefficients~\eqref{eq:ck}, and $\varrho_0(u;t)$ is a multiple of $\psi^-_{nu}(t)$.
 \end{lemma}
 \begin{proof}
-By Lemma~\ref{lem:turn} the exponents of $h_m$ and $\varrho_m$ at $t=0$ are in $nu+\bbZ$ and $n-1-nu+\bbZ$. Let a multiple of $\psi_{nv}$ or $\psi^-_{nv}$, $E_v=E_u+2m$, be a term of $h_m$ or $\varrho_m$ with these exponents. With $u_0=\frac{n-1}{2n}$ we have $E_v=n(v-u_0)^2+\mathrm{const}$ and $v-u_0=\pm(u-u_0+\frac rn)$, $r\in\bbZ$, so $2r(u-u_0)+\frac{r^2}n=2m$. Since $u\notin\bbR$, $r=0$ and $m=0$. In particular the lowest terms in~\eqref{eq:ser} have $m=0$, and for $m\ge1$ the solution of~\eqref{eq:K} with these exponents, bounded at $+\infty$, is unique.
+By Lemma~\ref{lem:turn} the exponents of $h_m$ and $\varrho_m$ at $t=0$ are in $nu+\bbZ$ and $n-1-nu+\bbZ$. Let a multiple of $\psi_{nv}$ or $\psi^-_{nv}$, $E_v=E_u+2m$, be a term of $h_m$ or $\varrho_m$ with these exponents. With $u_0=\frac{n-1}{2n}$ we have $E_v=n(v-u_0)^2+\mathrm{const}$ and $v-u_0=\pm(u-u_0+\frac rn)$, $r\in\bbZ$, so $2r(u-u_0)+\frac{r^2}n=2m$. Since $u\notin\bbR$, $r=0$ and $m=0$. Real $v$ do not occur, since their exponents are real and those of $h_m$, $\varrho_m$ are not. In particular the lowest terms in~\eqref{eq:ser} have $m=0$, and for $m\ge1$ the solution of~\eqref{eq:K} with these exponents, bounded at $+\infty$, is unique.
 
 On the expansions $\psi_\sigma\sim\sum_i(\sigma)_i(n-1-\sigma)_i(-t)^{-i}/i!$ at $t=+\infty$ one checks
 \[\psi_\sigma''-\psi_\sigma'=\sum_{|j|\le2}r_j(\sigma)\,\psi_{\sigma+j} .\]
@@ -341,7 +341,7 @@ The product of $w$ and the Wronskian of $Q_0(z)$, $Q_0(-z)$ is constant. At $z=0
 \end{proof}
 
 \subsection{The constants}
-Since $\psi_\sigma\to1$ as $t\to+\infty$,~\eqref{eq:hm} gives
+By~\eqref{eq:small} $\lambda^{-E_u}p$ is bounded on circles $|\lambda|=r$ uniformly for large $t$, so by Cauchy's estimates the series~\eqref{eq:ser} converges uniformly in $t$. Since $\psi_\sigma\to1$ as $t\to+\infty$,~\eqref{eq:hm} gives
 \begin{equation}\label{eq:block}
 p(u;\lambda,+\infty)=\phi(u)\,\lambda^{E_u}g_u(\lambda) .
 \end{equation}
@@ -415,12 +415,14 @@ and Cauchy's estimate in discs of radius $c|z|$ gives the derivative. In the lef
 
 \emph{(iii) Derivative in $\lambda$.} By~\eqref{eq:pde} $n\lambda\partial_\lambda v=\partial_z(w\partial_zv)-\lambda w\partial_zv$. The first term is $\calO(G)$ by (i). The second is $\calO(G)$ by (i) for $|t|\le3$ and by (ii) for $|t|\ge3$. For $R^\circ$
 \[n\lambda\partial_\lambda R^\circ=\partial_z(w\partial_zR^\circ)+\lambda w\partial_zR^\circ+(2-n)tR^\circ .\]
-For $|t|\le3$ all terms are $\calO(G)$. For $|t|\ge3$ the first is $\calO(G|t|^{n-2})$. Since $\varOmega R^\circ=(-t)^{n-2}h$, the operator $\varOmega$ takes the sum of the other two to $(n-2)\lambda z^{-1}\varOmega R^\circ+\lambda w(-t)^{n-2}\partial_zh=\calO(G|t|^{n-2})$. The weight in $G$ has a bounded logarithmic derivative with respect to $\ln|\lambda|$. So along a ray $\lambda\partial_\lambda$ of both functions in $G$ is $\calO(G)$, and Gronwall's lemma gives $G(\lambda)\le|\lambda|^{-C}G(\lambda/|\lambda|)$. For $|\lambda|=1$ $G$ is bounded by~\cite[Proposition 6]{Stokes}.
+For $|t|\le3$ all terms are $\calO(G)$. For $|t|\ge3$ the first is $\calO(G|t|^{n-2})$. Since $\varOmega R^\circ=(-t)^{n-2}h$, the operator $\varOmega$ takes the sum of the other two to $(n-2)\lambda z^{-1}\varOmega R^\circ+\lambda w(-t)^{n-2}\partial_zh=\calO(G|t|^{n-2})$. The weight in $G$ has a bounded logarithmic derivative with respect to $\ln|\lambda|$. So along a ray $\lambda\partial_\lambda$ of both functions in $G$ is $\calO(G)$, and Gronwall's lemma gives $G(\lambda)\le|\lambda|^{-C}G(\lambda/|\lambda|)$. For $|\lambda|=1$ $G$ is bounded, since the frames in the proof of~\cite[Proposition 6]{Stokes} are holomorphic in $\lambda$.
 
 The bounds~\eqref{eq:small} follow by integration over the line $\Im c=Y$ with the weights $\pm\rho$, $\rho>2\pi|\Im u|$, and Schwarz's inequality.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:block}}\label{app:block}
+\emph{Convergence.} For $\Im v\ne0$ the function $g_v$ is entire for every $\beta>0$. Indeed, let $\epsilon>0$ be small. If $|k|\le\epsilon\sqrt m$, the real part of the divisor $2nm-k(k+2nv+1-n)$ in~\eqref{eq:ck} is at least $nm$ for large $m$. If $|k|\ge\epsilon\sqrt m$, the absolute value of its imaginary part is $2n|k\Im v|\ge c\sqrt m$. The numbers $r_j(nv+k)$, $k\in\bbZ$, are bounded. So $\sum_k|c_k^{(m)}(v)|\le C^m/\sqrt{m!}$. It remains to compare the Taylor coefficients of the two sides of~\eqref{eq:cb}.
+
 The right side of~\eqref{eq:cb} is the limit at infinity of a correlator with one more field, a degenerate one, and this correlator solves the backward equation.
 
 \emph{The Kummer side.} For $\Im\sigma\ne0$ let $\psi^0_\sigma$ be the first of the two terms of $\psi_\sigma$ in~\eqref{eq:psi}, i.e.\ $t^\sigma$ times an entire function. The relation $\psi_\sigma''-\psi_\sigma'=\sum_jr_j(\sigma)\psi_{\sigma+j}$ holds for the parts with exponents in $\sigma+\bbZ$ separately, i.e.\ for $\psi^0_\sigma$. So
@@ -439,17 +441,17 @@ For $G_0=\zeta^{1-n}\rme^{-\lambda\zeta/2}h(\lambda\zeta)$ this is $t^2h''+((2-n
 \end{equation}
 So all $G_N$ are obtained from $G_0$ by differential operators.
 
-Let $\Psi(\lambda,z)=\rme^{-\rmi\mu_1}\sum_N(2\rmi)^NG_N(\lambda,z+\rmi)$. This is the correlator of the fields of weight $\Delta$ at $\pm\rmi$ and the degenerate field at $z$. Hence
-\[-\frac1n\,\partial_z^2\Psi+\sum_\pm\Bigl(\frac{\partial_\pm}{z\mp\rmi}+\frac\Delta{(z\mp\rmi)^2}\Bigr)\Psi+\frac{\lambda^2}{4n}\,\Psi=0,\]
-where $\partial_\pm$ are the derivatives with respect to the positions of the two fields. By the Ward identities for translations and dilations
-\[(\partial_++\partial_-+\partial_z)\Psi=\mu_1\Psi,\qquad(\rmi\partial_+-\rmi\partial_-+z\partial_z)\Psi=\Bigl(\lambda\partial_\lambda+\frac{1-n^2}{2n}+E_v+nv\Bigr)\Psi .\]
-We eliminate $\partial_\pm$ and find that $f(\lambda,z)=\lambda^{E_v+nv}\,w^{(n-1)/2}\,\rme^{\lambda z/2}\,\Psi(\lambda,z)$ satisfies~\eqref{eq:pde}.
+Let $G(\lambda,\zeta)=\sum_Na^NG_N(\lambda,\zeta)$, a formal power series in $a$. By~\eqref{eq:xi} the operators $L_k$ act on $\sum_Na^N\xi_N(v)$ as $a^k\bigl(E_v+(k-1)\Delta+a\partial_a\bigr)$ for $k\ge1$ and as $E_v+a\partial_a$ for $k=0$. We apply the second relation for $\Phi$ to this sum, use~\eqref{eq:move} for $L_{-1}$, and sum the geometric series in $a/\zeta$:
+\[\frac1n\,\partial_\zeta^2G=\frac{\lambda^2}{4n}G+\frac{\mu_1G-\partial_\zeta G}\zeta+\frac{(E_v+a\partial_a)G}{\zeta(\zeta-a)}+\frac{\Delta\,a^2\,G}{\zeta^2(\zeta-a)^2} .\]
+By~\eqref{eq:move} $G_N$ is $\zeta^{nv+1-n-N}$ times a function of $\lambda\zeta$, so $a\partial_aG=(nv+1-n+\lambda\partial_\lambda-\zeta\partial_\zeta)G$. At fixed $t$ the terms $a^NG_N$ have increasing orders in $\lambda$, so we can put $a=2\rmi$. With $\zeta=z+\rmi$ we have $\zeta(\zeta-a)=w$, and a direct computation shows that
+\[f(\lambda,z)=\lambda^{E_v+nv}\,w^{(n-1)/2}\,\rme^{\lambda z/2}\,\rme^{-\rmi\mu_1}\,G(\lambda,z+\rmi)\big|_{a=2\rmi}\]
+satisfies~\eqref{eq:pde}.
 
 \emph{Uniqueness.} At fixed $t$ we have $f=\lambda^{E_v}\sum_{N\ge0}\lambda^Nf_N(t)$ with $f_N\in t^{nv-N}\bbC[[t]]$, and~\eqref{eq:pde} is
 \[t^2f_N''+\bigl((2-n)t-t^2\bigr)f_N'-n(E_v+N)f_N=f_{N-2}'-f_{N-2}'' .\]
 A solution of the homogeneous equation with an exponent $nv+k$, $k\in\bbZ$, exists only if $k(k+2nv+1-n)=nN$. For $\Im v\ne0$ this means $k=N=0$. So $f$ is determined by $f_0$, which is a multiple of $\psi^0_{nv}$, and $f$ is a multiple of~\eqref{eq:sol0}.
 
-\emph{The limit.} Let $t\to-\infty$ in every order in $\lambda$. There $\zeta\partial_\zeta G_0=(-\frac{\lambda\zeta}2+\calO(1))G_0$, so in~\eqref{eq:move} the operators with $k\ge2$ tend to $\mu_k$, and that with $k=1$ to $\mu_1+\frac\lambda2=(1-\frac1n)\lambda$. Hence $G_N/G_0\to\langle(1-\frac1n)\lambda,\frac{\lambda^2}{4n}|\xi_N(v)\rangle$. The remaining factors of $f$ are $w^{(n-1)/2}(z+\rmi)^{1-n}\to1$ and $\rme^{\lambda z/2}\rme^{-\lambda(z+\rmi)/2}\rme^{-\rmi\mu_1}=\rme^{-\rmi(1-1/n)\lambda}$. So $\lambda^{-E_v}f$ tends to a constant times the right side of~\eqref{eq:cb}. By the first two steps it tends to a constant times $g_v(\lambda)$, and both are $1$ at $\lambda=0$.\qed
+\emph{The limit.} Let $t\to-\infty$ in every order in $\lambda$. There $\zeta\partial_\zeta G_0=(-\frac{\lambda\zeta}2+\calO(1))G_0$, so in~\eqref{eq:move} the operators with $k\ge2$ tend to $\mu_k$, and that with $k=1$ to $\mu_1+\frac\lambda2=(1-\frac1n)\lambda$. Hence $G_N/G_0\to\langle(1-\frac1n)\lambda,\frac{\lambda^2}{4n}|\xi_N(v)\rangle$. The remaining factors of $f$ are $w^{(n-1)/2}(z+\rmi)^{1-n}$, which tends to a non-zero constant, and $\rme^{\lambda z/2}\rme^{-\lambda(z+\rmi)/2}\rme^{-\rmi\mu_1}=\rme^{-\rmi(1-1/n)\lambda}$. So $\lambda^{-E_v}f$ tends to a constant times the right side of~\eqref{eq:cb}. By the first two steps it tends to a constant times $g_v(\lambda)$, and both are $1$ at $\lambda=0$.\qed
 
 \section{Verification scripts}\label{app:scripts}
 The following scripts, distributed with this paper, check the results. None of the proofs relies on numerical values.

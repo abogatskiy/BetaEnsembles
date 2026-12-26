@@ -111,7 +111,7 @@ such that for every $\delta>0$ we have $v=\calO(1)$ in $|\arg z|\le\frac{3\pi}2-
 \end{definition}
 The modes form such columns, where $s$ is multiplication by $\rme^{-2\pi\rmi c}$ and $T$ is the shift $c\to c-n$ (Lemma~\ref{lem:col}).
 \begin{theorem}[Half-turn of the RH problem]\label{thm:half}
-Let $(v,R)$ be a holomorphic family of admissible columns for $(s,T)$ with $\calL v=\calL R=0$. Let $Z=(1-s)^2T$, and let $s'=s^{-1}(1-Z)$ and $1-s'$ be invertible. Then $(v,R)$ continues to $0\le\arg\lambda<2\pi$. Let
+Let $(v,R)$ be a holomorphic family of admissible columns for $(s,T)$ with $\calL v=\calL R=0$. Let $Z=(1-s)^2T$, and let $1-s$, $s'=s^{-1}(1-Z)$ and $1-s'$ be invertible. Then $(v,R)$ continues to $0\le\arg\lambda<2\pi$. Let
 \[T'=(\omega Z)^{-1}(1-s')^2,\qquad v'=v^\dn,\qquad R'=-T'^{-1}M_\up^{-1}R .\]
 Then $(s',T')$ is a Weyl pair with the same $\omega$. For $\lambda'>0$ the functions $v'(\rme^{\rmi\pi}\lambda',-z')$, $R'(\rme^{\rmi\pi}\lambda',-z')$ of $z'$ form an admissible column for $(s',T')$ at $\lambda'$, and $v'(\rme^{\rmi\pi}\lambda',-z')$ tends to $v(\rme^{\rmi\pi}\lambda',+\infty)$ as $z'\to+\infty$.
 \end{theorem}
@@ -130,7 +130,7 @@ M_\beta(c;x)=C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\Bigl(1+\int_
 \paragraph{Remark.} For $0<\arg x<\pi$ the functions $M_\beta(c;x)$ and $\rme^{-2\pi\rmi c^2/n}M_\beta(-c;\rme^{-\rmi\pi}x)$ are the Borel sums of one expansion, with $t$ on the right and on the left of the imaginary axis. Theorem~\ref{thm:H} expresses the first by the second, so for rational $\beta$ it gives the Stokes operator of the expansions~\eqref{eq:mode}.
 
 \begin{theorem}[Duality]\label{thm:dual}
-Let $\beta>0$, $x'=\beta x/2$ and $b'=2b/\beta$. For $|\arg x|<2\pi$ and all $b$
+Let $\beta>0$, $x'=\beta x/2$ and $b'=2b/\beta$. For $|\arg x|<2\pi$, as meromorphic functions of $b$,
 \begin{equation}\label{eq:dual}
 \Bigl(\frac\beta2\Bigr)^2\frac{M_\beta(b;x)}{\sin^2\pi b}=\frac{M_{4/\beta}(b';x')}{\sin^2\pi b'} .
 \end{equation}
@@ -264,14 +264,14 @@ By~\cite{Exact} $m_{b-k+lp}$ is, up to a factor depending on $b$ only, the coeff
 \subsection{A mode and its reflection}
 Let $x_-=\rme^{-\rmi\pi}x$. The symmetry $(\sigma,z)\to(-\sigma,-z)$ of~\eqref{eq:pde} gives $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, so for $0<\arg x<2\pi$ the function $h_{-c}(x_-)$ has the expansion $\hat h_c(x)$.
 \begin{proposition}\label{prop:small}
-Let $c$ be in a compact set and $\delta>0$.
+Let $\delta>0$, and let $c$ be in a compact set, in (a) outside a discrete set.
 \begin{enumerate}
 \item[\textup{(a)}] There are differential operators $D_\mu(c,\partial_c)$, $\mu\in\frac1q\bbZ_{\ge0}$, independent of $x$, with $D_0=\rme^{-2\pi\rmi c^2/n}$, such that for $\delta\le\arg x\le\pi-\delta$ and large $|x|$
 \begin{equation}\label{eq:exp}
 M_\beta(c;x)=\sum_\mu D_\mu(c,\partial_c)\,M_\beta(-c+\mu;x_-),
 \end{equation}
 where $\partial_c$ acts on the index.
-\item[\textup{(b)}] $|h_c(x)-h_{-c}(x_-)|\le C\rme^{-\epsilon|x|}$ for $\delta\le\arg x\le\pi-\delta$, with $\epsilon=\epsilon(\delta)>0$.
+\item[\textup{(b)}] $|h_c(x)-h_{-c}(x_-)|\le C\rme^{-\epsilon|x|}$ for $\delta\le\arg x\le\pi-\delta$ and large $|x|$, with $\epsilon=\epsilon(\delta)>0$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -297,6 +297,8 @@ On $|F|=\epsilon_1$ we have $|BF'^{l'}|\le C^{l'+1}$. So the terms with $l'\ge l
 \subsection{Proofs of Theorems~\ref{thm:borel} and~\ref{thm:dual}}
 \begin{proof}[Proof of Theorem~\ref{thm:borel}]
 Let $f_1(x)=h_c(x)$ on $|\arg x|<\pi-\delta$ and $f_2(x)=h_{-c}(\rme^{-\rmi\pi}x)$ on $\delta<\arg x<2\pi-\delta$, considered on sectors of a punctured neighbourhood of $x=\infty$ in $\bbC$. The sectors cover it, and $f_1,f_2$ are bounded with the common expansion $\hat h_c$. On $\delta<\arg x<\pi-\delta$ the difference $f_1-f_2$ is exponentially small by Proposition~\ref{prop:small}. On the other component of the intersection, $-\pi+\delta<\arg x<-\delta$, it is $h_c(x)-h_{-c}(\rme^{\rmi\pi}x)$, which is exponentially small by Proposition~\ref{prop:small} and the symmetry $\overline{M_\beta(c;\bar x)}=M_\beta(-\bar c;x)$. By the theorem of Ramis and Sibuya~\cite{RS} the expansions are Gevrey of order $1$ on closed subsectors, uniformly in $c$. The opening $2\pi-2\delta$ is larger than $\pi$, so Watson's theorem, applied in the directions $|\arg t|<\frac\pi2-\delta$, gives the statements on $V_c(t)$ for $\Re t>0$ and~\eqref{eq:borel}. For $\Re t<0$ apply this to $h_{-c}$.
+
+This argument concerns the series $\hat h_c$, i.e.\ the function $C_\beta(c)^2V_c$, and proves the theorem if $C_\beta(c)\ne0$. The zeros of $C_\beta$ are isolated, and the $c_i(\kappa,c)$ are polynomials in $c$. So near a zero $c_*$ the function $V_c(t)$ is given by Cauchy's formula over a small circle $|c-c_*|=r$, on which the statements hold uniformly, and they follow for $c=c_*$.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:dual}]
 Let $\beta$ be rational and $b,b'\notin\bbZ$. Both sides of~\eqref{eq:dual} have the same expansion~\cite[Theorem 1]{Duality}, with the same exponential and power of $x$. By Theorem~\ref{thm:borel} for $\beta$ and $4/\beta$ the difference, divided by $\rme^{-2\pi\rmi bx}x^{-\kappa b^2}$, is Gevrey of order $1$ with zero expansion in a sector of opening larger than $\pi$. By Watson's lemma it is zero. Both sides are holomorphic in $|\arg x|<2\pi$, so~\eqref{eq:dual} holds there. For arbitrary $\beta$ take rational $\beta_j\to\beta$ and use the continuity in $\beta$. Multiplying by the sines we get all $b$.
@@ -315,9 +317,9 @@ For irrational $n$, closing the contour in~\eqref{eq:Phi}, we get for $\Im u<0$,
 \log\Phi_\fb(-\rmi\fb u)&=\sum_{m\ge1}\frac{(-1)^m}{2\rmi m}\Bigl(\frac{\rme^{-2\pi\rmi mnu}}{\sin\pi mn}+\frac{\rme^{-2\pi\rmi mu}}{\sin(\pi m/n)}\Bigr),\\
 \Phi_\fb(-\rmi\fb u)&=\sum_{l\ge0}\frac{(-\rme^{-\rmi\pi n})^l\,\rme^{-2\pi\rmi lnu}}{(\omega^{-1};\omega^{-1})_l}\,\sum_{j\ge0}\frac{(-\rme^{-\rmi\pi/n})^j\,\rme^{-2\pi\rmi ju}}{(\tilde\omega^{-1};\tilde\omega^{-1})_j},\qquad\tilde\omega=\rme^{2\pi\rmi/n}.
 \end{align*}
-Here $(a;\omega)_l=\prod_{j=0}^{l-1}(1-a\omega^j)$ is the $q$-Pochhammer symbol. By~\eqref{eq:fact} the last series converge if $-\Im u$ is large. In~\eqref{eq:I} $\rme^{-2\pi\rmi\mu u}$ acts as the shift $c\to c-\mu$, and $g(c)^2/g(c-n)^2=-\rme^{\rmi\pi n}(1-s)^2$ by~\eqref{eq:Phidiff}, with the same relation for $1/n$. So on the modes
+Here $(a;\omega)_l=\prod_{j=0}^{l-1}(1-a\omega^j)$ is the $q$-Pochhammer symbol. By~\eqref{eq:fact} the last series converge if $-\Im u$ is large. In~\eqref{eq:I} $\rme^{-2\pi\rmi\mu u}$ acts as the shift $c\to c-\mu$, and $g(c)^2/g(c-n)^2=-\rme^{\rmi\pi n}(1-s)^2$ by~\eqref{eq:Phidiff}, and in the same way $g(c)^2/g(c-1)^2=-\rme^{-\rmi\pi/n}\bigl(1-\tilde\omega\,\rme^{-2\pi\rmi c/n}\bigr)^2$. So on the modes
 \begin{equation}\label{eq:K}
-\calS_\beta=KP,\qquad K=\sum_{l\ge0}\frac{Z^l}{(\omega^{-1};\omega^{-1})_l}\;\sum_{j\ge0}\frac{Z_1^j}{(\tilde\omega^{-1};\tilde\omega^{-1})_j},\qquad (Z_1f)(c)=(1-\rme^{-2\pi\rmi c/n})^2f(c-1).
+\calS_\beta=KP,\qquad K=\sum_{l\ge0}\frac{Z^l}{(\omega^{-1};\omega^{-1})_l}\;\sum_{j\ge0}\frac{Z_1^j}{(\tilde\omega^{-1};\tilde\omega^{-1})_j},\qquad (Z_1f)(c)=\tilde\omega^{-1}\bigl(1-\tilde\omega\,\rme^{-2\pi\rmi c/n}\bigr)^2f(c-1).
 \end{equation}
 For $\rho\in\bbR$ let $\calH_\rho$ be the space of Section~\ref{sec:half} over a strip $|\Im c-y|<\frac{|y|}2$, $y\ne0$, or over a strip $|\Im c|<Y$. The norms of $Z$ and $Z_1$ on $\calH_\rho$ tend to zero as $\rho\to-\infty$. We fix $\rho$ so that $K$ converges in norm and is invertible.
 \begin{lemma}\label{lem:rel}
@@ -338,7 +340,7 @@ For~\eqref{eq:cov} we have $P\Theta\Lambda=\Theta\Lambda\tilde P$, since $(c/n)^
 \begin{proof}[Proof of Theorem~\ref{thm:H}\textup{(b)}]
 Both sides of~\eqref{eq:H} are continuous in $n$ for $\Im c\ne0$ (Proposition~\ref{prop:cont}, Lemma~\ref{lem:Ibound}). The left side is entire in $c$ and the right side meromorphic. So it suffices to consider quadratic irrationals $n$, which are dense.
 
-\emph{Step 1: a column.} We work over the strip $|\Im c-y|<\frac{|y|}2$. There $1-s$ is invertible, and since $Z$ is small, so are $s'$ and $1-s'$. Let $(m,R)$ be the column of the modes at $\lambda'>0$. Since $PsP^{-1}=s^{-1}$, the column $(Pm,PR)$ is admissible for the pair $(s^{-1},T^P)$. By~\eqref{eq:rel} $(KPm,KPR)$ is an admissible column for $(s',T')$. It is horizontal, because $KP$ does not depend on $\lambda'$ and $z$. The transformation in Theorem~\ref{thm:half} is invertible: with $r=-T'KPR$ the pair $(KPm,r)$ belongs to a horizontal family on $|\arg\lambda'|<\pi$ (Proposition~\ref{prop:flat}), and for $-\pi<\arg\lambda'<0$ it comes by~\eqref{eq:NR} from a horizontal family $(W,R_W)$ of columns for $(s,T)$ at $\lambda=\rme^{\rmi\pi}\lambda'$, which continues to $\lambda>0$. For $\lambda>0$ and every $c$ the function $W_c$ is therefore a circle solution of index $c$~\cite{Exact}, i.e.\ it solves~\eqref{eq:pde} and $W_c(\lambda,-\infty)=sV_c(\lambda,+\infty)$. Let $W_c(x)=W_c(\lambda,+\infty)$. By Theorem~\ref{thm:half} its continuation satisfies
+\emph{Step 1: a column.} We work over the strip $|\Im c-y|<\frac{|y|}2$. There $1-s$ is invertible, and since $Z$ is small, so are $s'$ and $1-s'$. Let $(m,R)$ be the column of the modes at $\lambda'>0$. Since $PsP^{-1}=s^{-1}$, the column $(Pm,PR)$ is admissible for the pair $(s^{-1},T^P)$. By~\eqref{eq:rel} $(KPm,KPR)$ is an admissible column for $(s',T')$. It is horizontal, because $KP$ does not depend on $\lambda'$ and $z$. The transformation in Theorem~\ref{thm:half} is invertible: with $r=-T'KPR$ the pair $(KPm,r)$ belongs to a horizontal family on $|\arg\lambda'|<\pi$ (Proposition~\ref{prop:flat}), and for $-\pi<\arg\lambda'<0$ it comes by~\eqref{eq:NR} from a horizontal family $(W,R_W)$ of columns for $(s,T)$ at $\lambda=\rme^{\rmi\pi}\lambda'$, which continues to $\lambda>0$. For $\lambda>0$ and every $c$ the function $W_c$ is therefore a circle solution of index $c$~\cite{Exact}, i.e.\ it solves~\eqref{eq:pde} and $W_c(\lambda,-\infty)=sW_c(\lambda,+\infty)$. Let $W_c(x)=W_c(\lambda,+\infty)$. By Theorem~\ref{thm:half} its continuation satisfies
 \begin{equation}\label{eq:V}
 W_c(\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x),\qquad x>0 .
 \end{equation}
@@ -350,7 +352,7 @@ W_c(\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x),\qquad x>0 .
 \calS_\beta M_\beta(c;x)=\alpha\,M_\beta(c;\rme^{\rmi\pi}x).
 \end{equation}
 
-\emph{Step 4: $\alpha=1$.} Over the strip $|\Im c|<Y$, $Y>|y|$, the series $KPM_\beta$ is holomorphic in $c$, so~\eqref{eq:alpha} holds at $c=0$. There all terms of $K$ except the first vanish, since they contain the factor $(1-s)^2$ or $(1-\rme^{-2\pi\rmi c/n})^2$. So the left side is $M_\beta(0;x)$. For integers $k\ne0$ we have $C_\beta(k)=0$, hence $m_k=0$, and~\eqref{eq:exact} at $s=1$ gives $M_\beta(0;x)=F_\beta(x;1)=1$. By continuation $M_\beta(0;\rme^{\rmi\pi}x)=1$, and $\alpha=1$.
+\emph{Step 4: $\alpha=1$.} Over the strip $|\Im c|<Y$, $Y>|y|$, the series $KPM_\beta$ is holomorphic in $c$, so~\eqref{eq:alpha} holds at $c=0$. There the terms of $K$ with $l\ge1$ vanish, since they contain the factor $(1-s)^2$. The terms with $l=0$, $j\ge1$ contain $M_\beta(j;x)$. For integers $k\ne0$ we have $C_\beta(k)=0$, hence $m_k=0$, so these terms vanish as well, and the left side is $M_\beta(0;x)$. Moreover~\eqref{eq:exact} at $s=1$ gives $M_\beta(0;x)=F_\beta(x;1)=1$. By continuation $M_\beta(0;\rme^{\rmi\pi}x)=1$, and $\alpha=1$.
 \end{proof}
 
 \appendix

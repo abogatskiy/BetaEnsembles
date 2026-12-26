@@ -98,11 +98,11 @@ s\,\big(U_q[sf]\big)(s)=(U_qf)(s)-(1-s)^2\,(U_qf)(qs),
 \end{equation}
 where $[sf](s)=sf(s)$. It is an integral operator,
 \begin{equation}\label{eq:integral}
-(U_qf)(s)=\oint_{|t|=\rho}\mathcal K(s,t)\,f(t)\,\frac{\rmd t}{2\pi\rmi\,t},\qquad\rho>2+|s|,
+(U_qf)(s)=\oint_{|t|=\rho}\calK(s,t)\,f(t)\,\frac{\rmd t}{2\pi\rmi\,t},\qquad\rho>2+|s|,
 \end{equation}
 whose kernel is analytic in $|t|>2+|s|$, has limit $1$ as $s$ is fixed and $t\to\infty$, and satisfies
 \begin{equation}\label{eq:kernel}
-(st-1)\,\mathcal K(s,t)+(1-s)^2\,\mathcal K(qs,t)=st.
+(st-1)\,\calK(s,t)+(1-s)^2\,\calK(qs,t)=st.
 \end{equation}
 \begin{corollary}\label{cor:rational}
 Let $\beta=2p/r$ with coprime integers $p,r\ge1$, so that $q$ is a primitive $r$-th root of unity. Then for $s^r\ne2$
@@ -138,8 +138,8 @@ Thus $U_q$ preserves polynomials and their degrees, and its eigenvalues on polyn
 
 \begin{proof}[Proof of \eqref{eq:opeq}--\eqref{eq:kernel}]
 For $f(s)=s^m$ the identity \eqref{eq:opeq} is \eqref{eq:rec}, so it holds for entire $f$ by linearity and continuity. With $U_q1=1$ it determines $U_q$ on polynomials by induction on the degree. The series
-\[\mathcal K(s,t)=\sum_{m\ge0}W_m(s)\,t^{-m}\]
-converges for $|t|>2+|s|$, and \eqref{eq:integral} follows, since the integral of $f(t)\,t^{-m-1}/2\pi\rmi$ is the $m$-th Taylor coefficient of $f$. Multiplying \eqref{eq:rec} by $st^{-m}$ and summing over $m$ gives $st\,(\mathcal K(s,t)-1)=\mathcal K(s,t)-(1-s)^2\mathcal K(qs,t)$, which is \eqref{eq:kernel}.
+\[\calK(s,t)=\sum_{m\ge0}W_m(s)\,t^{-m}\]
+converges for $|t|>2+|s|$, and \eqref{eq:integral} follows, since the integral of $f(t)\,t^{-m-1}/2\pi\rmi$ is the $m$-th Taylor coefficient of $f$. Multiplying \eqref{eq:rec} by $st^{-m}$ and summing over $m$ gives $st\,(\calK(s,t)-1)=\calK(s,t)-(1-s)^2\calK(qs,t)$, which is \eqref{eq:kernel}.
 \end{proof}
 
 \begin{lemma}\label{lem:lucas}

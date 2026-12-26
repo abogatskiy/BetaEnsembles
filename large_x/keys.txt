@@ -1,0 +1,3 @@
+@article{KS, author={Killip, R. and Stoiciu, M.}, title={Eigenvalue statistics for {CMV} matrices: from {P}oisson to clock via random matrix ensembles}, journaltitle={Duke Math. J.}, volume={146}, pages={361--399}, year={2009}}
+@article{Nakano, author={Nakano, F.}, title={Level statistics for one-dimensional {S}chr\"odinger operators and {G}aussian beta ensemble}, journaltitle={J. Stat. Phys.}, volume={156}, pages={66--93}, year={2014}, eprint={1312.6901}, eprinttype={arxiv}}
+@article{VV, author={Valk\'o, B. and Vir\'ag, B.}, title={Continuum limits of random matrices and the {B}rownian carousel}, journaltitle={Invent. Math.}, volume={177}, pages={463--508}, year={2009}}

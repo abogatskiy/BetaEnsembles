@@ -57,7 +57,7 @@ As $N\to\infty$, the rescaled points $N\theta_j/2\pi$ converge to a translation 
 
 Let $X$ be the number of points of the $\Sine_\beta$ process in the interval $[0,x]$. In this paper we study the generating function
 \begin{equation}\label{eq:F}
-F_\beta(x;s)=\bbE_\beta\left[s^X\right]=\sum_{j\ge0}s^j\,\mathbb P_\beta(X=j),\qquad x>0,\quad |s|\le1 .
+F_\beta(x;s)=\bbE_\beta\left[s^X\right]=\sum_{j\ge0}s^j\,\bbP_\beta(X=j),\qquad x>0,\quad |s|\le1 .
 \end{equation}
 For $s=0$ this is the gap probability, i.e.\ the probability that $[0,x]$ contains no points. For $0<s<1$ it is the gap probability of the thinned process, obtained by removing each point independently with probability $s$ \cite{BP,BCI,CC}.
 
@@ -69,19 +69,19 @@ Jimbo, Miwa, M\^ori and Sato \cite{JMMS} expressed this determinant in terms of 
 
 \medskip\noindent\textbf{RH problem for $\Psi$.}
 \begin{enumerate}\itemsep0pt
-\item[(a)] $\Psi(z)=\Psi(z;\lambda,s)$ is a $2\times2$ matrix-valued function, analytic for $z\in\mathbb C\setminus\Sigma$.
+\item[(a)] $\Psi(z)=\Psi(z;\lambda,s)$ is a $2\times2$ matrix-valued function, analytic for $z\in\bbC\setminus\Sigma$.
 \item[(b)] On the open segment, $\Psi_+(z)=\Psi_-(z)J$ with
 \begin{equation}\label{eq:J}
 J=I-(1-s)\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
 \end{equation}
-\item[(c)] As $z\to\infty$, $\Psi(z)=\left(I+O(z^{-1})\right)\rme^{\lambda zE}$.
-\item[(d)] As $z\to\pm\rmi$, $\Psi(z)=O(\ln|z\mp\rmi|)$.
+\item[(c)] As $z\to\infty$, $\Psi(z)=\left(I+\calO(z^{-1})\right)\rme^{\lambda zE}$.
+\item[(d)] As $z\to\pm\rmi$, $\Psi(z)=\calO(\ln|z\mp\rmi|)$.
 \end{enumerate}
 \begin{figure}[t]\centering
 \input{figures/contour_psi}
 \caption{The RH problem for $\Psi$: the contour $\Sigma$ and the jump matrix $J$.}\label{fig:psi}
 \end{figure}
-The contour and the jump matrix are shown in Fig.~\ref{fig:psi}. The function $\rme^{-\lambda z/2}\Psi$ has the same jump and the symmetric normalization $\left(I+O(z^{-1})\right)\rme^{-\lambda z\sigma_3/2}$. For $0\le s\le1$ and $\lambda\ge0$ this problem has a unique solution (Proposition \ref{prop:rh}), and it corresponds to the interval of length $x=\lambda/\pi$ in \eqref{eq:det}. All quantities below are expressed in terms of the function
+The contour and the jump matrix are shown in Fig.~\ref{fig:psi}. The function $\rme^{-\lambda z/2}\Psi$ has the same jump and the symmetric normalization $\left(I+\calO(z^{-1})\right)\rme^{-\lambda z\sigma_3/2}$. For $0\le s\le1$ and $\lambda\ge0$ this problem has a unique solution (Proposition \ref{prop:rh}), and it corresponds to the interval of length $x=\lambda/\pi$ in \eqref{eq:det}. All quantities below are expressed in terms of the function
 \begin{equation}\label{eq:h}
 h(\lambda)=\frac{\dd}{\dd\lambda}\ln\Ltwo\!\left(\frac\lambda\pi;s\right).
 \end{equation}
@@ -155,7 +155,7 @@ Let $0\le s<1$. The system
 3g_1'&=\frac2\lambda\,g_1-g_0
 \end{aligned}
 \end{equation}
-has a unique solution with $f(0)=1$, $g_0(0)=0$ and $g_1(\lambda)=O(\lambda)$ as $\lambda\to0$, and
+has a unique solution with $f(0)=1$, $g_0(0)=0$ and $g_1(\lambda)=\calO(\lambda)$ as $\lambda\to0$, and
 \begin{equation}
 F_6(x;s)=\Ltwo(3x;s)^{1/3}\left(f-Ug_1\right)\Big|_{\lambda=3\pi x} .
 \end{equation}
@@ -170,7 +170,7 @@ Let $x>0$ and $|s|\le1$. The function $\beta\mapsto F_\beta(x;s)$ extends from $
 \end{equation}
 \end{theorem}
 
-For real $\beta$ the bound is trivial. For complex $\beta$ the numbers $\mathbb P_\beta(X=j)$ are no longer probabilities, and \eqref{eq:bound} follows from an energy estimate for \eqref{eq:pde}. A bounded analytic function in a half-plane is determined by its values at $2,4,6,\dots$, by Carlson's theorem. Classical interpolation formulas make this explicit. Let
+For real $\beta$ the bound is trivial. For complex $\beta$ the numbers $\bbP_\beta(X=j)$ are no longer probabilities, and \eqref{eq:bound} follows from an energy estimate for \eqref{eq:pde}. A bounded analytic function in a half-plane is determined by its values at $2,4,6,\dots$, by Carlson's theorem. Classical interpolation formulas make this explicit. Let
 \begin{equation}
 \Delta_m(x;s)=\sum_{j=0}^m(-1)^{m-j}\binom mjF_{2j+2}(x;s)
 \end{equation}
@@ -195,7 +195,7 @@ where $g$ is continued analytically from $|t|<1$ to a neighbourhood of $[0,\inft
 For $0\le s<1$, Theorems \ref{thm:even} and \ref{thm:newton} together express $F_\beta$ for every $\beta>0$, including the orthogonal case $\beta=1$, through the RH problem for $\beta=2$ at lengths $x,2x,3x,\dots$ and through linear differential equations.
 
 \begin{remark}
-For $\beta\notin2\mathbb N$ formula \eqref{eq:newton} is an infinite series, whose terms require systems of increasing order. It is not a RH problem at the given value of $\beta$.
+For $\beta\notin2\bbN$ formula \eqref{eq:newton} is an infinite series, whose terms require systems of increasing order. It is not a RH problem at the given value of $\beta$.
 \end{remark}
 
 \subsection{Method and organization}
@@ -205,9 +205,9 @@ In the variable $z=\cot\frac\alpha2$ the generator in \eqref{eq:pde} becomes the
 
 In Sections \ref{sec:rh}--\ref{sec:stochastic} we assume $0\le s<1$ and put $k=(1-s)/\pi$ and $w=1+z^2$. Let
 \begin{equation}\label{eq:theta}
-\vartheta(z)=\int_\infty^z\frac{\dd\zeta}{1+\zeta^2},\qquad z\in\mathbb C\setminus\Sigma .
+\vartheta(z)=\int_\infty^z\frac{\dd\zeta}{1+\zeta^2},\qquad z\in\bbC\setminus\Sigma .
 \end{equation}
-It is analytic at infinity, $\vartheta(z)=-z^{-1}+O(z^{-3})$, and $\vartheta_+-\vartheta_-=-\pi$ on $\Sigma$. On the real line $\vartheta(z)=\arctan z\mp\frac\pi2$ for $\pm z>0$.
+It is analytic at infinity, $\vartheta(z)=-z^{-1}+\calO(z^{-3})$, and $\vartheta_+-\vartheta_-=-\pi$ on $\Sigma$. On the real line $\vartheta(z)=\arctan z\mp\frac\pi2$ for $\pm z>0$.
 
 \begin{figure}[t]\centering
 \input{figures/contour_y}
@@ -215,7 +215,7 @@ It is analytic at infinity, $\vartheta(z)=-z^{-1}+O(z^{-3})$, and $\vartheta_+-\
 \end{figure}
 
 \begin{proposition}\label{prop:rh}
-The RH problem for $\Psi$ has a unique solution for every $\lambda\ge0$. The matrix $Y=\Psi\rme^{-\lambda zE}$ is analytic in $(z,\lambda)$ for $z\in(\mathbb C\cup\{\infty\})\setminus\Sigma$ and $\lambda$ in a neighbourhood of $[0,\infty)$, and extends continuously to the open segment from each side. For $\lambda=0$,
+The RH problem for $\Psi$ has a unique solution for every $\lambda\ge0$. The matrix $Y=\Psi\rme^{-\lambda zE}$ is analytic in $(z,\lambda)$ for $z\in(\bbC\cup\{\infty\})\setminus\Sigma$ and $\lambda$ in a neighbourhood of $[0,\infty)$, and extends continuously to the open segment from each side. For $\lambda=0$,
 \begin{equation}\label{eq:zero}
 \Psi(z)=I+k\,\vartheta(z)\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
 \end{equation}
@@ -247,9 +247,9 @@ The matrix $\Phi_0=I+C_0\vartheta$ in \eqref{eq:zero} has the same jump $J$ as $
 \begin{equation}\label{eq:M}
 M:=w\,\partial_z\Psi\,\Psi^{-1}=w\,\partial_zH\,H^{-1}+HC_0H^{-1},\qquad\partial_\lambda\Psi\,\Psi^{-1}=\partial_\lambda H\,H^{-1}
 \end{equation}
-are entire in $z$. Let $Y=I+Y_1z^{-1}+O(z^{-2})$. By (c),
+are entire in $z$. Let $Y=I+Y_1z^{-1}+\calO(z^{-2})$. By (c),
 \[
-\partial_\lambda\Psi\Psi^{-1}=zE+[Y_1,E]+O(z^{-1}),\qquad M=w\left(\lambda E+\lambda[Y_1,E]z^{-1}+O(z^{-2})\right).
+\partial_\lambda\Psi\Psi^{-1}=zE+[Y_1,E]+\calO(z^{-1}),\qquad M=w\left(\lambda E+\lambda[Y_1,E]z^{-1}+\calO(z^{-2})\right).
 \]
 By Liouville's theorem
 \begin{equation}
@@ -281,37 +281,37 @@ n\,\partial_\lambda u=-w\,\partial_zu+\frac1\lambda\,\partial_z\left(w\,\partial
 \end{equation}
 For a row vector $r(z)$ of polynomials define
 \begin{equation}\label{eq:calL}
-\mathcal L(\lambda)r=\frac1\lambda(wr')'+r'\left[2zU\sigma_1+\frac2\lambda C-w\sigma_3\right]+r\left[h+(2-n)zE+(1-n)U\sigma_1\right],
+\calL(\lambda)r=\frac1\lambda(wr')'+r'\left[2zU\sigma_1+\frac2\lambda C-w\sigma_3\right]+r\left[h+(2-n)zE+(1-n)U\sigma_1\right],
 \end{equation}
 where in this definition the prime is $\partial_z$.
 
 \begin{lemma}\label{lem:identity}
 For every polynomial row vector $r(z)$ and $\lambda>0$
 \begin{equation}\label{eq:identity}
--w\,\partial_z(r\Psi)+\frac1\lambda\,\partial_z\left(w\,\partial_z(r\Psi)\right)-n\,r\,\partial_\lambda\Psi=(\mathcal L(\lambda)r)\,\Psi .
+-w\,\partial_z(r\Psi)+\frac1\lambda\,\partial_z\left(w\,\partial_z(r\Psi)\right)-n\,r\,\partial_\lambda\Psi=(\calL(\lambda)r)\,\Psi .
 \end{equation}
-Consequently, if $r=r(z,\lambda)$ satisfies $n\,\partial_\lambda r=\mathcal Lr$, then both entries of $r\Psi$ solve \eqref{eq:pdey}.
+Consequently, if $r=r(z,\lambda)$ satisfies $n\,\partial_\lambda r=\calL r$, then both entries of $r\Psi$ solve \eqref{eq:pdey}.
 \end{lemma}
 The proof is a direct computation, given in Appendix \ref{app:algebra}.
 
-The operator $\mathcal L$ raises degrees of polynomials. The following spaces are invariant. Let $\psi$ be the first column of $\Psi$, which by Proposition \ref{prop:rh} is analytic at $z=\infty$, with $\psi=\binom10+O(z^{-1})$. Let $W_\lambda$ be the space of polynomial row vectors $r=(r_1,r_2)$ such that
+The operator $\calL$ raises degrees of polynomials. The following spaces are invariant. Let $\psi$ be the first column of $\Psi$, which by Proposition \ref{prop:rh} is analytic at $z=\infty$, with $\psi=\binom10+\calO(z^{-1})$. Let $W_\lambda$ be the space of polynomial row vectors $r=(r_1,r_2)$ such that
 \begin{equation}\label{eq:W}
 \deg r_2\le n-2\ (r_2=0\text{ if }n=1),\qquad r\psi=r_1\Psi_{11}+r_2\Psi_{21}\text{ is bounded as }z\to\infty .
 \end{equation}
 
 \begin{lemma}\label{lem:inv}
-The space $W_\lambda$ has dimension $n$, with linear coordinates given by $r_1(0)$ and the coefficients of $r_2$. Every $r\in W_\lambda$ satisfies $\deg r_1\le\max(n-3,0)$. If $n\,\partial_\lambda r=\mathcal Lr$ is regarded as a system of ordinary differential equations in these coordinates, it is a linear system of order $n$ with coefficients analytic for $\lambda>0$, and all its solutions $r(\cdot,\lambda)\in W_\lambda$ solve $n\,\partial_\lambda r=\mathcal Lr$.
+The space $W_\lambda$ has dimension $n$, with linear coordinates given by $r_1(0)$ and the coefficients of $r_2$. Every $r\in W_\lambda$ satisfies $\deg r_1\le\max(n-3,0)$. If $n\,\partial_\lambda r=\calL r$ is regarded as a system of ordinary differential equations in these coordinates, it is a linear system of order $n$ with coefficients analytic for $\lambda>0$, and all its solutions $r(\cdot,\lambda)\in W_\lambda$ solve $n\,\partial_\lambda r=\calL r$.
 \end{lemma}
 \begin{proof}
 Let $\Psi_{21}/\Psi_{11}=\sum_{i\ge1}\gamma_i(\lambda)z^{-i}$ near $z=\infty$, with $\gamma_i$ analytic in $\lambda$. The second condition in \eqref{eq:W} means that $r_1+r_2\Psi_{21}/\Psi_{11}$ is bounded, i.e.\ that the coefficient of $z^m$ in $r_1$ is
 \begin{equation}\label{eq:r1}
 r_{1,m}=-\sum_{i\ge1}\gamma_i\,r_{2,m+i},\qquad m\ge1 .
 \end{equation}
-This proves the first two claims. For the last one we must show that $\mathcal Lr$ is tangent to the family $W_\lambda$, i.e.\ that $\deg(\mathcal Lr)_2\le n-2$ and
+This proves the first two claims. For the last one we must show that $\calL r$ is tangent to the family $W_\lambda$, i.e.\ that $\deg(\calL r)_2\le n-2$ and
 \begin{equation}
-(\mathcal Lr)\psi+n\,r\,\partial_\lambda\psi=O(1),\qquad z\to\infty,
+(\calL r)\psi+n\,r\,\partial_\lambda\psi=\calO(1),\qquad z\to\infty,
 \end{equation}
-for $r\in W_\lambda$; the left-hand side is $n$ times the derivative of $r\psi$ along the flow. Let $v=r\psi$. By \eqref{eq:identity} the left-hand side is $-w\,\partial_zv+\frac1\lambda\partial_z(w\,\partial_zv)$. Since $v$ is analytic at infinity, $\partial_zv=O(z^{-2})$, and the expression is bounded. In the second component of $\mathcal Lr$ the only terms which can have degree $n-1$ are $z^2r_2'+(2-n)zr_2$, and their coefficients at $z^{n-1}$ cancel. The remaining terms have degree at most $n-2$, because $\deg r_1\le\max(n-3,0)$. For $n=1$ we have $r=(r_1,0)$ with $r_1$ constant, and $(\mathcal Lr)_2=0$.
+for $r\in W_\lambda$; the left-hand side is $n$ times the derivative of $r\psi$ along the flow. Let $v=r\psi$. By \eqref{eq:identity} the left-hand side is $-w\,\partial_zv+\frac1\lambda\partial_z(w\,\partial_zv)$. Since $v$ is analytic at infinity, $\partial_zv=\calO(z^{-2})$, and the expression is bounded. In the second component of $\calL r$ the only terms which can have degree $n-1$ are $z^2r_2'+(2-n)zr_2$, and their coefficients at $z^{n-1}$ cancel. The remaining terms have degree at most $n-2$, because $\deg r_1\le\max(n-3,0)$. For $n=1$ we have $r=(r_1,0)$ with $r_1$ constant, and $(\calL r)_2=0$.
 \end{proof}
 
 \section{Proof of Theorems \ref{thm:even} and \ref{thm:six}}\label{sec:stochastic}
@@ -319,14 +319,14 @@ for $r\in W_\lambda$; the left-hand side is $n$ times the derivative of $r\psi$ 
 \subsection{The solution regular at \texorpdfstring{\boldmath{$\lambda=0$}}{lambda = 0}}
 
 \begin{lemma}\label{lem:regular}
-There is a unique solution $r$ of $n\,\partial_\lambda r=\mathcal Lr$ with degrees as in \eqref{eq:deg}, of the form
+There is a unique solution $r$ of $n\,\partial_\lambda r=\calL r$ with degrees as in \eqref{eq:deg}, of the form
 \begin{equation}\label{eq:rho}
 r(z,\lambda)=\rho(\lambda z,\lambda),\qquad\rho(t,\lambda)=\sum_m\rho_m(\lambda)t^m,\qquad\rho(t,0)=(1,0),
 \end{equation}
 with $\rho_m$ analytic at $\lambda=0$. It exists for all $\lambda\ge0$, and $r(\cdot,\lambda)\in W_\lambda$ for $\lambda>0$.
 \end{lemma}
 \begin{proof}
-In terms of $\rho$ the equation $n\,\partial_\lambda r=\mathcal Lr$ reads, with $\rho'=\partial_t\rho$,
+In terms of $\rho$ the equation $n\,\partial_\lambda r=\calL r$ reads, with $\rho'=\partial_t\rho$,
 \begin{multline}\label{eq:rhoeq}
 n\lambda\,\partial_\lambda\rho=\left((\lambda^2+t^2)\rho'\right)'-nt\rho'+2\lambda\rho'(tU\sigma_1+C)-(\lambda^2+t^2)\rho'\sigma_3\\+\rho\left[\lambda h+(2-n)tE+(1-n)\lambda U\sigma_1\right].
 \end{multline}
@@ -385,7 +385,7 @@ As $t\to\infty$ we have $\sigma_t\to0$ and $\alpha_t\to2\pi X$. Since $u$ is con
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{thm:even}]
-By \eqref{eq:u} and Proposition \ref{prop:martingale}, $F_\beta(x;s)=\lim_{z\to+\infty}r\psi$ at $\lambda=\pi nx$. For $n=1$ we have $r=(f,0)$ with $f'=hf$, $f(0)=1$, so $\Ltwo(\lambda/\pi;s)=\exp\int_0^\lambda h$. This proves \eqref{eq:h}. For arbitrary $n$ put $p=\Ltwo(\lambda/\pi;s)^{-1/n}\,r$. Then $n\,\partial_\lambda r=\mathcal Lr$ is equivalent to \eqref{eq:p}, and since $\Ltwo(\lambda/\pi;s)$ is analytic and positive for $\lambda\ge0$, the existence and uniqueness of $p$ follow from Lemma \ref{lem:regular}. Formula \eqref{eq:main} follows because $\lambda/\pi=nx$.
+By \eqref{eq:u} and Proposition \ref{prop:martingale}, $F_\beta(x;s)=\lim_{z\to+\infty}r\psi$ at $\lambda=\pi nx$. For $n=1$ we have $r=(f,0)$ with $f'=hf$, $f(0)=1$, so $\Ltwo(\lambda/\pi;s)=\exp\int_0^\lambda h$. This proves \eqref{eq:h}. For arbitrary $n$ put $p=\Ltwo(\lambda/\pi;s)^{-1/n}\,r$. Then $n\,\partial_\lambda r=\calL r$ is equivalent to \eqref{eq:p}, and since $\Ltwo(\lambda/\pi;s)$ is analytic and positive for $\lambda\ge0$, the existence and uniqueness of $p$ follow from Lemma \ref{lem:regular}. Formula \eqref{eq:main} follows because $\lambda/\pi=nx$.
 \end{proof}
 
 For $n=2$ the vector $p$ does not depend on $z$, and $\Psi_{21}\to0$ as $z\to+\infty$, so the limit in \eqref{eq:main} is $p_1=\cosh\left(\frac12\int_0^\lambda U\right)$. This is \eqref{eq:four}.
@@ -433,7 +433,7 @@ is the polynomial of degree at most $\mu$ that interpolates $\phi$ at $\nu=1,\do
 \begin{equation}\label{eq:remainder}
 \phi(\nu)-S_\mu(\nu)=-\frac1{2\pi\rmi}\int_{\delta-\rmi\infty}^{\delta+\rmi\infty}\frac{\phi(\zeta)}{\zeta-\nu}\prod_{j=1}^{\mu+1}\frac{\nu-j}{\zeta-j}\dd\zeta,
 \end{equation}
-where the integral over a large semicircle to the right vanishes in the limit, since the integrand is $O(|\zeta|^{-2})$. By Lemma \ref{lem:rem}, $S_\mu\to\phi$ uniformly on compact sets, which is \eqref{eq:newton} with $\nu=\beta/2$. A locally uniformly convergent series of analytic functions can be differentiated term by term, and $\frac{\dd}{\dd\nu}\binom{\nu-1}m=\frac{(-1)^{m-1}}m$ at $\nu=1$ for $m\ge1$. This gives \eqref{eq:derivative}.
+where the integral over a large semicircle to the right vanishes in the limit, since the integrand is $\calO(|\zeta|^{-2})$. By Lemma \ref{lem:rem}, $S_\mu\to\phi$ uniformly on compact sets, which is \eqref{eq:newton} with $\nu=\beta/2$. A locally uniformly convergent series of analytic functions can be differentiated term by term, and $\frac{\dd}{\dd\nu}\binom{\nu-1}m=\frac{(-1)^{m-1}}m$ at $\nu=1$ for $m\ge1$. This gives \eqref{eq:derivative}.
 
 Formula \eqref{eq:ramanujan} is Ramanujan's master theorem, in the form proved by Hardy \cite[Ch.~XI]{Hardy}: it applies to $\zeta\mapsto\phi(1+\zeta)$, which is analytic and bounded by $1$ in $\Re\zeta>-1$, and whose values at $\zeta=m$ are the coefficients of $g$.
 \end{proof}
@@ -466,7 +466,7 @@ The second component is
 \begin{equation}
 3(g_0'+g_1'z)=\tfrac{2z}\lambda g_1+g_1\left(-\tfrac{2a}\lambda+1+z^2\right)-z(g_0+g_1z)-2Uf .
 \end{equation}
-Comparison of coefficients gives \eqref{eq:six}, since $\frac a\lambda=U^2-\frac h\lambda$. From \eqref{eq:lax} at order $z$ one gets $\Psi_{21}=-Uz^{-1}+O(z^{-2})$, so the limit in \eqref{eq:main} is $f-Ug_1$. At the regular singular point $\lambda=0$ the system \eqref{eq:six} has the exponents $0,0,\frac23$. The solution in Theorem \ref{thm:even} satisfies $g_1=O(\lambda)$. A difference of two solutions with the stated conditions has $f(0)=g_0(0)=0$ and is therefore a multiple of the solution with exponent $\frac23$, for which $g_1\sim\lambda^{2/3}$, so it vanishes.
+Comparison of coefficients gives \eqref{eq:six}, since $\frac a\lambda=U^2-\frac h\lambda$. From \eqref{eq:lax} at order $z$ one gets $\Psi_{21}=-Uz^{-1}+\calO(z^{-2})$, so the limit in \eqref{eq:main} is $f-Ug_1$. At the regular singular point $\lambda=0$ the system \eqref{eq:six} has the exponents $0,0,\frac23$. The solution in Theorem \ref{thm:even} satisfies $g_1=\calO(\lambda)$. A difference of two solutions with the stated conditions has $f(0)=g_0(0)=0$ and is therefore a multiple of the solution with exponent $\frac23$, for which $g_1\sim\lambda^{2/3}$, so it vanishes.
 \end{proof}
 
 \section{Analytic estimates}\label{app:estimates}
@@ -479,7 +479,7 @@ By \eqref{eq:zero} the limits of $\psi$ and $\widehat\psi$ are $(1+k\vartheta,-k
 
 The function $v-(1+k\vartheta)$ is analytic in $|z|\ge2$ including $z=\infty$, and tends to zero uniformly on $|z|=2$. By the maximum principle it tends to zero uniformly in $|z|\ge2$. This proves the claim for $\alpha<\pi$, and shows that $s\,v\to s(1+k\vartheta)$ uniformly for $z\le-2$.
 
-For the other term with $z\le-2$ let $t=\lambda z\le0$. By \eqref{eq:rho} and the analyticity of $\rho_m$, $|\rho(t,\lambda)-(1,0)|\le c\lambda(1+|t|)^{n}$ for small $\lambda$, and $\rme^{t}(1+|t|)^{n}$ is bounded for $t\le0$. Since $\chi$ is bounded uniformly in $\lambda$, $r\widehat\psi=\rme^{\lambda z}\chi_1+O(\lambda)$ uniformly. Finally $\chi_1=O(z^{-1})$ uniformly in $\lambda$, and $\chi_1\to k\vartheta$. Given $\varepsilon>0$ choose $z_0$ with $|\chi_1|,|k\vartheta|\le\varepsilon$ for $z\le-z_0$. On $[-z_0,-2]$ the convergence $\rme^{\lambda z}\chi_1\to k\vartheta$ is uniform. Hence it is uniform on $(-\infty,-2]$.
+For the other term with $z\le-2$ let $t=\lambda z\le0$. By \eqref{eq:rho} and the analyticity of $\rho_m$, $|\rho(t,\lambda)-(1,0)|\le c\lambda(1+|t|)^{n}$ for small $\lambda$, and $\rme^{t}(1+|t|)^{n}$ is bounded for $t\le0$. Since $\chi$ is bounded uniformly in $\lambda$, $r\widehat\psi=\rme^{\lambda z}\chi_1+\calO(\lambda)$ uniformly. Finally $\chi_1=\calO(z^{-1})$ uniformly in $\lambda$, and $\chi_1\to k\vartheta$. Given $\varepsilon>0$ choose $z_0$ with $|\chi_1|,|k\vartheta|\le\varepsilon$ for $z\le-z_0$. On $[-z_0,-2]$ the convergence $\rme^{\lambda z}\chi_1\to k\vartheta$ is uniform. Hence it is uniform on $(-\infty,-2]$.
 \end{proof}
 
 \begin{lemma}\label{lem:reg}
@@ -497,10 +497,10 @@ The coefficient $\sqrt{\sin^2\frac\alpha2+\varepsilon}$ differs from $\left|\sin
 \end{proof}
 
 \begin{lemma}\label{lem:rem}
-Let $\phi$ be analytic with $|\phi|\le1$ in $\Re\nu>0$, and let $S_\mu$ be the polynomial of degree at most $\mu$ that interpolates $\phi$ at $\nu=1,\dots,\mu+1$. For every $\delta\in(0,1)$, $\phi(\nu)-S_\mu(\nu)=O(\mu^{\delta-\Re\nu})$ uniformly on compact subsets of $\Re\nu>\delta$.
+Let $\phi$ be analytic with $|\phi|\le1$ in $\Re\nu>0$, and let $S_\mu$ be the polynomial of degree at most $\mu$ that interpolates $\phi$ at $\nu=1,\dots,\mu+1$. For every $\delta\in(0,1)$, $\phi(\nu)-S_\mu(\nu)=\calO(\mu^{\delta-\Re\nu})$ uniformly on compact subsets of $\Re\nu>\delta$.
 \end{lemma}
 \begin{proof}
-For $\nu$ in a compact set, $\left|\prod_{j=1}^{\mu+1}(\nu-j)\right|=O\left(\mu!\,\mu^{1-\Re \nu}\right)$. On the line $\Re\zeta=\delta$ we have $\prod_{j=1}^{\mu+1}|\zeta-j|\ge c\,\left(1+|\Im\zeta|\right)\mu!\,\mu^{1-\delta}$, as one sees by estimating the factor $j=1$ separately and using $|\zeta-j|\ge j-\delta$ for $j\ge2$. Since $|\phi|\le1$, formula \eqref{eq:remainder} gives the claim.
+For $\nu$ in a compact set, $\left|\prod_{j=1}^{\mu+1}(\nu-j)\right|=\calO\left(\mu!\,\mu^{1-\Re \nu}\right)$. On the line $\Re\zeta=\delta$ we have $\prod_{j=1}^{\mu+1}|\zeta-j|\ge c\,\left(1+|\Im\zeta|\right)\mu!\,\mu^{1-\delta}$, as one sees by estimating the factor $j=1$ separately and using $|\zeta-j|\ge j-\delta$ for $j\ge2$. Since $|\phi|\le1$, formula \eqref{eq:remainder} gives the claim.
 \end{proof}
 
 \section{Verification scripts}\label{app:scripts}

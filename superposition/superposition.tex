@@ -159,9 +159,9 @@ Let $y_2,\dots,y_N$ be distinct points of the unit circle. There is a holomorphi
 \begin{proof}
 Continue $D_\mu$ in $\theta_1$ along the real axis, passing the points $\theta_2,\dots,\theta_N$ above or below. By Proposition~\ref{prop:cross} the values on the successive arcs are those of $D_\mu$ with the angles in their new order, whichever sides are chosen. After a full turn the angles in increasing order are $\theta_2,\dots,\theta_N,\theta_1+2\pi$, and compared with \eqref{eq:D} the point $\theta_1$ and the string that ended at it have been translated by $2\pi$. So the continuation equals $\rme^{2\pi\rmi\mu m}D_\mu$. Continuation into $0<|y_1|<1$ and into $|y_1|>1$ meets no singularity. Hence $L_\mu=y_1^{-m\mu}D_\mu$ is single-valued and holomorphic on $\bbC\setminus\{0,y_2,\dots,y_N\}$. Near $y_k$ the paths of integration have bounded length and the integrand is bounded, all exponents being positive. So the singularity at $y_k$ is removable.
 
-Let $\delta=|\theta_1-\theta_k|\to0$, where $\theta_1,\theta_k$ are neighbors on the circle. The $m-1$ points between them contribute a volume $O(\delta^{m-1})$. The $m+1$ points of the closed interval, $j$ of species $a$ and $l=m+1-j$ of species $b$, contribute a factor $O(\delta^e)$ with $e=\frac1m\left(j(j-1)+(m-1)l(l-1)\right)$, and the other factors are bounded. Since
+Let $\delta=|\theta_1-\theta_k|\to0$, where $\theta_1,\theta_k$ are neighbors on the circle. The $m-1$ points between them contribute a volume $\calO(\delta^{m-1})$. The $m+1$ points of the closed interval, $j$ of species $a$ and $l=m+1-j$ of species $b$, contribute a factor $\calO(\delta^e)$ with $e=\frac1m\left(j(j-1)+(m-1)l(l-1)\right)$, and the other factors are bounded. Since
 \[m-1+e=2(m-1)+(l-1)(l-2)\ge2(m-1),\]
-we get $D_\mu=O(\delta^{2(m-1)})$.
+we get $D_\mu=\calO(\delta^{2(m-1)})$.
 \end{proof}
 
 \begin{proposition}\label{prop:growth}
@@ -276,7 +276,7 @@ We keep the notation of Section~\ref{sec:end}, with $y=r\rme^{\rmi\phi}$ the var
 There are $C_0,K_0$, independent of $\phi$, with $|L_\mu(r\rme^{\rmi\phi})|\le C_0r^{-K_0}$. Consequently only finitely many $c_\nu(\mu)$ with $\nu<0$ are non-zero.
 \end{lemma}
 \begin{proof}
-Continue $D_\mu$ radially from $\rme^{\rmi\phi}$ (if $\rme^{\rmi\phi}$ is some $y_k$, take the limit in $\phi$). The two strings adjacent to $y$ run along the circle to $\rme^{\rmi\phi}$ and then along the radius. For points $y',y''$ with $r\le|y'|,|y''|\le1$ a pair factor has modulus $\left(|y'-y''|/|y'y''|^{1/2}\right)^{g}\le(2/r)^g$, and the total length of the paths, measured by $|\dd y/y|$, is $O(1+\ln\frac1r)$. So $|D_\mu|\le Cr^{-K}$ with $C,K$ independent of $\phi$, and the same holds for $L_\mu$ with another exponent. The second statement follows from Cauchy's estimate on the circles $|y|=r\to0$.
+Continue $D_\mu$ radially from $\rme^{\rmi\phi}$ (if $\rme^{\rmi\phi}$ is some $y_k$, take the limit in $\phi$). The two strings adjacent to $y$ run along the circle to $\rme^{\rmi\phi}$ and then along the radius. For points $y',y''$ with $r\le|y'|,|y''|\le1$ a pair factor has modulus $\left(|y'-y''|/|y'y''|^{1/2}\right)^{g}\le(2/r)^g$, and the total length of the paths, measured by $|\dd y/y|$, is $\calO(1+\ln\frac1r)$. So $|D_\mu|\le Cr^{-K}$ with $C,K$ independent of $\phi$, and the same holds for $L_\mu$ with another exponent. The second statement follows from Cauchy's estimate on the circles $|y|=r\to0$.
 \end{proof}
 
 \begin{lemma}\label{lem:mellin}

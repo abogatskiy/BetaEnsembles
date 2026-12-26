@@ -1,4 +1,4 @@
-"""Identities for U_q: closed formula against the recursion (exact, q formal), W_{m+r}=(2-s^r)W_m, U_q^2=1 for q=+-1."""
+"""Identities for U_omega, with q = omega: closed formula against the recursion (exact, q formal), W_{m+r}=(2-s^r)W_m, U_omega^2=1 for q=+-1."""
 from functools import lru_cache
 import sympy as sp
 s, q = sp.symbols('s q')

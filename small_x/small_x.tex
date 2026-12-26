@@ -115,18 +115,19 @@ Condition \eqref{eq:D} holds for all irrational algebraic $\beta$ and for almost
 
 The function $P_\beta(u;x)$ continues analytically to all $\arg x$ (Section~\ref{sec:rule}). The proof of Theorem~\ref{thm:main} begins with its values at $\rme^{\rmi\pi}x$. Let $T$ be the shift $u\to u-1$, $T_1$ the shift $u\to u-\frac1n$, and
 \begin{equation}\label{eq:L}
-\varOmega=\omega^u,\quad L=(1-\omega \varOmega)T^{-1},\qquad \varOmega_1=\tilde\omega\rme^{2\pi\rmi u},\quad L_1=(\tilde\omega-\varOmega_1)T_1^{-1},\qquad e_\omega(L)=\sum_{k\ge0}\frac{L^k}{(\omega;\omega)_k}.
+\varOmega=\omega^u,\quad L=(1-\omega \varOmega)T^{-1},\qquad \varOmega_1=\tilde\omega\rme^{2\pi\rmi u},\quad L_1=(\tilde\omega-\varOmega_1)T_1^{-1},\qquad e_\omega(L)=\sum_{k\ge0}\frac{L^k}{(\omega;\omega)_k},
 \end{equation}
+where $(\omega;\omega)_k=\prod_{j=1}^k(1-\omega^j)$ is the $q$-Pochhammer symbol.
 \begin{theorem}\label{thm:rule}
 Let \eqref{eq:D} hold and $D=\rme^{\rmi\pi E_u}$. Then
 \begin{equation}\label{eq:rule}
-P_\beta(\cdot\,;\rme^{\rmi\pi}x)=A\,P_\beta(\cdot\,;x),\qquad A=D\,e_\omega(L)^2e_{\tilde\omega}(L_1)^2 .
+P_\beta(\cdot\,;\rme^{\rmi\pi}x)=\hat\calS_\beta\,P_\beta(\cdot\,;x),\qquad \hat\calS_\beta=D\,e_\omega(L)^2e_{\tilde\omega}(L_1)^2 .
 \end{equation}
-The operator $\Xi=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,T^{-j}T_1^{-l}$ diagonalizes $A$, i.e.\ $A=\Xi D\Xi^{-1}$.
+The operator $\Xi=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,T^{-j}T_1^{-l}$ diagonalizes $\hat\calS_\beta$, i.e.\ $\hat\calS_\beta=\Xi D\Xi^{-1}$.
 \end{theorem}
-So $\Xi^{-1}P_\beta$ is multiplied by $\rme^{\rmi\pi E_u}$ under the half-turn, as $x^{E_u}$ times an even function of $x$. In terms of the variable $c$ the half-turn is the transform of \cite{Stokes} with the kernel $\Phi_{\mathsf b}$, $\mathsf b^2=n$.
+So $\Xi^{-1}P_\beta$ is multiplied by $\rme^{\rmi\pi E_u}$ under the half-turn, as $x^{E_u}$ times an even function of $x$. In the variable $c$ the half-turn is the integral transform $\calS_\beta$ of \cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
 
-\paragraph{Organization.} Section~\ref{sec:alg} contains the algebra: an operator with three terms which commutes with $A$, and the coefficients \eqref{eq:rec} as its eigenvectors. Section~\ref{sec:rule} proves Theorem~\ref{thm:rule}. Section~\ref{sec:blocks} shows that each component of $\Xi^{-1}P_\beta$ is one term $\gamma_vx^{E_v}g_v$, and Section~\ref{sec:int} treats integers. Appendix~\ref{app:small} estimates the modes as $x\to0$, Appendix~\ref{app:scripts} lists verification scripts.
+\paragraph{Organization.} Section~\ref{sec:alg} contains the algebra: an operator with three terms which commutes with $\hat\calS_\beta$, and the coefficients \eqref{eq:rec} as its eigenvectors. Section~\ref{sec:rule} proves Theorem~\ref{thm:rule}. Section~\ref{sec:blocks} shows that each component of $\Xi^{-1}P_\beta$ is one term $\gamma_vx^{E_v}g_v$, and Section~\ref{sec:int} treats integers. Appendix~\ref{app:small} estimates the modes as $x\to0$, Appendix~\ref{app:scripts} lists verification scripts.
 
 \section{Algebra}\label{sec:alg}
 \subsection{Relations}
@@ -143,9 +144,9 @@ Let $Z=(1-T)^2\varOmega$ and, as in \cite{Stokes},
 Let $a=(1-T)^2T^{-1}=T^{-1}-2+T$, and let $a_1$ be the same expression in $T_1$.
 \begin{lemma}\label{lem:rel}
 \begin{enumerate}
-\item[\textup{(a)}] $AT=T'A$ and $A\varOmega=\varOmega'A$.
-\item[\textup{(b)}] Let $f=\varOmega^{-1}-\omega$. Then $-A\varOmega=(fT^{-1})\,A\,(fT^{-1})^{-1}$, and $(1-T)^2fT^{-1}=\omega a(\varOmega^{-1}-1)$.
-\item[\textup{(c)}] Let $(\Lambda h)(u)=h(nu)$ and let $\tilde A$ be the operator $A$ for $1/n$. Then $\Lambda\tilde A\Lambda^{-1}=a^{-1}a_1\,A\,a\,a_1^{-1}$.
+\item[\textup{(a)}] $\hat\calS_\beta T=T'\hat\calS_\beta$ and $\hat\calS_\beta\varOmega=\varOmega'\hat\calS_\beta$.
+\item[\textup{(b)}] Let $f=\varOmega^{-1}-\omega$. Then $-\hat\calS_\beta\varOmega=(fT^{-1})\,\hat\calS_\beta\,(fT^{-1})^{-1}$, and $(1-T)^2fT^{-1}=\omega a(\varOmega^{-1}-1)$.
+\item[\textup{(c)}] Let $(\Lambda h)(u)=h(nu)$ and let $\hat\calS_{4/\beta}$ be the operator $\hat\calS_\beta$ for $1/n$. Then $\Lambda\hat\calS_{4/\beta}\Lambda^{-1}=a^{-1}a_1\,\hat\calS_\beta\,a\,a_1^{-1}$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -186,7 +187,7 @@ H^2T-(\omega+\omega^{-1})\,HTH+TH^2+\omega(\omega-\omega^{-1})^2T=c_1H+c_0,\qqua
 So for $u\neq v$ the entry $T_{uv}$ vanishes unless $\tau(v)^2-(\omega+\omega^{-1})\tau(u)\tau(v)+\tau(u)^2+\omega(\omega-\omega^{-1})^2=0$, i.e.\ $\tau(v)=\omega^{\pm1}\varOmega+\omega^{1\mp1}\varOmega^{-1}$, $v=u\pm1$. The lowest term of $\Xi_n^{-1}T\Xi_n$ is $T$.
 \end{proof}
 The construction uses only the commutation relations, so it applies to $\varOmega_1,L_1,\tilde\omega$ and gives $\Xi_1=\sum_lb_l(u)T_1^{-l}$. The operators $\Xi_1$, $\Xi_n$ commute, $\Xi=\Xi_n\Xi_1$, and
-\[\Xi D\Xi^{-1}=\Xi_1De^2\,\Xi_1^{-1}=(\Xi_1D\Xi_1^{-1})\,e^2=A,\]
+\[\Xi D\Xi^{-1}=\Xi_1De^2\,\Xi_1^{-1}=(\Xi_1D\Xi_1^{-1})\,e^2=\hat\calS_\beta,\]
 because $\Xi_1$ commutes with $T,\varOmega,L$. This proves the second statement of Theorem~\ref{thm:rule}. Also $\Xi^{-1}T\Xi=\Xi_n^{-1}T\Xi_n$. We shall need one more matrix. Comparing \eqref{eq:t} with $TL=1-\varOmega$, $LT=1-\omega \varOmega$ we get
 \[a(\varOmega^{-1}-1)=\frac{\omega TH-HT}{\omega^2-1}-T .\]
 In the same way
@@ -213,7 +214,7 @@ In \eqref{eq:rec} $\varOmega=\omega^u$ has a fixed modulus $\ne1$, and $|\varOme
 \section{The half-turn}\label{sec:rule}
 Fix $y\neq0$. For $Y\in\bbR$ let $\calH_Y$ be the space of functions on the line $\Im u=y$ with
 \[\|f\|^2=\int|f(u)|^2\bigl(\rme^{4\pi Y\Re u}+\rme^{4\pi(Y+1)\Re u}\bigr)|\rmd u|<\infty .\]
-The Fourier transform identifies it with a space of functions of $c$ holomorphic in the strip $Y<\Im c<Y+1$, on which $T$ is the multiplication by $\rme^{-2\pi\rmi c}$ and $\varOmega$ the shift $c\to c-n$. So $(T,\varOmega)$ is the Weyl pair denoted by $(s,T)$ in \cite{Stokes}. On $\calH_Y$ we have $\|T^{-1}\|\le\rme^{-2\pi Y}$, $\|T_1^{-1}\|\le\rme^{-2\pi Y/n}$. So for large $Y$ the operators $1-T=-T(1-T^{-1})$, $a$, $a_1$ are invertible, and by Lemma~\ref{lem:est} $e_\omega(L)$, $e_{\tilde\omega}(L_1)$ and $\Xi$ converge in norm and are invertible. Since $|D|=\mathrm{conTt}\cdot\rme^{-2\pi ny\Re u}$ on the line, $D$ is an isomorphism $\calH_Y\to\calH_{Y+ny}$, and so is $A$.
+The Fourier transform identifies it with a space of functions of $c$ holomorphic in the strip $Y<\Im c<Y+1$, on which $T$ is the multiplication by $\rme^{-2\pi\rmi c}$ and $\varOmega$ the shift $c\to c-n$. So $(T,\varOmega)$ is the Weyl pair denoted by $(s,T)$ in \cite{Stokes}. On $\calH_Y$ we have $\|T^{-1}\|\le\rme^{-2\pi Y}$, $\|T_1^{-1}\|\le\rme^{-2\pi Y/n}$. So for large $Y$ the operators $1-T=-T(1-T^{-1})$, $a$, $a_1$ are invertible, and by Lemma~\ref{lem:est} $e_\omega(L)$, $e_{\tilde\omega}(L_1)$ and $\Xi$ converge in norm and are invertible. Since $|D|=\mathrm{const}\cdot\rme^{-2\pi ny\Re u}$ on the line, $D$ is an isomorphism $\calH_Y\to\calH_{Y+ny}$, and so is $\hat\calS_\beta$.
 
 Let $R_c=(m_c-sm_c^\up)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, where $\up$ is the continuation from $z>0$ to $z<0$ above $\rmi$. By \cite[Lemma 7]{Stokes} the functions $m_c,R_c$ of $c$ belong to all these spaces and form a horizontal family of admissible columns for the pair $(T,\varOmega)$. We denote their Fourier transforms by
 \[P(u;\lambda,z)=\int m_c(\lambda,z)\,\rme^{2\pi\rmi cu}\,\rmd c,\qquad R(u;\lambda,z)=\int R_c(\lambda,z)\,\rme^{2\pi\rmi cu}\,\rmd c,\]
@@ -221,24 +222,24 @@ so $P_\beta(u;x)=P(u;\lambda,+\infty)$.
 \begin{proposition}\label{prop:rule}
 The family $(P,R)$ continues to all $\arg\lambda$, with values in $\calH_Y$ for large $Y$. For $t=\lambda z$ fixed, $\lambda\neq0$,
 \begin{equation}\label{eq:PR}
-P|_{\rme^{\rmi\pi}\lambda}=A\,P|_\lambda,\qquad R|_{\rme^{\rmi\pi}\lambda}=-A\varOmega\,R|_\lambda ,
+P|_{\rme^{\rmi\pi}\lambda}=\hat\calS_\beta\,P|_\lambda,\qquad R|_{\rme^{\rmi\pi}\lambda}=-\hat\calS_\beta\varOmega\,R|_\lambda ,
 \end{equation}
 where $P$ is continued in $z$ from $z>0$ to the sector $|\arg t|<\frac{3\pi}2$ near $z=\infty$, and $R$ from $z<0$ to $|\arg(-t)|<\frac{3\pi}2$.
 \end{proposition}
 \begin{proof}
-\emph{Step 1: a column.} We repeat the proof of \cite[Theorem 1(b)]{Stokes} with $A$ in place of the operator used there. Let $\lambda'>0$. By Lemma~\ref{lem:rel}(a) $(AP,AR)$ is an admissible column for $(T',\varOmega')$ with values in $\calH_Y$, $Y$ large. It is horizontal, because $A$ does not depend on $\lambda'$ and $z$. The operators $T'=ATA^{-1}$ and $1-T'$ are invertible. So the half-turn \cite[Theorem 2]{Stokes} can be inverted, and the column comes from a horizontal family $(V,R_V)$ of admissible columns for $(T,\varOmega)$, at $\rme^{\rmi\pi}\lambda'$ and then, by continuation, at positive $\lambda$. Let $V_c(\lambda,z)$ be the inverse Fourier transform of $V$. For $\lambda>0$ it solves \eqref{eq:pde} and $V_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}V_c(\lambda,+\infty)$.
+\emph{Step 1: a column.} We repeat the proof of \cite[Theorem 1(b)]{Stokes} with $\hat\calS_\beta$ in place of the operator used there. Let $\lambda'>0$. By Lemma~\ref{lem:rel}(a) $(\hat\calS_\beta P,\hat\calS_\beta R)$ is an admissible column for $(T',\varOmega')$ with values in $\calH_Y$, $Y$ large. It is horizontal, because $\hat\calS_\beta$ does not depend on $\lambda'$ and $z$. The operators $T'=\hat\calS_\beta T\hat\calS_\beta^{-1}$ and $1-T'$ are invertible. So the half-turn \cite[Theorem 2]{Stokes} can be inverted, and the column comes from a horizontal family $(V,R_V)$ of admissible columns for $(T,\varOmega)$, at $\rme^{\rmi\pi}\lambda'$ and then, by continuation, at positive $\lambda$. Let $V_c(\lambda,z)$ be the inverse Fourier transform of $V$. For $\lambda>0$ it solves \eqref{eq:pde} and $V_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}V_c(\lambda,+\infty)$.
 
 \emph{Step 2: $V_c$ is a multiple of $m_c$.} As $x\to\infty$ the function $V_c(\lambda,+\infty)$ has an expansion in the exponentials $\rme^{-2\pi\rmi c'x}$, $c'\in c+\bbZ$. The duality of modes \cite[Theorem 4]{Stokes}
 \[n^2\frac{M_\beta(c;x)}{\sin^2\pi c}=\frac{M_{4/\beta}(c/n;nx)}{\sin^2(\pi c/n)}\qquad\text{is}\qquad P_\beta(\cdot\,;x)=\tfrac1n\,a_1^{-1}a\,\Lambda P_{4/\beta}(\cdot\,;nx).\]
-By Lemma~\ref{lem:rel}(c) $AP_\beta=\frac1na_1^{-1}a\Lambda\tilde AP_{4/\beta}$, so $V_c$ is expressed by the function $\tilde V_{c/n}$ constructed from $4/\beta$ in the same way as $M_\beta$ by $M_{4/\beta}$. The expansion of $\tilde V_{c/n}$ contains only $c'\in c+n\bbZ$. Since $n$ is irrational, $c'=c$ is the only exponential of $V_c$. Solutions with given amplitudes are unique \cite[Appendix A]{Exact}, so $V_c=\alpha(c)m_c$.
+By Lemma~\ref{lem:rel}(c) $\hat\calS_\beta P_\beta=\frac1na_1^{-1}a\Lambda\hat\calS_{4/\beta}P_{4/\beta}$, so $V_c$ is expressed by the function $\tilde V_{c/n}$ constructed from $4/\beta$ in the same way as $M_\beta$ by $M_{4/\beta}$. The expansion of $\tilde V_{c/n}$ contains only $c'\in c+n\bbZ$. Since $n$ is irrational, $c'=c$ is the only exponential of $V_c$. Solutions with given amplitudes are unique \cite[Appendix A]{Exact}, so $V_c=\alpha(c)m_c$.
 
 \emph{Step 3: $\alpha$ is constant.} The component $c-n$ of a column is obtained from the component $c$ by fixed linear operations \cite[Introduction]{Exact}, so $\alpha(c-n)=\alpha(c)$. By duality $\alpha(c-1)=\alpha(c)$. Since $\alpha$ is holomorphic, it is constant. So $(V,R_V)=\alpha(P,R)$.
 
-\emph{Step 4: $\alpha=1$.} At $z=\infty$ we have $AP_\beta(\cdot\,;x)=\alpha P_\beta(\cdot\,;\rme^{\rmi\pi}x)$. The coefficients of $T^{-k}T_1^{-l}$ in $D^{-1}A$ are entire in $u$ and bounded by $C^{k+l}$ locally uniformly, so the left side is entire in $u$. Let $u=i$ be an integer. The coefficients with $l\ge1$ vanish, since $\varOmega_1=\tilde\omega$. So
-\[(AP_\beta)(i;x)=\sum_{k\ge i}U_{ik}\,\bbP(X=k),\]
-where $U_{ik}$ is the matrix of $De^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $T$ is the multiplication by $s$, $(\varOmega f)(s)=f(\omega s)$, $U1=1$ and $UT=T'U$. Since $(T'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. By Poisson's formula $\alpha F_\beta(\rme^{\rmi\pi}x;s)=\sum_{i\ge0}s^i(AP_\beta)(i;x)$, first for large $|s|$ and then for all $s$. At $s=1$ the right side is $\sum_{i,k}U_{ik}\bbP(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE|s|^X<\infty$. On the left $F_\beta(x;1)=1$ for all $x$. So $\alpha=1$.
+\emph{Step 4: $\alpha=1$.} At $z=\infty$ we have $\hat\calS_\beta P_\beta(\cdot\,;x)=\alpha P_\beta(\cdot\,;\rme^{\rmi\pi}x)$. The coefficients of $T^{-k}T_1^{-l}$ in $D^{-1}\hat\calS_\beta$ are entire in $u$ and bounded by $C^{k+l}$ locally uniformly, so the left side is entire in $u$. Let $u=i$ be an integer. The coefficients with $l\ge1$ vanish, since $\varOmega_1=\tilde\omega$. So
+\[(\hat\calS_\beta P_\beta)(i;x)=\sum_{k\ge i}U_{ik}\,\bbP(X=k),\]
+where $U_{ik}$ is the matrix of $De^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $T$ is the multiplication by $s$, $(\varOmega f)(s)=f(\omega s)$, $U1=1$ and $UT=T'U$. Since $(T'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. By Poisson's formula $\alpha F_\beta(\rme^{\rmi\pi}x;s)=\sum_{i\ge0}s^i(\hat\calS_\beta P_\beta)(i;x)$, first for large $|s|$ and then for all $s$. At $s=1$ the right side is $\sum_{i,k}U_{ik}\bbP(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE|s|^X<\infty$. On the left $F_\beta(x;1)=1$ for all $x$. So $\alpha=1$.
 
-\emph{Step 5: finite $z$.} By \cite[Theorem 2]{Stokes} the column at $\lambda'$ is $(P^\dn,-\varOmega'^{-1}M_\up^{-1}R)$ at $(\rme^{\rmi\pi}\lambda',-z')$, where $M_\up$ is the continuation $\up$. So $AP|_{\lambda'}=P^\dn$ and $-\varOmega'AR|_{\lambda'}=-A\varOmega R|_{\lambda'}=M_\up^{-1}R$. In the proof of that theorem it is shown that $P^\dn$ and $M_\up^{-1}R$, as functions of $z'$ near the ends of the rays $\lambda'z'\to\pm\infty$, are the continuations of $P$ and $R$ at fixed $t=\lambda'z'$ in the sectors stated here. This is \eqref{eq:PR}. The operators in it are invertible, so \eqref{eq:PR} continues the family to all $\arg\lambda$.
+\emph{Step 5: finite $z$.} By \cite[Theorem 2]{Stokes} the column at $\lambda'$ is $(P^\dn,-\varOmega'^{-1}M_\up^{-1}R)$ at $(\rme^{\rmi\pi}\lambda',-z')$, where $M_\up$ is the continuation $\up$. So $\hat\calS_\beta P|_{\lambda'}=P^\dn$ and $-\varOmega'\hat\calS_\beta R|_{\lambda'}=-\hat\calS_\beta\varOmega R|_{\lambda'}=M_\up^{-1}R$. In the proof of that theorem it is shown that $P^\dn$ and $M_\up^{-1}R$, as functions of $z'$ near the ends of the rays $\lambda'z'\to\pm\infty$, are the continuations of $P$ and $R$ at fixed $t=\lambda'z'$ in the sectors stated here. This is \eqref{eq:PR}. The operators in it are invertible, so \eqref{eq:PR} continues the family to all $\arg\lambda$.
 \end{proof}
 At $z=+\infty$ this gives \eqref{eq:rule} and completes the proof of Theorem~\ref{thm:rule}.
 
@@ -297,7 +298,7 @@ where $c_k^{(m)}$ are the coefficients \eqref{eq:ck} for $v=u$, and $\varrho_0$ 
 \begin{proof}
 By Lemma~\ref{lem:turn} the exponents of $h_m$ and $\varrho_m$ at $t=0$ are in $nu+\bbZ$ and $n-1-nu+\bbZ$. Let a multiple of $\psi_{nv}$ or $\rho_{nv}$, $E_v=E_u+2m$, be a term of $h_m$ or $\varrho_m$ with these exponents. With
 \begin{equation}\label{eq:eta}
-\eta_v=v-\frac{n-1}{2n},\qquad E_v=n\eta_v^2+\mathrm{conTt}
+\eta_v=v-\frac{n-1}{2n},\qquad E_v=n\eta_v^2+\mathrm{const}
 \end{equation}
 we get $\eta_v=\pm(\eta_u+\frac rn)$, $r\in\bbZ$, so $2r\eta_u+\frac{r^2}n=2m$. Since $\eta_u\notin\bbR$, $r=0$ and $m=0$. In particular the lowest terms in \eqref{eq:ser} have $m=0$, and for $m\ge1$ the solution of \eqref{eq:K} with these exponents, bounded at $+\infty$, is unique.
 
@@ -351,7 +352,7 @@ We eliminate $K$. By $\Gamma(\zeta)\Gamma(1-\zeta)=\pi/\sin\pi\zeta$ and $\rme^{
 \end{equation}
 From $\Gamma_2(\zeta+n)=\sqrt{2\pi}\,\Gamma_2(\zeta)/\Gamma(\zeta)$ and the duplication formula it follows that $(\pi n)^{-E_u}\gamma_u$ satisfies the same equation. So $\chi(u)=(\pi n)^{E_u}\phi(u)/\gamma_u$ has the period $1$.
 
-\emph{Duality.} Let $\delta=T^{-1}T_1$ be the shift $u\to u+1-\frac1n$. Then $\Lambda\tilde D\Lambda^{-1}=\delta D\delta^{-1}$. By Lemma~\ref{lem:rel}(c) the operator $a^{-1}a_1\Xi\delta^{-1}$ diagonalizes $\Lambda\tilde A\Lambda^{-1}$. It is of the form $1+\dots$, where the dots contain positive shifts, since $a^{-1}=T^{-1}(1+\dots)$ and $a_1=T_1(1+\dots)$. So it equals $\Lambda\tilde\Xi\Lambda^{-1}$, and the duality of modes $P_\beta(\cdot\,;x)=\frac1na_1^{-1}a\Lambda P_{4/\beta}(\cdot\,;nx)$ becomes
+\emph{Duality.} Let $\delta=T^{-1}T_1$ be the shift $u\to u+1-\frac1n$. Then $\Lambda\tilde D\Lambda^{-1}=\delta D\delta^{-1}$. By Lemma~\ref{lem:rel}(c) the operator $a^{-1}a_1\Xi\delta^{-1}$ diagonalizes $\Lambda\hat\calS_{4/\beta}\Lambda^{-1}$. It is of the form $1+\dots$, where the dots contain positive shifts, since $a^{-1}=T^{-1}(1+\dots)$ and $a_1=T_1(1+\dots)$. So it equals $\Lambda\tilde\Xi\Lambda^{-1}$, and the duality of modes $P_\beta(\cdot\,;x)=\frac1na_1^{-1}a\Lambda P_{4/\beta}(\cdot\,;nx)$ becomes
 \[p=\tfrac1n\,\delta^{-1}\Lambda\tilde p,\qquad\text{i.e.}\qquad p(u;x)=\tfrac1n\,\tilde p\bigl(1+n(u-1);nx\bigr).\]
 At $4/\beta$ and $nx$ the variable $\lambda$ is replaced by $\lambda/n$. So \eqref{eq:block} gives the second formula \eqref{eq:gdual} and $\phi(u)=n^{-1-E_u}\tilde\phi(1+n(u-1))$. The first formula \eqref{eq:gdual} follows from the homogeneity of $\Gamma_2$, which relates $\Gamma_2(\zeta\,|\,1,\frac1n)$ to $\Gamma_2(n\zeta\,|\,1,n)$. Together they give $\chi(u)=\tilde\chi(1+n(u-1))$. Since $\tilde\chi$ has the period $1$, $\chi$ has the period $\frac1n$. A holomorphic function in a half-plane with the periods $1$ and $\frac1n$ is constant for irrational $n$.
 \end{proof}
@@ -414,7 +415,7 @@ The bounds \eqref{eq:small} follow by integration over the line $\Im c=Y$ with t
 The following scripts, distributed with this paper, check the results. None of the proofs relies on numerical values.
 \begin{description}
 \item[\texttt{algebra.py}] The identities between Laurent polynomials in Section~\ref{sec:alg}, in exact arithmetic with symbolic $\omega$ and $\varOmega$, and the relation for $\psi_\sigma''-\psi_\sigma'$ in the proof of Lemma~\ref{lem:blocks}, coefficient by coefficient at rational points.
-\item[\texttt{small\_x.py}] The coefficients \eqref{eq:rec} as eigenvectors of $A$; the shift \eqref{eq:shift} and the duality \eqref{eq:gdual}; Lemma~\ref{lem:leg}; the sums $\sum_M\bbP(X=M)=1$ and $\sum_MM\,\bbP(X=M)=x$ from \eqref{eq:prob}; the duality of $P_\beta(u;x)$ at complex $u$ from \eqref{eq:main}. All for two irrational values of $n$.
+\item[\texttt{small\_x.py}] The coefficients \eqref{eq:rec} as eigenvectors of $\hat\calS_\beta$; the shift \eqref{eq:shift} and the duality \eqref{eq:gdual}; Lemma~\ref{lem:leg}; the sums $\sum_M\bbP(X=M)=1$ and $\sum_MM\,\bbP(X=M)=x$ from \eqref{eq:prob}; the duality of $P_\beta(u;x)$ at complex $u$ from \eqref{eq:main}. All for two irrational values of $n$.
 \end{description}
 
 \setlength\bibhang{0pt}

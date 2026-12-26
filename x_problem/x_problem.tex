@@ -65,20 +65,21 @@ is entire in $u$. It extends the probabilities, $P_\beta(M;x)=\bbP(X=M)$ for $M\
 
 The modes at $-x$ are expressed by the modes at $x$. Let $T,T_1$ be the shifts $(Tf)(u)=f(u-1)$, $(T_1f)(u)=f(u-\frac1n)$, $\omega=\rme^{2\pi\rmi n}$, $\tilde\omega=\rme^{2\pi\rmi/n}$,
 \begin{equation}\label{eq:L}
-L=(1-\omega^{u+1})\,T^{-1},\qquad L_1=\tilde\omega\,(1-\rme^{2\pi\rmi u})\,T_1^{-1},\qquad e_\omega(L)=\sum_{k\ge0}\frac{L^k}{(\omega;\omega)_k},\qquad E_u=u+nu(u-1).
+L=(1-\omega^{u+1})\,T^{-1},\qquad L_1=\tilde\omega\,(1-\rme^{2\pi\rmi u})\,T_1^{-1},\qquad e_\omega(L)=\sum_{k\ge0}\frac{L^k}{(\omega;\omega)_k},\qquad E_u=u+nu(u-1),
 \end{equation}
+where $(\omega;\omega)_k=\prod_{j=1}^k(1-\omega^j)$ is the $q$-Pochhammer symbol.
 We assume that $n$ satisfies, with some $C$,
 \begin{equation}\label{eq:D}
 \operatorname{dist}(kn,\bbZ)\ge\rme^{-Ck},\qquad k=1,2,\dots
 \end{equation}
 This holds for all irrational algebraic $\beta$ and for almost every $\beta$. Then by \cite[Theorem 2]{Small}
 \begin{equation}\label{eq:rule}
-P_\beta(\cdot\,;\rme^{\rmi\pi}x)=A\,P_\beta(\cdot\,;x),\qquad A=\rme^{\rmi\pi E_u}\,e_\omega(L)^2\,e_{\tilde\omega}(L_1)^2 .
+P_\beta(\cdot\,;\rme^{\rmi\pi}x)=\hat\calS_\beta\,P_\beta(\cdot\,;x),\qquad \hat\calS_\beta=\rme^{\rmi\pi E_u}\,e_\omega(L)^2\,e_{\tilde\omega}(L_1)^2 .
 \end{equation}
-In the variable $c$ this is an integral transform whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$ \cite[Theorem 1]{Stokes}.
+In the variable $c$ this is the integral transform $\calS_\beta$ of \cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
 
 \subsection{The question, and earlier work}
-Relation \eqref{eq:rule} has the form of a jump condition. In the variable $y=x^2$ the half-plane $\Re x>0$ is the plane with a cut along the negative axis, and the values on the two sides of the cut are related by $A$, which does not depend on $x$. The question is whether the modes are determined by this relation, their leading terms at infinity and their behaviour at $x=0$.
+Relation \eqref{eq:rule} has the form of a jump condition. In the variable $y=x^2$ the half-plane $\Re x>0$ is the plane with a cut along the negative axis, and the values on the two sides of the cut are related by $\hat\calS_\beta$, which does not depend on $x$. The question is whether the modes are determined by this relation, their leading terms at infinity and their behaviour at $x=0$.
 
 For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function \cite{JMMS}. In the theory of isomonodromic tau functions relations of this kind, together with expansions at the singular points, are used to find connection constants \cite{ILT,LNR}. For all $\beta$ the function $F_\beta$ is characterized by a Riemann--Hilbert (RH) problem in the auxiliary variable $z$, at fixed $x$ \cite{AllBeta}. The problem below does not contain $z$.
 
@@ -92,15 +93,15 @@ The expansion \eqref{eq:mode} holds for $|\arg x|\le\pi-\delta$ with every $\del
 \end{theorem}
 For rational $\beta$ this is \cite[Theorem 3]{Stokes}.
 
-The behaviour at $x=0$ is described by the eigenvectors of $A$. There are an operator $\Xi=\sum_{j,l\ge0}a_j(u)b_l(u)T^{-j}T_1^{-l}$, whose coefficients are given by three-term recursions, and explicit $\gamma_u$, $g_u$ such that \cite[Theorems 1, 2]{Small}
+The behaviour at $x=0$ is described by the eigenvectors of $\hat\calS_\beta$. There are an operator $\Xi=\sum_{j,l\ge0}a_j(u)b_l(u)T^{-j}T_1^{-l}$, whose coefficients are given by three-term recursions, and explicit $\gamma_u$, $g_u$ such that \cite[Theorems 1, 2]{Small}
 \begin{equation}\label{eq:small}
-A=\Xi\,\rme^{\rmi\pi E_u}\,\Xi^{-1},\qquad(\Xi^{-1}P_\beta)(u;x)=\gamma_u\,x^{E_u}g_u(\pi nx),\qquad\Im u\ne0,
+\hat\calS_\beta=\Xi\,\rme^{\rmi\pi E_u}\,\Xi^{-1},\qquad(\Xi^{-1}P_\beta)(u;x)=\gamma_u\,x^{E_u}g_u(\pi nx),\qquad\Im u\ne0,
 \end{equation}
 where the $g_u$ are entire, even, and $g_u(0)=1$. The points $u$ and $1-\frac1n-u$ have the same exponent $E_u$, and $g_u$ depends only on $E_u$ (Lemma~\ref{lem:g}). Let $J$ be the set of the numbers $1-\frac ln$ and $1-l$, $l\ge2$, which are larger than $u_0\coloneqq\frac{n-1}{2n}$. It is finite, and empty for $\frac13\le n\le3$.
 
 We look for a function $Y(c;x)$, $c\in\bbC$, $\Re x\ge0$, $x\ne0$, with the following properties. It is continuous, holomorphic in $c$ and, for $\Re x>0$, in $x$, and $\calO(\rme^{-\rho|\Re c|})$ in every strip $|\Im c|\le C$ for every $\rho$, locally uniformly in $x$. Let $P_Y(u;x)=\int_\bbR Y(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c$.
 \begin{enumerate}
-\item[(i)] \emph{Jump.} $P_Y(\cdot\,;\rmi\xi)=A\,P_Y(\cdot\,;-\rmi\xi)$ for $\xi>0$.
+\item[(i)] \emph{Jump.} $P_Y(\cdot\,;\rmi\xi)=\hat\calS_\beta\,P_Y(\cdot\,;-\rmi\xi)$ for $\xi>0$.
 \item[(ii)] \emph{Infinity.} $Y(c;x)=C_\beta(c)^2\,\rme^{-2\pi\rmi cx}(2\pi x)^{-4c^2/\beta}(1+o(1))$ as $x\to\infty$, $|\arg x|\le\frac\pi2$, for every $c$ with $C_\beta(c)\neq0$.
 \item[(iii)] \emph{Zero.} For $\Im u\ne0$
 \[(\Xi^{-1}P_Y)(u;x)=\gamma_u\,x^{E_u}\,Q(E_u;x^2),\]
@@ -210,7 +211,7 @@ and $C(\eta)$ does not depend on $n$.
 \section{Uniqueness}\label{sec:unique}
 Let $n$ satisfy \eqref{eq:D}, $\vartheta=x\partial_x$, and let $Y$ satisfy (i) and (iii). Let $Q_Y$ be the function $Q$ of (iii). The entries of $\Xi^{\pm1}$ at $(u,u+j+\frac ln)$ are bounded by $C^{j+l}$ for $\Im u$ in compact subsets of $\bbR\setminus0$ \cite[Lemma 5]{Small}. We have $E_u=E_{u_0}+n(u-u_0)^2$, so $u\mapsto E_u$ maps $\{\Im u\ne0\}$ onto $\bbC\setminus[E_{u_0},\infty)$.
 
-The operators $x^2$ and $\vartheta$ commute with $A$. By Lemma~\ref{lem:g} $M_\beta$ satisfies (iii) with $d=0$ and $Q=g$, where $g(E_u;y)=g_u(\lambda)$, $y=x^2$. So $e(x^2)\vartheta^kM_\beta$ satisfies (i) and (iii) with $d=2k$ for every entire $e$, and
+The operators $x^2$ and $\vartheta$ commute with $\hat\calS_\beta$. By Lemma~\ref{lem:g} $M_\beta$ satisfies (iii) with $d=0$ and $Q=g$, where $g(E_u;y)=g_u(\lambda)$, $y=x^2$. So $e(x^2)\vartheta^kM_\beta$ satisfies (i) and (iii) with $d=2k$ for every entire $e$, and
 \begin{equation}\label{eq:Qk}
 Q_{\vartheta^kM_\beta}(E;y)=(E+2y\partial_y)^kg(E;y).
 \end{equation}

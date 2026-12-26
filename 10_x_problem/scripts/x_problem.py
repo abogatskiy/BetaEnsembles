@@ -6,7 +6,7 @@
 (4) the formula for gamma_u/gamma_{u-1}.
 The factors a_j, b_l, gamma_v and the coefficients of g_v do not depend on x and are computed once for each u."""
 import sys, os
-sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','small_x','scripts'))
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','09_small_x','scripts'))
 from multiprocessing import Pool
 from small_x import *
 ctx.prec=220

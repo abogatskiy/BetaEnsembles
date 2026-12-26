@@ -7,7 +7,7 @@ import numpy as np
 import mpmath as mp
 from scipy.integrate import solve_ivp
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'even_beta', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '01_even_beta', 'scripts'))
 
 
 def C(beta, b):

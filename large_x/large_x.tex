@@ -74,7 +74,7 @@ For $\Re\beta>0$ let
 \begin{equation}\label{eq:constant}
 C_\beta(b)=\lim_{N\to\infty}N^{2b^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma\left(1+\frac{\beta j}2\right)^2}{\Gamma\left(1+\frac{\beta j}2+b\right)\Gamma\left(1+\frac{\beta j}2-b\right)} .
 \end{equation}
-Then $C_2(b)=G(1+b)G(1-b)$ with Barnes' function $G$, and $C_{2n}(b)=\prod_{i=1}^nG\left(\frac{i+b}n\right)G\left(\frac{i-b}n\right)/G\left(\frac in\right)^2$. The equation
+The limit exists and is analytic in $(\beta,b)$, since the logarithm of the factor $j$ is $-\frac{2b^2}{\beta j}+\calO(j^{-2})$ locally uniformly. We have $C_2(b)=G(1+b)G(1-b)$ with Barnes' function $G$, and $C_{2n}(b)=\prod_{i=1}^nG\left(\frac{i+b}n\right)G\left(\frac{i-b}n\right)/G\left(\frac in\right)^2$. The equation
 \begin{equation}\label{eq:wphi}
 \partial_\sigma w-\partial_\varphi w=\frac\kappa\sigma\,(1-\cos\varphi)(\partial_\varphi-\rmi b)^2w
 \end{equation}
@@ -89,7 +89,7 @@ Let $\Re\beta>0$ and $0<|s|\le1$. As $x\to\infty$,
 \begin{equation}\label{eq:full}
 F_\beta(x;s)\sim\sum_{k\in\bbZ}\rme^{-2\pi\rmi(b+k)x}(2\pi x)^{-4(b+k)^2/\beta}\,C_\beta(b+k)^2\sum_{i=0}^\infty\frac{c_i\big(\frac4\beta,b+k\big)}{(2\pi x)^i} .
 \end{equation}
-For every $K>0$ the difference between $F_\beta(x;s)$ and the sum of the terms with $\Re\frac{4(b+k)^2}\beta+i<K$ is $\calO(|s|^xx^{-K})$, uniformly for $(\beta,b)$ in compact sets.
+For every $K>0$ the difference between $F_\beta(x;s)$ and the sum of the terms with $\Re\frac{4(b+k)^2}\beta+i<K$ is $\calO(|s|^xx^{-K})$, uniformly for $(\beta,b)$ in compact subsets of $\{\Re\beta>0,\ \Im b\le0\}$.
 \end{theorem}
 The right side does not depend on the choice of $b$. If $|\Re b|<\frac12$ and $\beta>0$, the leading term has $k=0$. For $s=-1$ there are two leading terms, $k=0,-1$ with $b=\frac12$.
 \begin{corollary}\label{cor:parity}
@@ -157,7 +157,7 @@ If the assumptions hold uniformly for parameters in a compact set, with $|\Re\mu
 \begin{proof}
 By the equation,
 \begin{equation}\label{eq:primitiveg}
-\left(\sigma^{\mu_m}f_m\right)'=\sigma^{\mu_m-1}\sum_{j=\pm1}\gamma_{m,j}\,\rme^{-\rmi j\sigma}f_{m-j}+\sigma^{\mu_m}g_m ,\qquad\gamma_{m,\pm1}=-\tfrac\kappa2\,\bigl(\rmi(m\mp1-b)\bigr)^2,
+\left(\sigma^{\mu_m}f_m\right)'=\sigma^{\mu_m-1}\sum_{j=\pm1}\eta_{m,j}\,\rme^{-\rmi j\sigma}f_{m-j}+\sigma^{\mu_m}g_m ,\qquad\eta_{m,\pm1}=-\tfrac\kappa2\,\bigl(\rmi(m\mp1-b)\bigr)^2,
 \end{equation}
 We have $f_m=\calO(\sigma^{-\rho})$ and hence $f_m'=\calO(\sigma^{-\rho-1})$. We integrate~\eqref{eq:primitiveg}, and integrate the factors $\rme^{-\rmi j\sigma}$ by parts. The boundary terms are $\calO(\sigma^{\Re\mu_m-\rho-1})$, the remaining integrand is $\calO(\sigma^{\Re\mu_m-\rho-2})$, and the last term is $\calO(\sigma^{\Re\mu_m-\rho-\gamma-1})$. If $\Re\mu_m<\rho+\gamma$, integration from $\sigma$ to $\infty$ gives the existence of $A_m$ and $f_m=A_m\sigma^{-\mu_m}+\calO(\sigma^{-\rho-\gamma})$, and $A_m=0$ if $\Re\mu_m<\rho$. If $\Re\mu_m>\rho+\gamma$, integration from $1$ to $\sigma$ gives $f_m=\calO(\sigma^{-\rho-\gamma})$.
 
@@ -168,14 +168,14 @@ If also $\frac{cM^2}{4\pi}>\rho+\gamma$, we get $e_j=\calO(j^{-\rho-\gamma})$, a
 \end{proof}
 
 \begin{proposition}\label{prop:amp}
-Let $B$ be a compact set of $(\kappa,b)$, $\Re \kappa>0$, on which $\|w(1,\cdot\,;\kappa,b)\|$ is bounded. There are functions $A_m(\kappa,b)$ on $B$ such that for every $K>0$ and large $J$
+Let $B$ be a compact set of $(\kappa,b)$, $\Re \kappa>0$, and let $w(\sigma,\theta;\kappa,b)$, $\sigma\ge1$, be solutions of~\eqref{eq:wpde} such that $\|w(1,\cdot\,;\kappa,b)\|$ is bounded for $(\kappa,b)\in B$. There are functions $A_m(\kappa,b)$ on $B$ such that for every $K>0$ and large $J$
 \begin{equation}\label{eq:wexpansion}
 w(\sigma,\theta;\kappa,b)=\sum_{\Re\mu_m<K}A_m(\kappa,b)\,E_m(\sigma,\theta;\kappa,b)+\calO(\sigma^{-K})
 \end{equation}
 in $H^1(0,2\pi)$, uniformly on $B$. If the data depend analytically on parameters on which $\kappa,b$ depend analytically, so do the $A_m$.
 \end{proposition}
 \begin{proof}
-The function $\omega=Dw$ satisfies $\partial_\sigma\omega=\frac\kappa\sigma D\bigl((1-\cos(\theta-\sigma))D\omega\bigr)$, so~\eqref{eq:energyrot} gives $\|w\|=\calO(\sigma^A)$, the mean $w_0$ being estimated by the equation. Let $J$ be so large that $\Re\mu_m+J>K+1$ for all $m$. We apply Lemma~\ref{lem:step} to $f=w$, $\rho=-A$, with some $\gamma\in[\frac13,\frac23]$, and subtract from $w$ the functions $A_mE_m$ with the numbers $A_m$ obtained. We have $E_m-\rme^{\rmi m\theta}\sigma^{-\mu_m}=\calO(\sigma^{-\Re\mu_m-1})$, and $A_m\ne0$ only if $\Re\mu_m\ge\rho$, so the difference is $\calO(\sigma^{-\rho-\gamma})$. It satisfies the equation of the lemma with $g=\calO(\sigma^{-K-2})$. We apply the lemma to the difference with $\rho+\gamma$ in place of $\rho$, and so on. The numbers $A_m$ of each step belong to new values of $m$, and do not depend on $K$, $J$. Near a given point the numbers $\gamma$ can be chosen constant, so the limits which define $A_m$ are locally uniform.
+The function $\omega=Dw$ satisfies $\partial_\sigma\omega=\frac\kappa\sigma D\bigl((1-\cos(\theta-\sigma))D\omega\bigr)$, so~\eqref{eq:energyrot} gives $\|w\|=\calO(\sigma^A)$, since the coefficients $w_m$ with $|m-b|<1$, which $Dw$ does not control, satisfy $|w_m'|\le\frac C\sigma\|Dw\|_{L^2}$ by the equation. Let $J$ be so large that $\Re\mu_m+J>K+1$ for all $m$. We apply Lemma~\ref{lem:step} to $f=w$, $\rho=-A$, with some $\gamma\in[\frac13,\frac23]$, and subtract from $w$ the functions $A_mE_m$ with the numbers $A_m$ obtained. We have $E_m-\rme^{\rmi m\theta}\sigma^{-\mu_m}=\calO(\sigma^{-\Re\mu_m-1})$, and $A_m\ne0$ only if $\Re\mu_m\ge\rho$, so the difference is $\calO(\sigma^{-\rho-\gamma})$. It satisfies the equation of the lemma with $g=\calO(\sigma^{-K-2})$. We apply the lemma to the difference with $\rho+\gamma$ in place of $\rho$, and so on. The numbers $A_m$ of each step belong to new values of $m$, and do not depend on $K$, $J$ and $\gamma$: if $m$ and $m'$ belong to one step, then $|\Re(\mu_m-\mu_{m'})|<\gamma<1$, and the coefficient $m$ of $E_{m'}$ is $\calO(\sigma^{-\Re\mu_{m'}-1})=o(\sigma^{-\Re\mu_m})$. Near a given point the numbers $\gamma$ can be chosen constant, so the limits which define $A_m$ are locally uniform.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:full}]
@@ -349,7 +349,11 @@ or the same equation without $\Pi$. As $D^*=-D+\mathrm{const}$, integration by p
 \begin{equation}\label{eq:energyrot}
 \frac{\dd}{\dd\sigma}\|\omega\|^2\le-\frac{c}\sigma\|\sqrt p\,D\omega\|^2+\frac C\sigma\|\omega\|^2 ,
 \end{equation}
-with norms in $L^2(0,2\pi)$. Here $c,C$ depend only on a compact set of $(\kappa,b)$ with $\Re \kappa>0$. The degeneracy of $p$ does no harm: the solutions of the equations with $p+\varepsilon$ in place of $p$ satisfy the estimates uniformly in $\varepsilon$. The diffusion coefficient vanishes at $\theta=\sigma$, but during one period this point moves around the circle.
+with norms in $L^2(0,2\pi)$. Here $c,C$ depend only on a compact set of $(\kappa,b)$ with $\Re \kappa>0$. The diffusion coefficient vanishes at $\theta=\sigma$, but during one period this point moves around the circle.
+
+\emph{Weak solutions.} For complex $\kappa$ the function $w$ of~\eqref{eq:w} is a weak solution of~\eqref{eq:wpde}, locally bounded in $\sigma$ with values in $H^1(0,2\pi)$: for real $\beta$ this holds by Lemma~\ref{lem:exp}, and by Lemma~\ref{lem:apriori} the weak form of~\eqref{eq:pde} is analytic in $\beta$. The estimates of this appendix and of Section~\ref{sec:expansion} hold for such solutions, for the following reason. If $w(1,\cdot)$ is smooth, there is a smooth solution. Indeed, the equation with $p+\varepsilon$ in place of $p$ has one, and since $|\partial_\theta p|\le C\sqrt p$, integration by parts bounds all its $H^k$ norms uniformly in $\varepsilon$. By~\eqref{eq:energyrot} and the same estimate for $w$ the solution depends continuously on $w(1,\cdot)$ in $H^1$. So it suffices that a weak solution is determined by $w(1,\cdot)$, since then it is a limit of smooth solutions, locally uniformly in $\sigma$ with values in $H^1$. Let $w(1,\cdot)=0$, and let $J_\delta$ be the mollification in $\theta$. Then
+\[\partial_\sigma J_\delta w=\frac\kappa\sigma\bigl(p\,D^2J_\delta w+[J_\delta,p]D^2w\bigr),\qquad[J_\delta,p]\partial_\theta^2w=[J_\delta,p\,\partial_\theta]\partial_\theta w .\]
+By Friedrichs' lemma the commutator $[J_\delta,p\,\partial_\theta]$ is bounded on $L^2$ uniformly in $\delta$ and tends to zero strongly as $\delta\to0$. The energy estimate for $J_\delta w$ and Gronwall's lemma give $w=0$.
 
 \begin{lemma}\label{lem:high}
 There are $c,M_0>0$, depending only on the compact set of $(\kappa,b)$, such that for $M\ge M_0$ and $\tau\ge\tau_M$ the solutions of~\eqref{eq:trunc} satisfy
@@ -429,7 +433,7 @@ Since $K_{h_J}$ is periodic, $Q(h_J)=\iint\partial_x\partial_tK_{h_J}\,(Y(x)-Y(0
 \end{proof}
 
 \section{Verification script}\label{app:scripts}
-The script \texttt{scripts/long\_intervals.py} checks Theorem~\ref{thm:full} at $\beta=2,4,6$ and $s=0.1,0.4,0.7$. It computes $F_\beta$ from the sine kernel problem and the linear equations of~\cite{EvenBeta}, fits the amplitudes of $k=0,\pm1,\pm2$ by linear least squares, and compares them with $C_\beta(b+k)^2$, and the coefficient of $1/(2\pi x)$ with $d_1$. It uses \texttt{even\_beta/scripts/even\_beta.py} of the same repository.
+The script \texttt{scripts/long\_intervals.py} checks Theorem~\ref{thm:full} at $\beta=2,4,6$ and $s=0.1,0.4,0.7$. It computes $F_\beta$ from the sine kernel problem and the linear equations of~\cite{EvenBeta}, fits the amplitudes by linear least squares, and compares those of $k=0,\pm1$ with $C_\beta(b+k)^2$, and the coefficient of $1/(2\pi x)$ with $c_1$. It uses \texttt{even\_beta/scripts/even\_beta.py} of the same repository.
 
 \printbibliography
 \end{document}

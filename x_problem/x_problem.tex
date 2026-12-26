@@ -97,21 +97,34 @@ The behaviour at $x=0$ is described by the eigenvectors of $\hat\calS_\beta$. Th
 \begin{equation}\label{eq:small}
 \hat\calS_\beta=\Xi\,\rme^{\rmi\pi E_u}\,\Xi^{-1},\qquad(\Xi^{-1}P_\beta)(u;x)=\gamma_u\,x^{E_u}g_u(\pi nx),\qquad\Im u\ne0,
 \end{equation}
-where the $g_u$ are entire, even, and $g_u(0)=1$. The points $u$ and $1-\frac1n-u$ have the same exponent $E_u$, and $g_u$ depends only on $E_u$ (Lemma~\ref{lem:g}). Let $J$ be the set of the numbers $1-\frac ln$ and $1-l$, $l\ge2$, which are larger than $u_0\coloneqq\frac{n-1}{2n}$. This set is finite, and empty for $\frac13\le n\le3$.
+where the $g_u$ are entire, even, and $g_u(0)=1$. The points $u$ and $1-\frac1n-u$ have the same exponent $E_u$, and $g_u$ depends only on $E_u$ (Lemma~\ref{lem:g}).
+
+Let
+\begin{equation}\label{eq:D0}
+D(c;x)=C_\beta(c)^2\,\rme^{-2\pi\rmi cx}(2\pi x)^{-4c^2/\beta}
+\end{equation}
+be the leading term of~\eqref{eq:mode}.
 
 We look for a function $Y(c;x)$, $c\in\bbC$, $\Re x\ge0$, $x\ne0$, with the following properties. It is continuous, holomorphic in $c$ and, for $\Re x>0$, in $x$, and $\calO(\rme^{-\rho|\Re c|})$ in every strip $|\Im c|\le C$ for every $\rho$, locally uniformly in $x$. Let $P_Y(u;x)=\int_\bbR Y(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c$.
 \begin{enumerate}
 \item[(i)] \emph{Jump.} $P_Y(\cdot\,;\rmi\xi)=\hat\calS_\beta\,P_Y(\cdot\,;-\rmi\xi)$ for $\xi>0$.
-\item[(ii)] \emph{Infinity.} $Y(c;x)=C_\beta(c)^2\,\rme^{-2\pi\rmi cx}(2\pi x)^{-4c^2/\beta}(1+o(1))$ as $x\to\infty$, $|\arg x|\le\frac\pi2$, for every $c$ with $C_\beta(c)\neq0$.
+\item[(ii)] \emph{Infinity.} $Y(c;x)/D(c;x)\to1$ as $x\to\infty$, $|\arg x|\le\frac\pi2$, for every $c$ with $C_\beta(c)\neq0$.
 \item[(iii)] \emph{Zero.} For $\Im u\ne0$
 \[(\Xi^{-1}P_Y)(u;x)=\gamma_u\,x^{E_u}\,Q(E_u;x^2),\]
-where $Q(E;y)$ is bounded as $y\to0$ and has moderate growth in $u$: there is $d$ such that $|Q(E_u;y)|\le C(h,r)(1+|u|)^d$ for $|\Im u|\ge h$, $0<|y|\le r$, for all $h,r>0$. The Taylor coefficients of $Q$ in $y$ are bounded as $E\to E_v$, $v\in J$.
+and there is $d$ such that $|Q(E_u;y)|\le C(h,r)(1+|u|)^d$ for $|\Im u|\ge h$, $0<|y|\le r$, for all $h,r>0$.
 \end{enumerate}
 By (i) and~\eqref{eq:small} $Q$ is single valued in $y$, so by (iii) it is entire in $y$. Condition (iii) is the analogue of the condition $Y=(\text{holomorphic})\cdot x^E\cdot(\text{connection matrix})$ at a regular singular point.
 \begin{theorem}[RH problem in $x$]\label{thm:RH}
 Let $n=\beta/2$ satisfy~\eqref{eq:D}. Then $Y=M_\beta$ is the unique solution of \textup{(i)}--\textup{(iii)}.
 \end{theorem}
-The generating function is $F_\beta(x;\rme^{-2\pi\rmi b})=\sum_kY(b+k;x)$. Without (ii) all solutions are described as follows.
+The generating function is $F_\beta(x;\rme^{-2\pi\rmi b})=\sum_kY(b+k;x)$.
+\paragraph{Remark (normalized form).} Let $Z(c;x)=Y(c;x)/D(c;x)$ for $\Re x>0$ and $Z(c;x)=Z(-c;-x)$ for $\Re x<0$. By~\cite[Theorem 1]{Stokes}
+\[\calS_\beta=g^2\,\Phi_{\mathsf b}\Bigl(-\frac{\mathsf b}{2\pi}\partial_c\Bigr)\,g^{-2}P,\qquad(Pf)(c)=\rme^{-2\pi\rmi c^2/n}f(-c),\qquad g(c)=\rme^{\rmi\pi(n-1)c/2n}\,\Phi_{\mathsf b}\Bigl(-\frac\rmi{\mathsf b}\bigl(c-\tfrac{1-n}2\bigr)\Bigr),\]
+and $PD(\cdot\,;x)=D(\cdot\,;\rme^{\rmi\pi}x)$. So $Z$ is a function on $\bbC\setminus\rmi\bbR$ with $Z\to1$ as $x\to\infty$, and with $D=D(c;\rmi\xi)$ condition (i) is
+\[Z(\cdot\,;\rmi\xi+0)=\frac{g^2}D\,\Phi_{\mathsf b}\Bigl(-\frac{\mathsf b}{2\pi}\partial_c\Bigr)\frac D{g^2}\,Z(\cdot\,;\rmi\xi-0),\qquad\xi>0 .\]
+Formally $\Phi_{\mathsf b}(-\frac{\mathsf b}{2\pi}\partial_c)-1$ is a series in the shifts $c\to c-jn-l$, $j,l\ge0$, $j+l>0$, and the conjugation by $D$ multiplies such a shift by $\rme^{-2\pi(jn+l)\xi}$, up to a power of $\xi$. In this sense the jump tends to the identity exponentially fast.
+
+\smallskip Without (ii) all solutions are described as follows.
 \begin{theorem}\label{thm:all}
 Let $n$ satisfy~\eqref{eq:D}. The functions $Y$ with \textup{(i)} and \textup{(iii)} are
 \begin{equation}\label{eq:all}
@@ -119,7 +132,7 @@ Y(c;x)=\sum_{0\le k\le d/2}e_k(x^2)\,(x\partial_x)^kM_\beta(c;x)
 \end{equation}
 with entire functions $e_k$, where $d$ is the exponent in \textup{(iii)}.
 \end{theorem}
-\paragraph{Remark.} The conditions cannot be weakened to bounds on the positive axis or to a power bound at zero. The function $\bigl(1+\frac{\sin x}x\bigr)M_\beta(c;x)$ satisfies (i), (iii), and (ii) for $x\to+\infty$, but not in the half-plane. The function $(1+x^{-2})M_\beta(c;x)$ satisfies (i) and (ii), and (iii) without the boundedness at $y=0$.
+\paragraph{Remark.} The conditions cannot be weakened to bounds on the positive axis or to a power bound at zero. The function $\bigl(1+\frac{\sin x}x\bigr)M_\beta(c;x)$ satisfies (i), (iii), and (ii) for $x\to+\infty$, but not in the half-plane. The function $(1+x^{-2})M_\beta(c;x)$ satisfies (i) and (ii), and (iii) except for the bound near $y=0$.
 \paragraph{Remark.} If $Y$ satisfies (i), (iii) and $Y(c;x)=\calO(|x|^CM_\beta(c;x))$ in $|\arg x|\le\frac\pi2$ for every $c$ with $C_\beta(c)\ne0$, then the $e_k$ are polynomials. So the solutions of power growth are the $\bbC[x^2,x\partial_x]$-module generated by $M_\beta$.
 
 \paragraph{Organization.} Section~\ref{sec:sector} proves Theorem~\ref{thm:sector}. The Borel transform is a contour integral over the half-lines $\arg x=\pm\pi$, on which the half-turn formula of~\cite{Stokes} gives estimates uniform in rational $\beta$. Section~\ref{sec:unique} proves Theorems~\ref{thm:all} and~\ref{thm:RH}. Appendix~\ref{app:g} contains estimates for $g_u$ and $\gamma_u$, Appendix~\ref{app:scripts} lists verification scripts.
@@ -244,7 +257,19 @@ Let $r=\Re u$ and let $\ell$ be the linear function which is tangent to the conv
 
 \emph{Step 3: continuation of $p_0$.} Let $x^2\le x'\le x$ and let $\Delta$ be the difference of the functions $x^{-E_u}P_Y(u;x)$ for $x$ and $x'$. It is $\calO(x^\delta)$ on $|\Im u|=h$, and $\calO(x^{-2n(h^2+\epsilon^2)})$ in the strip. In a rectangle $|\Re u-r|\le\frac\epsilon2$, $|\Im u|\le h$ the harmonic measure of the vertical sides is less than $\frac12$ for $|\Re u-r|\le\frac\epsilon4$ if $h/\epsilon$ is small. By the two-constants theorem $\Delta=\calO(x^{\delta/2-n(h^2+\epsilon^2)})$ there, and the exponent is positive. So $x^{-E_u}P_Y(u;x)$ converges as $x\to0$ locally uniformly in $\Re u>u_0-\frac\epsilon2$, $|\Im u|<h$. The limit is holomorphic, is equal to $p_0$ for $\Im u\ne0$, and is $\calO(\rme^{C|u|})$.
 
-\emph{Step 4.} The function $Q_Y(E;0)$ is holomorphic on $\bbC\setminus[E_{u_0},\infty)$. By Step 3 $Q_Y(E_u;0)=p_0(u)/\gamma_u$ is meromorphic for $\Re u>u_0-\frac\epsilon2$, with poles at most at the zeros of $\gamma_u$. By Lemma~\ref{lem:gamma} these are in $J$, and by (iii) there are no poles. Near $u=u_0$ the function is even in $u-u_0$. So $Q_Y(E;0)$ is entire in $E$. For $|\Im u|\ge h$ it is $\calO((1+|u|)^d)$. In the half-strip $|\Im u|\le h$, $\Re u\ge C$ it is $\calO(\rme^{C|u|^2\ln|u|})$ by Lemma~\ref{lem:gamma}, so the Phragm\'en--Lindel\"of principle gives the same bound there. Hence $Q_Y(E;0)=\calO((1+|E|)^{d/2})$, and by Liouville's theorem it is a polynomial of degree at most $d/2$.
+\emph{Step 4.} The function $Q_Y(E;0)$ is holomorphic on $\bbC\setminus[E_{u_0},\infty)$. By Step 3 $Q_Y(E_u;0)=p_0(u)/\gamma_u$ is meromorphic for $\Re u>u_0-\frac\epsilon2$, with poles at most at the zeros of $\gamma_u$. By Lemma~\ref{lem:gamma} these are among the numbers $1-\frac ln$ and $1-l$, $l\ge2$, larger than $u_0$, and there are finitely many of them. By Step 5 they are not poles. Near $u=u_0$ the function is even in $u-u_0$. So $Q_Y(E;0)$ is entire in $E$. For $|\Im u|\ge h$ it is $\calO((1+|u|)^d)$. In the half-strip $|\Im u|\le h$, $\Re u\ge C$ it is $\calO(\rme^{C|u|^2\ln|u|})$ by Lemma~\ref{lem:gamma}, so the Phragm\'en--Lindel\"of principle gives the same bound there. Hence $Q_Y(E;0)=\calO((1+|E|)^{d/2})$, and by Liouville's theorem it is a polynomial of degree at most $d/2$.
+
+\emph{Step 5: the zeros of $\gamma_u$.} Let $v_*=1-\frac ln$ or $v_*=1-l$, $l\ge2$, $v_*>u_0$, and $u_*=2u_0-v_*$. So $u_*=\frac{l-1}n$ or $u_*=l-\frac1n$. Since $E_{u_*}=E_{v_*}$, it suffices to show that $Q_Y(E_u;0)=p_0(u)/\gamma_u$ is bounded near $u_*$. By~\eqref{eq:gamma} $\gamma_{u_*}\ne0$, so we have to continue $p_0$ to a neighbourhood of $u_*<u_0$, where the term $x^{E_u}$ of~\eqref{eq:sum} is not the leading one.
+
+The exponents in~\eqref{eq:sum} are $E_{u+s}+2m$ with $s=j+\frac{l'}n$, $j,l',m\ge0$. We claim that at $u=u_*$ none of them with $(s,m)\neq(0,0)$ is equal to $E_{u_*}$. We have $E_{u+s}-E_u=ns(s+2u-2u_0)$. For $u_*=\frac{l-1}n$ equality means
+\[(nj+l')\bigl(n(j-1)+l'+2l-1\bigr)=-2mn .\]
+For $j\ge1$ the left side is positive. For $j=0$ we get $l'(l'+2l-1)=n(l'-2m)$, and since $n$ is irrational, $l'=m=0$. For $u_*=l-\frac1n$ equality means $(nj+l')\bigl(n(j+2l-1)+l'-1\bigr)=-2mn$. For $l'\ge1$ the left side is positive, and for $l'=0$ we get $j=m=0$ in the same way.
+
+Let $S$ be the finite set of the pairs $(s,m)$ with $E_{u_*+s}+2m<E_{u_*}$, and
+\[\Phi(u;x)=x^{-E_u}\prod_{(s,m)\in S}\bigl(\vartheta-E_{u+s}-2m\bigr)P_Y(u;x),\qquad f(u)=\prod_{(s,m)\in S}\bigl(E_u-E_{u+s}-2m\bigr) .\]
+The product removes the terms with $(s,m)\in S$ from~\eqref{eq:sum}. So for $u$ near $u_*$ there is $\delta>0$ with
+\[\Phi(u;x)=f(u)\,p_0(u)+\calO(x^\delta),\qquad|\Im u|=h .\]
+The functions $\vartheta^kP_Y=\Xi\bigl(\gamma_ux^{E_u}(E_u+2y\partial_y)^kQ_Y\bigr)$ satisfy the estimate of Step 2, so $\Phi=\calO(x^{-A})$ for $|\Im u|\le h$ with some $A$ which does not depend on $h\le1$. As in Step 3, if $h$ is small enough, $\Phi$ converges as $x\to0$ uniformly near $u_*$, and $fp_0$ is holomorphic there. Since $f(u_*)\ne0$, $p_0$ is holomorphic at $u_*$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:all}}
@@ -291,18 +316,15 @@ r_0(\nu)\to-\tfrac18,\qquad r_{\pm1}(\nu)\to0,\qquad r_{\pm2}(\nu)\to\tfrac1{16}
 \begin{enumerate}
 \item[\textup{(a)}] $g_u=g_{1-1/n-u}$, so $g_u(\pi nx)=g(E_u;x^2)$.
 \item[\textup{(b)}] For all $h,r>0$ we have $|g_u(\lambda)|\le C(h,r)$ for $|\Im u|\ge h$, $|\lambda|\le r$, and $g_u(\lambda)\to\rme^{-\lambda^2/16n}$ as $|u|\to\infty$, $|\Im u|\ge h$, uniformly for $|\lambda|\le r$.
-\item[\textup{(c)}] The coefficients of $g_u$ in $\lambda$ have no poles at $u\in J$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 (a) By~\cite[Section 4]{Small} the coefficients of $g_u$ are the values at $t=\infty$ of the solutions $h_m(t)$, $h_0(\infty)=1$, of a chain of equations which contains $u$ only through $E_u$. For $m\ge1$ they are the solutions which are bounded at $t=+\infty$ and have at $t=0$ exponents in $nu+\bbZ$ and $n-1-nu+\bbZ$. These two sets are exchanged by $u\to1-\frac1n-u$.
 
 (b) Let $S_m(u)=\sum_k|c_k^{(m)}(u)|$. For $|\Im u|\ge h$ the $r_j(nu+k)$ are bounded. The divisor in~\eqref{eq:rec} is $2nm$ for $k=0$ and has the absolute value $|k|\,|k+2nu+1-n-\frac{2nm}k|\ge2nh|k|$ for $k\ne0$. Let $K>0$. For $0<|k|\le K$ the divisor is less than $K$ for at most $C(K)$ values of $m$, uniformly in $u$. So with the exception of $C(K)$ values of $m$ all divisors are at least $\min(1,2nh)K$, and $S_m(u)\le C(K,h)(C/\min(1,2nh)K)^m$, where $C$ does not depend on $K$. Since $K$ is arbitrary, $\sum_mS_m(u)r^{2m}$ converges uniformly in $u$. As $|u|\to\infty$, the divisors with $k\ne0$ and fixed $m$ tend to infinity, so $c^{(m)}_k(u)\to0$ for $k\neq0$, and $2nm\,c_0^{(m)}=-\frac18c_0^{(m-1)}+o(1)$ by~\eqref{eq:r}.
-
-(c) A divisor in~\eqref{eq:rec} vanishes if $u-u_0=\frac mk-\frac k{2n}$, and the $r_j(nu+k)$ have poles only at $u-u_0\in\frac1{2n}\bbZ$. For $u=1-\frac ln$ we have $u-u_0=\frac12-\frac{2l-1}{2n}$, and for $u=1-l$ we have $u-u_0=\frac12-l+\frac1{2n}$. Since $n$ is irrational, the first condition gives $k=2l-1$, $m=\frac k2$ in the first case and $k=-1$, $m=l-\frac12$ in the second. These $m$ are not integers. The second condition is not satisfied either.
 \end{proof}
 \begin{lemma}\label{lem:gamma}
-On the lines $|\Im u|=h>0$ we have $|\gamma_u|\le C(h)\rme^{-|\Re u|^2}$. For $\Re u>u_0-\epsilon$, $\epsilon$ small, $\gamma_u$ is holomorphic and its zeros are in $J$. For $|\Im u|\le h$ and large $\Re u$ we have $|\gamma_u|^{-1}\le\rme^{C|u|^2\ln|u|}$.
+On the lines $|\Im u|=h>0$ we have $|\gamma_u|\le C(h)\rme^{-|\Re u|^2}$. For $\Re u>u_0-\epsilon$, $\epsilon$ small, $\gamma_u$ is holomorphic, and its zeros are among the numbers $1-\frac ln$ and $1-l$, $l\ge2$. For $|\Im u|\le h$ and large $\Re u$ we have $|\gamma_u|^{-1}\le\rme^{C|u|^2\ln|u|}$.
 \end{lemma}
 \begin{proof}
 Let $\nu=n(u-1)$. By~\cite[(4.13)]{Small}

@@ -67,7 +67,7 @@ F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x),\qquad s=\rme^{-2\pi\rmi b}.
 \subsection{The question, and earlier work}
 The series in~\eqref{eq:mode} diverges in general. Its Stokes phenomenon is the relation between the functions which it represents in different sectors of the $x$-plane. Since $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, the expansions of $M_\beta(c;\cdot)$ at $\rme^{\rmi\pi}x$ and of $M_\beta(-c;\cdot)$ at $x$ are proportional. The question is how the function $M_\beta(c;\rme^{\rmi\pi}x)$ is expressed by the modes at $x$. For the sum~\eqref{eq:exact} the answer is an operator on functions of $s$, determined by a difference equation with the step $s\to\rme^{\rmi\pi\beta}s$~\cite{Connection}.
 
-For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function~\cite{JMMS}, and connection formulae for such functions were derived in~\cite{LNR}. For all $\beta>0$ the backward equation is equivalent to a Riemann--Hilbert (RH) problem in $z$, whose jumps contain the operators $s$ and $T$ with $Ts=\rme^{2\pi\rmi n}sT$~\cite{AllBeta}. Faddeev's function $\Phi_\fb$ was introduced in connection with such pairs of operators~\cite{Faddeev,FKV}.
+For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function~\cite{JMMS}, and connection formulae for such functions were derived in~\cite{LNR}. For all $\beta>0$ the backward equation is equivalent to a Riemann--Hilbert (RH) problem in $z$, whose jumps contain the multiplication $S$ by $s$ and the rotation $T$ of $s$ by $\rme^{2\pi\rmi n}$, with $TS=\rme^{2\pi\rmi n}ST$~\cite{AllBeta}. Faddeev's function $\Phi_\fb$ was introduced in connection with such pairs of operators~\cite{Faddeev,FKV}.
 
 \subsection{Main results}
 Let $\fb=\sqrt n$. For $|\Im y|<\frac12(\fb+\fb^{-1})$ let
@@ -100,26 +100,26 @@ For $\beta=2$ this operator contains only the classical dilogarithm, since $\log
 
 The proof is based on the RH problem of~\cite{AllBeta}. Let $\calU$ be the universal cover of $\bbC\setminus\{\pm\rmi\}$, and let $M_\up$ and $M_\dn$ be the continuations of functions from $z>0$ to $z<0$ above $\rmi$ and below $-\rmi$, followed by the return through $z=0$. We write $f^\up=M_\up f$, $f^\dn=M_\dn f$.
 \begin{definition}\label{def:col}
-A \emph{Weyl pair} consists of bounded invertible operators $s,T$ on a Hilbert space $\calH$ with $Ts=\omega sT$, $\omega=\rme^{2\pi\rmi n}$. An \emph{admissible column} for $(s,T)$ at $\lambda>0$ is a pair $(v,R)$ of holomorphic functions $\calU\to\calH$, at most logarithmic at $\pm\rmi$, with
+A \emph{Weyl pair} consists of bounded invertible operators $S,T$ on a Hilbert space $\calH$ with $TS=\omega ST$, $\omega=\rme^{2\pi\rmi n}$. An \emph{admissible column} for $(S,T)$ at $\lambda>0$ is a pair $(v,R)$ of holomorphic functions $\calU\to\calH$, at most logarithmic at $\pm\rmi$, with
 \begin{equation}\label{eq:mono}
 \begin{aligned}
-v^\up&=s^{-1}v-aR,&R^\up&=s^{-1}v+(2-s^{-1})R,\\
-v^\dn&=s^{-1}v-aTR,&(TR)^\dn&=s^{-1}v+(2-s^{-1})TR,
-\end{aligned}\qquad a=(1-s)^2s^{-1},
+v^\up&=S^{-1}v-aR,&R^\up&=S^{-1}v+(2-S^{-1})R,\\
+v^\dn&=S^{-1}v-aTR,&(TR)^\dn&=S^{-1}v+(2-S^{-1})TR,
+\end{aligned}\qquad a=(1-S)^2S^{-1},
 \end{equation}
 such that for every $\delta>0$ we have $v=\calO(1)$ in $|\arg z|\le\frac{3\pi}2-\delta$ and $R=\calO(\rme^{\lambda z}z^{n-2})$ in $|\arg(-z)|\le\frac{3\pi}2-\delta$ as $z\to\infty$.
 \end{definition}
-The modes form such columns, where $s$ is multiplication by $\rme^{-2\pi\rmi c}$ and $T$ is the shift $c\to c-n$ (Lemma~\ref{lem:col}).
+The modes form such columns, where $S$ is multiplication by $\rme^{-2\pi\rmi c}$ and $T$ is the shift $c\to c-n$ (Lemma~\ref{lem:col}).
 \begin{theorem}[Half-turn of the RH problem]\label{thm:half}
-Let $(v,R)$ be a holomorphic family of admissible columns for $(s,T)$ with $\calL v=\calL R=0$. Let $Z=(1-s)^2T$, and let $1-s$, $s'=s^{-1}(1-Z)$ and $1-s'$ be invertible. Then $(v,R)$ continues to $0\le\arg\lambda<2\pi$. Let
-\[T'=(\omega Z)^{-1}(1-s')^2,\qquad v'=v^\dn,\qquad R'=-T'^{-1}M_\up^{-1}R .\]
-Then $(s',T')$ is a Weyl pair with the same $\omega$. For $\lambda'>0$ the functions $v'(\rme^{\rmi\pi}\lambda',-z')$, $R'(\rme^{\rmi\pi}\lambda',-z')$ of $z'$ form an admissible column for $(s',T')$ at $\lambda'$, and $v'(\rme^{\rmi\pi}\lambda',-z')$ tends to $v(\rme^{\rmi\pi}\lambda',+\infty)$ as $z'\to+\infty$.
+Let $(v,R)$ be a holomorphic family of admissible columns for $(S,T)$ with $\calL v=\calL R=0$. Let $Z=(1-S)^2T$, and let $1-S$, $S'=S^{-1}(1-Z)$ and $1-S'$ be invertible. Then $(v,R)$ continues to $0\le\arg\lambda<2\pi$. Let
+\[T'=(\omega Z)^{-1}(1-S')^2,\qquad v'=v^\dn,\qquad R'=-T'^{-1}M_\up^{-1}R .\]
+Then $(S',T')$ is a Weyl pair with the same $\omega$. For $\lambda'>0$ the functions $v'(\rme^{\rmi\pi}\lambda',-z')$, $R'(\rme^{\rmi\pi}\lambda',-z')$ of $z'$ form an admissible column for $(S',T')$ at $\lambda'$, and $v'(\rme^{\rmi\pi}\lambda',-z')$ tends to $v(\rme^{\rmi\pi}\lambda',+\infty)$ as $z'\to+\infty$.
 \end{theorem}
-\paragraph{Remark.} Let $n=p/q$ in lowest terms, and let $(s,T)$ be the irreducible pair on $\bbC^q$ with $s^q=S$, $T^q=F$. Then $(s',T')$ is irreducible, with $s'^q=S'$ and $T'^q=F'$, where
+\paragraph{Remark.} Let $n=p/q$ in lowest terms, and let $(S,T)$ be an irreducible pair on $\bbC^q$. Then $S^q$ and $T^q$ are numbers, $(S',T')$ is irreducible, and
 \begin{equation}\label{eq:rat}
-S'=\frac{1-Z^q}S,\qquad F'=\frac{(1-Z^q-S)^2}{Z^q S^2},\qquad Z^q=(1-S)^2F
+S'^q=\frac{1-Z^q}{S^q},\qquad T'^q=\frac{(1-Z^q-S^q)^2}{Z^qS^{2q}},\qquad Z^q=(1-S^q)^2T^q
 \end{equation}
-(Section~\ref{sec:alg}). So in the variables $(s^q,F)$ the half-turn acts by one birational map for all rational $\beta$.
+(Section~\ref{sec:alg}). So in the variables $(S^q,T^q)$ the half-turn acts by one birational map for all rational $\beta$.
 
 \begin{theorem}[Borel summability]\label{thm:borel}
 Let $\beta$ be rational. For every $\delta>0$ the expansion~\eqref{eq:mode} holds in $|\arg x|\le\pi-\delta$ and is Gevrey of order $1$, uniformly for $c$ in compact sets. The series $V_c(t)=\sum_{i\ge1}c_i(\kappa,c)\,t^{i-1}/(i-1)!$ converges near $0$ and extends to a holomorphic function on $\bbC\setminus\rmi\bbR$, of at most exponential growth in closed subsectors, and for large $x>0$
@@ -143,33 +143,33 @@ For the expansions this is~\cite[Theorem 1]{Duality}. In~\eqref{eq:H} the dualit
 \subsection{Algebra}\label{sec:alg}
 By~\eqref{eq:mono} the operators $M=M_{\up,\dn}$ satisfy $(M-1)^2=0$ on columns, so $M^{-1}=2-M$ and
 \begin{equation}\label{eq:inv}
-M_\up^{-1}R=s^{-1}(R-v),\qquad M_\up^{-1}v=(2-s^{-1})v+aR .
+M_\up^{-1}R=S^{-1}(R-v),\qquad M_\up^{-1}v=(2-S^{-1})v+aR .
 \end{equation}
 \begin{lemma}\label{lem:alg}
 Let $r=M_\up^{-1}R$, $v'=v^\dn$. Then
 \begin{equation}\label{eq:NR}
-v'+r=s'R,\qquad v=R-sr .
+v'+r=S'R,\qquad v=R-Sr .
 \end{equation}
-So if $s'$ is invertible, $(v,R)\mapsto(v',r)$ is an invertible transformation with constant coefficients. With $M_\up'=M_\dn^{-1}$, $M_\dn'=M_\up^{-1}$ and $a'=(1-s')^2s'^{-1}$,
+So if $S'$ is invertible, $(v,R)\mapsto(v',r)$ is an invertible transformation with constant coefficients. With $M_\up'=M_\dn^{-1}$, $M_\dn'=M_\up^{-1}$ and $a'=(1-S')^2S'^{-1}$,
 \begin{align}
-M_\up'v'&=s'^{-1}v'+(s'^{-1}-s)r,&M_\dn'v'&=s'^{-1}v'+a'r,\label{eq:vp}\\
-M_\dn'^{-1}r&=s'^{-1}(v'+r),&M_\up'^{-1}r&=\omega^{-1}s'^{-1}r+(\dots)\,v',\label{eq:E}
+M_\up'v'&=S'^{-1}v'+(S'^{-1}-S)r,&M_\dn'v'&=S'^{-1}v'+a'r,\label{eq:vp}\\
+M_\dn'^{-1}r&=S'^{-1}(v'+r),&M_\up'^{-1}r&=\omega^{-1}S'^{-1}r+(\dots)\,v',\label{eq:E}
 \end{align}
-where the dots are a bounded operator. If $1-s'$ is invertible, then $T's'=\omega s'T'$, and $(v',R')$, $R'=-T'^{-1}r$, satisfies~\eqref{eq:mono} with $(s',T')$, $M'_{\up,\dn}$ in place of $(s,T)$, $M_{\up,\dn}$.
+where the dots are a bounded operator. If $1-S'$ is invertible, then $T'S'=\omega S'T'$, and $(v',R')$, $R'=-T'^{-1}r$, satisfies~\eqref{eq:mono} with $(S',T')$, $M'_{\up,\dn}$ in place of $(S,T)$, $M_{\up,\dn}$.
 \end{lemma}
 \begin{proof}
-By~\eqref{eq:mono} and~\eqref{eq:inv}, $v'+r=s^{-1}v-aTR+s^{-1}(R-v)=(s^{-1}-aT)R=s'R$. Next, $M_\up'v'=v=s'^{-1}(v'+r)-sr$. By~\eqref{eq:inv} and $a+2-s^{-1}=s$,
-\[M_\dn'v'=M_\up^{-1}(s^{-1}v-aTR)=s^{-1}\bigl((2-s^{-1})v+aR\bigr)-aTr=v+a(1-T)r .\]
-Since $aT=s^{-1}-s'$, the coefficient of $r$ is $s'^{-1}-s+a-s^{-1}+s'=s'^{-1}+s'-2=a'$. The first relation~\eqref{eq:E} is $M_\up r=R$. For the second, $M_\up'^{-1}r=M_\dn r=s^{-1}(M_\dn R-v')$ and $M_\dn R=T^{-1}(s^{-1}v+(2-s^{-1})TR)$ with $R=s'^{-1}(v'+r)$, $v=R-sr$. The coefficient of $r$, multiplied by $s'$ from the right, is, by $ss'=1-Z$ and $T^{-1}sT=\omega^{-1}s$,
-\[s^{-1}\bigl(T^{-1}s^{-1}Z+2-\omega s^{-1}\bigr)=s^{-1}\bigl(\omega s^{-1}(1-\omega^{-1}s)^2+2-\omega s^{-1}\bigr)=\omega^{-1}.\]
+By~\eqref{eq:mono} and~\eqref{eq:inv}, $v'+r=S^{-1}v-aTR+S^{-1}(R-v)=(S^{-1}-aT)R=S'R$. Next, $M_\up'v'=v=S'^{-1}(v'+r)-Sr$. By~\eqref{eq:inv} and $a+2-S^{-1}=S$,
+\[M_\dn'v'=M_\up^{-1}(S^{-1}v-aTR)=S^{-1}\bigl((2-S^{-1})v+aR\bigr)-aTr=v+a(1-T)r .\]
+Since $aT=S^{-1}-S'$, the coefficient of $r$ is $S'^{-1}-S+a-S^{-1}+S'=S'^{-1}+S'-2=a'$. The first relation~\eqref{eq:E} is $M_\up r=R$. For the second, $M_\up'^{-1}r=M_\dn r=S^{-1}(M_\dn R-v')$ and $M_\dn R=T^{-1}(S^{-1}v+(2-S^{-1})TR)$ with $R=S'^{-1}(v'+r)$, $v=R-Sr$. The coefficient of $r$, multiplied by $S'$ from the right, is, by $SS'=1-Z$ and $T^{-1}ST=\omega^{-1}S$,
+\[S^{-1}\bigl(T^{-1}S^{-1}Z+2-\omega S^{-1}\bigr)=S^{-1}\bigl(\omega S^{-1}(1-\omega^{-1}S)^2+2-\omega S^{-1}\bigr)=\omega^{-1}.\]
 
-From $Zs=\omega sZ$ we get $Zs'=\omega^{-1}s'Z$, hence $T's'=\omega s'T'$, and $s's=s^{-1}(1-Z)s=1-\omega Z$. So
-\[a'T'^{-1}=s'^{-1}\omega Z=s'^{-1}(1-s's)=s'^{-1}-s,\]
-and~\eqref{eq:vp} reads $M'v'=s'^{-1}v'-a'\varrho$ with $\varrho=R'$ for $\up$ and $\varrho=T'R'=-r$ for $\dn$. Finally $(M'-1)^2v'=0$ gives
-\[a'M'\varrho=s'^{-1}M'v'-(2M'-1)v'=(s'^{-1}-1)^2v'+(2-s'^{-1})a'\varrho=a'\bigl(s'^{-1}v'+(2-s'^{-1})\varrho\bigr).\qedhere\]
+From $ZS=\omega SZ$ we get $ZS'=\omega^{-1}S'Z$, hence $T'S'=\omega S'T'$, and $S'S=S^{-1}(1-Z)S=1-\omega Z$. So
+\[a'T'^{-1}=S'^{-1}\omega Z=S'^{-1}(1-S'S)=S'^{-1}-S,\]
+and~\eqref{eq:vp} reads $M'v'=S'^{-1}v'-a'\varrho$ with $\varrho=R'$ for $\up$ and $\varrho=T'R'=-r$ for $\dn$. Finally $(M'-1)^2v'=0$ gives
+\[a'M'\varrho=S'^{-1}M'v'-(2M'-1)v'=(S'^{-1}-1)^2v'+(2-S'^{-1})a'\varrho=a'\bigl(S'^{-1}v'+(2-S'^{-1})\varrho\bigr).\qedhere\]
 \end{proof}
 \begin{proof}[Proof of~\eqref{eq:rat}]
-We have $Zs^{-1}=\omega^{-1}s^{-1}Z$, and $\omega$ is a primitive $q$-th root of unity, so $s'^q=(s^{-1}-s^{-1}Z)^q=s^{-q}+(-s^{-1}Z)^q$ by the $q$-binomial formula. Here $Z^q=\prod_j(1-\omega^js)^2F=(1-S)^2F$ and $(-s^{-1}Z)^q=(-1)^{q+p(q-1)}Z^q/S=-Z^q/S$, since $p$ and $q$ are not both even. In the same way $T'^q=Z^{-q}\prod_j(1-\omega^js')^2=Z^{-q}(1-S')^2$. A Weyl pair on $\bbC^q$ at a primitive $q$-th root of unity is irreducible.
+We have $ZS^{-1}=\omega^{-1}S^{-1}Z$, and $\omega$ is a primitive $q$-th root of unity, so $S'^q=(S^{-1}-S^{-1}Z)^q=S^{-q}+(-S^{-1}Z)^q$ by the $q$-binomial formula. Here $Z^q=\prod_j(1-\omega^jS)^2T^q=(1-S^q)^2T^q$ and $(-S^{-1}Z)^q=(-1)^{q+p(q-1)}Z^q/S^q=-Z^q/S^q$, since $p$ and $q$ are not both even. In the same way $T'^q=Z^{-q}\prod_j(1-\omega^jS')^2=Z^{-q}(1-S'^q)^2$. A Weyl pair on $\bbC^q$ at a primitive $q$-th root of unity is irreducible.
 \end{proof}
 
 \subsection{Columns for complex \texorpdfstring{$\lambda$}{lambda}}\label{sec:complex}
@@ -183,14 +183,14 @@ R&=\calO(\rme^{\lambda z}z^{n-2}),&|\arg(-z)+\theta|&\le\tfrac{3\pi}2-\delta,
 where $v$ and $R$ are continued from $z=0$ along the rays $\rme^{\rmi\psi}\bbR_+$ and $-\rme^{\rmi\psi}\bbR_+$. The admissible $\psi$ form an interval, so the choice does not matter. A \emph{horizontal family} is a holomorphic family $y(\lambda)$ of admissible columns with $\calL y=0$.
 
 \begin{proposition}\label{prop:flat}
-Let $(s,T)$ be a Weyl pair. Every admissible column at $\lambda_0$, $|\arg\lambda_0|<\pi$, is the value of a unique horizontal family on $\{|\arg\lambda|<\pi\}$. The same holds for $(v',r)$, $M'_{\up,\dn}$, $\lambda'=\rme^{-\rmi\pi}\lambda$, $z'=-z$ in place of $(v,R)$, $M_{\up,\dn}$, $\lambda$, $z$, if $s'$ is invertible.
+Let $(S,T)$ be a Weyl pair. Every admissible column at $\lambda_0$, $|\arg\lambda_0|<\pi$, is the value of a unique horizontal family on $\{|\arg\lambda|<\pi\}$. The same holds for $(v',r)$, $M'_{\up,\dn}$, $\lambda'=\rme^{-\rmi\pi}\lambda$, $z'=-z$ in place of $(v,R)$, $M_{\up,\dn}$, $\lambda$, $z$, if $S'$ is invertible.
 \end{proposition}
 \begin{proof}
 For unitary $T$ and $\lambda>0$ this is~\cite[Theorem 12]{AllBeta}. Its proof works near a given $\lambda_0$ and uses the following, which we check in the present case.
 
 (i) \emph{A frame $\Phi$ over a disc, independent of $\lambda$}~\cite[Lemma 8]{AllBeta}. Its construction needs only $(M_{\up,\dn}-1)^2=0$ and Cartan's lemma in the Banach algebra of bounded operators on $\calH^2$. For $(v',r)$ the frame is obtained from $\Phi$ by the constant transformation~\eqref{eq:NR}.
 
-(ii) \emph{A frame $\Phi_\infty$ near $z=\infty$}~\cite[Lemma 9]{AllBeta}. Take the rays $\pm\lambda z>0$ in place of $\pm z>0$ and shift the sectors by $-\theta$. Let $E_\up,E_\dn$ be the continuations of $TR$ from the ray $\lambda z<0$ to the ray $\lambda z>0$ on the two sides. Then $E_\up=\omega^{-1}E_\dn+(\text{bounded operator})\,v$, the transformations $(v,R)\mapsto(v,E_{\up,\dn})$ are invertible, and the two continuations of $v$ to $\lambda z<0$ differ by a bounded operator times $R$. Since $\omega^{-1}$ is the ratio of the two branches of $z^{n-2}$, the growth conditions become a RH problem with jumps exponentially close to $1$ on the rays. For $(v',r)$ take $E'_\dn=s'M_\dn'^{-1}r=v'+r$ and $E'_\up=s'M_\up'^{-1}r$. By~\eqref{eq:E}, $E'_\up=\omega^{-1}E'_\dn+(\dots)v'$, and by~\eqref{eq:vp} $M'_\up v'-M_\dn'v'$ is a multiple of $r$.
+(ii) \emph{A frame $\Phi_\infty$ near $z=\infty$}~\cite[Lemma 9]{AllBeta}. Take the rays $\pm\lambda z>0$ in place of $\pm z>0$ and shift the sectors by $-\theta$. Let $E_\up,E_\dn$ be the continuations of $TR$ from the ray $\lambda z<0$ to the ray $\lambda z>0$ on the two sides. Then $E_\up=\omega^{-1}E_\dn+(\text{bounded operator})\,v$, the transformations $(v,R)\mapsto(v,E_{\up,\dn})$ are invertible, and the two continuations of $v$ to $\lambda z<0$ differ by a bounded operator times $R$. Since $\omega^{-1}$ is the ratio of the two branches of $z^{n-2}$, the growth conditions become a RH problem with jumps exponentially close to $1$ on the rays. For $(v',r)$ take $E'_\dn=S'M_\dn'^{-1}r=v'+r$ and $E'_\up=S'M_\up'^{-1}r$. By~\eqref{eq:E}, $E'_\up=\omega^{-1}E'_\dn+(\dots)v'$, and by~\eqref{eq:vp} $M'_\up v'-M_\dn'v'$ is a multiple of $r$.
 
 (iii) \emph{$\calL$ maps holomorphic families of admissible columns to admissible columns}~\cite[Lemma 11]{AllBeta}. The calculation is algebraic in $\lambda$.
 
@@ -198,7 +198,7 @@ For unitary $T$ and $\lambda>0$ this is~\cite[Theorem 12]{AllBeta}. Its proof wo
 
 So horizontal families are the solutions of a linear differential equation in $\lambda$ with bounded holomorphic coefficients, restricted to an invariant subspace. They exist near $\lambda_0$, are unique, and continue along every path in the simply connected domain $|\arg\lambda|<\pi$.
 \end{proof}
-\paragraph{Uniformity in $n$.} Let $(s_j,T_j)$ be Weyl pairs on $\calH_j$ with $n=n_j$ in a compact subset of $(0,\infty)$, and let $s_j^{\pm1},T_j^{\pm1}$ (and $s_j'^{-1}$ for the second statement) be bounded uniformly in $j$. The proposition holds on $\bigoplus\calH_j$ with the operator $\bigoplus n_j$ in place of $n$, because it commutes with $s$ and $T$. The transport from $\lambda_0$ to $\lambda$ on $\bigoplus\calH_j$ is bounded, so the transports for the $n_j$ are bounded uniformly in $j$, and in $\lambda$ on compact sets.
+\paragraph{Uniformity in $n$.} Let $(S_j,T_j)$ be Weyl pairs on $\calH_j$ with $n=n_j$ in a compact subset of $(0,\infty)$, and let $S_j^{\pm1},T_j^{\pm1}$ (and $S_j'^{-1}$ for the second statement) be bounded uniformly in $j$. The proposition holds on $\bigoplus\calH_j$ with the operator $\bigoplus n_j$ in place of $n$, because it commutes with $S$ and $T$. The transport from $\lambda_0$ to $\lambda$ on $\bigoplus\calH_j$ is bounded, so the transports for the $n_j$ are bounded uniformly in $j$, and in $\lambda$ on compact sets.
 
 \begin{proof}[Proof of Theorem~\ref{thm:half}]
 By Proposition~\ref{prop:flat} the family exists for $|\arg\lambda|<\pi$. Let $0<\theta<\pi$, $\lambda'=\rme^{-\rmi\pi}\lambda$, $z'=-z$; then $\lambda'z'=\lambda z$ and $\calL$ has the same form in $(\lambda',z')$. We claim that $(v,R)$ is admissible at $\lambda$ if and only if $(v',r)$ is admissible at $\lambda'$, $\arg\lambda'=\theta-\pi$, with continuations $M'$.
@@ -207,16 +207,16 @@ By Proposition~\ref{prop:flat} the family exists for $|\arg\lambda|<\pi$. Let $0
 
 \emph{Growth.} The function $v'=v^\dn$, continued from $0$ along a ray to $z'\to\infty$, $\Re\lambda'z'\to+\infty$, i.e.\ to $\arg z\in(-\frac{3\pi}2,-\frac\pi2)$, is by definition of $M_\dn$ the continuation of $v$ from its ray $\arg z=\psi$ below $-\rmi$. This continuation stays in the sector~\eqref{eq:growth}, since both directions satisfy $|\arg z+\theta|<\frac\pi2$. The sector~\eqref{eq:growth} for $v'$ and $\lambda'$ is therefore that of $v$. In the same way $r=M_\up^{-1}R$, continued from $0$ to $\Re\lambda'z'\to-\infty$, is the continuation of $R$ from its ray above $\rmi$, and its sector is that of $R$. This proves the claim, because $(v,R)\mapsto(v',r)$ is invertible.
 
-By Proposition~\ref{prop:flat} for $(v',r)$ the family continues to $|\theta-\pi|<\pi$, so $(v,R)$ continues to $-\pi<\theta<2\pi$. By Lemma~\ref{lem:alg} $(v',R')$ is a column for the Weyl pair $(s',T')$; at $\theta=\pi$ this is the second statement. In the sector~\eqref{eq:growth} $v$ has one limit, which is holomorphic in $\lambda$ by the frame $\Phi_\infty$. For $0<\theta<\pi$ it is also the limit of $v'$, hence so for $0<\theta<2\pi$.
+By Proposition~\ref{prop:flat} for $(v',r)$ the family continues to $|\theta-\pi|<\pi$, so $(v,R)$ continues to $-\pi<\theta<2\pi$. By Lemma~\ref{lem:alg} $(v',R')$ is a column for the Weyl pair $(S',T')$; at $\theta=\pi$ this is the second statement. In the sector~\eqref{eq:growth} $v$ has one limit, which is holomorphic in $\lambda$ by the frame $\Phi_\infty$. For $0<\theta<\pi$ it is also the limit of $v'$, hence so for $0<\theta<2\pi$.
 \end{proof}
-The continuation to $0\le\arg\lambda<2\pi$ needs only that $s'$ is invertible.
+The continuation to $0\le\arg\lambda<2\pi$ needs only that $S'$ is invertible.
 
 \subsection{Continuation of modes}
 For $Y>0$ and $\rho\in\bbR$ let $\calH_\rho$ be the space of holomorphic functions $f$ in $|\Im c|<Y$ with
 \[\|f\|^2=\sup_{|y|<Y}\int_\bbR|f(t+\rmi y)|^2\,\rme^{2\rho t}\,\rmd t<\infty .\]
-It is a Hilbert space with an equivalent norm given by the boundary values. On it let $(sf)(c)=\rme^{-2\pi\rmi c}f(c)$ and $(Tf)(c)=f(c-n)$. These operators are bounded and invertible, $Ts=\omega sT$, and $\|T\|=\rme^{\rho n}$.
+It is a Hilbert space with an equivalent norm given by the boundary values. On it let $(Sf)(c)=\rme^{-2\pi\rmi c}f(c)$ and $(Tf)(c)=f(c-n)$. These operators are bounded and invertible, $TS=\omega ST$, and $\|T\|=\rme^{\rho n}$.
 \begin{lemma}\label{lem:col}
-Let $\lambda>0$ and $R_c(\lambda,z)=\bigl(m_c(\lambda,z)-s\,m_c^\up(\lambda,z)\bigr)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, $c\notin\bbZ$. The functions $c\mapsto m_c(\lambda,z)$, $c\mapsto R_c(\lambda,z)$ extend to elements of $\calH_\rho$ for every $\rho$ and form a horizontal family of admissible columns for $(s,T)$. Its norms are bounded uniformly for $n$ and $\lambda$ in compact subsets of $(0,\infty)$.
+Let $\lambda>0$ and $R_c(\lambda,z)=\bigl(m_c(\lambda,z)-s\,m_c^\up(\lambda,z)\bigr)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, $c\notin\bbZ$. The functions $c\mapsto m_c(\lambda,z)$, $c\mapsto R_c(\lambda,z)$ extend to elements of $\calH_\rho$ for every $\rho$ and form a horizontal family of admissible columns for $(S,T)$. Its norms are bounded uniformly for $n$ and $\lambda$ in compact subsets of $(0,\infty)$.
 \end{lemma}
 \begin{proof}
 The definition of $R$ and $(M_\up-1)^2=0$ give the relations~\eqref{eq:mono} for $\up$. The relations for $\dn$ are the shift identity~\cite[(1.4)]{Exact}, which says that $(TR)_c=R_{c-n}$ is $(m_c-s\,m_c^\dn)/(1-s)^2$. We omit the arguments $(\lambda,z)$.
@@ -243,12 +243,12 @@ The extension is continuous in $\beta$, locally uniformly in $(c,x)$.
 \begin{proof}
 Apply Proposition~\ref{prop:flat} on $\calH_\rho$ to the column of Lemma~\ref{lem:col}. By uniqueness the horizontal family agrees with it for $\lambda>0$. It does not depend on $\rho$, since the proposition can be applied on $\calH_\rho\cap\calH_{\rho'}$ as well. This gives the continuation of $m_c$ to $|\arg\lambda|<\pi$. Evaluation at a point $c$ is continuous on $\calH_\rho$, with norm at most $C\rme^{-\rho\Re c}$ in a smaller strip, and a holomorphic function with values in $\calH_\rho$ gives a function holomorphic in $(c,\lambda,z)$. The limit $M_\beta(c;x)=\lim v$ is a continuous linear functional of $\Phi_\infty^{-1}y$, so it is holomorphic too. Taking $\pm\rho$ we get~\eqref{eq:b1}, uniformly in $\beta$.
 
-Let $\rho<0$ be so negative that $\|(1-s)^2T\|\le\frac12$ on $\calH_\rho$ for all $n$ in question. Then $s'$ is invertible, with uniform bounds, and Theorem~\ref{thm:half} continues the column to $0\le\arg\lambda<2\pi$. This gives~\eqref{eq:b2}, and since every smaller $\rho$ is allowed, also the bound for $\Re c\le0$. For $\arg\lambda<0$ use $\overline{m_c(\bar\lambda,\bar z)}=m_{-\bar c}(\lambda,z)$, which holds by uniqueness of modes. For $x>0$ the modes are continuous in $\beta$~\cite{Exact}, so by the uniform bounds and Vitali's theorem their continuations are.
+Let $\rho<0$ be so negative that $\|(1-S)^2T\|\le\frac12$ on $\calH_\rho$ for all $n$ in question. Then $S'$ is invertible, with uniform bounds, and Theorem~\ref{thm:half} continues the column to $0\le\arg\lambda<2\pi$. This gives~\eqref{eq:b2}, and since every smaller $\rho$ is allowed, also the bound for $\Re c\le0$. For $\arg\lambda<0$ use $\overline{m_c(\bar\lambda,\bar z)}=m_{-\bar c}(\lambda,z)$, which holds by uniqueness of modes. For $x>0$ the modes are continuous in $\beta$~\cite{Exact}, so by the uniform bounds and Vitali's theorem their continuations are.
 \end{proof}
 This proves Theorem~\ref{thm:H}(a).
 
 \section{Borel summability and duality}\label{sec:borel}
-Let $h_c(x)=\rme^{\rmi c\sigma}\sigma^{\kappa c^2}M_\beta(c;x)$ and let $\hat h_c(x)=C_\beta(c)^2\sum_ic_i(\kappa,c)\sigma^{-i}$ be its expansion. In this section $n=p/q$ in lowest terms, unless stated otherwise. For $|\arg\lambda|<\pi$ let $\calW_\lambda(b,F)$ be the space of admissible columns for the pair $s=\diag(s_j)$, $s_j=\rme^{-2\pi\rmi(b-jn)}$, $T(v_j)=(v_{j+1})$, on sequences with $v_{j+q}=Fv_j$. Its dimension is $p$~\cite{AllBeta}. Let $Q=F\rme^{-2\rmi q\lambda}\lambda^{-4\Sigma}$, $\Sigma=\sum_{j<q}(b-jn)$.
+Let $h_c(x)=\rme^{\rmi c\sigma}\sigma^{\kappa c^2}M_\beta(c;x)$ and let $\hat h_c(x)=C_\beta(c)^2\sum_ic_i(\kappa,c)\sigma^{-i}$ be its expansion. In this section $n=p/q$ in lowest terms, unless stated otherwise. For $|\arg\lambda|<\pi$ let $\calW_\lambda(b,F)$ be the space of admissible columns for the pair $S=\diag(s_j)$, $s_j=\rme^{-2\pi\rmi(b-jn)}$, $T(v_j)=(v_{j+1})$, on sequences with $v_{j+q}=Fv_j$. Its dimension is $p$~\cite{AllBeta}. Let $Q=F\rme^{-2\rmi q\lambda}\lambda^{-4\Sigma}$, $\Sigma=\sum_{j<q}(b-jn)$.
 \subsection{Expansion in the sector \texorpdfstring{$|\arg x|<\pi$}{|arg x|<pi}}
 \begin{proposition}\label{prop:sector}
 The horizontal families $y^{(k)}(\lambda,F,b)$, $0\le k<p$, of~\cite[Lemma 7]{Exact} have the expansions given there, uniformly for $|\arg\lambda|\le\pi-\delta$, $|\lambda|\ge\lambda_1(\delta)$ and $Q$ in a compact annulus. Hence for $c$ in a compact set $h_c(x)\sim\hat h_c(x)$ in $|\arg x|\le\pi-\delta$.
@@ -275,9 +275,9 @@ where $\partial_c$ acts on the index.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Let $0<\arg\lambda<\pi$, $\lambda'=\rme^{-\rmi\pi}\lambda$, $S=\rme^{-2\pi\rmi qb}$, $Z^q=(1-S)^2F$, and let $b$ be generic.
+Let $0<\arg\lambda<\pi$, $\lambda'=\rme^{-\rmi\pi}\lambda$, $S^q=\rme^{-2\pi\rmi qb}$, $T^q=F$, $T'^q=F'$, $Z^q=(1-S^q)^2F$, and let $b$ be generic.
 
-\emph{Step 1: a finite system.} By Theorem~\ref{thm:half} and~\eqref{eq:rat} the map $(v,R)\mapsto(v',R')$ takes $\calW_\lambda(b,F)$ to the columns at $\lambda'$ for a pair equivalent to that with the parameters $S'$, $F'$. For small $F$ we take $b'$ with $\rme^{-2\pi\rmi qb'}=S'$, holomorphic at $F=0$ and equal there to $-b+(q-1)n$. An intertwiner $G(b,F)$ is constructed from an eigenvector of $s'$ and its images under powers of $T'$. The matrix $s'$ is holomorphic at $F=0$ with the distinct eigenvalues $s_j^{-1}$, and $T'^{\pm1}$ are meromorphic there. So $G^{\pm1}$ are meromorphic at $F=0$. Hence
+\emph{Step 1: a finite system.} By Theorem~\ref{thm:half} and~\eqref{eq:rat} the map $(v,R)\mapsto(v',R')$ takes $\calW_\lambda(b,F)$ to the columns at $\lambda'$ for a pair equivalent to that with the parameters $S'^q$, $F'$. For small $F$ we take $b'$ with $\rme^{-2\pi\rmi qb'}=S'^q$, holomorphic at $F=0$ and equal there to $-b+(q-1)n$. An intertwiner $G(b,F)$ is constructed from an eigenvector of $S'$ and its images under powers of $T'$. The matrix $S'$ is holomorphic at $F=0$ with the distinct eigenvalues $s_j^{-1}$, and $T'^{\pm1}$ are meromorphic there. So $G^{\pm1}$ are meromorphic at $F=0$. Hence
 \begin{equation}\label{eq:fin}
 v'^{(k)}_j(\lambda;b,F)=\sum_{j'=0}^{q-1}\sum_{k'=0}^{p-1}B^{kk'}_{jj'}(b,F)\,v_{j'}^{(k')}(\lambda';b',F'),
 \end{equation}
@@ -285,7 +285,7 @@ and the limits as $z'\to+\infty$ satisfy the same relation, with $v_j^{(k)}(\lam
 
 \emph{Step 2: $B$ is meromorphic at $F=0$.} Take $\lambda=\rmi t$, $|Q|=1$. Then $|F|=\rme^{-2qt}t^{4\Re\Sigma}\cdot\mathrm{const}$ tends to $0$. At $F=0$ we have $\sum_{j'}(b'-j'n)=-\Sigma$, hence $Q'=F'\rme^{-2\rmi q\lambda'}\lambda'^{-4\Sigma'}$ stays in a compact annulus. So Proposition~\ref{prop:sector} applies to both sides. The columns $y^{(k)}$, their coordinates of~\cite[Lemma 5]{Exact}, and the inverse of the matrix of the coordinates of the $y^{(k')}(\lambda';b',F')$ are $\calO(\rme^{At})$, and $G^{\pm1}=\calO(|F|^{-A})$. Hence $B=\calO(\rme^{A't})=\calO(|F|^{-A''})$.
 
-\emph{Step 3: separation of modes.} Take $j=0$ and the coefficient of $F^l$ in~\eqref{eq:fin}. On the right we have $v_{j'}^{(k')}=\sum_{l'}F'^{l'}\gamma\,m_{b'-j'n-k'+l'p}$ with factors $\gamma$ depending on $b',k'$, and $F'=F^{-1}S^{-2}(1+\calO(F))$. Terms with $l'<-l-A''$ do not contribute. In the others $b'$ and $F'$ are functions of $F$, and the residue at $F=0$ gives derivatives in the index. So we get~\eqref{eq:exp} for $c=b-k+lp$, with $\mu\ge-\mu_1$.
+\emph{Step 3: separation of modes.} Take $j=0$ and the coefficient of $F^l$ in~\eqref{eq:fin}. On the right we have $v_{j'}^{(k')}=\sum_{l'}F'^{l'}\gamma\,m_{b'-j'n-k'+l'p}$ with factors $\gamma$ depending on $b',k'$, and $F'=F^{-1}S^{-2q}(1+\calO(F))$. Terms with $l'<-l-A''$ do not contribute. In the others $b'$ and $F'$ are functions of $F$, and the residue at $F=0$ gives derivatives in the index. So we get~\eqref{eq:exp} for $c=b-k+lp$, with $\mu\ge-\mu_1$.
 
 \emph{Tail.} Proposition~\ref{prop:sector} on the circle $|Q'|=1$ gives for $l'\ge0$
 \[|M_\beta(b'-j'n-k'+l'p;x_-)|\le C|x|^A\rme^{A|x|}\bigl(C|x|^A\rme^{-2\pi p|x|\sin\arg x}\bigr)^{l'} .\]
@@ -323,14 +323,14 @@ Here $(a;\omega)_l=\prod_{j=0}^{l-1}(1-a\omega^j)$ is the $q$-Pochhammer symbol.
 \end{equation}
 For $\rho\in\bbR$ let $\calH_\rho$ be the space of Section~\ref{sec:half} over a strip $|\Im c-y|<\frac{|y|}2$, $y\ne0$, or over a strip $|\Im c|<Y$. The norms of $Z$ and $Z_1$ on $\calH_\rho$ tend to zero as $\rho\to-\infty$. We fix $\rho$ so that $K$ converges in norm and is invertible.
 \begin{lemma}\label{lem:rel}
-Let $T^P=PTP^{-1}=\omega s^{-2}T^{-1}$. Then
+Let $T^P=PTP^{-1}=\omega S^{-2}T^{-1}$. Then
 \begin{gather}
-Ks^{-1}=s'K,\qquad K\,T^P=T'K,\label{eq:rel}\\
+KS^{-1}=S'K,\qquad K\,T^P=T'K,\label{eq:rel}\\
 \calS_\beta\Theta\Lambda=\Theta\Lambda\,\calS_{4/\beta}.\label{eq:cov}
 \end{gather}
 \end{lemma}
 \begin{proof}
-The second factor $K_1$ of $K$ commutes with $s$ and $T$. Let $K_n$ be the first. Since $Zs^{-1}=\omega^{-1}s^{-1}Z$ and $\sum_l\omega^{-l}Z^l/(\omega^{-1};\omega^{-1})_l=(1-Z)K_n$, we have $K_ns^{-1}=s^{-1}(1-Z)K_n=s'K_n$. Moreover $T^P=\omega s^{-2}Z^{-1}(1-s)^2=(\omega Z)^{-1}(1-s^{-1})^2$, and $K_n$ commutes with $Z$, so $K_nT^P=(\omega Z)^{-1}(1-s')^2K_n=T'K_n$.
+The second factor $K_1$ of $K$ commutes with $S$ and $T$. Let $K_n$ be the first. Since $ZS^{-1}=\omega^{-1}S^{-1}Z$ and $\sum_l\omega^{-l}Z^l/(\omega^{-1};\omega^{-1})_l=(1-Z)K_n$, we have $K_nS^{-1}=S^{-1}(1-Z)K_n=S'K_n$. Moreover $T^P=\omega S^{-2}Z^{-1}(1-S)^2=(\omega Z)^{-1}(1-S^{-1})^2$, and $K_n$ commutes with $Z$, so $K_nT^P=(\omega Z)^{-1}(1-S')^2K_n=T'K_n$.
 
 For~\eqref{eq:cov} we have $P\Theta\Lambda=\Theta\Lambda\tilde P$, since $(c/n)^2n=c^2/n$ and $\Theta$ is even. The function $\Phi_\fb(-\rmi\fb u)$ is invariant under $n\to1/n$, $u\to nu$, and by~\eqref{eq:Phidiff} for $\fb$ and $\fb^{-1}$
 \[\frac{g(c)}{\tilde g(c/n)}=\rme^{\rmi\pi(c-c/n)}\,\frac{1-\rme^{-2\pi\rmi c}}{1-\rme^{-2\pi\rmi c/n}}=\frac{\sin\pi c}{\sin(\pi c/n)} .\qedhere\]
@@ -340,7 +340,7 @@ For~\eqref{eq:cov} we have $P\Theta\Lambda=\Theta\Lambda\tilde P$, since $(c/n)^
 \begin{proof}[Proof of Theorem~\ref{thm:H}\textup{(b)}]
 Both sides of~\eqref{eq:H} are continuous in $n$ for $\Im c\ne0$ (Proposition~\ref{prop:cont}, Lemma~\ref{lem:Ibound}). The left side is entire in $c$ and the right side meromorphic. So it suffices to consider quadratic irrationals $n$, which are dense.
 
-\emph{Step 1: a column.} We work over the strip $|\Im c-y|<\frac{|y|}2$. There $1-s$ is invertible, and since $Z$ is small, so are $s'$ and $1-s'$. Let $(m,R)$ be the column of the modes at $\lambda'>0$. Since $PsP^{-1}=s^{-1}$, the column $(Pm,PR)$ is admissible for the pair $(s^{-1},T^P)$. By~\eqref{eq:rel} $(KPm,KPR)$ is an admissible column for $(s',T')$. It is horizontal, because $KP$ does not depend on $\lambda'$ and $z$. The transformation in Theorem~\ref{thm:half} is invertible: with $r=-T'KPR$ the pair $(KPm,r)$ belongs to a horizontal family on $|\arg\lambda'|<\pi$ (Proposition~\ref{prop:flat}), and for $-\pi<\arg\lambda'<0$ it comes by~\eqref{eq:NR} from a horizontal family $(W,R_W)$ of columns for $(s,T)$ at $\lambda=\rme^{\rmi\pi}\lambda'$, which continues to $\lambda>0$. For $\lambda>0$ and every $c$ the function $W_c$ is therefore a circle solution of index $c$~\cite{Exact}, i.e.\ it solves~\eqref{eq:pde} and $W_c(\lambda,-\infty)=sW_c(\lambda,+\infty)$. Let $W_c(x)=W_c(\lambda,+\infty)$. By Theorem~\ref{thm:half} its continuation satisfies
+\emph{Step 1: a column.} We work over the strip $|\Im c-y|<\frac{|y|}2$. There $1-S$ is invertible, and since $Z$ is small, so are $S'$ and $1-S'$. Let $(m,R)$ be the column of the modes at $\lambda'>0$. Since $PSP^{-1}=S^{-1}$, the column $(Pm,PR)$ is admissible for the pair $(S^{-1},T^P)$. By~\eqref{eq:rel} $(KPm,KPR)$ is an admissible column for $(S',T')$. It is horizontal, because $KP$ does not depend on $\lambda'$ and $z$. The transformation in Theorem~\ref{thm:half} is invertible: with $r=-T'KPR$ the pair $(KPm,r)$ belongs to a horizontal family on $|\arg\lambda'|<\pi$ (Proposition~\ref{prop:flat}), and for $-\pi<\arg\lambda'<0$ it comes by~\eqref{eq:NR} from a horizontal family $(W,R_W)$ of columns for $(S,T)$ at $\lambda=\rme^{\rmi\pi}\lambda'$, which continues to $\lambda>0$. For $\lambda>0$ and every $c$ the function $W_c$ is therefore a circle solution of index $c$~\cite{Exact}, i.e.\ it solves~\eqref{eq:pde} and $W_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}W_c(\lambda,+\infty)$. Let $W_c(x)=W_c(\lambda,+\infty)$. By Theorem~\ref{thm:half} its continuation satisfies
 \begin{equation}\label{eq:V}
 W_c(\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x),\qquad x>0 .
 \end{equation}

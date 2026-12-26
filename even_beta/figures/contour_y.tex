@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=1.25,>=stealth,every node/.style={font=\small}]
+\draw[dashed] (-3.6,0)--(3.6,0);
+\draw[->,dashed] (3.6,0)--(1.7,0);\draw[->,dashed] (0,0)--(-2,0);
+\node[above] at (3.3,0){$\alpha=0$};\node[above] at (-3.3,0){$\alpha=2\pi$};
+\node[above] at (1.8,.05){$z=\cot\frac\alpha2$};
+\draw[line width=.8pt] (0,1.3)--(0,-1.3);
+\draw[->,line width=.8pt] (0,1.3)--(0,.55);
+\fill (0,1.3) circle(1.3pt) node[above]{$\rmi$} (0,-1.3) circle(1.3pt) node[below]{$-\rmi$};
+\fill (0,0) circle(1pt);\node[below left] at (0,0){$\alpha=\pi$};
+\node[left] at (-.05,.62){$-$};\node[right] at (.05,.62){$+$};
+\node[left] at (-.05,-.95){$\Sigma$};
+\node[right] at (.1,-.8){$\begin{pmatrix}s&(s-1)\rme^{-\lambda z}\\(1-s)\rme^{\lambda z}&2-s\end{pmatrix}$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+# LaTeX auxiliary files (*.out also covers saved script output)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*-blx.bib
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# system and Python
+.DS_Store
+__pycache__/

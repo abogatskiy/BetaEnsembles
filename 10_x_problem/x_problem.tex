@@ -59,7 +59,7 @@ The \emph{mode} $m_c(\lambda,z)$, $c\in\bbC$, is the solution on $\lambda>0$, $z
 \begin{equation}\label{eq:mode}
 M_\beta(c;x)\coloneqq m_c(\lambda,+\infty)\sim C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\sum_{i\ge0}\frac{c_i(\kappa,c)}{\sigma^i},\qquad c_0=1,\quad x\to+\infty .
 \end{equation}
-The modes are entire in $c$, and $F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x)$ for $s=\rme^{-2\pi\rmi b}$~\cite[Theorem 1]{Exact}. They continue analytically to $|\arg x|<2\pi$~\cite[Theorem 1]{Stokes}, and for $|\arg x|<\pi$ they decay in horizontal strips of the $c$-plane faster than any exponential. So their Fourier transform
+The modes are entire in $c$, and $F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x)$ for $s=\rme^{-2\pi\rmi b}$~\cite[Theorem 1]{Exact}. They continue analytically to $|\arg x|<2\pi$~\cite[Theorem 1]{Stokes}, and for $|\arg x|<\pi$ they decay in horizontal strips of the $c$-plane faster than any exponential~\cite[Proposition 8]{Stokes}. So their Fourier transform
 \[P_\beta(u;x)\coloneqq\int_\bbR M_\beta(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c\]
 is entire in $u$. It extends the probabilities, $P_\beta(M;x)=\bbP(X=M)$ for $M\in\bbZ$.
 
@@ -72,11 +72,11 @@ We assume that $n$ satisfies, with some $C$,
 \begin{equation}\label{eq:D}
 \operatorname{dist}(kn,\bbZ)\ge\rme^{-Ck},\qquad k=1,2,\dots
 \end{equation}
-This holds for all irrational algebraic $\beta$ and for almost every $\beta$. Then by~\cite[Theorem 2]{Small}
+This holds for all irrational algebraic $\beta$ and for almost every $\beta$. Then by~\cite[Theorem 3]{Small}
 \begin{equation}\label{eq:rule}
 P_\beta(\cdot\,;\rme^{\rmi\pi}x)=\hat\calS_\beta\,P_\beta(\cdot\,;x),\qquad \hat\calS_\beta=\rme^{\rmi\pi E_u}\,e_\omega(B)^2\,e_{\tilde\omega}(B_1)^2 .
 \end{equation}
-In the variable $c$ this is the integral transform $\calS_\beta$ of~\cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
+In the variable $c$ this is the integral transform $\calS_\beta$ of~\cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So on the modes $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
 
 \subsection{The question, and earlier work}
 Relation~\eqref{eq:rule} has the form of a jump condition. In the variable $y=x^2$ the half-plane $\Re x>0$ is the plane with a cut along the negative axis, and the values on the two sides of the cut are related by $\hat\calS_\beta$, which does not depend on $x$. The question is whether the modes are determined by this relation, their leading terms at infinity and their behaviour at $x=0$.
@@ -93,7 +93,7 @@ The expansion~\eqref{eq:mode} holds for $|\arg x|\le\pi-\delta$ with every $\del
 \end{theorem}
 For rational $\beta$ this is~\cite[Theorem 3]{Stokes}.
 
-The behaviour at $x=0$ is described by the eigenvectors of $\hat\calS_\beta$. There are an operator $\Xi=\sum_{j,l\ge0}a_j(u)b_l(u)T^{-j}T_1^{-l}$, and functions $\gamma_u$, $g_u$, all explicit (Appendix~\ref{app:g}), such that~\cite[Theorems 1, 2]{Small}
+The behaviour at $x=0$ is described by the eigenvectors of $\hat\calS_\beta$. There are an operator $\Xi=\sum_{j,l\ge0}a_j(u)b_l(u)T^{-j}T_1^{-l}$, and functions $\gamma_u$, $g_u$, all explicit (Appendix~\ref{app:g}), such that~\cite[Theorems 1, 3]{Small}
 \begin{equation}\label{eq:small}
 \hat\calS_\beta=\Xi\,\rme^{\rmi\pi E_u}\,\Xi^{-1},\qquad(\Xi^{-1}P_\beta)(u;x)=\gamma_u\,x^{E_u}g_u(\pi nx),\qquad\Im u\ne0,
 \end{equation}
@@ -118,9 +118,9 @@ By (i) and~\eqref{eq:small} $Q$ is single valued in $y$, so by (iii) it is entir
 Let $n=\beta/2$ satisfy~\eqref{eq:D}. Then $Y=M_\beta$ is the unique solution of \textup{(i)}--\textup{(iii)}.
 \end{theorem}
 The generating function is $F_\beta(x;\rme^{-2\pi\rmi b})=\sum_kY(b+k;x)$.
-\paragraph{Remark (normalized form).} Let $Z(c;x)=Y(c;x)/D(c;x)$ for $\Re x>0$ and $Z(c;x)=Z(-c;-x)$ for $\Re x<0$. By~\cite[Theorem 1]{Stokes}
+\paragraph{Remark (normalized form).} Let $Z(c;x)=M_\beta(c;x)/D(c;x)$, $C_\beta(c)\ne0$, for $\Re x>0$ and $Z(c;x)=Z(-c;-x)$ for $\Re x<0$. On the modes, by~\cite[Theorem 1]{Stokes},
 \[\calS_\beta=g^2\,\Phi_{\mathsf b}\Bigl(-\frac{\mathsf b}{2\pi}\partial_c\Bigr)\,g^{-2}P,\qquad(Pf)(c)=\rme^{-2\pi\rmi c^2/n}f(-c),\qquad g(c)=\rme^{\rmi\pi(n-1)c/2n}\,\Phi_{\mathsf b}\Bigl(-\frac\rmi{\mathsf b}\bigl(c-\tfrac{1-n}2\bigr)\Bigr),\]
-and $PD(\cdot\,;x)=D(\cdot\,;\rme^{\rmi\pi}x)$. So $Z$ is a function on $\bbC\setminus\rmi\bbR$ with $Z\to1$ as $x\to\infty$, and with $D=D(c;\rmi\xi)$ condition (i) is
+and $PD(\cdot\,;x)=D(\cdot\,;\rme^{\rmi\pi}x)$. So $Z$ is a function on $\bbC\setminus\rmi\bbR$ with $Z\to1$ as $x\to\infty$, and with $D=D(c;\rmi\xi)$ relation~\eqref{eq:rule} takes the form
 \[Z(\cdot\,;\rmi\xi+0)=\frac{g^2}D\,\Phi_{\mathsf b}\Bigl(-\frac{\mathsf b}{2\pi}\partial_c\Bigr)\frac D{g^2}\,Z(\cdot\,;\rmi\xi-0),\qquad\xi>0 .\]
 Formally $\Phi_{\mathsf b}(-\frac{\mathsf b}{2\pi}\partial_c)-1$ is a series in the shifts $c\to c-jn-l$, $j,l\ge0$, $j+l>0$, and the conjugation by $D$ multiplies such a shift by $\rme^{-2\pi(jn+l)\xi}$, up to a power of $\xi$. In this sense the jump tends to the identity exponentially fast.
 
@@ -197,7 +197,7 @@ Let $z=\sinh\zeta$. Then $w=\cosh^2\zeta$, and~\eqref{eq:pde} for $f=m_c$ and th
 \begin{equation}\label{eq:eta}
 n\lambda\,\partial_\lambda f=f_{\zeta\zeta}+(\tanh\zeta-\lambda\cosh\zeta)\,f_\zeta,\qquad n\lambda\,\partial_\lambda v=v_{\zeta\zeta}-(\tanh\zeta+\lambda\cosh\zeta)\,v_\zeta .
 \end{equation}
-Fix $\theta=\arg\lambda$ and consider the curve $\zeta=\xi+\rmi\chi(\xi)$, $\xi\in\bbR$, where $\chi$ is smooth, $\chi=\theta$ for $\xi\le-\xi_1$, $\chi=-\theta$ for $\xi\ge\xi_1$, $\chi(0)=0$ and $|\chi'|\le\frac12$. At its ends $\lambda z\to\pm\infty$ along the real direction. There $f$ and $v$ have limits~\cite[Section 2.2]{Stokes}, and by analyticity in $\lambda$ the limits at the left end are $\rme^{-2\pi\rmi c}$ times those at the right end.
+Fix $\theta=\arg\lambda$ and consider the curve $\zeta=\xi+\rmi\chi(\xi)$, $\xi\in\bbR$, where $\chi$ is smooth, $\chi=\theta$ for $\xi\le-\xi_1$, $\chi=-\theta$ for $\xi\ge\xi_1$, $\chi(0)=0$ and $|\chi'|\le\frac12$. At its ends $\lambda z\to\pm\infty$ along the real direction. There $f$ has a limit and $v$ is bounded, by the expansion in $1/z$ of admissible columns, uniformly for $|\theta|\le\pi$ and $|\lambda|$ in compact sets, since the columns are holomorphic for $|\arg\lambda|<2\pi$~\cite[Section 2.2]{Stokes}. In the same way $v$ has limits, and by analyticity in $\lambda$ the limits at the left end are $\rme^{-2\pi\rmi c}$ times those at the right end.
 
 On the curve $\partial_\zeta=(1+\rmi\chi')^{-1}\partial_\xi$, and $\Re(1+\rmi\chi')^{-2}$ is bounded from below by a positive constant. The coefficient of the drift is
 \[\frac{\lambda\cosh\zeta}{1+\rmi\chi'}=|\lambda|(\alpha_1+\rmi \alpha_2),\qquad \alpha_1=\tfrac12\rme^{|\xi|}+\calO(\rme^{-|\xi|}),\quad \alpha_2=\calO(\rme^{-|\xi|})\qquad(|\xi|\ge\xi_1).\]
@@ -222,7 +222,7 @@ and $C(\eta)$ does not depend on $n$.
 \emph{All $n$.} Let $n_l\to n$ with rational $n_l$. By Lemma~\ref{lem:borel} and~\eqref{eq:Vb} the functions $C_\beta(c)^2V_c(t)$ for $n_l$ are bounded by $C(\delta)\rme^{|t|}$ in $|\arg t|\le\frac\pi2-\delta$, uniformly in $l$, and they converge for $|t|\le r_0$. By Vitali's theorem they converge in the sector. The limit is the continuation of $C_\beta(c)^2V_c$ for $n$ and has the same bound. Since $M_\beta$ is continuous in $\beta$,~\eqref{eq:borel} holds for $n$ by dominated convergence for $\sigma>1$. If $C_\beta(c)=0$, the continuation of $V_c$ is obtained from the values on a small circle about $c$ by Cauchy's formula. For $\Re t<0$ we use $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, i.e.\ $V_{-c}(-t)=-V_c(t)$. Rotating the path of integration in~\eqref{eq:borel} within $|\arg t|<\frac\pi2$ and applying Watson's lemma we get~\eqref{eq:mode} for $|\arg x|\le\pi-\delta$.\qed
 
 \section{Uniqueness}\label{sec:unique}
-Let $n$ satisfy~\eqref{eq:D}, $\vartheta=x\partial_x$, and let $Y$ satisfy (i) and (iii). Let $Q_Y$ be the function $Q$ of (iii). The entries of $\Xi^{\pm1}$ at $(u,u+j+\frac ln)$ are bounded by $C^{j+l}$ for $\Im u$ in compact subsets of $\bbR\setminus0$~\cite[Lemma 5]{Small}. We have $E_u=E_{u_0}+n(u-u_0)^2$, so $u\mapsto E_u$ maps $\{\Im u\ne0\}$ onto $\bbC\setminus[E_{u_0},\infty)$.
+Let $n$ satisfy~\eqref{eq:D}, $\vartheta=x\partial_x$, and let $Y$ satisfy (i) and (iii). Let $Q_Y$ be the function $Q$ of (iii). The entries of $\Xi^{\pm1}$ at $(u,u+j+\frac ln)$ are bounded by $C^{j+l}$ for $\Im u$ in compact subsets of $\bbR\setminus0$~\cite[Lemma 6]{Small}. We have $E_u=E_{u_0}+n(u-u_0)^2$, so $u\mapsto E_u$ maps $\{\Im u\ne0\}$ onto $\bbC\setminus[E_{u_0},\infty)$.
 
 The operators $x^2$ and $\vartheta$ commute with $\hat\calS_\beta$. By Lemma~\ref{lem:g} $M_\beta$ satisfies (iii) with $d=0$ and $Q=g$, where $g(E_u;y)=g_u(\lambda)$, $y=x^2$. So $e(x^2)\vartheta^kM_\beta$ satisfies (i) and (iii) with $d=2k$ for every entire $e$, and
 \begin{equation}\label{eq:Qk}
@@ -253,7 +253,7 @@ x^{-E_u}P_Y(u;x)=p_0(u)+\calO(\rme^{C|u|}x^\delta),\qquad|\Im u|=h .
 \begin{equation}\label{eq:strip}
 |x^{-E_u}P_Y(u;x)|\le C\rme^{C|u|}\,x^{-n(h^2+\epsilon^2)} .
 \end{equation}
-Let $r=\Re u$ and let $\ell$ be the linear function which is tangent to the convex function $E^*$ at $r$. Consider $P_Y(u';x)\,x^{-\ell(u')}\,\rme^{(u'-r)^2}$ in the strip $|\Im u'|\le h$. For fixed $x$ it tends to zero as $\Re u'\to\pm\infty$, since $P_Y$ grows at most exponentially. On the boundary it is at most $C\rme^{C|r|}x^{-nh^2}$ by~\eqref{eq:lines} and $E^*\ge\ell$. By the maximum principle $|P_Y(u;x)|\le C\rme^{C|u|}x^{E^*(r)-nh^2}$, and $\Re E_u\le E_r\le E^*(r)+n\epsilon^2$.
+Let $r=\Re u$ and let $\ell$ be the linear function which is tangent to the convex function $E^*$ at $r$. Consider $P_Y(u';x)\,x^{-\ell(u')}\,\rme^{-(u'-r)^2}$ in the strip $|\Im u'|\le h$. For fixed $x$ it tends to zero as $\Re u'\to\pm\infty$, since $P_Y$ grows at most exponentially. On the boundary it is at most $C\rme^{C|r|}x^{-nh^2}$ by~\eqref{eq:lines} and $E^*\ge\ell$. By the maximum principle $|P_Y(u;x)|\le C\rme^{C|u|}x^{E^*(r)-nh^2}$, and $\Re E_u\le E_r\le E^*(r)+n\epsilon^2$.
 
 \emph{Step 3: continuation of $p_0$.} Let $x^2\le x'\le x$ and let $\Delta$ be the difference of the functions $x^{-E_u}P_Y(u;x)$ for $x$ and $x'$. It is $\calO(x^\delta)$ on $|\Im u|=h$, and $\calO(x^{-2n(h^2+\epsilon^2)})$ in the strip. In a rectangle $|\Re u-r|\le\frac\epsilon2$, $|\Im u|\le h$ the harmonic measure of the vertical sides is less than $\frac12$ for $|\Re u-r|\le\frac\epsilon4$ if $h/\epsilon$ is small. By the two-constants theorem $\Delta=\calO(x^{\delta/2-n(h^2+\epsilon^2)})$ there, and the exponent is positive. So $x^{-E_u}P_Y(u;x)$ converges as $x\to0$ locally uniformly in $\Re u>u_0-\frac\epsilon2$, $|\Im u|<h$. The limit is holomorphic, is equal to $p_0$ for $\Im u\ne0$, and is $\calO(\rme^{C|u|})$.
 
@@ -269,7 +269,7 @@ Let $S$ be the finite set of the pairs $(s,m)$ with $E_{u_*+s}+2m<E_{u_*}$, and
 \[\Phi(u;x)=x^{-E_u}\prod_{(s,m)\in S}\bigl(\vartheta-E_{u+s}-2m\bigr)P_Y(u;x),\qquad f(u)=\prod_{(s,m)\in S}\bigl(E_u-E_{u+s}-2m\bigr) .\]
 The product removes the terms with $(s,m)\in S$ from~\eqref{eq:sum}. So for $u$ near $u_*$ there is $\delta>0$ with
 \[\Phi(u;x)=f(u)\,p_0(u)+\calO(x^\delta),\qquad|\Im u|=h .\]
-The functions $\vartheta^kP_Y=\Xi\bigl(\gamma_ux^{E_u}(E_u+2y\partial_y)^kQ_Y\bigr)$ satisfy the estimate of Step 2, so $\Phi=\calO(x^{-A})$ for $|\Im u|\le h$ with some $A$ which does not depend on $h\le1$. As in Step 3, if $h$ is small enough, $\Phi$ converges as $x\to0$ uniformly near $u_*$, and $fp_0$ is holomorphic there. Since $f(u_*)\ne0$, $p_0$ is holomorphic at $u_*$.
+The functions $\vartheta^kP_Y=\Xi\bigl(\gamma_ux^{E_u}(E_u+2y\partial_y)^kQ_Y\bigr)$ satisfy~\eqref{eq:lines}, and the maximum principle of Step 2, which holds for all $\Re u$, gives $\Phi=\calO(x^{-A})$ for $|\Im u|\le h$, $u$ near $u_*$, with some $A$ which does not depend on $h\le1$. As in Step 3, if $h$ is so small that the harmonic measure of the vertical sides is less than $\frac\delta{\delta+2A}$, $\Phi$ converges as $x\to0$ uniformly near $u_*$, and $fp_0$ is holomorphic there. Since $f(u_*)\ne0$, $p_0$ is holomorphic at $u_*$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:all}}
@@ -327,7 +327,7 @@ r_0(\nu)\to-\tfrac18,\qquad r_{\pm1}(\nu)\to0,\qquad r_{\pm2}(\nu)\to\tfrac1{16}
 On the lines $|\Im u|=h>0$ we have $|\gamma_u|\le C(h)\rme^{-|\Re u|^2}$. For $\Re u>u_0-\epsilon$, $\epsilon$ small, $\gamma_u$ is holomorphic, and its zeros are among the numbers $1-\frac ln$ and $1-l$, $l\ge2$. For $|\Im u|\le h$ and large $\Re u$ we have $|\gamma_u|^{-1}\le\rme^{C|u|^2\ln|u|}$.
 \end{lemma}
 \begin{proof}
-Let $\nu=n(u-1)$. By~\cite[(4.13)]{Small}
+Let $\nu=n(u-1)$. By~\cite[(4.12)]{Small}
 \[\frac{\gamma_u}{\gamma_{u-1}}=(\pi n)^{2\nu+1}\,\frac{\Gamma(\nu+n)\,\Gamma(\nu+2-n)\,\Gamma(\nu+1)^2}{\Gamma(2\nu+n+1)\,\Gamma(2\nu+2-n)\,(2\nu+1)\,4^\nu\,\Gamma(\nu+\frac12)^2} .\]
 By Stirling's formula this is $\rme^{-2\nu\ln\nu+\calO(\nu)}$ as $\Re\nu\to+\infty$ in a strip, and by the reflection formula its absolute value is $\rme^{2|\nu|\ln|\nu|+\calO(|\nu|)}$ as $\Re\nu\to-\infty$ on a line $\Im\nu=\mathrm{const}\neq0$. This gives the first and the third statement, since $\gamma_u$ is holomorphic and non-zero for $\Im u\ne0$.
 

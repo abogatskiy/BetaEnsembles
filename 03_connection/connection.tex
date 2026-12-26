@@ -46,7 +46,7 @@
 \begin{abstract}\noindent
 Let $F_\beta(x;s)=\bbE[s^X]$, where $X$ is the number of points of the $\Sine_\beta$ process in an interval of length $x$. We show that for every $\beta>0$ the function $F_\beta(\cdot;s)$ continues analytically to negative lengths, and that
 \[F_\beta(\rme^{\rmi\pi}x;s)=\big(U_\omega F_\beta(x;\cdot)\big)(s),\qquad \omega=\rme^{\rmi\pi\beta},\]
-where $U_\omega$ is an explicit linear operator on functions of $s$, built from $q$-multinomial coefficients. The same formula holds for the circular $\beta$-ensemble of any size. For rational $\beta$ it is a relation between values of $F_\beta$ at finitely many points $s$, and for integer $\beta$ it shows that $F_\beta(x;s)$ is an entire function of $x$.
+where $U_\omega$ is an explicit linear operator on functions of $s$, built from $q$-multinomial coefficients. The same formula holds for the circular $\beta$-ensemble of any size and arcs shorter than a half-circle. For rational $\beta$ it is a relation between values of $F_\beta$ at finitely many points $s$, and for integer $\beta$ it shows that $F_\beta(x;s)$ is an entire function of $x$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -57,6 +57,7 @@ For $\beta>0$ let $\CE\beta N$ be the random set of $N$ points $\rme^{\rmi u_1},
 \end{equation}
 The rescaled angles $Nu_j/2\pi$ converge as $N\to\infty$ to the $\Sine_\beta$ process, which has one point per unit length on average~\cite{KS,VV,Nakano}. For $\theta\in(0,2\pi)$ let $P_{N,m}(\theta)$ be the probability that the arc of angles $[0,\theta]$ contains exactly $m$ points of $\CE\beta N$, and for $x>0$ let $P_m(x)$ be the probability that the interval $[0,x]$ contains exactly $m$ points of $\Sine_\beta$. Their generating functions are
 \[F_{N}(\theta;s)=\sum_{m=0}^NP_{N,m}(\theta)\,s^m,\qquad F_\beta(x;s)=\sum_{m\ge0}P_m(x)\,s^m .\]
+The second series converges for all $s$ (Lemma~\ref{lem:bound}), so $F_\beta(x;\cdot)$ is entire.
 
 \subsection{The question, and earlier work}
 The $\Sine_2$ process is determinantal, and $F_2(x;s)$ is the Fredholm determinant of $1-(1-s)K$ on $[0,x]$, where $K(\xi,\eta)=\sin\pi(\xi-\eta)/\pi(\xi-\eta)$. It is an entire function of $x$. Changing the sign of $x$ changes the sign of the operator, so that
@@ -106,7 +107,7 @@ Let $\beta=2p/r$ with coprime integers $p,r\ge1$, so that $\omega$ is a primitiv
 F_\beta(\rme^{\rmi\pi}x;s)=\sum_{t^r=2-s^r}a_t(s)\,F_\beta(x;t),\qquad a_t(s)=\frac1r\sum_{m=0}^{r-1}t^{-m}W_m(s).
 \end{equation}
 \end{corollary}
-For instance, for odd $\beta$,
+For instance, for odd $\beta$ and $s^2\ne2$
 \[F_\beta(-x;s)=\sum_{t=\pm\sqrt{2-s^2}}\frac{t+2-s}{2t}\,F_\beta(x;t).\]
 \begin{corollary}\label{cor:entire}
 For integer $\beta$ the function $F_\beta(\cdot;s)$ is entire.
@@ -130,7 +131,7 @@ and $W_m$ has degree $m$ with leading coefficient $(-1)^m\omega^{m(m-1)/2}$.
 \begin{proof}
 By~\eqref{eq:W}, $G=e(z)\,E(-sz)\,e(z)$, which is~\eqref{eq:gf}. The recursion says that $s\,(G(\omega z,s)-G(z,s))/(\omega z-z)=G(z,s)-(1-s)^2G(z,\omega s)$. With $a=(1-\omega)z$ one has $G(\omega z,s)=G(z,s)\,(1-a)^2/(1-sa)$ and $G(z,\omega s)=G(z,s)/(1-sa)$, and both sides equal $sG(z,s)(2-s-a)/(1-sa)$. The last claim is read off from~\eqref{eq:W}.
 \end{proof}
-Thus $U_\omega$ preserves polynomials and their degrees, and its eigenvalues on polynomials are $(-1)^m\omega^{m(m-1)/2}=\rme^{\rmi\pi(m+\beta m(m-1)/2)}$. The exponents $m+\beta m(m-1)/2$ are those of the small-$x$ behaviour of $P_m(x)$.
+Thus $U_\omega$ preserves polynomials and their degrees, and its eigenvalues on polynomials are $(-1)^m\omega^{m(m-1)/2}=\rme^{\rmi\pi(m+\beta m(m-1)/2)}$. By scaling in~\eqref{eq:cbe}, $P_{N,m}(\theta)$ is of the order $\theta^{m+\beta m(m-1)/2}$ as $\theta\to0$, with the same exponents.
 
 \begin{proof}[Proof of~\eqref{eq:opeq}--\eqref{eq:kernel}]
 For $f(s)=s^m$ the identity~\eqref{eq:opeq} is~\eqref{eq:rec}, so it holds for entire $f$ by linearity and continuity. With $U_\omega\,1=1$ it determines $U_\omega$ on polynomials by induction on the degree. The series
@@ -142,13 +143,13 @@ converges for $|t|>2+|s|$, and~\eqref{eq:integral} follows, since the integral o
 Let $\omega$ be a primitive $r$-th root of unity. Then $W_{m+r}(s)=(2-s^r)\,W_m(s)$.
 \end{lemma}
 \begin{proof}
-Write $m=m_0+m_1r$ with $0\le m_0<r$. By the $q$-Lucas theorem~\cite{Sagan}, the $q$-multinomial coefficient of $(a_0+a_1r,\,k_0+k_1r,\,b_0+b_1r)$ with $0\le a_0,k_0,b_0<r$ equals the ordinary multinomial coefficient of $(a_1,k_1,b_1)$ times the $q$-multinomial coefficient of $(a_0,k_0,b_0)$ if $a_0+k_0+b_0=m_0$, and vanishes otherwise. Moreover $\omega^{k(k-1)/2}(-s)^k$ with $k=k_0+k_1r$ equals $\omega^{k_0(k_0-1)/2}(-s)^{k_0}(-s^r)^{k_1}$. Therefore~\eqref{eq:W} factorizes into $(1-s^r+1)^{m_1}\,W_{m_0}(s)$.
+Write $m=m_0+m_1r$ with $0\le m_0<r$. By the $q$-Lucas theorem~\cite[Theorem 2.4]{Sagan}, the $q$-multinomial coefficient of $(a_0+a_1r,\,k_0+k_1r,\,b_0+b_1r)$ with $0\le a_0,k_0,b_0<r$ equals the ordinary multinomial coefficient of $(a_1,k_1,b_1)$ times the $q$-multinomial coefficient of $(a_0,k_0,b_0)$ if $a_0+k_0+b_0=m_0$, and vanishes otherwise. Moreover $\omega^{k(k-1)/2}(-s)^k$ with $k=k_0+k_1r$ equals $\omega^{k_0(k_0-1)/2}(-s)^{k_0}(-s^r)^{k_1}$. Therefore~\eqref{eq:W} factorizes into $(1-s^r+1)^{m_1}\,W_{m_0}(s)$.
 \end{proof}
 \begin{proof}[Proof of Corollary~\ref{cor:rational}]
 Let $f(s)=s^m$ with $m=m_0+m_1r$, $0\le m_0<r$. Summation over the $r$ roots $t$ gives $\sum_ta_t(s)\,t^m=(2-s^r)^{m_1}W_{m_0}(s)$, which is $W_m(s)$ by Lemma~\ref{lem:lucas}. So $(U_\omega f)(s)=\sum_ta_t(s)f(t)$ for monomials, and by continuity for entire $f$. Now use Theorem~\ref{thm:sine}.
 \end{proof}
 \begin{proof}[Proof of Corollary~\ref{cor:entire}]
-By Theorem~\ref{thm:sine}, a full turn in $x$ acts by $U_\omega^2$. If $\omega=1$, then $(U_\omega f)(s)=f(2-s)$ and $U_\omega^2=1$. If $\omega=-1$, two applications of~\eqref{eq:rational} with $r=2$ express $(U_\omega^2f)(s)$ through $f(s)$ and $f(-s)$. The coefficient of $f(-s)$ is proportional to $\sum_{t^2=2-s^2}\big((2-s)^2-t^2\big)/t=0$, and the coefficients add up to $1$. So in both cases $F_\beta(\cdot;s)$ is single valued. It is bounded near $x=0$ by Lemma~\ref{lem:bound}, hence entire.
+By Theorem~\ref{thm:sine}, a full turn in $x$ acts by $U_\omega^2$. If $\omega=1$, then $(U_\omega f)(s)=f(2-s)$ and $U_\omega^2=1$. Let $\omega=-1$, $s\ne0$ and $s^2\ne2$; the other $s$ follow by continuity. Two applications of~\eqref{eq:rational} with $r=2$ express $(U_\omega^2f)(s)$ through $f(s)$ and $f(-s)$. The coefficient of $f(-s)$ is proportional to $\sum_{t^2=2-s^2}\big((2-s)^2-t^2\big)/t=0$, and the coefficients add up to $1$. So in both cases $F_\beta(\cdot;s)$ is single valued. It is bounded near $x=0$ by Lemma~\ref{lem:bound}, hence entire.
 \end{proof}
 
 \section{The circular ensemble}\label{sec:circular}
@@ -163,7 +164,7 @@ the integral being over ordered $u$ with exactly $m$ of them below $\theta_0$.
 The integral~\eqref{eq:contour} is analytic in $\theta$ in the disc $|\theta|<\pi$ cut along $(-\pi,0]$ and, if $w<\pi$, along $[w,\pi)$. It has continuous boundary values on the cuts, and for $\theta\in(0,w)$ it is the probability $P_{N,m}(\theta)$.
 \end{lemma}
 \begin{proof}
-For $\theta\in(0,w)$ the function $Z_\theta$ is an increasing bijection of $[0,2\pi]$ taking $\theta_0$ to $\theta$, and the last claim is a change of variables. Both $\Delta=\Delta_{ij}$ and $2\pi-\Delta$ are affine in $\theta$, and they are non-negative at $\theta=0$ and at $\theta=w$, where $Z_\theta$ is non-decreasing. Hence neither of them takes values in $(-\infty,0]$ outside the cuts. The function $h(\Delta)=2\sin\frac\Delta2/\Delta(2\pi-\Delta)$ has no zeros in the strip $-2\pi<\Re\Delta<4\pi$, which contains all $\Delta_{ij}$, and it is positive on $(-2\pi,4\pi)$. So
+For $\theta\in(0,w)$ the function $Z_\theta$ is an increasing bijection of $[0,2\pi]$ taking $\theta_0$ to $\theta$, and the last claim is a change of variables. Both $\Delta=\Delta_{ij}$ and $2\pi-\Delta$ are affine in $\theta$, and they are non-negative at $\theta=0$ and at $\theta=w$, where $Z_\theta$ is non-decreasing. Hence neither of them takes values in $(-\infty,0]$ outside the cuts. The function $h(\Delta)=2\sin\frac\Delta2/\Delta(2\pi-\Delta)$ has no zeros in the strip $-2\pi<\Re\Delta<4\pi$ and is positive on $(-2\pi,4\pi)$. The strip contains all $\Delta_{ij}$: we have $\Re\Delta_{ij}(\theta)=\Delta_{ij}(\Re\theta)$, and for real $|\theta|<\pi$ the function $Z_\theta$ decreases by less than $\pi$ and its values fill an interval shorter than $3\pi$. So
 \begin{equation}\label{eq:power}
 \left(2\sin\tfrac\Delta2\right)^\beta=\Delta^\beta\,(2\pi-\Delta)^\beta\,h(\Delta)^\beta,
 \end{equation}
@@ -174,7 +175,7 @@ Take $w=2\pi$ and $\theta_0<\pi$, and let $\theta$ tend to $-\theta_0$ from abov
 
 In the limit a variable $u_i<\theta_0$ is mapped to $y_i=-u_i$, and the other variables are mapped increasingly and linearly from $[\theta_0,2\pi]$ to $[-\theta_0,2\pi]$. So the arc $S=[-\theta_0,0]$ of angles receives three families of points: the points with $u_i<\theta_0$, call them of class $C$; the points with $y_i\in S$, $u_i>\theta_0$, of class $R$; and the points with $y_i\in S+2\pi$, of class $L$. The remaining points, of class $M$, have $y_i\in(0,2\pi-\theta_0)$. Inspecting $\Delta=y_j-y_i$ one finds that no pair involving a point of class $M$ is reversed, nor is any pair within class $R$ or within class $L$; that every pair within class $C$ is reversed; and that the reversed pairs of different classes among $R,C,L$ are those in which, on the arc $S$, a point of class $R$ lies to the left of a point of class $C$ or $L$, or a point of class $C$ lies to the left of a point of class $L$.
 
-Let $m$ points lie on $S$, and read their classes from left to right. This gives a word in the letters $R<C<L$ with $a,k,b$ letters of the three kinds. The number of reversed pairs is $k(k-1)/2$ plus the number of pairs of letters which increase from left to right. Positions of the points and the word determine the variables $u_i$, and every word occurs. The factors $Z'_\theta(u_i)$ are negative for class $C$, which gives $(-1)^k$, and positive otherwise. The modulus of the integrand depends only on the positions of the points on the circle. By MacMahon's theorem~\cite{Andrews}, the sum of $\omega^{\text{number of increasing pairs}}$ over all words with $a,k,b$ letters is the $q$-multinomial coefficient. Summing also over $s^k$, we find that a configuration of positions with $m$ points on $S$ carries the total weight $W_m(s)$. The integral of the modulus over such positions is, by rotation invariance, $P_{N,m}(\theta_0)$.
+Let $m$ points lie on $S$, and read their classes from left to right. This gives a word in the letters $R<C<L$ with $a,k,b$ letters of the three kinds. The number of reversed pairs is $k(k-1)/2$ plus the number of pairs of letters which increase from left to right. Positions of the points and the word determine the variables $u_i$, and every word occurs. The factors $Z'_\theta(u_i)$ are negative for class $C$, which gives $(-1)^k$, and positive otherwise. The modulus of the integrand depends only on the positions of the points on the circle. By MacMahon's theorem~\cite{Andrews}, the sum of $\omega^{\text{number of increasing pairs}}$ over all words with $a,k,b$ letters is the $q$-multinomial coefficient. Summing also over $s^k$, we find that a configuration of positions with $m$ points on $S$ carries the total weight $W_m(s)$. The integral of the modulus over such positions is, by rotation invariance, $P_{N,m}(\theta_0)$. This proves the formula for the boundary values on $(-\pi,0)$. They are real analytic, since the $P_{N,m}$ are analytic on $(0,\pi)$, so $F_N$ continues analytically across $(-\pi,0)$.
 \end{proof}
 
 \section{The sine process}\label{sec:sine}
@@ -200,7 +201,7 @@ Together with $\binom NK\le N^K/K!$ and $w=4\pi R/N$, all powers of $N$ cancel, 
 The factor $K^{-nK^2}$ makes the sum over $K$ converge.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:sine}]
-Let $\Omega=\{|x|<R,\ x\notin(-R,0]\}$. For $x\in(0,R)$ we have $P_{N,m}(x)\to P_m(x)$~\cite{KS}. By Lemma~\ref{lem:bound} and Vitali's theorem, $P_{N,m}$ converges locally uniformly in $\Omega$ to an analytic continuation of $P_m$, and $F_N(2\pi x/N;s)$ to one of $F_\beta(x;s)$. Let now $\Im z>0$, $|z|<R$. The functions $F_N(2\pi z/N;s)$ and $\sum_mP_{N,m}(\rme^{-\rmi\pi}z)\,W_m(s)$ are analytic in this half disc, and by Theorem~\ref{thm:finite} they have the same boundary values on $(-R,0)$. So they coincide. We let $N\to\infty$, using Lemma~\ref{lem:bound} with $A>2+|s|$ to control the tail of the sum, and obtain
+Let $\Omega=\{|x|<R,\ x\notin(-R,0]\}$. For $x\in(0,R)$ we have $P_{N,m}(x)\to P_m(x)$~\cite{KS,Nakano}. By Lemma~\ref{lem:bound} and Vitali's theorem, $P_{N,m}$ converges locally uniformly in $\Omega$ to an analytic continuation of $P_m$, and $F_N(2\pi x/N;s)$ to one of $F_\beta(x;s)$. Let now $\Im z>0$, $|z|<R$. The functions $F_N(2\pi z/N;s)$ and $\sum_mP_{N,m}(\rme^{-\rmi\pi}z)\,W_m(s)$ are analytic in this half disc, and by Theorem~\ref{thm:finite} they have the same boundary values on $(-R,0)$. So they coincide. We let $N\to\infty$, using Lemma~\ref{lem:bound} with $A>2+|s|$ to control the tail of the sum, and obtain
 \begin{equation}\label{eq:cont}
 F_\beta(z;s)=\sum_{m\ge0}P_m(\rme^{-\rmi\pi}z)\,W_m(s).
 \end{equation}

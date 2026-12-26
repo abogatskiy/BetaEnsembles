@@ -81,11 +81,11 @@ J(s)=I-(1-s)\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
 \input{figures/contour_psi}
 \caption{The RH problem for $\Psi$: the contour $\Sigma$ and the jump matrix $J(s)$.}\label{fig:psi}
 \end{figure}
-The contour and the jump matrix are shown in Fig.~\ref{fig:psi}. The function $\rme^{-\lambda z/2}\Psi(z;\lambda,s)$ has the same jump and the symmetric normalization $\left(I+\calO(z^{-1})\right)\rme^{-\lambda z\sigma_3/2}$. For $0\le s\le1$ and $\lambda\ge0$ this problem has a unique solution (Proposition~\ref{prop:rh}), and it corresponds to the interval of length $x=\lambda/\pi$ in~\eqref{eq:det}. All quantities below are expressed in terms of the function
+The contour and the jump matrix are shown in Fig.~\ref{fig:psi}. The function $\rme^{-\lambda z/2}\Psi(z;\lambda,s)$ has the same jump and the symmetric normalization $\left(I+\calO(z^{-1})\right)\rme^{-\lambda z\sigma_3/2}$. For $0\le s\le1$ and $\lambda\ge0$ this problem has a unique solution (Proposition~\ref{prop:rh}; for $s=1$ it is $\rme^{\lambda zE}$), and it corresponds to the interval of length $x=\lambda/\pi$ in~\eqref{eq:det}. All quantities below are expressed in terms of the function
 \begin{equation}\label{eq:h}
 h(\lambda;s)=\frac{\dd}{\dd\lambda}\ln\Ltwo\!\left(\frac\lambda\pi;s\right).
 \end{equation}
-A prime denotes the derivative in $\lambda$. We have $h'(\lambda;s)\le0$, and define $U(\lambda;s)$ by $U(\lambda;s)^2=-h'(\lambda;s)$ and $U(0;s)=-(1-s)/\pi$. As functions of $\lambda$ they satisfy
+A prime denotes the derivative in $\lambda$. Let $U(\lambda;s)$ be the real-analytic function of $\lambda\ge0$ with $U(\lambda;s)^2=-h'(\lambda;s)$ and $U(0;s)=-(1-s)/\pi$. It exists by Proposition~\ref{prop:lax}, and for $0<s<1$ it changes sign at double zeros of $h'$. The functions $U$ and $h$ satisfy
 \begin{equation}\label{eq:U}
 (\lambda U)''=2\lambda U^3-2hU-\lambda U,\qquad h'=-U^2,\qquad U(0;s)=h(0;s)=-\frac{1-s}\pi .
 \end{equation}
@@ -99,13 +99,13 @@ For $\beta\ne2$ the process is not determinantal. For $\beta=1$ and $4$ its corr
 \begin{equation}\label{eq:pde}
 \partial_\sigma u=\partial_\alpha u+\frac{8}{\beta\sigma}\sin^2\!\frac\alpha2\;\partial_\alpha^2u,
 \end{equation}
-and $F_\beta(x;s)=u(2\pi x,0;s)$, where $u(\sigma,\alpha;s)$ is the bounded solution with
+and $F_\beta(x;s)=u(2\pi x,0;s)$, where $u(\sigma,\alpha;s)$ is the solution, continuous for $\sigma\ge0$ and, extended by $u(\sigma,\alpha+2\pi;s)=s\,u(\sigma,\alpha;s)$, smooth for $\sigma>0$, with
 \begin{equation}\label{eq:bc}
 u(\sigma,2\pi;s)=s\,u(\sigma,0;s),\qquad u(0,\alpha;s)=1-(1-s)\frac{\alpha}{2\pi},\qquad 0\le\alpha\le2\pi .
 \end{equation}
-Vir\'ag~\cite[\S15, Question 9]{Virag} asked whether the Painlev\'e equation for the gap probability can be deduced from this linear equation. This leads to two questions. Does~\eqref{eq:pde}--\eqref{eq:bc} admit a RH problem for some $\beta\ne2$? If so, what do these values of $\beta$ imply for the others?
+The It\^o formula shows that this solution is unique (see the proof of Proposition~\ref{prop:martingale}). Vir\'ag~\cite[\S15, Question 9]{Virag} asked whether the Painlev\'e equation for the gap probability can be deduced from this linear equation. This leads to two questions. Does~\eqref{eq:pde}--\eqref{eq:bc} admit a RH problem for some $\beta\ne2$? If so, what do these values of $\beta$ imply for the others?
 
-For $\beta=2$ Shmalo~\cite{Shmalo} recently proved that the solution of the RH problem yields the solution of~\eqref{eq:pde}--\eqref{eq:bc}, and posed the case $\beta=4$ as an open problem.
+For $\beta=2$ Shmalo~\cite{Shmalo} recently proved that the solution of the RH problem yields the solution of~\eqref{eq:pde}--\eqref{eq:bc}, and asked whether the known descriptions for $\beta=1$ and $4$ can also be obtained from this equation.
 
 At the soft edge of $\beta$-ensembles, where the analogue of~\eqref{eq:pde} is the equation of Bloemendal and Vir\'ag~\cite{BV}, more is known for even $\beta$. Rumanov~\cite{RumanovEven} constructed a $2\times2$ Lax pair such that the first component of an eigenvector solves this equation; one entry of his Lax matrix has $\beta/2$ zeros in the spectral variable. For $\beta=6$ he expressed the Tracy--Widom distribution through the Hastings--McLeod solution of the Painlev\'e~II equation and a system of three linear equations~\cite{RumanovSix}, and Grava, Its, Kapaev and Mezzadri~\cite{GIKM} found a gauge transformation from his Lax pair to one for Painlev\'e~II. Recently Wang and Xu~\cite{WX} treated $\beta=2n$, $n\ge3$, by means of a RH problem for the matrix Painlev\'e~II equation. Another approach uses the second Calogero--Painlev\'e system, for which Bertola, Cafasso and Rubtsov~\cite{BCR} found a Lax pair and Its and Prokhorov~\cite{IP} studied the $6\times6$ RH problem at $\beta=6$. These results concern the soft edge.
 
@@ -138,7 +138,7 @@ Let $\beta=2n$ and $0\le s<1$. There is exactly one regular solution $p(z;\lambd
 F_\beta(x;s)=\Ltwo(nx;s)^{1/n}\lim_{z\to+\infty}\bigl(p_1(z;\lambda,s)\Psi_{11}(z;\lambda,s)+p_2(z;\lambda,s)\Psi_{21}(z;\lambda,s)\bigr).
 \end{equation}
 \end{theorem}
-The parameter $\beta$ thus enters in two ways only: through the length $nx=\beta x/2$, and through the coefficients of the linear equation~\eqref{eq:p}. The latter is a system of ordinary differential equations for the coefficients of $p$, and it is of order $n$ (Lemma~\ref{lem:inv}). In~\eqref{eq:main} one needs only finitely many coefficients of the expansion of $\Psi$ at infinity, and these are polynomials in $U$, $a$, $q$, $\lambda$ and $\lambda^{-1}$.
+The parameter $\beta$ thus enters in two ways only: through the length $nx=\beta x/2$, and through the coefficients of the linear equation~\eqref{eq:p}. The latter is a system of ordinary differential equations for the coefficients of $p$, and it is of order $n$ (Lemma~\ref{lem:inv}). In~\eqref{eq:main} one needs only finitely many coefficients of the expansion of $\Psi$ at infinity, and by the recursion that follows from~\eqref{eq:lax} these are polynomials in $U$, $a$, $q$, $\lambda$ and $\lambda^{-1}$.
 
 For $n=1$ the solution is $p=(1,0)$, and~\eqref{eq:main} is a tautology. For $n=2$ the polynomials $p_1,p_2$ are constant in $z$, and~\eqref{eq:p} becomes $2p_1'=-Up_2$, $2p_2'=-Up_1$. Its solution gives
 \begin{equation}\label{eq:four}
@@ -340,7 +340,7 @@ A(0):\ t^m\longmapsto m(m+1-n)\,t^m+(m+2-n)\,t^{m+1},\qquad0\le m\le n-2 .
 \end{equation}
 This matrix is triangular with eigenvalues $m(m+1-n)\le0$. Therefore $nj-A(0)$ is invertible for all $j\ge1$, and every vector in the kernel of $A(0)$ is the initial value of a unique analytic solution at the regular singular point $\lambda=0$. The vector $\rho=(1,0)$ lies in the kernel. For $\lambda>0$ the system is regular, so the solution extends to $[0,\infty)$.
 
-It remains to prove uniqueness without assuming $r\in \calP_\lambda$. Polynomial vectors with degrees~\eqref{eq:deg} are a larger space. For $n\ge3$,~\eqref{eq:rhoeq} projected to this space has at $\lambda=0$ the additional map $t^m\mapsto m(m+1-n)t^m-mt^{m+1}$ on $\rho_1$, $0\le m\le n-3$, again with non-positive eigenvalues. The same argument shows that an analytic solution is determined by $\rho(t,0)$.
+It remains to prove uniqueness without assuming $r\in \calP_\lambda$. Polynomial vectors with degrees~\eqref{eq:deg} are a larger space. For $n\ge3$,~\eqref{eq:rhoeq} projected to this space has at $\lambda=0$ the additional map $t^m\mapsto m(m+1-n)t^m-mt^{m+1}$ on $\rho_1$, $0\le m\le n-3$, again with non-positive eigenvalues. The same argument shows that an analytic solution is determined by $\rho(t,0)$. Moreover $A(0)\rho(\cdot,0)=0$ by~\eqref{eq:rhoeq} at $\lambda=0$. On $\rho_1$ and on $\rho_2$ the matrix $A(0)$ is triangular, and its only zero diagonal entry is the one with $m=0$, so $\rho(t,0)$ is determined by $\rho(0,0)$. Hence the condition $\rho(0,0)=(1,0)$ is sufficient for uniqueness.
 \end{proof}
 
 \subsection{The solution of the backward equation}
@@ -371,7 +371,7 @@ Fix $\sigma>0$ and let $\sigma_t=\sigma\rme^{-\beta t/4}$. By~\cite[Theorem 1, P
 \begin{equation}\label{eq:sde}
 \dd\alpha_t=\frac\beta4\sigma_t\dd t+2\sin\frac{\alpha_t}2\,\dd W_t,\qquad\alpha_0=0,
 \end{equation}
-where $W$ is a standard Brownian motion, has the following properties for every $\beta>0$: the limit $\alpha_\infty=\lim_{t\to\infty}\alpha_t$ exists almost surely and belongs to $2\pi\bbZ$, and $\alpha_\infty/2\pi$ has the law of the number of points of the $\Sine_\beta$ process in an interval that contains $\sigma/2\pi$ points on average. Thus $\alpha_\infty/2\pi$ has the same law as $X$ if $\sigma=2\pi x$. Moreover $\alpha_t\ge0$, by comparison with the solution $\alpha=0$ of the equation without drift.
+where $W$ is a standard Brownian motion, has the following properties for every $\beta>0$: the limit $\alpha_\infty=\lim_{t\to\infty}\alpha_t$ exists almost surely and belongs to $2\pi\bbZ$, and $\alpha_\infty/2\pi$ has the law of the number of points of the $\Sine_\beta$ process in an interval that contains $\sigma/2\pi$ points on average. Thus $\alpha_\infty/2\pi$ has the same law as $X$ if $\sigma=2\pi x$. Moreover $\alpha_t\ge0$, by comparison with the solution $\alpha=0$ of the equation without drift. For every starting point $\alpha_0\ge0$ the limit $\alpha_\infty$ also exists and belongs to $2\pi\bbZ$. Indeed, $\alpha_t-\int_0^t\frac\beta4\sigma_\tau\dd\tau$ is a local martingale bounded from below, so it converges and its quadratic variation $\int_0^\infty4\sin^2\frac{\alpha_t}2\dd t$ is finite.
 
 \begin{proposition}\label{prop:martingale}
 For the function $u$ in Proposition~\ref{prop:u}, $u(2\pi x,0)=F_\beta(x;s)$.
@@ -381,11 +381,11 @@ The generator of $(\sigma_t,\alpha_t)$ is $\frac\beta4\sigma\left(-\partial_\sig
 \begin{equation}
 u(\sigma,0)=\bbE\,u(\sigma_t,\alpha_t),\qquad t\ge0 .
 \end{equation}
-As $t\to\infty$ we have $\sigma_t\to0$ and $\alpha_t\to2\pi X$. Since $u$ is continuous on $[0,\sigma]\times[0,\infty)$, $u(\sigma_t,\alpha_t)\to u(0,2\pi X)=s^X$. By bounded convergence $u(\sigma,0)=\bbE[s^X]$.
+As $t\to\infty$ we have $\sigma_t\to0$ and $\alpha_t\to2\pi X$. Since $u$ is continuous on $[0,\sigma]\times[0,\infty)$, $u(\sigma_t,\alpha_t)\to u(0,2\pi X)=s^X$. By bounded convergence $u(\sigma,0)=\bbE[s^X]$. The argument uses only~\eqref{eq:pde},~\eqref{eq:bc} and the regularity of $u$, and it applies to every starting point $\alpha_0=\alpha$ and to $|s|\le1$. Hence $u(\sigma,\alpha)=\bbE[s^{\alpha_\infty/2\pi}]$, and the solution of~\eqref{eq:pde}--\eqref{eq:bc} is unique.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:even}]
-By~\eqref{eq:u} and Proposition~\ref{prop:martingale}, $F_\beta(x;s)=\lim_{z\to+\infty}r\psi$ at $\lambda=\pi nx$. For $n=1$ we have $r=(f,0)$ with $f'=hf$, $f(0)=1$, so $\Ltwo(\lambda/\pi;s)=\exp\int_0^\lambda h$. This proves~\eqref{eq:h}. For arbitrary $n$ put $p=\Ltwo(\lambda/\pi;s)^{-1/n}\,r$. Then $n\,\partial_\lambda r=\calL_\Psi r$ is equivalent to~\eqref{eq:p}, and since $\Ltwo(\lambda/\pi;s)$ is analytic and positive for $\lambda\ge0$, the existence and uniqueness of $p$ follow from Lemma~\ref{lem:regular}. Formula~\eqref{eq:main} follows because $\lambda/\pi=nx$.
+By~\eqref{eq:u} and Proposition~\ref{prop:martingale}, $F_\beta(x;s)=\lim_{z\to+\infty}r\psi$ at $\lambda=\pi nx$. For $n=1$ we have $r=(f,0)$ with $f'=hf$, $f(0)=1$, so $\Ltwo(\lambda/\pi;s)=\exp\int_0^\lambda h$. This proves~\eqref{eq:h}. For arbitrary $n$ put $p=\Ltwo(\lambda/\pi;s)^{-1/n}\,r$. Then $n\,\partial_\lambda r=\calL_\Psi r$ is equivalent to~\eqref{eq:p}, and since $\Ltwo(\lambda/\pi;s)$ is analytic and positive for $\lambda\ge0$, the existence and uniqueness of $p$ follow from Lemma~\ref{lem:regular}; the condition $p(z;0,s)=(1,0)$ means $\rho(0,0)=(1,0)$. Formula~\eqref{eq:main} follows because $\lambda/\pi=nx$.
 \end{proof}
 
 For $n=2$ the vector $p$ does not depend on $z$, and $\Psi_{21}\to0$ as $z\to+\infty$, so the limit in~\eqref{eq:main} is $p_1=\cosh\left(\frac12\int_0^\lambda U\right)$. This is~\eqref{eq:four}.
@@ -407,7 +407,7 @@ Let first $s=\rme^{\rmi\varphi}\ne1$.
 \begin{equation}\label{eq:omega}
 \sigma\,\partial_\sigma\omega=\sigma\,\partial_\alpha\omega+\frac8\beta\,\partial_\alpha\left(\left(\sin^2\frac\alpha2+\varepsilon\right)\partial_\alpha\omega\right),\qquad\omega(\sigma_0,\cdot)=-\frac{1-s}{2\pi}\ \text{on }(0,2\pi),
 \end{equation}
-and the same twisted periodicity. For $\Re\beta>0$ the forms $\frac8\beta\int(\sin^2\frac\alpha2+\varepsilon)|\partial_\alpha\omega|^2$ on twisted periodic functions in $H^1$ are sectorial with a domain that does not depend on $\beta$, and analytic in $\beta$. Hence~\eqref{eq:omega} has a unique solution in $L^2(0,2\pi)$, it depends analytically on $\beta$~\cite{Kato}, and it is the limit of Galerkin approximations in the basis $\rme^{\rmi(m+\varphi/2\pi)\alpha}$, $m\in\bbZ$. Since $|s|=1$, $|\omega|^2$ is periodic, and integration by parts has no boundary terms:
+and the same twisted periodicity. Consider its Galerkin approximations in the span of $\rme^{\rmi(m+\varphi/2\pi)\alpha}$, $|m|\le M$. They solve linear systems of ordinary differential equations with coefficients analytic in $\beta$, so they are analytic in $\beta$. The estimate~\eqref{eq:energy} below holds for them, so for $\Re\beta>0$ they are bounded in $L^2(0,2\pi)$ uniformly in $M$, and since $\varepsilon>0$ also in $L^2((\sigma_0,\sigma),H^1)$. Hence as $M\to\infty$ they converge weakly to a solution of~\eqref{eq:omega}, which is unique by~\eqref{eq:energy} applied to a difference of two solutions. The limit is analytic in $\beta$, as a locally bounded limit of analytic functions. Since $|s|=1$, $|\omega|^2$ is periodic, and integration by parts has no boundary terms:
 \begin{equation}\label{eq:energy}
 \frac\sigma2\frac{\dd}{\dd\sigma}\int_0^{2\pi}|\omega|^2\dd\alpha=\frac\sigma2\int_0^{2\pi}\partial_\alpha|\omega|^2\dd\alpha-\Re\frac8\beta\int_0^{2\pi}\left(\sin^2\frac\alpha2+\varepsilon\right)|\partial_\alpha\omega|^2\dd\alpha\le0 .
 \end{equation}
@@ -510,7 +510,7 @@ The following scripts, distributed with this paper, confirm the results numerica
 \begin{description}
 \item[\texttt{even\_beta.py}] Theorem~\ref{thm:even}: the formula~\eqref{eq:main}, compared with the small-$x$ expansion of $F_\beta$ in exact rational arithmetic and with a direct solution of~\eqref{eq:pde}--\eqref{eq:bc}.
 \item[\texttt{check\_four\_six.py}] Formula~\eqref{eq:four} and Theorem~\ref{thm:six}.
-\item[\texttt{continuation.py}] Theorems~\ref{thm:bound} and~\ref{thm:newton}: partial sums of~\eqref{eq:newton} and~\eqref{eq:derivative} at real and complex $\beta$.
+\item[\texttt{continuation.py}] Theorem~\ref{thm:newton}: partial sums of~\eqref{eq:newton} and~\eqref{eq:derivative} at real and complex $\beta$. The bound~\eqref{eq:bound} is sampled at the same points.
 \item[\texttt{direct\_solver.py}] The direct solver of~\eqref{eq:pde}--\eqref{eq:bc} used by the other scripts.
 \end{description}
 

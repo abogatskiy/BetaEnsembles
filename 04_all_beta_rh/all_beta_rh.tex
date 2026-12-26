@@ -158,7 +158,7 @@ By Theorem~\ref{thm:H2}(i) $v\to L$ as $z\to+\infty$ and $v^\up\to L$ as $z\to-\
 \begin{equation}
 |u-1|\le\epsilon\ (x\ge K),\qquad|u-s|\le\epsilon\ (x\le-K).
 \end{equation}
-Constants solve~\eqref{eq:pde}, and all estimates of Section~\ref{sec:infty} are linear with constants independent of $r$. We apply them to differences. In what follows $K$ is replaced by $\rme K$ where Lemma~\ref{lem:arcs} is used, and $\gamma'$ decreases.
+Constants solve~\eqref{eq:pde}, and all estimates of Section~\ref{sec:infty} are linear with constants independent of $r$. We apply them to differences. In what follows $K$ is replaced by $\rme K$ where Lemma~\ref{lem:arcs} is used, and $\gamma'$ decreases. In the layer $1\le r|x|\le2$, where neither $z$ nor $t$ is real on the contour~\eqref{eq:contour}, we first continue the bounds from $r|x|=2$ by Lemma~\ref{lem:ck}, as in the proof of Lemma~\ref{lem:words}.
 
 By Lemma~\ref{lem:arcs} for $|t|\le T$ and Lemma~\ref{lem:slow}(b), (a) for $|t|\ge T$, applied to $u-1$, we have $|u^\dn-1|\le C\epsilon$ for $x\le-K$. As $(1-s)^2\tilde R=(u-s)-s(u^\dn-1)$, $|\tilde R|\le C\epsilon$ for $x\le-K$. By Lemma~\ref{lem:slow}(b) and~\eqref{eq:holder} $u^\dn\to F$ and $u\to sF$, so $\tilde R\to0$ as $t\to-\infty$, uniformly in $\lambda$. By Lemmas~\ref{lem:weights}(a),~\ref{lem:slow}(b), (a) for $|t|\ge T$ and Lemma~\ref{lem:arcs} for $|t|\le T$, $|\tilde R_{\up,\dn}|\le C\epsilon(1+|p|^{-1})$ for $x\ge K$. Hence by~\eqref{eq:vE} $|v-1|\le C\epsilon$ for $x\ge K$, $|t|\le T$, and $|p(v-1)|\le C\epsilon$ for $t\ge T$. The same lemmas give $p\tilde R=\tilde G+\calO(1/t)$ in the sector of Step 1 uniformly for complex $\lambda$. Since $(1+\lambda^2/t^2)^{-\nu/2}$ is single valued for $|t|>T$, the computation~\eqref{eq:cancel} is unchanged, and $p(v-1)\to0$ as $t\to\infty$ uniformly in $\lambda$. Lemmas~\ref{lem:weights}(b) and~\ref{lem:slow}(b) show that $|v-1|\le C\epsilon$ for all $x\ge K$. Then $|v^\up-1|\le C\epsilon$ for $x\le-K$, as for $u$, and by~\eqref{eq:alg} $|v-s'|\le C\epsilon$ for $x\le-K$. Since also $|\ell_{s'}-1|\le C/K$ for $x\ge K$ and $|\ell_{s'}-s'|\le C/K$ for $x\le-K$, together with Step 2 this gives $v\to\ell_{s'}$ as $\lambda\to0$, $\lambda>0$, uniformly on $\bbR$.
 
@@ -432,7 +432,7 @@ nr\,\partial_r\tilde u-nr\,\frac{\partial_rz}\zeta\,\partial_x\tilde u+\zeta^{-1
 \end{equation}
 has zero derivative in $x$ by the equation for $\tilde\eta$, and it is $s$-periodic, so it vanishes. For $\varepsilon=0$ this is~\eqref{eq:pde}.
 
-Let $g$ be real. Then~\eqref{eq:contour} is a real change of variables. As $\varepsilon\to0$, by interior parabolic estimates, which hold up to $r=r_0$, and the uniform H\"older bound in $\theta$, a subsequence of $\tilde u_{\varepsilon,r_0}$ converges, uniformly in $\theta$, to a solution of~\eqref{eq:pde} which is continuous up to $\theta=0,2\pi$ and has the initial value $\ell_s$ at $\lambda_0=r_0\rme^g$. By the representation in the proof of Lemma~\ref{lem:unique} the limit is $\bbE\,\ell_s(\alpha_T)$, with $T$ defined by $\lambda_T=\lambda_0$, and as $r_0\to0$ this converges to $u$. By Vitali's theorem the functions $\tilde u_{\varepsilon,r_0}$ converge for all $|g|<\gamma_0$, the limit is holomorphic, and the bounds are preserved.
+Let $g$ be real. Then~\eqref{eq:contour} is a real change of variables. As $\varepsilon\to0$, by interior parabolic estimates, which hold up to $r=r_0$, and the uniform H\"older bound in $\theta$, a subsequence of $\tilde u_{\varepsilon,r_0}$ converges, uniformly in $\theta$, to a solution of~\eqref{eq:pde} which is continuous up to $\theta=0,2\pi$ and has the initial value $\ell_s$ at $\lambda_0=r_0\rme^g$. By the representation in the proof of Lemma~\ref{lem:unique} the limit is $\bbE\,\ell_s(\alpha_T)$, with $T$ defined by $\lambda_T=\lambda_0$ and $\ell_s$ extended by $\ell_s(\alpha+2\pi)=s\,\ell_s(\alpha)$, and as $r_0\to0$ this converges to $u$. By Vitali's theorem the functions $\tilde u_{\varepsilon,r_0}$ converge for all $|g|<\gamma_0$, the limit is holomorphic, and the bounds are preserved.
 
 \emph{The case $|s|<1$.} For $\lambda>0$ the function $u(\lambda,z;s)$ is the Poisson integral in $s$ of its values for $|s|=1$. The Poisson integral of the extensions is holomorphic in $g$ with the same bounds. The same applies to $u-F$ and to $u-sF$, which are power series in $s$.
 \end{proof}
@@ -564,7 +564,7 @@ In the variable $y=\ln t$~\eqref{eq:V} is
 \begin{equation}
 V_{yy}-(1+t)V_y+(2-n)\frac{t^2}{t^2+\lambda^2}V_y=\frac{t^2}{t^2+\lambda^2}\,n\,\partial V .
 \end{equation}
-The coefficients are bounded for $2r\le|t|\le T$. On an interval of length one the equation and the bounds for $V$, $\partial V$ give a bound for $V_y$. Now apply Lemma~\ref{lem:ck}.
+We may assume $\gamma_0<\ln2$. Then $|\lambda/t|\le\frac12\rme^{\gamma_0}<1$ for $|t|\ge2r$, and the coefficients are bounded for $2r\le|t|\le T$. For data with real $z$ we use $y=\ln z$ at fixed $z$; then~\eqref{eq:pde} is $V_{yy}+\bigl(\frac{2z^2}w-1-\lambda z\bigr)V_y=\frac{z^2}w\,n\,\partial V$, with bounded coefficients for $|z|\ge2$, $|\lambda z|\le CT$. On an interval of length one the equation and the bounds for $V$, $\partial V$ give a bound for $V_y$. Now apply Lemma~\ref{lem:ck}.
 \end{proof}
 
 \begin{lemma}\label{lem:words}
@@ -582,7 +582,7 @@ For $f=u$ this is Proposition~\ref{prop:sector}. Let the claim hold for $f$. In 
 \section{Verification scripts}\label{app:scripts}
 \begin{itemize}
 \item \texttt{scripts/shift\_relation.py} checks Theorem~\ref{thm:shift} independently of its proof. For irrational $n$ equation~\eqref{eq:pde} has formal solutions in powers of $\lambda$, built from Legendre functions of $\rmi z$ (\texttt{scripts/blocks.py}), on which the continuations act by explicit $2\times2$ matrices. The relation~\eqref{eq:shift} is verified term by term.
-\item \texttt{scripts/local\_solutions.py} checks the determinant, the connection formulas and the coefficient $K_1$ of the matrix~\eqref{eq:kummer}, and the holomorphy of $M^0(\mathsf P^0)^{-1}$.
+\item \texttt{scripts/local\_solutions.py} checks the determinant, the connection formulas and the coefficient $K_1$ of the matrix~\eqref{eq:kummer}, the determinant and the expansion of $K_c^-$, and the holomorphy of $M^0(\mathsf P^0)^{-1}$.
 \end{itemize}
 
 \printbibliography

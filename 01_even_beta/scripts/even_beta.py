@@ -103,7 +103,7 @@ def series(n, k, order):
 def generating_function(x, s, n, start=0.1):
     """F_{2n}(x; s) at increasing lengths x, for 0 <= s < 1.
 
-    Rounding errors leave the invariant subspace of Proposition 3.2 and then grow like exp(pi x (n - 3))."""
+    Rounding errors leave the invariant subspace of Lemma 9 and then grow like exp(pi x (n - 3))."""
     x = np.atleast_1d(np.asarray(x, float))
     if np.pi * x[-1] * (n - 3) > 16:
         raise ValueError("too long an interval for double precision: use continuation.even_value")

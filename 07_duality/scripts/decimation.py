@@ -38,7 +38,6 @@ if __name__=="__main__":
     for p,q,n in((1,2,30),(1,3,16)): 
         r=np.array([dens(2*p/q,q-1,t,n)/d1(2*q/p,t) for t in ths]); print("known case p/q=1/%d"%q,np.round(r/r[-1],9))
     for n in (10,16,24): test(3,2,40,n)
-    for n in (10,16,24): test(3,2,40,n) if 0 else None
     r=np.array([dens(3.03,1,t,40)/dens(4/3,2,t,24) for t in ths]); print("control beta=3.03:",np.round(r/r[-1],6))
 
 # --- three kept points (joint law), and further p/q
@@ -64,7 +63,7 @@ def dens3(b,m,A,B,n):
     return (s(A)*s(B)*s(A+B))**b*np.einsum('i,ij,jk,ki,j,k->',wx,K(x,y),K(y,z),K(z,x),wy,wz,optimize=True)
 if __name__=="__main__":
     print("--- two kept points"); 
-    for p,q,n1,n2 in((4,3,16,10),(4,3,24,14),(5,3,20,5),(5,3,24,7),(5,2,40,5),(5,2,40,7),(5,4,10,5)): test(p,q,n1,n2)
+    for p,q,n1,n2 in((4,3,16,10),(4,3,24,14),(5,3,20,5),(5,3,24,7),(5,2,40,5),(5,2,40,7),(5,4,14,7),(5,4,18,8)): test(p,q,n1,n2)
     print("--- three kept points, p/q=3/2: ratio / ratio(first)")
     conf=((2*np.pi/3,2*np.pi/3),(1.,1.),(.5,2.5),(1.5,3.),(.3,.6))
     for n1,n2 in((16,6),(24,9),(30,13)):

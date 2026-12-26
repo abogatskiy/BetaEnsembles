@@ -70,7 +70,7 @@ F_\beta(x;s)\sim\sum_{k\in\bbZ}\M_\beta(b+k;x).
 Each $\M_\beta(c;x)$ is the expansion of a function $M_\beta(c;x)$, the \emph{mode}, which solves the backward equation and has no other exponential in its asymptotics, and~\eqref{eq:full} is an equality with $M_\beta$ in place of $\M_\beta$~\cite[Theorem 1]{Exact}.
 
 \subsection{The question, and earlier work}
-Dualities $\beta\leftrightarrow4/\beta$ are known for averages of characteristic polynomials, where they exchange the number of points with the number of factors~\cite{Desrosiers,Dualities}. They concern integer powers, whereas $s^X$ is a symbol with jumps. Forrester~\cite{Forrester09} proved that every $(r+1)$-st point of the circular ensemble with $\beta=2/(r+1)$ and $(r+1)N$ points is distributed as the circular ensemble with $\beta=2(r+1)$ and $N$ points. For $\beta_1+\beta_2=2$ there is a relation which superimposes two ensembles~\cite{Superposition}.
+Dualities $\beta\leftrightarrow4/\beta$ are known for averages of characteristic polynomials, where they exchange the number of points with the number of factors~\cite{Desrosiers,Dualities}. They concern integer powers, whereas $s^X$ is a symbol with jumps. Forrester~\cite{Forrester09} proved that every $(r+1)$-st point of the circular ensemble with $\beta=2/(r+1)$ and $(r+1)N$ points is distributed as the circular ensemble with $\beta=2(r+1)$ and $N$ points. There is a relation which superimposes two ensembles with $\beta_1=2/m$ and $\beta_2=2(m-1)/m$, $m=2,3,\dots$~\cite{Superposition}.
 
 \subsection{Main results}
 \begin{theorem}[Duality]\label{thm:dual}
@@ -87,7 +87,7 @@ and as formal expansions
 \[\lim_{x\to\infty}\frac{F_\beta(x;s)}{F_{4/\beta}(x';s^{2/\beta})}=\Bigl(\frac{2\sin\pi b}{\beta\sin\pi b'}\Bigr)^2 .\]
 
 \begin{theorem}[Shift identity]\label{thm:shift}
-Let $\beta>0$, $n=\beta/2$, $m=n/(n+1)$. As formal expansions,
+Let $\beta>0$, $n=\beta/2$, $m=n/(n+1)$ and $b\in\bbC$. As formal expansions,
 \begin{equation}\label{eq:SI}
 \M_{2n}(b;x)=\sum_{k\in\bbZ}\M_{2n+2}(b+k;mx)\,\M_{2m}\Bigl(\frac{b-kn}{n+1};x\Bigr).
 \end{equation}
@@ -109,7 +109,7 @@ For $p=1$ this is Forrester's theorem.
 \end{equation}
 Indeed, if $Y$ is the number of points of the decimated process in the interval, then $\bbE\,s^{qY}=\sum_j\bigl(\frac{\sin\pi qb_j}{q\sin\pi b_j}\bigr)^2F_{2p/q}(x;s_j)$, and similarly from the other side, where $\sin^2\pi qb_j=\sin^2\pi pb'_k$ for all $j,k$. When both sides are expanded into modes, the terms correspond one to one by~\eqref{eq:Mdual}.
 
-\paragraph{Remark.} Theorem~\ref{thm:dual} holds for the modes themselves: for all $b$ and $x>0$~\cite[Theorem 4]{Stokes}
+\paragraph{Remark.} Theorem~\ref{thm:dual} holds for the modes themselves: for $x>0$, as meromorphic functions of $b$~\cite[Theorem 4]{Stokes}
 \begin{equation}\label{eq:Mfun}
 \Bigl(\frac\beta2\Bigr)^2\frac{M_\beta(b;x)}{\sin^2\pi b}=\frac{M_{4/\beta}(b';x')}{\sin^2\pi b'} .
 \end{equation}
@@ -182,7 +182,7 @@ Let $\varepsilon=0$ and $\tau_i=\rme^{\rmi\phi_i}$. By~\eqref{eq:vertex} and~\eq
 \begin{equation}
 \frac1{(q-1)!}\int_{(0,2\pi)^{q-1}}\prod_{i=1}^{q-1}\rme^{\rmi\nu\phi_i}|1-\rme^{\rmi\phi_i}|^{2t}\prod_{i<l}|\rme^{\rmi\phi_i}-\rme^{\rmi\phi_l}|^{2t}\rmd\phi,\qquad\nu=\gamma\mu_{k-1}+1+t(q-1)=p(2k-1-N).
 \end{equation}
-Here $1$ comes from $\rmd\tau_i$, and $t(q-1)$ from the passage to the absolute values. By Morris's integral it is equal, up to a sign, to
+Here $1$ comes from $\rmd\tau_i$, and $t(q-1)$ from the passage to the absolute values. By Morris's integral~\cite{Forrester} it is equal, up to a sign, to
 \begin{equation}
 \frac{(2\pi)^{q-1}}{(q-1)!}\prod_{j=0}^{q-2}\frac{\Gamma(1+(j+2)t)\,\Gamma(1+(j+1)t)}{\Gamma(1+\nu+(j+1)t)\,\Gamma(1-\nu+(j+1)t)\,\Gamma(1+t)} .
 \end{equation}
@@ -190,7 +190,7 @@ The numbers $(j+1)t$, $1\le j+1\le q-1$, are not integers, so the denominators a
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:dec}}
-Let $|\varepsilon|$ be small and such that $\varepsilon\notin\bbQ\sqrt{2pq}$. Then for each $k$ the Fock module $\calF_{\mu_k}$ is irreducible as a module over the Virasoro algebra, and is isomorphic to the Verma module with the central charge~\eqref{eq:c} and the highest weight
+Let $|\varepsilon|$ be small and such that $\varepsilon\notin\bbQ\sqrt{2pq}$. Then for each $k$ the Verma module with the weight of $\calF_{\mu_k}$ is irreducible by the Kac determinant formula~\cite{KacRaina}. It is mapped to $\calF_{\mu_k}$, and both have the same dimensions at each level, so $\calF_{\mu_k}$ is isomorphic to the Verma module with the central charge~\eqref{eq:c} and the highest weight
 \begin{equation}\label{eq:hk}
 h_k=\frac12\left(\sqrt{2pq}\left(\frac N2-k\right)-\varepsilon\right)^2-\frac{(p-q)^2}{4pq} .
 \end{equation}
@@ -200,7 +200,7 @@ R_\varepsilon=\prod_{k=1}^N\langle\mu_k|W(1)|\mu_{k-1}\rangle\cdot B_\varepsilon
 \end{equation}
 where the conformal block $B_\varepsilon$ is determined by $c$, $h_0,\dots,h_N$ and the weights $1$ of the operators.
 
-Exchange now $p$ and $q$. The numbers $c$ and $h_k$ do not change. Hence $B_\varepsilon$ does not change, and by Lemma~\ref{lem:nonzero} the functions $R_\varepsilon$ for $(p,q)$ and $(q,p)$ are proportional, with a coefficient which has a finite nonzero limit as $\varepsilon\to0$. Both functions are continuous in $\varepsilon$ and in $z_j$ up to $|z_j|=1$. By Lemmas~\ref{lem:phase} and~\ref{lem:nonzero}, $f_{p,q}=\mathrm{const}\cdot f_{q,p}$. Both are probability densities, and the constant is $1$. This proves the first statement. The second follows as $N\to\infty$, since the circular ensembles converge to $\Sine_\beta$, and $qN$ and $pN$ particles on the same circle have densities in the ratio $q:p$.
+Exchange now $p$ and $q$. The numbers $c$ and $h_k$ do not change. Hence $B_\varepsilon$ does not change, and by Lemma~\ref{lem:nonzero} the functions $R_\varepsilon$ for $(p,q)$ and $(q,p)$ are proportional, with a coefficient which has a finite nonzero limit as $\varepsilon\to0$. Both functions are continuous in $\varepsilon$ and in $z_j$ up to $|z_j|=1$. By Lemmas~\ref{lem:phase} and~\ref{lem:nonzero}, $f_{p,q}=\mathrm{const}\cdot f_{q,p}$. Both are probability densities, and the constant is $1$. This proves the first statement. The second follows as $N\to\infty$, since the circular ensembles converge to $\Sine_\beta$~\cite{KS,VV,Nakano}, the operation $\calD_q$ is continuous at the limit~\cite[proof of Theorem 2]{Superposition}, and $qN$ and $pN$ particles on the same circle have densities in the ratio $q:p$.
 \hfill$\square$
 
 \section{Duality}\label{sec:dual}
@@ -209,10 +209,10 @@ It suffices to consider small $b$. Let $n=\beta/2$. By Binet's formula
 \begin{equation*}
 2\ln\Gamma(1+u)-\ln\Gamma(1+u+b)-\ln\Gamma(1+u-b)=-\int_0^\infty4\sinh^2\frac{bt}2\,\frac{\rme^{-(1+u)t}}{1-\rme^{-t}}\frac{\rmd t}t .
 \end{equation*}
-Summing over $u=cj$, $0\le j<N$, we obtain
-\[\ln C_\beta(b)=\lim_{N\to\infty}\left[\frac{2b^2}\beta\ln N-\int_0^\infty4\sinh^2\frac{bt}2\,\frac{\rme^{-t}(1-\rme^{-cNt})}{(1-\rme^{-t})(1-\rme^{-ct})}\frac{\rmd t}t\right].\]
-In the same formula for $C_{4/\beta}(b')$ take $cN$ in place of $N$, which is allowed because the bracket converges as $N\to\infty$ along real values, and substitute $t\to ct$. The only changes are $\ln N\to\ln N+\ln n$ and the numerator $\rme^{-ct}$ in place of $\rme^{-t}$. Since
-\[\frac{\rme^{-t}-\rme^{-ct}}{(1-\rme^{-t})(1-\rme^{-ct})}=\frac1{\rme^t-1}-\frac1{\rme^{ct}-1},\qquad\int_0^\infty4\sinh^2\frac{bt}2\,\frac1{\rme^t-1}\frac{\rmd t}t=\ln\frac{\pi b}{\sin\pi b},\]
+Summing over $u=nj$, $0\le j<N$, we obtain
+\[\ln C_\beta(b)=\lim_{N\to\infty}\left[\frac{2b^2}\beta\ln N-\int_0^\infty4\sinh^2\frac{bt}2\,\frac{\rme^{-t}(1-\rme^{-nNt})}{(1-\rme^{-t})(1-\rme^{-nt})}\frac{\rmd t}t\right].\]
+In the same formula for $C_{4/\beta}(b')$ take $nN$ in place of $N$, which is allowed because the bracket has the derivative $\calO(N^{-2})$ in $N$ and converges as $N\to\infty$ along real values, and substitute $t\to nt$. The only changes are $\ln N\to\ln N+\ln n$ and the numerator $\rme^{-nt}$ in place of $\rme^{-t}$. Since
+\[\frac{\rme^{-t}-\rme^{-nt}}{(1-\rme^{-t})(1-\rme^{-nt})}=\frac1{\rme^t-1}-\frac1{\rme^{nt}-1},\qquad\int_0^\infty4\sinh^2\frac{bt}2\,\frac1{\rme^t-1}\frac{\rmd t}t=\ln\frac{\pi b}{\sin\pi b},\]
 we get $\ln C_\beta(b)-\ln C_{4/\beta}(b')=-\frac{2b^2}\beta\ln n-\ln\frac{\pi b}{\sin\pi b}+\ln\frac{\pi b'}{\sin\pi b'}$, which is~\eqref{eq:Cdual}.
 
 \subsection{Formal modes}
@@ -220,13 +220,13 @@ we get $\ln C_\beta(b)-\ln C_{4/\beta}(b')=-\frac{2b^2}\beta\ln n-\ln\frac{\pi b
 Let $\omega_1,\dots,\omega_J\in\bbR$ be distinct, $\alpha_j\in\bbC$, $h_j(x)=\sum_{r<R}d_{jr}x^{-r}$, and $g(x)=\sum_j\rme^{-2\pi\rmi\omega_jx}x^{-\alpha_j}h_j(x)=\calO(x^{-K})$ as $x\to\infty$. Then $d_{jr}=0$ whenever $\Re\alpha_j+r<K$.
 \end{lemma}
 \begin{proof}
-Otherwise let $\rho<K$ be the least value of $\Re\alpha_j+r$ with $d_{jr}\ne0$. For each $j$ at most one $r$ attains it, and $x^\rho g(x)=\sum_{j\in T}d_j\rme^{-2\pi\rmi\omega_jx-\rmi\epsilon_j\ln x}+o(1)$, $\epsilon_j=\Im\alpha_j$, while the left side is $o(1)$. Fix $j_0\in T$, multiply by $\rme^{2\pi\rmi\omega_{j_0}x}$ and integrate over $[X,X+L]$. For $j\ne j_0$ the integral is at most $C_j(1+|\epsilon_j|L/X)$ by an integration by parts, and the term $j_0$ gives $d_{j_0}L(1+o(1))$. Let $X\to\infty$ and then $L\to\infty$.
+Otherwise let $\rho<K$ be the least value of $\Re\alpha_j+r$ with $d_{jr}\ne0$. For each $j$ at most one $r$ attains it, and $x^\rho g(x)=\sum_{j\in T}d_j\rme^{-2\pi\rmi\omega_jx-\rmi\epsilon_j\ln x}+o(1)$, $\epsilon_j=\Im\alpha_j$, while the left side is $o(1)$. Fix $j_0\in T$, multiply by $\rme^{2\pi\rmi\omega_{j_0}x}$ and integrate over $[X,X+L]$. For $j\ne j_0$ the integral is at most $C_j(1+|\epsilon_j|L/X)$ by an integration by parts, and the integral of the term $j_0$ has the absolute value $|d_{j_0}|L(1+o(1))$. Let $X\to\infty$ and then $L\to\infty$.
 \end{proof}
 The exponential factors and the powers of $x$ on the two sides of~\eqref{eq:Mdual} agree, and by~\eqref{eq:Cdual} so do the constants. It remains to show that
 \begin{equation}\label{eq:ci}
 c_i(\kappa,b)=\Bigl(\frac\kappa2\Bigr)^ic_i\Bigl(\frac4\kappa,\frac{\kappa b}2\Bigr),\qquad i\ge0 .
 \end{equation}
-Let first $\kappa=2n$, $n=1,2,\dots$, and $b\in(0,1/n)$. Apply~\eqref{eq:rational} with $p=n$, $q=1$, so that the left side is $F_{2n}(x;s)/\sin^2\pi b$ and the functions on the right are $F_{2/n}(nx;s'_k)$, $b'_k=(b+k)/n$. Expand all of them by~\eqref{eq:full}. By Lemma~\ref{lem:uniq} the coefficients of each exponential agree. The exponential $\rme^{-2\pi\rmi bx}$ comes from the single mode $b$ on the left and from the single mode $b/n$, $k=0$, on the right, and the leading coefficients of both do not vanish. Comparison of the following coefficients gives~\eqref{eq:ci}. Both sides of~\eqref{eq:ci}, multiplied by a power of $\kappa$, are polynomials in $\kappa$ and $b$, which agree for infinitely many $\kappa$ and, for each of them, on an interval of $b$. Hence they agree identically.
+Let first $\kappa=2/n$, $n=1,2,\dots$, and $b\in(0,1/n)$. Apply~\eqref{eq:rational} with $p=n$, $q=1$, so that the left side is $F_{2n}(x;s)/\sin^2\pi b$ and the functions on the right are $F_{2/n}(nx;s'_k)$, $b'_k=(b+k)/n$. Expand all of them by~\eqref{eq:full}. By Lemma~\ref{lem:uniq} the coefficients of each exponential agree. The exponential $\rme^{-2\pi\rmi bx}$ comes from the single mode $b$ on the left and from the single mode $b/n$, $k=0$, on the right, and the leading coefficients of both do not vanish. Comparison of the following coefficients gives~\eqref{eq:ci}. Both sides of~\eqref{eq:ci}, multiplied by a power of $\kappa$, are polynomials in $\kappa$ and $b$, which agree for infinitely many $\kappa$ and, for each of them, on an interval of $b$. Hence they agree identically.
 
 \section{The shift identity}\label{sec:shift}
 In this section $n>0$, $m=n/(n+1)$.

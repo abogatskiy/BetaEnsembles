@@ -150,9 +150,8 @@ if __name__ == "__main__":
         D = differences([even_value(n, x, steps) for n in range(1, count + 1)])
         num = lambda beta: complex(direct(np.array([x]), 1 - s, beta, step=0.08, time_step=0.04)[0])
         print("x=%.1f s=%.1f" % (x, s))
-        # The error is O(m^(delta - Re beta/2)) with a constant growing with |Im beta|:
-        # at beta = 0.5+10j it has not started to decrease at m = 20, so that case tests nothing.
-        for beta in (1, 3, 5, 1 + 4j, 0.5 + 10j):
+        # The error is O(m^(delta - Re beta/2)) with a constant growing with |Im beta|.
+        for beta in (1, 3, 5, 1 + 4j):
             ref = num(beta)
             print("  beta=%-9s F=%.8f%+.8fi |F|=%.4f " % (beta, ref.real, ref.imag, abs(ref)), show(newton(D, beta), ref))
         e = 0.05

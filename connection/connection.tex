@@ -1,0 +1,224 @@
+\pdfoutput=1
+\documentclass[12pt,english]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[verbose,tmargin=2cm,bmargin=2cm,lmargin=1.6cm,rmargin=1.6cm]{geometry}
+\usepackage{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{txfonts}
+\usepackage{macros}
+\usepackage[activate={true,nocompatibility},final,verbose=silent,tracking=true,kerning=true,spacing=true,factor=1100,stretch=20,shrink=20]{microtype}
+\UseMicrotypeSet[protrusion]{basictext}
+\microtypecontext{spacing=nonfrench}
+\DisableLigatures[N]{encoding = *, family = *}
+\usepackage{tikz}
+\usepackage[footnotesize]{caption}
+\captionsetup{width=0.7\textwidth}
+\captionsetup[figure]{name=Fig.}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\nouppercase\rightmark}
+\rhead{\nouppercase\leftmark}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{\smallskipamount}
+\setlength{\parindent}{0pt}
+\usepackage[unicode=true,pdfusetitle,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,pdfborder={0 0 1},colorlinks=true]{hyperref}
+\input{bibstyle}
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sine}{\mathrm{Sine}}
+\newcommand{\CE}[2]{\mathrm C{#1}\mathrm E_{#2}}
+\providecommand{\rmd}{\mathrm d}
+\renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
+
+\title{A connection formula for counting statistics of circular and sine $\beta$-ensembles}
+\author{Alexander Bogatskiy}\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Let $F_\beta(x;s)=\bbE[s^X]$, where $X$ is the number of points of the $\Sine_\beta$ process in an interval of length $x$. We show that for every $\beta>0$ the function $F_\beta(\cdot;s)$ continues analytically to negative lengths, and that
+\[F_\beta(\rme^{\rmi\pi}x;s)=\big(U_qF_\beta(x;\cdot)\big)(s),\qquad q=\rme^{\rmi\pi\beta},\]
+where $U_q$ is an explicit linear operator on functions of $s$, built from $q$-multinomial coefficients. The same formula holds for the circular $\beta$-ensemble of any size. For rational $\beta$ it is a relation between values of $F_\beta$ at finitely many points $s$, and for integer $\beta$ it shows that $F_\beta(x;s)$ is an entire function of $x$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{Setting}
+For $\beta>0$ let $\CE\beta N$ be the random set of $N$ points $\rme^{\rmi u_1},\dots,\rme^{\rmi u_N}$ of the unit circle with probability density proportional to
+\begin{equation}\label{eq:cbe}
+\prod_{1\le i<j\le N}\left|\rme^{\rmi u_i}-\rme^{\rmi u_j}\right|^\beta .
+\end{equation}
+The rescaled angles $Nu_j/2\pi$ converge as $N\to\infty$ to the $\Sine_\beta$ process, which has one point per unit length on average \cite{KS,VV,Nakano}. For $\theta\in(0,2\pi)$ let $P_{N,m}(\theta)$ be the probability that the arc of angles $[0,\theta]$ contains exactly $m$ points of $\CE\beta N$, and for $x>0$ let $P_m(x)$ be the probability that the interval $[0,x]$ contains exactly $m$ points of $\Sine_\beta$. Their generating functions are
+\[F_{N}(\theta;s)=\sum_{m=0}^NP_{N,m}(\theta)\,s^m,\qquad F_\beta(x;s)=\sum_{m\ge0}P_m(x)\,s^m .\]
+
+\subsection{The question, and earlier work}
+The $\Sine_2$ process is determinantal, and $F_2(x;s)$ is the Fredholm determinant of $1-(1-s)K$ on $[0,x]$, where $K(\xi,\eta)=\sin\pi(\xi-\eta)/\pi(\xi-\eta)$. It is an entire function of $x$. Changing the sign of $x$ changes the sign of the operator, so that
+\begin{equation}\label{eq:beta2}
+F_2(-x;s)=F_2(x;2-s).
+\end{equation}
+Such symmetries of Fredholm determinants have no evident counterpart for general $\beta$, where no determinantal structure is known. The question is whether $F_\beta(x;s)$ can be continued to negative $x$, and how the result is related to its values at positive $x$.
+
+For finite $N$ the probabilities $P_{N,m}$ are integrals of Selberg type over products of arcs. Connection formulae for such integrals, obtained by deforming contours, go back to Dotsenko and Fateev \cite{DF}; see \cite{Varchenko} for the general theory. Their coefficients are $q$-binomial coefficients with $q$ a phase determined by the exponents. We are not aware of an earlier statement of a formula of this kind for counting statistics of $\beta$-ensembles.
+
+\subsection{Main results}
+Put $[n]_q=1+q+\dots+q^{n-1}$, $[n]_q!=[1]_q\cdots[n]_q$, and for $a+b+c=m$ let
+\[\left[\begin{matrix}m\\a,b,c\end{matrix}\right]_q=\frac{[m]_q!}{[a]_q!\,[b]_q!\,[c]_q!}\]
+be the $q$-multinomial coefficient, a polynomial in $q$ with non-negative integer coefficients.
+\begin{definition}\label{def:U}
+Let
+\begin{equation}\label{eq:W}
+W_m(s)=\sum_{a+k+b=m}\left[\begin{matrix}m\\a,k,b\end{matrix}\right]_qq^{k(k-1)/2}(-s)^k .
+\end{equation}
+For an entire function $f(s)=\sum_mf_ms^m$ put $(U_qf)(s)=\sum_mf_mW_m(s)$.
+\end{definition}
+We take $|q|=1$. Then $|W_m(s)|\le(2+|s|)^m$, since $W_m$ is majorized by the sum at $q=1$, so the series converges locally uniformly and $U_qf$ is entire.
+
+\begin{theorem}\label{thm:finite}
+Let $\beta>0$, $q=\rme^{\rmi\pi\beta}$, $N\ge1$. The probabilities $P_{N,m}$ continue analytically from $(0,\pi)$ through the upper half disc to $(-\pi,0)$, and for $0<\theta<\pi$
+\[F_N(\rme^{\rmi\pi}\theta;s)=\big(U_qF_N(\theta;\cdot)\big)(s).\]
+\end{theorem}
+\begin{theorem}\label{thm:sine}
+Let $\beta>0$, $q=\rme^{\rmi\pi\beta}$. The function $F_\beta(\cdot;s)$ continues analytically from $x>0$ to the universal cover of $\bbC\setminus\{0\}$, and
+\begin{equation}\label{eq:main}
+F_\beta(\rme^{\rmi\pi}x;s)=\big(U_qF_\beta(x;\cdot)\big)(s).
+\end{equation}
+\end{theorem}
+For even $\beta$ one has $W_m(s)=(2-s)^m$, and \eqref{eq:main} is \eqref{eq:beta2}.
+
+The operator $U_q$ is also determined by a difference equation in $s$. It is the continuous linear operator on entire functions with $U_q1=1$ and
+\begin{equation}\label{eq:opeq}
+s\,\big(U_q[sf]\big)(s)=(U_qf)(s)-(1-s)^2\,(U_qf)(qs),
+\end{equation}
+where $[sf](s)=sf(s)$. It is an integral operator,
+\begin{equation}\label{eq:integral}
+(U_qf)(s)=\oint_{|t|=\rho}\mathcal K(s,t)\,f(t)\,\frac{\rmd t}{2\pi\rmi\,t},\qquad\rho>2+|s|,
+\end{equation}
+whose kernel is analytic in $|t|>2+|s|$, has limit $1$ as $s$ is fixed and $t\to\infty$, and satisfies
+\begin{equation}\label{eq:kernel}
+(st-1)\,\mathcal K(s,t)+(1-s)^2\,\mathcal K(qs,t)=st.
+\end{equation}
+\begin{corollary}\label{cor:rational}
+Let $\beta=2p/r$ with coprime integers $p,r\ge1$, so that $q$ is a primitive $r$-th root of unity. Then for $s^r\ne2$
+\begin{equation}\label{eq:rational}
+F_\beta(\rme^{\rmi\pi}x;s)=\sum_{t^r=2-s^r}a_t(s)\,F_\beta(x;t),\qquad a_t(s)=\frac1r\sum_{m=0}^{r-1}t^{-m}W_m(s).
+\end{equation}
+\end{corollary}
+For instance, for odd $\beta$,
+\[F_\beta(-x;s)=\sum_{t=\pm\sqrt{2-s^2}}\frac{t+2-s}{2t}\,F_\beta(x;t).\]
+\begin{corollary}\label{cor:entire}
+For integer $\beta$ the function $F_\beta(\cdot;s)$ is entire.
+\end{corollary}
+
+\section{The operator $U_q$}\label{sec:U}
+The identities of this section are polynomial in $q$, so they may be proved for formal $q$ and then specialized. Let
+\[e(z)=\sum_{n\ge0}\frac{z^n}{[n]_q!},\qquad E(z)=\sum_{n\ge0}q^{n(n-1)/2}\frac{z^n}{[n]_q!} .\]
+By the $q$-binomial theorem \cite{Andrews}, $E(-z)\,e(z)=1$ and $e(qz)=(1-(1-q)z)\,e(z)$.
+\begin{proposition}\label{prop:U}
+The polynomials \eqref{eq:W} have the generating function
+\begin{equation}\label{eq:gf}
+G(z,s)=\sum_{m\ge0}W_m(s)\frac{z^m}{[m]_q!}=\frac{e(z)^2}{e(sz)},
+\end{equation}
+they satisfy $W_0=1$ and
+\begin{equation}\label{eq:rec}
+W_{m+1}(s)=\frac{W_m(s)-(1-s)^2W_m(qs)}{s},
+\end{equation}
+and $W_m$ has degree $m$ with leading coefficient $(-1)^mq^{m(m-1)/2}$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:W}, $G=e(z)\,E(-sz)\,e(z)$, which is \eqref{eq:gf}. The recursion says that $s\,(G(qz,s)-G(z,s))/(qz-z)=G(z,s)-(1-s)^2G(z,qs)$. With $a=(1-q)z$ one has $G(qz,s)=G(z,s)\,(1-a)^2/(1-sa)$ and $G(z,qs)=G(z,s)/(1-sa)$, and both sides equal $sG(z,s)(2-s-a)/(1-sa)$. The last claim is read off from \eqref{eq:W}.
+\end{proof}
+Thus $U_q$ preserves polynomials and their degrees, and its eigenvalues on polynomials are $(-1)^mq^{m(m-1)/2}=\rme^{\rmi\pi(m+\beta m(m-1)/2)}$. The exponents $m+\beta m(m-1)/2$ are those of the small-$x$ behaviour of $P_m(x)$.
+
+\begin{proof}[Proof of \eqref{eq:opeq}--\eqref{eq:kernel}]
+For $f(s)=s^m$ the identity \eqref{eq:opeq} is \eqref{eq:rec}, so it holds for entire $f$ by linearity and continuity. With $U_q1=1$ it determines $U_q$ on polynomials by induction on the degree. The series
+\[\mathcal K(s,t)=\sum_{m\ge0}W_m(s)\,t^{-m}\]
+converges for $|t|>2+|s|$, and \eqref{eq:integral} follows, since the integral of $f(t)\,t^{-m-1}/2\pi\rmi$ is the $m$-th Taylor coefficient of $f$. Multiplying \eqref{eq:rec} by $st^{-m}$ and summing over $m$ gives $st\,(\mathcal K(s,t)-1)=\mathcal K(s,t)-(1-s)^2\mathcal K(qs,t)$, which is \eqref{eq:kernel}.
+\end{proof}
+
+\begin{lemma}\label{lem:lucas}
+Let $q$ be a primitive $r$-th root of unity. Then $W_{m+r}(s)=(2-s^r)\,W_m(s)$.
+\end{lemma}
+\begin{proof}
+Write $m=m_0+m_1r$ with $0\le m_0<r$. By the $q$-Lucas theorem \cite{Sagan}, the $q$-multinomial coefficient of $(a_0+a_1r,\,k_0+k_1r,\,b_0+b_1r)$ with $0\le a_0,k_0,b_0<r$ equals the ordinary multinomial coefficient of $(a_1,k_1,b_1)$ times the $q$-multinomial coefficient of $(a_0,k_0,b_0)$ if $a_0+k_0+b_0=m_0$, and vanishes otherwise. Moreover $q^{k(k-1)/2}(-s)^k$ with $k=k_0+k_1r$ equals $q^{k_0(k_0-1)/2}(-s)^{k_0}(-s^r)^{k_1}$. Therefore \eqref{eq:W} factorizes into $(1-s^r+1)^{m_1}\,W_{m_0}(s)$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:rational}]
+Let $f(s)=s^m$ with $m=m_0+m_1r$, $0\le m_0<r$. Summation over the $r$ roots $t$ gives $\sum_ta_t(s)\,t^m=(2-s^r)^{m_1}W_{m_0}(s)$, which is $W_m(s)$ by Lemma~\ref{lem:lucas}. So $(U_qf)(s)=\sum_ta_t(s)f(t)$ for monomials, and by continuity for entire $f$. Now use Theorem~\ref{thm:sine}.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:entire}]
+By Theorem~\ref{thm:sine}, a full turn in $x$ acts by $U_q^2$. If $q=1$, then $(U_qf)(s)=f(2-s)$ and $U_q^2=1$. If $q=-1$, two applications of \eqref{eq:rational} with $r=2$ express $(U_q^2f)(s)$ through $f(s)$ and $f(-s)$. The coefficient of $f(-s)$ is proportional to $\sum_{t^2=2-s^2}\big((2-s)^2-t^2\big)/t=0$, and the coefficients add up to $1$. So in both cases $F_\beta(\cdot;s)$ is single valued. It is bounded near $x=0$ by Lemma~\ref{lem:bound}, hence entire.
+\end{proof}
+
+\section{The circular ensemble}\label{sec:circular}
+Let $Z_N$ be the integral of \eqref{eq:cbe} over $[0,2\pi]^N$. Fix $0<\theta_0<w\le2\pi$, and for $\theta\in\bbC$ let $Z_\theta$ be the continuous piecewise linear function on $[0,2\pi]$ with
+\[Z_\theta(0)=0,\qquad Z_\theta(\theta_0)=\theta,\qquad Z_\theta(u)=u\quad(w\le u\le2\pi),\]
+affine on $[0,\theta_0]$ and on $[\theta_0,w]$. For $0<u_1<\dots<u_N<2\pi$ put $\Delta_{ij}(\theta)=Z_\theta(u_j)-Z_\theta(u_i)$, $i<j$, and consider
+\begin{equation}\label{eq:contour}
+P_{N,m}(\theta)=\frac{N!}{Z_N}\int\prod_{i<j}\left(2\sin\frac{\Delta_{ij}(\theta)}2\right)^{\beta}\prod_{i=1}^NZ_\theta'(u_i)\,\rmd u_i,
+\end{equation}
+the integral being over ordered $u$ with exactly $m$ of them below $\theta_0$.
+\begin{lemma}\label{lem:contour}
+The integral \eqref{eq:contour} is analytic in $\theta$ in the disc $|\theta|<\pi$ cut along $(-\pi,0]$ and, if $w<\pi$, along $[w,\pi)$. It has continuous boundary values on the cuts, and for $\theta\in(0,w)$ it is the probability $P_{N,m}(\theta)$.
+\end{lemma}
+\begin{proof}
+For $\theta\in(0,w)$ the function $Z_\theta$ is an increasing bijection of $[0,2\pi]$ taking $\theta_0$ to $\theta$, and the last claim is a change of variables. Both $\Delta=\Delta_{ij}$ and $2\pi-\Delta$ are affine in $\theta$, and they are non-negative at $\theta=0$ and at $\theta=w$, where $Z_\theta$ is non-decreasing. Hence neither of them takes values in $(-\infty,0]$ outside the cuts. The function $h(\Delta)=2\sin\frac\Delta2/\Delta(2\pi-\Delta)$ has no zeros in the strip $-2\pi<\Re\Delta<4\pi$, which contains all $\Delta_{ij}$, and it is positive on $(-2\pi,4\pi)$. So
+\begin{equation}\label{eq:power}
+\left(2\sin\tfrac\Delta2\right)^\beta=\Delta^\beta\,(2\pi-\Delta)^\beta\,h(\Delta)^\beta,
+\end{equation}
+with principal values of $\Delta^\beta$ and $(2\pi-\Delta)^\beta$, is analytic in $\theta$ and positive for $\theta\in(0,w)$. It is bounded, which gives the rest.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Take $w=2\pi$ and $\theta_0<\pi$, and let $\theta$ tend to $-\theta_0$ from above. An affine function of $\theta$ which is non-negative at $\theta=0$ and negative at $\theta=-\theta_0$ has argument $\pi$ in this limit. By \eqref{eq:power}, a pair $i<j$ therefore contributes $\left|2\sin\frac\Delta2\right|^\beta$, multiplied by $q$ if $\Delta=\Delta_{ij}(-\theta_0)$ lies outside $[0,2\pi]$. Call such a pair \emph{reversed}.
+
+In the limit a variable $u_i<\theta_0$ is mapped to $y_i=-u_i$, and the other variables are mapped increasingly and linearly from $[\theta_0,2\pi]$ to $[-\theta_0,2\pi]$. So the arc $S=[-\theta_0,0]$ of angles receives three families of points: the points with $u_i<\theta_0$, call them of class $C$; the points with $y_i\in S$, $u_i>\theta_0$, of class $R$; and the points with $y_i\in S+2\pi$, of class $L$. The remaining points, of class $M$, have $y_i\in(0,2\pi-\theta_0)$. Inspecting $\Delta=y_j-y_i$ one finds that no pair involving a point of class $M$ is reversed, nor is any pair within class $R$ or within class $L$; that every pair within class $C$ is reversed; and that the reversed pairs of different classes among $R,C,L$ are those in which, on the arc $S$, a point of class $R$ lies to the left of a point of class $C$ or $L$, or a point of class $C$ lies to the left of a point of class $L$.
+
+Let $m$ points lie on $S$, and read their classes from left to right. This gives a word in the letters $R<C<L$ with $a,k,b$ letters of the three kinds. The number of reversed pairs is $k(k-1)/2$ plus the number of pairs of letters which increase from left to right. Positions of the points and the word determine the variables $u_i$, and every word occurs. The factors $Z'_\theta(u_i)$ are negative for class $C$, which gives $(-1)^k$, and positive otherwise. The modulus of the integrand depends only on the positions of the points on the circle. By MacMahon's theorem \cite{Andrews}, the sum of $q^{\text{number of increasing pairs}}$ over all words with $a,k,b$ letters is the $q$-multinomial coefficient. Summing also over $s^k$, we find that a configuration of positions with $m$ points on $S$ carries the total weight $W_m(s)$. The integral of the modulus over such positions is, by rotation invariance, $P_{N,m}(\theta_0)$.
+\end{proof}
+
+\section{The sine process}\label{sec:sine}
+Fix $R>0$ and let $N>2R$. In this section $\theta_0=2\pi R/N$ and $w=2\theta_0$, and we write $P_{N,m}(x)$ for the continuation of $P_{N,m}(2\pi x/N)$ given by Lemma~\ref{lem:contour}. It is analytic for $|x|<R$, $x\notin(-R,0]$.
+\begin{lemma}\label{lem:sub}
+Let $\langle\cdot\rangle_n$ be the expectation in $\CE\beta n$, let $P(z)=\prod_{l=1}^n|\rme^{\rmi z}-\rme^{\rmi u_l}|$, and let $\Im z_i\ge0$, $i=1,\dots,K$. Then $\big\langle\prod_iP(z_i)^\beta\big\rangle_n\le\langle P(0)^{K\beta}\rangle_n$.
+\end{lemma}
+\begin{proof}
+Since $\prod_iP(z_i)^\beta\le\frac1K\sum_iP(z_i)^{K\beta}$, it suffices to treat one value $z$. The function $\langle P(z)^{K\beta}\rangle_n$ of $\zeta=\rme^{\rmi z}$ is subharmonic, being an average of positive powers of moduli of polynomials, and it depends only on $|\zeta|$. Hence it does not decrease with $|\zeta|$.
+\end{proof}
+\begin{lemma}\label{lem:bound}
+For every $A\ge1$ the sums $\sum_mA^m\,|P_{N,m}(x)|$ are bounded uniformly in $N>2R$ and in $|x|\le R$, $x\notin(-R,0]$, including the boundary values on the cut.
+\end{lemma}
+\begin{proof}
+By symmetry under complex conjugation we may assume $\Im x\ge0$. Put $\theta=2\pi x/N$ and $g=\beta/2$. In \eqref{eq:contour} one has $0\le\Im Z_\theta\le\theta_0\le\pi$ and $|Z'_\theta|\le3$, and $Z_\theta$ is the identity outside the window $[0,w]$. Let $K$ variables lie in the window. For two of them $\left|2\sin\frac\Delta2\right|\le|\Delta|\,\rme^{|\Im\Delta|/2}\le c\,|u_j-u_i|$, $c=3\rme^{\pi/2}$. For $z=Z_\theta(u_i)$ in the window and $y=u_j$ outside it, $\left|2\sin\frac{z-y}2\right|=\rme^{\Im z/2}\,|\rme^{\rmi z}-\rme^{\rmi y}|$. We integrate the variables outside the window over the whole circle, apply Lemma~\ref{lem:sub}, and note that at most $K$ variables lie below $\theta_0$. This gives
+\[\sum_mA^m|P_{N,m}(x)|\le\sum_{K=0}^N(3A)^K\,c^{gK(K-1)}\,\rme^{\pi\beta RK}\,B_{N,K},\qquad B_{N,K}=\binom NK\frac{Z_{N-K}}{Z_N}\,\big\langle P(0)^{K\beta}\big\rangle_{N-K}\,w^{E_K},\]
+where $E_K=K+gK(K-1)$ and $w^{E_K}$ bounds $\int_{[0,w]^K}\prod|u_j-u_i|^\beta$. By the formulae of Selberg and Morris \cite{Forrester}, with $H(y)=\log\Gamma(1+y+gK)-\log\Gamma(1+y)$,
+\[\frac{Z_{N-K}}{Z_N}=\left(\frac{\Gamma(1+g)}{2\pi}\right)^K\frac{\Gamma(1+g(N-K))}{\Gamma(1+gN)},\qquad\log\big\langle P(0)^{K\beta}\big\rangle_{N-K}=\sum_{j=N-K}^{N-1}H(jg)-\sum_{j=0}^{K-1}H(jg).\]
+Since $\log y\le\psi(1+y)\le\log(1+y)$ for $\psi=\Gamma'/\Gamma$, one has
+\[\frac{\Gamma(1+g(N-K))}{\Gamma(1+gN)}\le\left(\frac{\rme}{gN}\right)^{gK},\qquad\log\big\langle P(0)^{K\beta}\big\rangle_{N-K}\le gK^2\log\frac{(1+2g)\,\rme N}{gK}.\]
+Together with $\binom NK\le N^K/K!$ and $w=4\pi R/N$, all powers of $N$ cancel, and
+\[B_{N,K}\le\frac1{K!}\left(\frac{\Gamma(1+g)}{2\pi}\right)^K\left(\frac{\rme}g\right)^{gK}\left(\frac{(1+2g)\,\rme}{gK}\right)^{gK^2}(4\pi R)^{E_K}.\]
+The factor $K^{-gK^2}$ makes the sum over $K$ converge.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:sine}]
+Let $\Omega=\{|x|<R,\ x\notin(-R,0]\}$. For $x\in(0,R)$ we have $P_{N,m}(x)\to P_m(x)$ \cite{KS}. By Lemma~\ref{lem:bound} and Vitali's theorem, $P_{N,m}$ converges locally uniformly in $\Omega$ to an analytic continuation of $P_m$, and $F_N(2\pi x/N;s)$ to one of $F_\beta(x;s)$. Let now $\Im z>0$, $|z|<R$. The functions $F_N(2\pi z/N;s)$ and $\sum_mP_{N,m}(\rme^{-\rmi\pi}z)\,W_m(s)$ are analytic in this half disc, and by Theorem~\ref{thm:finite} they have the same boundary values on $(-R,0)$. So they coincide. We let $N\to\infty$, using Lemma~\ref{lem:bound} with $A>2+|s|$ to control the tail of the sum, and obtain
+\begin{equation}\label{eq:cont}
+F_\beta(z;s)=\sum_{m\ge0}P_m(\rme^{-\rmi\pi}z)\,W_m(s).
+\end{equation}
+The right-hand side is analytic for $0<\arg z<2\pi$. This continues $F_\beta$ and proves \eqref{eq:main} for $x\in\Omega$. As $R$ is arbitrary and $U_q$ is a continuous operator on entire functions of $s$, applying \eqref{eq:main} repeatedly, and its complex conjugate in the opposite direction, continues $F_\beta$ to the universal cover.
+\end{proof}
+
+\appendix
+\section{Verification scripts}\label{app:scripts}
+The folder \texttt{scripts} contains the following numerical checks.
+\begin{itemize}
+\item \texttt{operator.py}: Proposition~\ref{prop:U}, Lemma~\ref{lem:lucas}, and $U_q^2=1$ for $q=\pm1$.
+\item \texttt{finite\_n.py}: Theorem~\ref{thm:finite}, by quadrature of \eqref{eq:contour} next to the cut, for small $N$.
+\item \texttt{sine\_beta1.py}: Theorem~\ref{thm:sine} at $\beta=1$, from Fredholm determinants.
+\end{itemize}
+
+\printbibliography
+\end{document}

@@ -46,7 +46,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-The generating function of the number of points of the $\Sine_\beta$ process in an interval is a boundary value of a solution of a linear second order equation in two variables. We show that for every $\beta>0$ this solution continues analytically in the space variable to the universal cover of the plane with two points removed, and that its continuations around these two points are related by the multiplication of the generating variable $s$ by $\rme^{\rmi\pi\beta}$. It follows that the solution solves a Riemann--Hilbert problem in the space variable whose jumps involve only functions of $s$ and this rotation. We show that this problem, taken over the rotation algebra, is surjective with index $\beta/2$. For rational $\beta=2p/q$ its jumps are constant matrices of size $2q$, its solution space has dimension $p$, and on it the equation reduces to a system of $p$ linear ordinary differential equations.
+The generating function of the number of points of the $\Sine_\beta$ process in an interval is a boundary value of a solution of a linear second order equation in two variables. We show that for every $\beta>0$ this solution continues analytically in the space variable to the universal cover of the plane with two points removed, and that its continuations around these two points are related by the multiplication of the generating variable $s$ by $\rme^{\rmi\pi\beta}$. It follows that the solution solves a Riemann--Hilbert problem in the space variable. Its contour consists of two half-lines, and its two jump matrices are constant and involve only functions of $s$ and this rotation. We show that this problem, taken over the rotation algebra, is surjective with index $\beta/2$. For rational $\beta=2p/q$ its jumps are constant matrices of size $2q$, its solution space has dimension $p$, and on it the equation reduces to a system of $p$ linear ordinary differential equations.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -69,8 +69,37 @@ For $\beta=2$ the function $F_\beta$ is a Fredholm determinant of the sine kerne
 Monodromy matrices containing shift operators occur for the equations of Belavin, Polyakov and Zamolodchikov at any central charge~\cite[Section 3.4]{ILT}. Equation~\eqref{eq:pde} is a confluent case of such an equation, with central charge $13-6(n+n^{-1})$, and the form of Theorem~\ref{thm:shift} is what one expects formally from a confluence. We are not aware of an earlier statement of it for $F_\beta$.
 
 \subsection{Main results}
-Let $\calU$ be the universal cover of $\bbC\setminus\{\pm\rmi\}$. For a function $f$ on $\bbR$ which continues to $\calU$ let $f^\up$ be the function which on $z<0$ is the continuation of $f|_{z>0}$ above $\rmi$, continued from there to $z>0$ through $z=0$; let $f^\dn$ be defined in the same way with the continuation below $-\rmi$. For $\gamma>0$ let
+\paragraph{The Riemann--Hilbert problem.} Let $\calH$ be a Hilbert space with unitary operators $S,T$ such that $TS=\rme^{2\pi\rmi n}ST$, let $r>0$ and $s=rS$. The operators act on functions of a complex number $s$, $|s|=r$, as the multiplication by $s$ and the rotation $(Tf)(s)=f(\rme^{2\pi\rmi n}s)$. If $n=p/q$ in lowest terms, the values of $f$ on the orbit $s_j=\rme^{2\pi\rmi jn}s_0$ form a vector in $\calH=\bbC^q$, on which $s=\diag(s_0,\dots,s_{q-1})$ and $T$ is the cyclic shift $(Tf)_j=f_{j+1}$. Let
+\begin{equation}\label{eq:mono}
+A_\up=\begin{pmatrix}s^{-1}&-s^{-1}(1-s)^2\\s^{-1}&2-s^{-1}\end{pmatrix},\qquad A_\dn=\begin{pmatrix}1&0\\0&T\end{pmatrix}^{-1}\!A_\up\begin{pmatrix}1&0\\0&T\end{pmatrix}.
+\end{equation}
+For given $\lambda>0$ we look for a column $y(z;\lambda)=(v,R)^{\mathrm T}$ with entries in $\calH$ (Fig.~\ref{fig:contour}).
+\begin{enumerate}\itemsep0pt
+\item[(a)] $y$ is analytic in the plane cut along the half-lines $\rmi[1,\infty)$ and $-\rmi[1,\infty)$.
+\item[(b)] $y_{\mathrm{right}}=A_\up\,y_{\mathrm{left}}$ on $\rmi(1,\infty)$ and $y_{\mathrm{right}}=A_\dn\,y_{\mathrm{left}}$ on $-\rmi(1,\infty)$, for the boundary values from the right and from the left half-plane.
+\item[(c)] $y=\calO(|\ln|z\mp\rmi||)$ as $z\to\pm\rmi$.
+\item[(d)] As $z\to\infty$, for every $\delta>0$,
+\begin{equation}\label{eq:infinity}
+v=\calO(1),\quad|\arg z|\le\tfrac{3\pi}2-\delta,\qquad\text{and}\qquad R=\calO(\rme^{\lambda z}z^{n-2}),\quad|\arg(-z)|\le\tfrac{3\pi}2-\delta,
+\end{equation}
+where $v$ is continued from $z>0$ and $R$ from $z<0$ across the half-lines.
+\end{enumerate}
+\begin{figure}[t]\centering
+\input{figures/contour}
+\caption{The RH problem (a)--(d) for $y=(v,R)^{\mathrm T}$. The solid half-lines are the contour. The bounds at infinity hold also for the continuations of $v$ and $R$ across the contour.}\label{fig:contour}
+\end{figure}
+\begin{definition}\label{def:W}
+A column $y$ with the properties (a)--(d) is \emph{admissible}. The space of admissible columns is $\calW_\lambda(\calH)$.
+\end{definition}
+The parameter $\beta$ enters in two ways: through $T$ and through the exponent $n-2$. For integer $n$ the rotation $T$ is the identity, so $A_\up=A_\dn$, the two half-lines can be replaced by the segment $[-\rmi,\rmi]$, and the problem has the jump of the sine kernel problem (Section~\ref{sec:op}). For $n=p/q$ it is a problem with two constant jump matrices of size $2q$.
+
+\paragraph{The solution of the backward equation.} The first component of the column will be $u$, and the second is defined by the first relation in (b): for $s\ne1$ let
+\begin{equation}\label{eq:R}
+R(\lambda,z;s)=\frac{u(\lambda,z;s)-s\,u^\up(\lambda,z;s)}{(1-s)^2},\qquad\text{i.e.}\qquad u^\up=s^{-1}\bigl(u-(1-s)^2R\bigr).
+\end{equation}
+The notation is as follows. Let $\calU$ be the universal cover of $\bbC\setminus\{\pm\rmi\}$. For a function $f$ on $\bbR$ which continues to $\calU$ let $f^\up$ be the function which on $z<0$ is the continuation of $f|_{z>0}$ above $\rmi$, continued from there to $z>0$ through $z=0$; let $f^\dn$ be defined in the same way with the continuation below $-\rmi$. By (b) an admissible column extends to $\calU$, and (b) means that $y^\up=A_\up y$ and $y^\dn=A_\dn y$. For $\gamma>0$ let
 \[\Sigma_\gamma=\{\lambda\ne0:|\arg\lambda|<\gamma\},\qquad\Sigma_\gamma(r)=\{r\rme^g:g\in\bbC,\ |g|<\gamma\}.\]
+The following three theorems give the properties (a), (d) and (b) of the pair $u,R$.
 \begin{theorem}[Analyticity]\label{thm:H1}
 There is $\gamma_0>0$, depending only on $n$, such that $u(\lambda,z;s)$ extends to a holomorphic function of $(\lambda,z)$ on $\Sigma_{\gamma_0}\times\calU$.
 \end{theorem}
@@ -83,29 +112,26 @@ Let $f$ be a combination of continuations and $\delta>0$.
 \end{enumerate}
 \end{theorem}
 \begin{theorem}[The two continuations]\label{thm:shift}
-Let $s'=\rme^{2\pi\rmi n}s\ne1$ and $R(\lambda,z;s)=\bigl(u(\lambda,z;s)-s\,u^\up(\lambda,z;s)\bigr)/(1-s)^2$. Then for all $\lambda>0$ and $z\in\calU$
+Let $s'=\rme^{2\pi\rmi n}s\ne1$, and let $R$ be defined by~\eqref{eq:R}. Then for all $\lambda>0$ and $z\in\calU$
 \begin{equation}\label{eq:shift}
 R(\lambda,z;s')=\frac{u(\lambda,z;s)-s\,u^\dn(\lambda,z;s)}{(1-s)^2}.
 \end{equation}
 \end{theorem}
-Theorems~\ref{thm:H2} and~\ref{thm:shift} show that the pair $u,R$ solves a RH problem in $z$ with jumps built from functions of $s$ and the rotation $(Tf)(s)=f(\rme^{2\pi\rmi n}s)$ (Section~\ref{sec:op}). Its jump on the segment $[-\rmi,\rmi]$ is that of the sine kernel problem, and $\beta$ enters only through $T$ and the exponent $n-2$.
+So the continuation of $u$ below $-\rmi$ contains no new function: $u^\dn=s^{-1}\bigl(u-(1-s)^2\,TR\bigr)$, with the same $R$ as in~\eqref{eq:R}.
 
-Let $A_n$ be the universal $C^*$-algebra generated by unitaries $S,T$ with $TS=\rme^{2\pi\rmi n}ST$, the rotation algebra, and $\tau$ its trace with $\tau(S^jT^k)=\delta_{j0}\delta_{k0}$. Fix $r>0$, let $s=rS$, and put
-\begin{equation}\label{eq:mono}
-A_\up=\begin{pmatrix}s^{-1}&-s^{-1}(1-s)^2\\s^{-1}&2-s^{-1}\end{pmatrix},\qquad A_\dn=\begin{pmatrix}1&0\\0&T\end{pmatrix}^{-1}\!A_\up\begin{pmatrix}1&0\\0&T\end{pmatrix}.
-\end{equation}
-\begin{definition}\label{def:W}
-Let $\calH$ be a Hilbert space with a representation of $A_n$, or $\calH=A_n$. A column $y=(v,R)^{\mathrm T}$ of holomorphic $\calH$-valued functions on $\calU$ is \emph{admissible} if $y^\up=A_\up y$ and $y^\dn=A_\dn y$; $y=\calO(|\ln|z\mp\rmi||)$ at $\pm\rmi$; $v=\calO(1)$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$, continued from $z>0$; and $R=\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$, continued from $z<0$, for every $\delta>0$. The space of admissible columns is $\calW_\lambda(\calH)$.
-\end{definition}
-Taking $(Tf)(s)=f(\rme^{2\pi\rmi n}s)$, the relations~\eqref{eq:shift} imply that the pair $(u,R)$ has the monodromy~\eqref{eq:mono}.
-\begin{theorem}[Dimension]\label{thm:dim}
-Let $n,r,\lambda>0$. Admissibility is the kernel condition for a Toeplitz operator over $A_n$ which is Fredholm and surjective, and
+\paragraph{Solutions of the problem.} Let $A_n$ be the rotation algebra, i.e.\ the universal $C^*$-algebra generated by unitaries $S,T$ with $TS=\rme^{2\pi\rmi n}ST$, and $\tau$ its trace with $\tau(S^jT^k)=\delta_{j0}\delta_{k0}$. The problem (a)--(d) and Definition~\ref{def:W} make sense also for $\calH=A_n$.
+\begin{theorem}\label{thm:dim}
+\begin{enumerate}
+\item[\textup{(i)}] Let $0<|s_0|\le1$, $s_j=\rme^{2\pi\rmi jn}s_0\ne1$ for all $j\in\bbZ$, and $\lambda>0$. The functions $v_j=u(\lambda,z;s_j)$, $R_j=R(\lambda,z;s_j)$, on which $s$ and $T$ act by $(sf)_j=s_jf_j$ and $(Tf)_j=f_{j+1}$, have the properties \textup{(a)--(d)} for every $j$. In particular, for $n=p/q$ they form an element of $\calW_\lambda(\bbC^q)$.
+\item[\textup{(ii)}] Let $n,r,\lambda>0$. Admissibility is the kernel condition for a Toeplitz operator over $A_n$ which is Fredholm and surjective, and
 \[\dim_\tau\calW_\lambda\bigl(L^2(A_n,\tau)\bigr)=n .\]
+\end{enumerate}
 \end{theorem}
 \begin{corollary}[Rational $\beta$]\label{cor:rational}
 Let $n=p/q$ in lowest terms and $\calH=\bbC^q$ a representation of $A_n$. Then $\dim\calW_\lambda(\calH)=p$, and on $\calW_\lambda$ equation~\eqref{eq:pde} is a system of $p$ linear ordinary differential equations in $\lambda$.
 \end{corollary}
-In particular, if $s^q\ne1$, the functions $u(\lambda,z;s_j)$, $R(\lambda,z;s_j)$, $s_j=\rme^{2\pi\rmi j/q}s$, form an element of $\calW_\lambda(\bbC^q)$, a solution of a system of $p$ equations. For even $\beta=2p$ this matches the $\beta/2$ equations of~\cite{EvenBeta}.
+In particular, the column of Theorem~\ref{thm:dim}(i) is a solution of a system of $p$ equations. For even $\beta=2p$ this matches the $\beta/2$ equations of~\cite{EvenBeta}.
+\paragraph{Remark.} For $\beta=2/q$ the RH problem determines $F$. Let $0<s_0<1$. Then $\dim\calW_\lambda(\bbC^q)=1$ and $F(\lambda;s_0)>0$, so there is exactly one admissible column with $v_0(+\infty)=1$. It has $v_0=1+k(\lambda)/z+\calO(z^{-2})$ as $z\to+\infty$, and~\eqref{eq:pde} at $z=+\infty$ gives $n\,\partial_\lambda\ln F(\lambda;s_0)=k(\lambda)$, with $F(0;s_0)=1$.
 \begin{corollary}[Irrational $\beta$]\label{cor:irrational}
 For irrational $n$, $\calW_\lambda(A_n)$ is a finitely generated projective $A_n$-module of trace $n$.
 \end{corollary}
@@ -166,8 +192,17 @@ By Lemma~\ref{lem:arcs} for $|t|\le T$ and Lemma~\ref{lem:slow}(b), (a) for $|t|
 \end{proof}
 
 \section{The Riemann--Hilbert problem}\label{sec:op}
+\begin{proof}[Proof of Theorem~\ref{thm:dim}\textup{(i)}]
+Property (a) is Theorem~\ref{thm:H1}. The bound (c) follows from the form $A+B\ln(z\mp\rmi)+o(1)$ of the solutions at $\pm\rmi$, found in the proof of Lemma~\ref{lem:unip}. For (b) let $s'=\rme^{2\pi\rmi n}s$. By~\eqref{eq:R}, Theorem~\ref{thm:shift} and~\eqref{eq:inv},
+\begin{align*}
+u(s)^\up&=s^{-1}\big(u(s)-(1-s)^2R(s)\big),&R(s)^\up&=u(s)^\up+sR(s),\\
+u(s)^\dn&=s^{-1}\big(u(s)-(1-s)^2R(s')\big),&R(s')^\dn&=u(s)^\dn+sR(s').
+\end{align*}
+Since $R(s')=(TR)(s)$, these are the relations $y^\up=A_\up y$ and $y^\dn=A_\dn y$. Finally, $u$ is bounded on $\bbR$, and $R\to0$ as $z\to-\infty$, since $u\to sF$ and $u^\up\to F$. So Theorem~\ref{thm:H2} gives (d).
+\end{proof}
 
-Let $s$ also denote the multiplication of functions of $s$ by $s$, and put $K=(1-s)T(1-s)^{-1}$. For $z<0$ let
+\paragraph{A form with the jump of the sine kernel.} The problem can also be written with a jump on the segment $[-\rmi,\rmi]$, where it is the same for all $\beta$, and jumps on the real line which contain $T$.
+Put $K=(1-s)T(1-s)^{-1}$. For $z<0$ let
 \begin{equation}
 a=u^\up,\quad b=(1-s)R\quad(\operatorname{Im}z>0),\qquad a=u^\dn,\quad b=K[(1-s)R]\quad(\operatorname{Im}z<0),
 \end{equation}
@@ -187,13 +222,6 @@ Y_-=Y_+\begin{pmatrix}1&s^{-1}(K-1)(1-s)\\0&s^{-1}Ks\end{pmatrix}\ (z>0).
 \item Let $\delta>0$. The function $u$, continued from $z>0$, tends to $F(\lambda;s)$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$. The function $R$, continued from $z<0$, is $\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$.
 \end{enumerate}
 The matrix $J$ is the jump matrix of the sine kernel problem. The number $n$ enters only through $T$ and the power $z^{n-2}$; the factor $s^{-1}Ks=\rme^{2\pi\rmi n}K$ agrees with this power. The jumps are generated by functions of $s$ and by $T$, with $Ts=\rme^{2\pi\rmi n}sT$: on a circle $|s|=\mathrm{const}$ this is a rotation algebra. For $n\in\bbZ$ we have $K=1$ on functions of $s$, the jumps on the real line disappear, and the jumps are those of $\beta=2$. For $n=p/q$ and $s^q\ne1$ the problem is of size $2q\times2q$ with constant jumps.
-
-
-Finally, let $s_j$ be the values of $s$ on an orbit of the rotation and $s_j'=\rme^{2\pi\rmi n}s_j$. By Theorem~\ref{thm:shift} and~\eqref{eq:inv},
-\[
-u(s_j)^\up=s_j^{-1}\big(u(s_j)-(1-s_j)^2R(s_j)\big),\quad R(s_j)^\up=u(s_j)^\up+s_jR(s_j),\quad u(s_j)^\dn=s_j^{-1}\big(u(s_j)-(1-s_j)^2R(s_j')\big),
-\]
-and $R(s_j')^\dn=u(s_j)^\dn+s_jR(s_j')$. So the pair $(u,R)$ has the monodromy~\eqref{eq:mono}. With Theorem~\ref{thm:H2} it is admissible.
 
 \section{The index}\label{sec:index}
 In this section and the next $\calA$ is a unital $C^*$-algebra with a tracial state $\tau$, and invertible elements $s,T$ with $Ts=\rme^{2\pi\rmi n}sT$; we write $\tau$ also for $\tau\otimes\operatorname{Tr}$ on $M_2(\calA)$. By~\eqref{eq:mono} the matrices $N_{\up,\dn}=A_{\up,\dn}-1$ satisfy
@@ -346,8 +374,8 @@ So it suffices that $B_0$ has a bounded right inverse, i.e.\ to solve
 \end{equation}
 The condition $j\in J_0$ means $x_{j-1}-x_j=n$. So $J_0$ is a union of maximal intervals $j_0<j\le j_1$ on which $x$ decreases by $n$ at each step, $j_1-j_0\le1/n$, and the equations of different intervals have no unknown in common. The number $x_j+x_{j-1}$ decreases along an interval. Let $j_*$ be the last $j$ with $x_j+x_{j-1}>0$, or $j_0$ if there is none, and put $\rho_{j_*}=0$. For $j>j_*$ solve~\eqref{eq:run} for $\rho_j$ successively upwards; by~\eqref{eq:ab} $|\beta_{j-1}/\alpha_j|$ and $\varDelta_j/|\alpha_j|$ are bounded. For $j\le j_*$ solve for $\rho_{j-1}$ downwards, where $|\alpha_j/\beta_{j-1}|$ and $\varDelta_j/|\beta_{j-1}|$ are bounded. The norm of the solution is bounded in terms of $\kappa$ and $n$. Hence $B$ is surjective for large $\lambda$, uniformly in $\Re b$.
 
-\subsection{Proof of Theorem~\ref{thm:dim} and its corollaries}
-\begin{proof}[Proof of Theorem~\ref{thm:dim}]
+\subsection{Proof of Theorem~\ref{thm:dim}(ii) and its corollaries}
+\begin{proof}[Proof of Theorem~\ref{thm:dim}\textup{(ii)}]
 For integer $n$, and for $0<n<1$, surjectivity over $A_n$ was proved above, at one $\lambda$ and hence, by Theorem~\ref{thm:const}, at all $\lambda$. If $n>1$ is not an integer, $n=n'+l$ with $n'\in(0,1)$, then $A_n=A_{n'}$, the matrices~\eqref{eq:mono} are the same, and columns admissible for $n'$ are admissible for $n$. So $H^1=0$ for $n'$ implies $H^1=0$ for $n$. The dimension follows from Proposition~\ref{prop:index}.
 \end{proof}
 \begin{proof}[Proof of Corollaries~\ref{cor:rational} and~\ref{cor:irrational}]

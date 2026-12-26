@@ -1,0 +1,513 @@
+\pdfoutput=1
+\documentclass[12pt,english]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[verbose,tmargin=2cm,bmargin=2cm,lmargin=1.6cm,rmargin=1.6cm]{geometry}
+\usepackage{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{txfonts}
+\usepackage{macros}
+\usepackage[activate={true,nocompatibility},final,verbose=silent,tracking=true,kerning=true,spacing=true,factor=1100,stretch=20,shrink=20]{microtype}
+\UseMicrotypeSet[protrusion]{basictext}
+\microtypecontext{spacing=nonfrench}
+\DisableLigatures[N]{encoding = *, family = *}
+\usepackage{tikz}
+\usepackage[footnotesize]{caption}
+\captionsetup{width=0.7\textwidth}
+\captionsetup[figure]{name=Fig.}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\nouppercase\rightmark}
+\rhead{\nouppercase\leftmark}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{\smallskipamount}
+\setlength{\parindent}{0pt}
+\usepackage[unicode=true,pdfusetitle,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,pdfborder={0 0 1},colorlinks=true]{hyperref}
+\input{bibstyle}
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sine}{\mathrm{Sine}}
+\newcommand{\CE}[2]{\mathrm C{#1}\mathrm E_{#2}}
+\renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
+
+\providecommand{\rmd}{\mathrm d}
+
+\providecommand{\calB}{\mathcal B}
+\def\up{{\uparrow}}\def\dn{{\downarrow}}
+
+\title{The large-interval expansion of the counting statistics of the $\Sine_\beta$ process is exact}
+\author{Alexander Bogatskiy}\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of length $x$. We show that for every $\beta>0$ the large-$x$ expansion of $\bbE[s^X]$ is exact: for every $x>0$ and every $s\neq0$ it is a convergent sum, over the branches of $\ln s$, of one function analytic in the branch. Each term is the solution of the backward equation which has a single exponential in its large-$x$ asymptotics. For rational $\beta$ these solutions are the Fourier coefficients of the solutions of a Riemann--Hilbert problem with one additional parameter.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{Setting}
+Let $\beta>0$, $n=\beta/2$, $\kappa=4/\beta$, let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$ \cite{KS,VV}, and $F_\beta(x;s)=\bbE[s^X]$. Let $\sigma=2\pi x$. A \emph{circle solution of index $c\in\bbC$} is a solution $u(\sigma,\alpha)$, $\sigma>0$, $\alpha\in[0,2\pi]$, with $\partial_\alpha u(\sigma,\cdot)\in L^2$, of the backward equation
+\begin{equation}\label{eq:pde}
+\partial_\sigma u=\partial_\alpha u+\frac{8}{\beta\sigma}\sin^2\!\frac\alpha2\,\partial_\alpha^2u,\qquad u(\sigma,2\pi)=\rme^{-2\pi\rmi c}\,u(\sigma,0).
+\end{equation}
+For $s=\rme^{-2\pi\rmi b}$ there is a circle solution $U_b$ of index $b$ with $U_b(0,\alpha)=1-(1-s)\alpha/2\pi$, and $F_\beta(x;s)=U_b(2\pi x,0)$ \cite{VV}. Every circle solution has an asymptotic expansion to all orders, which at $\alpha=0$ reads \cite[Proposition 7]{LargeX}
+\begin{equation}\label{eq:amp}
+u(\sigma,0)\sim\sum_{c'\in c+\bbZ}a_{c'}(u)\,\rme^{-\rmi c'\sigma}\sigma^{-\kappa c'^2}\bigl(1+\calO(1/\sigma)\bigr),
+\end{equation}
+where the series in $1/\sigma$ are universal. We call the numbers $a_{c'}(u)$ the \emph{amplitudes} of $u$. Let
+\[C_\beta(c)=\lim_{N\to\infty}N^{2c^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma(1+nj)^2}{\Gamma(1+nj+c)\,\Gamma(1+nj-c)} .\]
+The function $U_b$ has the amplitudes $a_c=C_\beta(c)^2$, $c\in b+\bbZ$: for $|s|\le1$ by \cite[Theorem 1]{LargeX}, and for all $b$ by analyticity \cite[Proposition 7]{LargeX}.
+\begin{definition}\label{def:mode}
+The \emph{mode} $m_c$ is the circle solution of index $c$ with $a_c=C_\beta(c)^2$ and $a_{c'}=0$ for $c'\neq c$. We put $M_\beta(c;x)=m_c(2\pi x,0)$.
+\end{definition}
+
+\subsection{The question, and earlier work}
+The expansion of $F_\beta$ found in \cite{LargeX} is the sum over $c\in b+\bbZ$ of the expansions of the $m_c$. The question is whether the modes exist and whether $F_\beta$ is their sum, at finite $x$. For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function, and long-distance expansions of this Fourier form were proposed for such functions in \cite{GIL,BLMST}. For even $\beta$ and for rational $\beta$ the function $F_\beta$ is characterized by Riemann--Hilbert problems \cite{EvenBeta,AllBeta}.
+
+\subsection{Main results}
+\begin{theorem}\label{thm:main}
+Let $\beta>0$.
+\begin{enumerate}
+\item[\textup{(a)}] For every $c\in\bbC$ the mode $m_c$ exists and is unique, and it is an entire function of $c$.
+\item[\textup{(b)}] For all $x>0$ and $s=\rme^{-2\pi\rmi b}\neq0$ we have $\bbE|s|^X<\infty$ and
+\begin{equation}\label{eq:exact}
+F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x).
+\end{equation}
+The terms decrease faster than $\rme^{-\rho|k|}$ for every $\rho>0$, locally uniformly in $x$ and $b$.
+\end{enumerate}
+\end{theorem}
+\paragraph{Remark.} Integrating \eqref{eq:exact} against $\rme^{2\pi\rmi jb}$ gives $\Pr(X=j)=\int_{\bbR+\rmi y}M_\beta(c;x)\,\rme^{2\pi\rmi jc}\,\rmd c$ for every $y\in\bbR$ (zero for $j<0$). If $\beta=2p/q$ with $p,q$ coprime and $s=\rme^{-2\pi\rmi nj}$, $1\le j<q$, then $F_\beta(x;s)=\sum_{k=0}^pM_\beta(nj-k;x)$, since $C_\beta$ vanishes at $\pm(1+i+nl)$, $i,l\ge0$.
+
+\paragraph{Remark.} \emph{Shift identity.} Let $z=\cot\frac\alpha2$ and let $m^\up,m^\dn$ be the continuations of a mode from $z>0$ to $z<0$ above $\rmi$ and below $-\rmi$. If $c,c-n\notin\bbZ$, $s=\rme^{-2\pi\rmi c}$ and $s'=\rme^{2\pi\rmi n}s$, then
+\begin{equation}\label{eq:shift}
+\frac{m_c-s\,m_c^\dn}{(1-s)^2}=\frac{m_{c-n}-s'\,m_{c-n}^\up}{(1-s')^2} .
+\end{equation}
+It is the identity \cite[Theorem 3]{AllBeta} for single modes. Since $(M-1)^2=0$ for both continuations $M$ \cite[Lemma 7]{AllBeta}, it gives $m_{c-n}$ in terms of $m_c$:
+\[m_{c-n}=R-s'M_\up^{-1}R,\qquad R=\frac{m_c-s\,m_c^\dn}{(1-s)^2},\]
+where $M_\up$ is the continuation above $\rmi$.
+
+Let $\beta=2p/q$, so that $n=p/q$, let $c_j=b-jn$ and $F\in\bbC^*$, and let $W_\lambda(b,F)$, $\lambda=n\sigma/2$, be the space of admissible columns of the Riemann--Hilbert problem of \cite{AllBeta} in the representation of dimension $q$ (Section~\ref{sec:rat}). Its elements consist of pairs $(v_j,R_j)$, $j\in\bbZ$, with $v_{j+q}=Fv_j$, and $v_j$ is a circle solution of index $c_j$. Its dimension is $p$.
+\begin{theorem}\label{thm:basis}
+Let $qb\notin\bbZ$. For every $\eta$ with $\rme^{2\pi\rmi p\eta}=F$ there is a column in $W_\lambda(b,F)$ with
+\[v_j=\sum_{m\in\bbZ}\rme^{2\pi\rmi m\eta}\,m_{c_j+m},\qquad j\in\bbZ,\]
+and the $p$ columns which belong to $\eta,\eta+\frac1p,\dots,\eta+\frac{p-1}p$ form a basis of $W_\lambda(b,F)$.
+\end{theorem}
+Section~\ref{sec:rat} proves both theorems for rational $\beta$: large $\lambda$ are treated with $F$ scaled like $\rme^{\rmi p\sigma}$, and the solutions so obtained are continued to all $\lambda$ and $F$. Irrational $\beta$ are reached by a compactness argument (Section~\ref{sec:irr}). Uniqueness of circle solutions with given amplitudes is proved in Appendix~\ref{app:uniq}.
+
+\section{Rational \texorpdfstring{$\beta$}{beta}}\label{sec:rat}
+In this section $n=p/q$ in lowest terms, $\lambda=n\sigma/2$, $z=\cot(\alpha/2)$, $w=1+z^2$. Equation \eqref{eq:pde} is
+\begin{equation}\label{eq:pdez}
+n\lambda\,\partial_\lambda u=\partial_z(w\,\partial_zu)-\lambda w\,\partial_zu .
+\end{equation}
+Let $c_j=b-jn$, $s_j=\rme^{-2\pi\rmi c_j}$, $a_j=(1-s_j)^2/s_j$.
+
+\subsection{The columns}
+An admissible column \cite[Definition 1]{AllBeta} in the representation of dimension $q$ consists of functions $v_j,R_j$, $j\in\bbZ$, holomorphic on the universal cover of $\bbC\setminus\{\pm\rmi\}$, with $v_{j+q}=Fv_j$, $R_{j+q}=FR_j$. Its continuations from $z>0$ to $z<0$ above $\rmi$ and below $-\rmi$ are
+\begin{equation}\label{eq:mono}
+\begin{aligned}
+v_j^\up&=s_j^{-1}v_j-a_jR_j,& R_j^\up&=s_j^{-1}v_j+(2-s_j^{-1})R_j,\\
+v_j^\dn&=s_j^{-1}v_j-a_jR_{j+1},& R_{j+1}^\dn&=s_j^{-1}v_j+(2-s_j^{-1})R_{j+1}.
+\end{aligned}
+\end{equation}
+At $\pm\rmi$ the singularities are at most logarithmic. Let $S_0=\{|\Im z|\le1\}$ and $S_\pm=\{\pm\Im z\ge1\}$. On $S_\pm$ let $v_j$ be continued from $S_0$ through the right half of the line $\pm\rmi+\bbR$, and $R_j$ through the left half. The growth conditions are $v_j=\calO(1)$ and $R_j=\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$ in $S_0$, $S_+$, $S_-$. They make sense for $\Re\lambda>0$.
+\begin{lemma}\label{lem:dim}
+For all $b\in\bbC$, $F\in\bbC^*$ and $\Re\lambda>0$ we have $\dim W_\lambda(b,F)=p$. Every element is the value of a unique family which solves \eqref{eq:pdez} for all $\Re\lambda>0$, and these families depend holomorphically on $(b,F)$.
+\end{lemma}
+\begin{proof}
+For $|F|=1$ and $\lambda>0$ this is \cite[Theorem 4, Corollary 5 and Theorem 12]{AllBeta}. In the representation on $\bbC^q$ with $F\neq0$ the matrix $T$ of \cite{AllBeta} is invertible but not unitary. The proofs of the index formula \cite[Proposition 10]{AllBeta} and of the constancy in $\lambda$ \cite[Theorem 12]{AllBeta} use only that $T$ is invertible, and they are local in $\lambda$, so they apply in the half-plane. It remains to show surjectivity for large $\lambda>0$. For $n<1$ the proof in \cite[Section 6]{AllBeta} applies to rows with $\rho_{j+q}=F\rho_j$: the number $F$ enters only the entries which link two periods, the estimates are locally uniform in $F$, and the equations \cite[(6.5)]{AllBeta} link fewer than $q$ consecutive sites. For integer $n$ the bundle argument of \cite[Section 6]{AllBeta} holds for every $F\neq0$. For $n=n'+l$ with $n'\in(0,1)$ and $l\ge1$ the matrices \eqref{eq:mono} are those of $n'$ and columns admissible for $n'$ are admissible for $n$, so surjectivity for $n'$ implies it for $n$ \cite[Section 6]{AllBeta}. A surjective Fredholm family which depends holomorphically on parameters has a holomorphic kernel.
+\end{proof}
+
+\subsection{Gauge and local solutions}
+We construct elements of $W_\lambda(b,F)$ for large $\lambda$, $|\arg\lambda|<\pi/8$. We write a column as a row $y=(v,R)$ with $v=(v_j)$, $R=(R_j)$, $0\le j<q$, taken on $S_0$, $S_\pm$ as above. It has jumps on the four half-lines of $\pm\rmi+\bbR$, given by \eqref{eq:mono} with $R_q=FR_0$. Put
+\begin{gather*}
+\omega_{v_j}=\Bigl(\frac{z-\rmi}{z+\rmi}\Bigr)^{c_j},\qquad\omega_{R_j}=(z-\rmi)^{-c_j}(z+\rmi)^{c_{j-1}}\quad(1\le j<q),\\
+\omega_{R_0}=(z-\rmi)^{-c_0}(z+\rmi)^{c_{q-1}},
+\end{gather*}
+with cuts on the left half-lines for $\omega_{v_j}$ and on the right ones for $\omega_{R_j}$, and $D=\diag(\omega_{v_j};\rme^{\lambda z}\omega_{R_j})$. Then $\omega_{R_j}$ is of order $z^n$ for $j\ge1$ and $z^{n-p}$ for $j=0$. Define the constant diagonal matrix $g(\lambda)$ by
+\[g_{v_0}=1,\qquad g_{R_j}=g_{v_j}\rme^{-\rmi\lambda}\lambda^{-2c_j},\qquad g_{v_{j+1}}=g_{v_j}\rme^{2\rmi\lambda}\lambda^{2c_j+2c_{j+1}},\]
+and let $y=x\,gD$. The jumps of $x$ are $1$ plus the entries
+\begin{equation}\label{eq:entries}
+\begin{aligned}
+\rmi+\bbR:&&(v_j,R_j)&:\ -s_j^{-1}\zeta^{2c_j}\rme^{-\zeta}h,&(R_j,v_j)&:\ -a_j\zeta^{-2c_j}\rme^{\zeta}h^{-1},\\
+-\rmi+\bbR:&&(v_j,R_{j+1})&:\ -s_j^{-1}\zeta^{-2c_j}\rme^{-\zeta}hQ_j^{-1},&(R_{j+1},v_j)&:\ -a_j\zeta^{2c_j}\rme^{\zeta}h^{-1}Q_j,
+\end{aligned}
+\end{equation}
+the first of each line on the right and the second on the left half-line. Here $\zeta=\lambda(z\mp\rmi)$, the functions $h$ are holomorphic without zeros near $\pm\rmi$ and independent of $\lambda$ and $F$, $R_q$ stands for $R_0$, $Q_j=1$ for $j<q-1$ and $Q_{q-1}=Q$,
+\begin{equation}\label{eq:Q}
+Q=F\,\rme^{-2\rmi q\lambda}\lambda^{-4\Sigma},\qquad\Sigma=\sum_{j=0}^{q-1}c_j .
+\end{equation}
+So all jumps depend on $\lambda$ through $\zeta$ and $Q$ only, and $2q\lambda=p\sigma$.
+
+The local solutions are the Kummer matrices $K_c$ of \cite[(6.2)]{AllBeta}: $K_c$ has the jumps \eqref{eq:entries} at $\rmi$ with constant $h$, $\det K_c=1$, $K_c\diag(\zeta^c,\zeta^{-c})$ is logarithmic at $\zeta=0$, and $K_c=1+K_1/\zeta+\calO(\zeta^{-2})$, $K_1=\bigl(\begin{smallmatrix}-c^2&-k_1\\k_2&c^2\end{smallmatrix}\bigr)$, with
+\[k_1=\frac{-2\pi\rmi\,\rme^{-\rmi\pi c}}{\Gamma(-c)^2(1-s)^2},\qquad k_2=\frac{\Gamma(1-c)^2(1-s)^2\rme^{\rmi\pi(c-1)}}{-2\pi\rmi},\qquad s=\rme^{-2\pi\rmi c}.\]
+There is an analogous matrix $K_c^-$ at $-\rmi$. These matrices are holomorphic in $c$ near $0$, where $k_2=0$ and $k_1\neq0$, and $k_1\ne0$ for $c\notin\bbZ$. Let $\calB$ consist of the $b$ with $qb\notin\bbZ$ and of small discs about $jn$, $0\le j<q$. For $b\in\calB$ no $c_j$ is a non-zero integer, so all $K_{c_j}$, $K^-_{c_j}$ are defined; if $b=jn$, then $c_j=0$ and $c_i\notin\bbZ$ for $i\neq j$.
+
+\subsection{Solution for large \texorpdfstring{$\lambda$}{lambda}}
+Let $b$ be in a compact subset of $\calB$, $|\lambda|$ large, $|\arg\lambda|<\pi/8$ and $\frac14<|Q|<4$. All estimates below are uniform, and the annulus and sector are shrunk finitely many times.
+\begin{lemma}\label{lem:small}
+There is a unique matrix $\hat M(\lambda,Q,z)$ with the jumps of $x$, such that $\hat MD$ is $\calO(|\ln|z\mp\rmi||)$ at $\pm\rmi$ up to constant right factors and $\hat M\to1$ as $z\to\infty$. Away from $\pm\rmi$
+\[\hat M\sim1+\sum_{m\ge1}\lambda^{-m}\hat M_m(Q,z),\qquad\hat M_m=\calO(1/z),\]
+with $\hat M_m$ rational in $z$ and holomorphic in $Q$. The matrix $\hat M_1$ is non-zero only on the diagonal, at $(v_j,R_j)$, $(v_j,R_{j+1})$ and at the transposed places. If $q\ge2$, its entries at $(v_j,R_j)$ and $(v_j,R_{j+1})$ are $\alpha_j/z$ and $\beta_j/z$ to leading order, with $\alpha_j\neq0$, $\beta_j\neq0$ for $j\ge1$.
+\end{lemma}
+\begin{proof}
+In a disc about $\rmi$ let $\mathsf P$ be equal on each block $(v_j,R_j)$ to $K_{c_j}(\lambda(z-\rmi))$, conjugated by a diagonal matrix which produces $h$; in a disc about $-\rmi$ use $K^-_{c_j}$ on the blocks $(v_j,R_{j+1})$, with $h/Q_j$ in place of $h$. Then $\mathsf P$ has the jumps of $x$, and $\mathsf P=1+\calO(1/\lambda)$ on the circles, with an expansion in $1/\lambda$. Let $\sfE=\hat M$ outside the discs and $\hat M\mathsf P^{-1}$ inside. The jumps of $\sfE$ are $1+\calO(1/\lambda)$ on the circles and $1+\calO(\rme^{-c|\lambda z|})$ on the half-lines outside them, they are consistent at the points of intersection, and the singularities at $\pm\rmi$ are removable. So the Neumann series gives $\sfE$ and the expansion, and uniqueness follows from $\det\hat M=1$. At first order $\hat M_1$ is the sum of the principal parts of $\mathsf P$ at $\pm\rmi$, which gives the last statements.
+\end{proof}
+\begin{lemma}\label{lem:space}
+Let $\Pi$ be the space of polynomials of degree at most $p-2$. For every $(\rho,P)\in\bbC\times\Pi$ there is a unique $y=x\,gD\in W_\lambda(b,F)$ such that $x_{v_0}\to\rho$ and $P$ is the polynomial part of $x_{R_0}$ at $z=\infty$ in $S_\pm$. We have $x_{v_0}=\rho+\calO(1/\lambda)$, $x_{R_0}=P+\calO(1/\lambda)$. These and the values $x_{v_j}(\infty)$ have expansions in $1/\lambda$ with coefficients linear in $(\rho,P)$ and holomorphic in $Q$, and $v_j(+\infty)=g_{v_j}x_{v_j}(\infty)$.
+\end{lemma}
+\begin{proof}
+For $y\in W_\lambda$ the row $\hat r=y(gD)^{-1}\hat M^{-1}$ has no jumps and at most logarithmic growth at $\pm\rmi$, so it is polynomial. Conversely $\hat r\hat MgD\in W_\lambda$ if and only if $x=\hat r\hat M$ satisfies
+\[x_{v_j}=\calO(1),\qquad x_{R_0}=\calO(z^{p-2}),\qquad x_{R_k}=\calO(z^{-2})\quad(1\le k<q).\]
+The degree of $\hat r=x\hat M^{-1}$ is at most $\max(p-2,0)$. The conditions on the coefficients of $z^m$, $m\ge0$, with the values $\rho_j=x_{v_j}(\infty)$ and $P$ prescribed, are linear equations for $\hat r$ which differ from $\hat r_{v_j}=\rho_j$, $\hat r_{R_0}=P$, $\hat r_{R_k}=0$ by terms of order $1/\lambda$, so they have a unique solution. There remain the coefficients of $z^{-1}$ in $x_{R_k}$, $1\le k<q$, which by Lemma~\ref{lem:small} are $\lambda^{-1}$ times
+\[\rho_k\alpha_k+\rho_{k-1}\beta_{k-1}+\calO(1/\lambda)(\rho_0,\dots,\rho_{q-1},P).\]
+Since $\alpha_k\neq0$, these equations determine $\rho_1,\dots,\rho_{q-1}$ by $\rho_0=\rho$ and $P$.
+\end{proof}
+Let $Y=(Y_0,\dots,Y_{p-1})$ be the coordinates of $(\rho,P)$, with $Y_0=\rho$ and $Y_{a+1}$ the coefficient of $(z-\rmi)^a(z+\rmi)^{p-2-a}$ in $P$.
+\begin{lemma}\label{lem:system}
+The element of $W_\lambda(b,F)$ with coordinates $Y(\lambda)$ solves \eqref{eq:pdez} if and only if
+\begin{equation}\label{eq:system}
+\lambda\,\partial_\lambda Y=(-\lambda\Lambda+B)\,Y,\qquad\Lambda=\frac{2\rmi}n\diag(b,b-1,\dots,b-p+1),
+\end{equation}
+where $B(\lambda,Q)\sim\sum_{m\ge0}\lambda^{-m}B_m(Q)$ with $B_m$ holomorphic.
+\end{lemma}
+\begin{proof}
+Let $\calL=n\lambda\partial_\lambda-\partial_z(w\partial_z\,\cdot\,)+\lambda w\partial_z$. It maps families in $W_\lambda$ to families in $W_\lambda$ \cite[Lemma 11]{AllBeta}, so $\calL y$ has coordinates $Y^*=n\lambda\partial_\lambda Y+B^*Y$, and its leading terms can be computed at fixed $z$. At fixed $F$ we have $\lambda\partial_\lambda Q=-(2\rmi q\lambda+4\Sigma)Q$, so $\lambda\partial_\lambda$ maps the terms $\calO(1/\lambda)$ of Lemma~\ref{lem:space} to $\calO(1)$. For $v_0=\omega_{v_0}(\rho+\calO(1/\lambda))$ we use $w\,\omega_{v_0}'/\omega_{v_0}=2\rmi b$ and get $Y_0^*=n\lambda\partial_\lambda\rho+2\rmi b\lambda\rho+\calO(1)Y$. For $R_0=\rme^{\lambda z}k$, $k=g_{R_0}\omega_{R_0}(P+\calO(1/\lambda))$,
+\[\rme^{-\lambda z}\calL R_0=n\lambda\partial_\lambda k+n\lambda zk-(wk')'-\lambda(2zk+wk').\]
+Since $g_{R_0}=\rme^{-\rmi\lambda}\lambda^{-2b}$ and $w\,\omega_{R_0}'/\omega_{R_0}=(n-p)z-\rmi(2b+n-p)$, the terms of order $\lambda$ are
+\[n\lambda\partial_\lambda P+\lambda\bigl((p-2)zP-wP'+\rmi(2b+n-p)P-\rmi nP\bigr).\]
+For $P=(z-\rmi)^a(z+\rmi)^{p-2-a}$ we have $wP'=(p-2)zP+\rmi(2a-p+2)P$, and the bracket is $2\rmi(b-1-a)P$. Now $\calL y=0$ is $Y^*=0$.
+\end{proof}
+\begin{lemma}\label{lem:ode}
+For $0\le k<p$ the system \eqref{eq:system} has a solution $Y^{(k)}(\lambda,F,b)$, holomorphic and single valued in $\{|\arg\lambda|<\pi/8$, $|\lambda|>\lambda_1$, $\frac12<|Q|<2\}$, with
+\begin{equation}\label{eq:Yk}
+Y^{(k)}\sim\rme^{-\rmi(b-k)\sigma}\lambda^{d_k(b)}\Bigl(e_k+\sum_{i\ge1}\lambda^{-i}Y^{(k)}_i(Q,b)\Bigr),
+\end{equation}
+where $e_0,\dots,e_{p-1}$ is the standard basis and $d_k$, $Y_i^{(k)}$ are holomorphic.
+\end{lemma}
+\begin{proof}
+The substitution $Y=(1+\sum_{m=1}^N\lambda^{-m}G_m(Q))Z$ turns \eqref{eq:system} into $\lambda\partial_\lambda Z=\bigl(-\lambda\Lambda+\sum_{m<N}\lambda^{-m}\Delta_m+\calO(\lambda^{-N})\bigr)Z$ with constant diagonal $\Delta_m$, if
+\[-2\rmi q\,Q\partial_QG_m+[\Lambda,G_m]=\Xi_m-\Delta_{m-1}\]
+with $\Xi_m$ known from the preceding orders. On the entry $(k,k')$ and on $Q^l$ the left side is multiplication by $\frac{2\rmi}n(k'-k-pl)$. Since $|k-k'|<p$, this vanishes only for $k=k'$, $l=0$, so $G_m$ exists, with $\Delta_{m-1}$ the constant diagonal part of $\Xi_m$.
+
+For given $(\lambda,F)$ let $\Gamma$ be the curve from $\lambda$ to $\Re\lambda=+\infty$ on which $F$ and $|Q|$ are constant. On it $2q\Im\lambda'-4\Re\Sigma\ln|\lambda'|+4\Im\Sigma\arg\lambda'$ is constant, so $\Gamma$ is a graph over $[\Re\lambda,\infty)$ inside the sector and $\int_\Gamma|\lambda'|^{-1-m}|\rmd\lambda'|\le C_m|\lambda|^{-m}$. Let $\Theta_i$ be the exponential of an integral of the diagonal entry $i$ of the coefficient without the error term, divided by $\lambda$, so that $\Theta_i=\rme^{-\rmi(b-i)\sigma}\lambda^{d_i}(1+\calO(1/\lambda))$. Along $\Gamma$ the number $\Im\sigma$ changes by $\calO(\ln|\lambda'/\lambda|)+\calO(1)$, so there is $A$ independent of $N$ with $|\Theta_i(\lambda)\Theta_k(\lambda')/(\Theta_i(\lambda')\Theta_k(\lambda))|\le C|\lambda'/\lambda|^A$ on $\Gamma$. We look for $Z=\Theta_k(e_k+\delta)$ with
+\[\delta_i(\lambda)=-\int_\Gamma\frac{\Theta_i(\lambda)\,\Theta_k(\lambda')}{\Theta_i(\lambda')\,\Theta_k(\lambda)}\bigl(E(\lambda')(e_k+\delta(\lambda'))\bigr)_i\frac{\rmd\lambda'}{\lambda'},\qquad E=\calO(\lambda^{-N}).\]
+For $N>A+1$ this is a contraction in the norm $\sup_\Gamma|\lambda|^N|\delta|$, which gives a solution with $\delta=\calO(\lambda^{-N})$, the only one. The integrands are holomorphic, so the path may be deformed within $\frac14<|Q|<4$; hence $Z$ is holomorphic in $(\lambda,F,b)$, and it is single valued in $F$ because $\Gamma$ depends on $|F|$ only. Uniqueness for different $N$ gives the complete expansion.
+\end{proof}
+Let $y^{(k)}$ be the column with coordinates $Y^{(k)}$, and $v_j^{(k)}$ its components. By Lemma~\ref{lem:dim} it extends to all $\Re\lambda>0$ and, since $F$ is a free parameter, to all $F\in\bbC^*$: for given $(F,b)$ it is defined by \eqref{eq:Yk} on $\{\Re\lambda>\Lambda_0$, $\frac12<|Q|<2\}$, which is connected and not empty for large $\Lambda_0$ (locally uniformly in $(F,b)$), and from there \eqref{eq:pdez} determines it. So $y^{(k)}$ is holomorphic in $(\lambda,F,b)\in\{\Re\lambda>0\}\times\bbC^*\times\calB$.
+
+\subsection{Proof of the theorems for rational \texorpdfstring{$\beta$}{beta}}
+\begin{lemma}\label{lem:single}
+Let $u$ be a circle solution of index $c$ such that $u(\sigma,0)=\rme^{-\rmi c\sigma}\sigma^{d}\bigl(\sum_{i<N}g_i\sigma^{-i}+\calO(\sigma^{-N})\bigr)$ for every $N$. Then $a_{c'}(u)=0$ for $c'\neq c$.
+\end{lemma}
+\begin{proof}
+Let $m\ne0$. Multiply the difference of \eqref{eq:amp} and the given expansion by $\rme^{\rmi(c+m)\sigma}\sigma^{\kappa(c+m)^2}$, multiply by $\varphi(\sigma/T)/T$ with a smooth $\varphi$ supported in $(1,2)$, $\int\varphi=1$, and integrate. Every term with a non-zero frequency contributes $\calO(T^{-L})$ for all $L$, and the term of index $c+m$ gives $a_{c+m}(u)+\calO(1/T)$. So $a_{c+m}(u)=0$.
+\end{proof}
+\begin{proof}[Proof of Theorems \ref{thm:main} and \ref{thm:basis} for rational $\beta$]
+Uniqueness is Theorem~\ref{thm:uniq}. Expand $y^{(k)}=\sum_{l\in\bbZ}F^ly^{(k)}_l$. The series converges for all $F\neq0$. On the real axis $v_j=g_{v_j}\omega_{v_j}x_{v_j}$, where $x_{v_j}$ has one expansion in $1/z$ at both ends, so the $v_j^{(k)}$ are holomorphic in $F$ with values in $H^1(0,2\pi)$. The component $v^{(k)}_{0,l}$ of $y^{(k)}_l$ is a circle solution of index $c=b-k+lp$. For large real $\lambda$ we compute it on the circle $|Q|=1$, where $F^{-l}=Q^{-l}\rme^{-\rmi lp\sigma}\lambda^{-4l\Sigma}$, and by \eqref{eq:Yk} $v^{(k)}_{0,l}(\sigma,0)$ has the form of Lemma~\ref{lem:single}. So $v^{(k)}_{0,l}$ has at most one amplitude, $\alpha_l^{(k)}(b)=a_{b-k+lp}(v_{0,l}^{(k)})$. The same holds for $v^{(k)}_{j,l}$ with the index $c_j-k+lp$, since $g_{v_j}$ is a power of $\lambda$ times $\rme^{\rmi jn\sigma}$.
+
+Let $qb\notin\bbZ$. Not all $v^{(k)}_{0,l}$ vanish: otherwise $v^{(k)}_0=0$, and by \eqref{eq:mono}, since $s_j\neq1$, successively $R_0=R_1=0$, $v_1=0$, and so on, in contradiction to $Y^{(k)}\neq0$. Their indices are different for different pairs $(k,l)$, so the columns $y^{(k)}$ at $F=1$, $0\le k<p$, are linearly independent, and by Lemma~\ref{lem:dim} they form a basis of $W_\lambda(b,1)$. The column with the components $v_j=U_{c_j}$ belongs to $W_\lambda(b,1)$ \cite[Theorem 3 and Corollary 5]{AllBeta}. Hence it is $\sum_k\gamma_ky^{(k)}(F=1)$ with numbers $\gamma_k(b)$, and
+\[U_b=\sum_{k=0}^{p-1}\sum_{l\in\bbZ}\gamma_k\,v^{(k)}_{0,l} .\]
+The sum converges in $H^1(0,2\pi)$, locally uniformly in $\lambda$, so amplitudes may be taken termwise \cite[Proposition 7]{LargeX}: $\gamma_k\alpha_l^{(k)}=C_\beta(b-k+lp)^2$. This is not zero since $qb\notin\bbZ$. Therefore $\gamma_kv^{(k)}_{0,l}=m_{b-k+lp}$, all modes of index $b+\bbZ$ exist, and $U_b=\sum_km_{b+k}$. In the same way $\gamma_kv^{(k)}_{j,l}$ is the mode of index $c_j-k+lp$, since $U_{c_j}$ is the component $j$ of the same column.
+
+\emph{Analyticity.} We have $m_c=C_\beta(c)^2\,v_{0,l}^{(k)}/\alpha_l^{(k)}$, $c=b-k+lp$, so $m_c$ is holomorphic in $c$ for $qc\notin\bbZ$. Every $c_*$ with $qc_*\in\bbZ$ is $b_*-k+lp$ with $b_*=jn$ for some $0\le j<q$, $0\le k<p$, and the same formula shows that $m_c$ is meromorphic at $c_*$. If $m_c$ had a pole there, the leading coefficient of its Laurent expansion would be a circle solution of index $c_*$ with vanishing amplitudes, since the amplitudes $C_\beta(c)^2$ of $m_c$ are holomorphic. By Theorem~\ref{thm:uniq} it vanishes. So $m_c$ is entire in $c$.
+
+\emph{Decay and exactness.} Since $y^{(k)}$ is holomorphic for $F\in\bbC^*$, its Laurent coefficients, and with them $m_{b+k}$, decrease faster than any exponential, locally uniformly for $qb\notin\bbZ$, and by the maximum principle on circles $|b-b_0|=1/(2q)$ for all $b$. Hence both sides of $U_b=\sum_km_{b+k}$ are entire in $b$, and they agree for all $b$. At $\alpha=0$ this is \eqref{eq:exact} with $U_b(2\pi x,0)$ on the left. For $|s|\le1$ this is $F_\beta(x;s)=\sum_{j\ge0}\Pr(X=j)s^j$. The right side of \eqref{eq:exact} is entire in $b$ with period one, hence holomorphic in $s\neq0$. By the uniqueness of Laurent expansions the power series converges for all $s$, so $\bbE|s|^X<\infty$ and $U_b(2\pi x,0)=F_\beta(x;s)$.
+
+\emph{Theorem~\ref{thm:basis}.} The column
+\[y_\eta=\sum_{k=0}^{p-1}\gamma_k\,\rme^{-2\pi\rmi k\eta}\,y^{(k)}(F),\qquad\rme^{2\pi\rmi p\eta}=F,\]
+belongs to $W_\lambda(b,F)$, and its components are $v_j=\sum_m\rme^{2\pi\rmi m\eta}m_{c_j+m}$. The vectors $\gamma_ky^{(k)}(F)$ are a basis, since the $\gamma_k$ are not zero and $y^{(k)}(F)$ is determined by $Y^{(k)}$. The columns $y_{\eta+l/p}$ are their discrete Fourier transform. Finally \eqref{eq:mono} for $j=0,1$ gives two expressions for $R_1$, and their coefficients in $\rme^{2\pi\rmi\eta}$ give \eqref{eq:shift} for rational $\beta$ and $qc\notin\bbZ$, hence for all $c,c-n\notin\bbZ$.
+\end{proof}
+\section{Irrational \texorpdfstring{$\beta$}{beta}}\label{sec:irr}
+We need bounds for the modes at rational $n$ which are uniform in the denominator. Let $J\subset(0,\infty)$ and $\Lambda\subset(0,\infty)$ be compact intervals, $Y\neq0$ and $\eta_1>0$. In this section $n=p/q\in J$, $b\in\bbR+\rmi Y$, $\eta\in\bbC$ with $|\eta|\le\eta_1$, $f=\rme^{2\pi\rmi n\eta}$, $\lambda\in\Lambda$. Let
+\[\calT(\eta;b)=\sum_{m\in\bbZ}\rme^{2\pi\rmi(b+m)\eta}m_{b+m},\qquad v_k=\calT(\eta;b-kn),\qquad\alpha_k=(1-s_k)^2,\]
+with $s_k=\rme^{-2\pi\rmi(b-kn)}$, and let $R_k=(v_k-s_kv_k^\up)/\alpha_k$. In the notation of Theorem~\ref{thm:basis} $v_k$ is $\rme^{2\pi\rmi\eta(b-kn)}$ times the component $k$ of a column. So \eqref{eq:mono} becomes
+\begin{equation}\label{eq:cross}
+\begin{aligned}
+v_k^\up&=s_k^{-1}(v_k-\alpha_kR_k),&v_k^\dn&=s_k^{-1}(v_k-\alpha_kfR_{k+1}),\\
+M_\up^{-1}R_k&=s_k^{-1}(R_k-v_k),&M_\dn^{-1}R_k&=s_{k-1}^{-1}(R_k-f^{-1}v_{k-1}),
+\end{aligned}
+\end{equation}
+where $M_\up,M_\dn$ are the two continuations, and $v_{k+q}=v_k$, $R_{k+q}=R_k$. Since $|s_k|=\rme^{2\pi Y}\neq1$, the numbers $|\alpha_k|$ are bounded from above and below. Below, constants depend only on $J$, $\Lambda$, $Y$, $\eta_1$.
+
+Let $S_0=\{|\Im z|\le1\}$ and $S_\pm=\{\pm\Im z\ge1\}$, each without the discs $|z\mp\rmi|<\frac12$. On $S_0$ the functions $v_k,R_k$ are those above. On $S_\pm$ let $v_k$ be continued from $S_0$ through the right half of the line $\pm\rmi+\bbR$, and $R_k$ through the left half. Values on the two sides of the other halves are related by \eqref{eq:cross}. Let $K_k=\rme^{-\lambda z}R_k$ and
+\[G(\lambda)=\sup_k\sup_{S_0,S_+,S_-}\bigl(|v_k|+(1+|z|)^{2-n}|K_k|\bigr).\]
+For fixed $n,b,\eta$ this is finite and locally bounded in $\lambda$, since the $v_k$, $R_k$ are combinations of columns of $W_\lambda(b,\rme^{2\pi\rmi p\eta})$ and $k$ runs modulo $q$.
+
+\begin{lemma}\label{lem:ext}
+There is $c_1>0$ such that for each piece $S$ and $z_0\in S$ the functions $v_k,K_k$ on $S$ extend to the disc of radius $c_1(1+|z_0|)$ about $z_0$, with $|v_k|\le CG$, $|K_k|\le CG(1+|z_0|)^{n-2}$. Hence $|\partial_z^lv_k|\le C_lG(1+|z|)^{-l}$ and $|\partial_z^lK_k|\le C_lG(1+|z|)^{n-2-l}$ on $S$.
+\end{lemma}
+\begin{proof}
+Near $\rmi$ a solution has the form $A+B\ln(z-\rmi)$ with single valued holomorphic $A,B$ \cite[Lemma 7]{AllBeta}, and $2\pi\rmi B$ is its difference with its continuation around $\rmi$. By \eqref{eq:cross} this difference is on $|z-\rmi|=\frac12$ a bounded combination of $v_k,R_k,R_{k+1},v_{k-1}$. So $|B|,|A|\le CG$ on the circle and hence in the disc; the same holds at $-\rmi$. So all functions are $\calO(G(1+|\ln|z\mp\rmi||))$ in the small discs, on the sheets reached by crossing one half-line.
+
+Let $c_1\le\frac1{16}$ and let $D$ be the disc in question. It has distance at least $\frac14$ from $\pm\rmi$, and all half-lines which it meets are on one side: a segment in $D$ from a right to a left half-line would pass near the imaginary axis, where the radius of $D$ is too small to reach both. On the side where the function is continuous nothing is to be shown. For $v_k$ and a disc which meets a left half-line we express $v_k$ beyond it by \eqref{eq:cross}; there $\Re\lambda z\le-c|z|$ for small $c_1$, so $|R_k|=|\rme^{\lambda z}K_k|\le CG$. For $K_k$ and right half-lines we use the relations for $R_k$ times $\rme^{-\lambda z}$; there $\rme^{-\lambda z}v_{k}=\calO(G\rme^{-c|z|})$. The bounds for derivatives are Cauchy's estimates.
+\end{proof}
+
+\begin{lemma}\label{lem:inf}
+There are numbers $L_k,H_k=\calO(G)$ such that for $|z|\ge3$ in the pieces $|v_k-L_k|\le CG/|z|$ and $|(-z)^{2-n}K_k-H_k|\le CG/|z|$, with $s_kL_k$ in place of $L_k$ on $S_0\cap\{\Re z<0\}$, and $s_kH_k$ or $s_{k-1}H_k$ in place of $H_k$ on the upper or lower half of $S_0\cap\{\Re z>0\}$. Moreover $|\partial_zv_k|,\ |\partial_z((-z)^{2-n}K_k)|\le CG/|z|^2$.
+\end{lemma}
+\begin{proof}
+Let $\tilde v$ be the function on $|z|>2$, cut along the negative axis, which is $v_k$ on $S_\pm$ and on the right half of $S_0$, and $v_k^\up$, $v_k^\dn$ on the two halves of the left part of $S_0$. It is bounded by $CG$ and tends to a constant $L_k$. Its jump on the cut is $-s_k^{-1}\alpha_k(R_k-fR_{k+1})$, which is holomorphic and $\calO(G\rme^{-c|z|})$ in a sector $|\arg(-z)|<\epsilon$. So the cut can be rotated, and for every $z$ there is a cut $\ell$ at distance at least $c|z|$ from $z$. Cauchy's formula
+\[\tilde v(z)-L_k=\pm\frac1{2\pi\rmi}\oint_{|\zeta|=2}\frac{\tilde v(\zeta)\,\rmd\zeta}{\zeta-z}\pm\frac1{2\pi\rmi}\int_\ell\frac{(\tilde v_+-\tilde v_-)(\zeta)\,\rmd\zeta}{\zeta-z}\]
+gives $\calO(G/|z|)$. In the left half of $S_0$ we have $v_k=s_kv_k^\up+\alpha_kR_k$, and $R_k$ is exponentially small there.
+
+A disc of Lemma~\ref{lem:ext} centred in $S_\pm$ can reach $S_\mp$. By \eqref{eq:cross} the functions defined on $S_+$ and $S_-$, denoted by $(\pm)$, satisfy
+\[v_k^{(+)}=v_k^{(-)}+s_k^{-1}\alpha_k\bigl(fR^{(-)}_{k+1}-R^{(-)}_k\bigr),\qquad R_k^{(+)}=s_k^{-1}s_{k-1}R_k^{(-)}+s_k^{-1}\bigl(f^{-1}v_{k-1}-v_k\bigr)\]
+on the left and on the right respectively, and the added terms are bounded as before.
+
+Let $h=(-z)^{2-n}\rme^{-\lambda z}R_k$ on $|z|>2$, cut along the positive axis, with $R_k$ continued from $z<0$ through $S_\pm$. On the two sides of the cut $(-z)^{2-n}=t^{2-n}\rme^{\pm\rmi\pi n}$, $t>0$, and by \eqref{eq:cross} the jump of $h$ is
+\[t^{2-n}\rme^{-\lambda t}\Bigl(\rme^{\rmi\pi n}s_k^{-1}(R_k-v_k)-\rme^{-\rmi\pi n}s_{k-1}^{-1}(R_k-f^{-1}v_{k-1})\Bigr).\]
+Since $s_k=\rme^{2\pi\rmi n}s_{k-1}$, the terms with $R_k$ cancel. What remains is exponentially small, and we conclude as for $\tilde v$. The bounds for derivatives follow from Cauchy's formula on discs of radius $c|z|$.
+\end{proof}
+
+\begin{lemma}\label{lem:gen}
+We have $|\partial_\lambda v_k|\le CG$, $|\partial_\lambda K_k|\le CG(1+|z|)^{n-2}$, and $G(\lambda')\le\rme^{C|\lambda-\lambda'|}G(\lambda)$.
+\end{lemma}
+\begin{proof}
+In the variable $z$ equation \eqref{eq:pde} reads $n\lambda\partial_\lambda u=\partial_z(w\partial_zu)-\lambda w\partial_zu$, $w=1+z^2$. The first bound follows from Lemmas~\ref{lem:ext} and \ref{lem:inf}. For $K=\rme^{-\lambda z}R$ the equation is
+\[n\lambda\partial_\lambda K=\partial_z(w\partial_zK)+\lambda w\partial_zK+(2-n)\lambda zK .\]
+The first term is $\calO(G(1+|z|)^{n-2})$. For $K=(-z)^{n-2}h$ the other two are $\lambda\frac{n-2}zK+\lambda w(-z)^{n-2}\partial_zh$, which is $\calO(G|z|^{n-2})$ for $|z|\ge3$ by Lemma~\ref{lem:inf}. Gronwall's lemma gives the last claim.
+\end{proof}
+
+\begin{proposition}\label{prop:G}
+$G(\lambda)\le C$ for $\lambda\in\Lambda$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:gen} it suffices to bound $G(\lambda_1)$ at one point. Suppose that $G_l=G(\lambda_1)\to\infty$ along a sequence $n_l,b_l,\eta_l$. $G$ does not change if $b$ is replaced by $b+1$, or, with a renumbering of $k$, by $b-n$. So we may assume that the supremum over $z$ at $k=0$ is at least $G_l/2$, that $0\le\Re b_l\le1$, and that $n_l\to\nu$, $b_l\to b$, $\eta_l\to\eta$. Divide all functions by $G_l$. By Lemmas~\ref{lem:ext}--\ref{lem:gen}, applied on a larger interval $\Lambda$ and then on a sequence of intervals which exhaust $(0,\infty)$, a subsequence converges for all $k$, uniformly on the pieces including infinity, and locally uniformly in $\lambda$; for $|z|\ge3$ we apply the Arzel\`a--Ascoli theorem to $(-z)^{2-n_l}K_k$. The limits satisfy \eqref{eq:pde} with $n=\nu$, the relations \eqref{eq:cross}, and the supremum at $k=0$ is at least $\frac12$. Since $w\partial_zv_k$ is bounded, the limits $v_k$ are circle solutions and the convergence holds in $H^1(0,2\pi)$. The amplitudes before the limit are
+\[a_{c+m}(v_k/G_l)=G_l^{-1}\rme^{2\pi\rmi(c+m)\eta_l}\,C_{2n_l}(c+m)^2,\qquad c=b_l-kn_l,\]
+which tends to zero for fixed $k,m$. Amplitudes are continuous under locally uniform convergence of solutions and parameters \cite[Proposition 7]{LargeX}. So all amplitudes of the limits vanish, $v_k=0$ by Theorem~\ref{thm:uniq}, and $R_k=0$ by \eqref{eq:cross}. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:unif}
+For $Y_0>0$ and $\rho>0$ there is $C$, independent of the denominator of $n\in J$, such that for $|\Im c|\le Y_0$, $\lambda\in\Lambda$, $z\in\bbR$
+\begin{equation}\label{eq:unif}
+|m_c|+|w\,\partial_zm_c|\le C\rme^{-\rho|\Re c|}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The function $\rme^{-2\pi\rmi b\eta}\calT(\eta;b)$ is entire in $\eta$ with period one, so
+\[m_{b+k}=\int_0^1\rme^{-2\pi\rmi(b+k)(\eta+\rmi\tau)}\,\calT(\eta+\rmi\tau;b)\,\rmd\eta,\qquad\tau\in\bbR .\]
+Taking $\tau=\mp\rho/2\pi$ and using Proposition~\ref{prop:G} we get \eqref{eq:unif} on the lines $\Im c=\pm Y_0$. For fixed $n$ the functions $m_c\rme^{\pm\rho c}$ tend to zero as $\Re c\to\pm\infty$ in the strip, so by the maximum principle the bound holds inside.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main} for irrational $\beta$, and of \eqref{eq:shift}]
+Let $n_l\to n$ with rational $n_l$. By \eqref{eq:unif} and Lemma~\ref{lem:gen} the modes at $n_l$ are bounded and equicontinuous in $(\lambda,z)$ on compact subsets of $\lambda$, locally uniformly in $c$. By Montel's theorem in $c$ a subsequence converges, also in $H^1$, to circle solutions holomorphic in $c$, whose amplitudes are $\lim C_{2n_l}(c)^2=C_{2n}(c)^2$ at index $c$ and zero otherwise \cite[Proposition 7]{LargeX}. So they are the modes at $n$, and the whole sequence converges by Theorem~\ref{thm:uniq}. The bound \eqref{eq:unif} is inherited. By Lemmas~\ref{lem:ext} and \ref{lem:gen} and Proposition~\ref{prop:G} the convergence holds on all pieces, so \eqref{eq:shift} persists. Let $0<|s|\le1$. In \eqref{eq:exact} at $n_l$ the left side converges, as $F_\beta$ is analytic in $\beta$ \cite[Theorem 3]{EvenBeta}, and the right side converges by \eqref{eq:unif}. This gives \eqref{eq:exact} for $|s|\le1$, and it extends to all $s\neq0$ as for rational $\beta$.
+\end{proof}
+\appendix
+\section{Uniqueness}\label{app:uniq}
+\begin{theorem}\label{thm:uniq}
+Let $\beta>0$ and $c\in\bbC$. A circle solution of index $c$ with vanishing amplitudes is zero.
+\end{theorem}
+Let $b=c$, $p(\varphi)=1-\cos\varphi$, $D=\partial_\varphi-\rmi b$, and write $u=\rme^{-\rmi b(\varphi+\sigma)}w$. Then $w$ is $2\pi$-periodic in $\varphi$ and
+\begin{equation}\label{eq:wpde}
+\partial_\sigma w-\partial_\varphi w=\frac\kappa\sigma\,p\,D^2w .
+\end{equation}
+Solutions are smooth for $\sigma>\sigma_0>0$ by H\"ormander's theorem. Let $\|\cdot\|$ and $\|\cdot\|_1$ be the norms of $L^2(0,2\pi)$ and $H^1(0,2\pi)$. If the amplitudes vanish, the expansion \eqref{eq:amp}, which holds in $H^1$ \cite[Proposition 7]{LargeX}, shows that $w$ is \emph{flat}: $\|w\|_1=\calO(\sigma^{-K})$ for every $K$.
+
+\subsection{Comoving coordinates}\label{sec:comoving}
+
+The circle solution $u=\rme^{-\rmi b(\varphi+\sigma)}w$ solves
+\begin{equation}\label{eq:u}
+\partial_\sigma u-\partial_\varphi u=q\,\partial_\varphi^2u,\qquad q=\frac{\kappa p}\sigma,\qquad u(\sigma,\varphi+2\pi)=s\,u(\sigma,\varphi),\quad s=\rme^{-2\pi\rmi b}.
+\end{equation}
+The operator has \emph{real} coefficients. This is the property on which the next lemma is based.
+
+\begin{lemma}\label{lem:comoving}
+Let $f=\rme^{-\Psi+\rmi\Theta}$ be a smooth function without zeros, with $\Psi,\Theta$ real, $\partial_\varphi\Theta>0$, and
+$\partial_\sigma f-\partial_\varphi f-q\,\partial_\varphi^2f=e f$. Let $u$ be a solution of \eqref{eq:u} and $g=\rme^\Psi u$, considered as a function of $(\sigma,\Theta)$. Then
+\begin{equation}\label{eq:g}
+\partial_\sigma g=\calA \left(\partial_\Theta^2+1\right)g-(\Im e)\,\partial_\Theta g-(\Re e)\,g,\qquad\calA =q\,(\partial_\varphi\Theta)^2\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The change of variables transforms \eqref{eq:u} into $\partial_\sigma g=\calA \partial_\Theta^2g+\calB \partial_\Theta g+\calC g$ with real $\calB ,\calC $. The function $f$, i.e.\ $g=\rme^{\rmi\Theta}$, satisfies the equation with the additional term $eg$ on the right, so $0=-\calA +\rmi\calB +\calC +e$. Since $\calA ,\calB ,\calC $ are real, $\calB =-\Im e$ and $\calC =\calA -\Re e$.
+\end{proof}
+
+If $e=0$, then $\frac{\rmd}{\rmd\sigma}\int(|g|^2-|\partial_\Theta g|^2)\,\rmd \Theta=2\int\calA |(\partial_\Theta^2+1)g|^2\,\rmd \Theta\ge0$, i.e.\ the dominance of frequencies below that of $f$ persists. We now construct $f$ with small $e$ and an arbitrarily large frequency.
+
+\begin{lemma}\label{lem:lambda}
+For $\Im\Lambda\ge0$ let
+\begin{equation}
+y(\varphi,\Lambda)=\frac{2\Lambda}{1+\sqrt{1+4\kappa p(\varphi)\Lambda}},\qquad I(\Lambda)=\frac1{2\pi}\int_0^{2\pi}y\,\rmd \varphi,
+\end{equation}
+with $\Re\sqrt{\cdot}\ge0$. There is a real analytic curve $\Lambda_0(\nu)$, $\nu\ge0$, with $\Lambda_0(0)=0$, $\Lambda_0'(0)=\rmi$, $I(\Lambda_0(\nu))=\rmi\nu$, and $\Re\Lambda_0<0<\Im\Lambda_0$ for $\nu>0$. Moreover $\Re\Lambda_0(\nu)\to-\infty$ as $\nu\to\infty$.
+\end{lemma}
+\begin{proof}
+The function $y$ solves $y+\kappa py^2=\Lambda$, and $I'(\Lambda)=\frac1{2\pi}\int(1+4\kappa p\Lambda)^{-1/2}\,\rmd \varphi$ has positive real part for $\Im\Lambda>0$ and near $\Lambda=0$. So the curve exists locally as the solution of $\Lambda_0'=\rmi/I'(\Lambda_0)$. Since $\Lambda=I+\kappa I^2+O(I^3)$, $\Lambda_0=\rmi\nu-\kappa\nu^2+O(\nu^3)$ is in the second quadrant for small $\nu>0$. For $\Lambda=\rmi L$, $L>0$, we have $\Re\sqrt{1+4\kappa p\Lambda}>1$ if $p>0$, hence $\Re y=\Re(\sqrt{\cdot}-1)/(2\kappa p)>0$ and $\Re I>0$. For $\Lambda=-L$ (boundary value from above), $y$ is negative where $4\kappa pL\le1$, and $\Re y=-1/(2\kappa p)$ elsewhere, so $\Re I<0$. Hence the curve does not leave the open second quadrant. In this quadrant $\Im\sqrt{1+\zeta}\ge c\sqrt{|\zeta|}$ for $\zeta=4\kappa p\Lambda$, $|\zeta|\ge C$, so $\Im I\ge c\sqrt{|\Lambda|}-C$. Therefore $\Lambda_0$ stays bounded for bounded $\nu$, and the curve exists for all $\nu$.
+
+As $\nu\to\infty$, $|\Lambda_0|\to\infty$, because $I$ is bounded on bounded sets. Suppose $|\Lambda|=R$ is large and $\frac\pi2\le\arg\Lambda\le\frac{3\pi}4$. Where $pR\ge C$, $\Re y\ge c\sqrt{R/p}$, and the integral of this over $\varphi$ is at least $c\sqrt R\ln R$. The remaining set has measure $O(R^{-1/2})$ and $|y|\le2R$ there. So $\Re I>0$ for large $R$. Consequently $\arg\Lambda_0(\nu)>\frac{3\pi}4$ for large $\nu$, and $\Re\Lambda_0\to-\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:wkb}
+Let $K>0$. There are constants $C,c,\sigma_K>0$ such that for all $\sigma_*\ge\sigma_K$, $1\le M\le K\sigma_*$, there is a function $f$ as in Lemma \ref{lem:comoving} on $\sigma\ge\sigma_*$ with
+\begin{equation}
+\Theta(\varphi+2\pi)=\Theta(\varphi)+2\pi M,\quad|f(\varphi+2\pi)|=|s|\,|f(\varphi)|,\quad cM\le\partial_\varphi\Theta\le CM,\quad|e|\le C\sigma^{-2}\left|\sin\tfrac\varphi2\right| .
+\end{equation}
+With $\nu=M/\sigma$ and $0\le\varphi\le2\pi$ it satisfies $\Psi=-\Re\Gamma(\sigma)+O(\sigma)$, $\partial_\varphi\Psi=O(\sigma)$ and $\Gamma'(\sigma)=\sigma\Lambda_0(\nu)+O(1)$. The constants are uniform in $M$. For fixed $M$, $\Psi$ is bounded above by $-b_{\mathrm i}\sigma+O(\ln\sigma)$, where $b_{\mathrm i}=\Im b$.
+\end{lemma}
+\begin{proof}
+Let $f=\rme^S$, $S=\Gamma(\sigma)+\sigma s_0(\varphi,\nu)+s_1(\varphi,\nu)+\sigma^{-1}s_2(\varphi,\nu)$, $\Gamma'=\sigma\Lambda_0+\Lambda_1(\nu)+\sigma^{-1}\Lambda_2(\nu)$. We require $s_j(0,\nu)=0$ and, with $'=\partial_\varphi$,
+\begin{align}
+\Lambda_0&=s_0'+\kappa p\,s_0'^2,\\
+\Lambda_1+s_0-\nu\partial_\nu s_0&=(1+2\kappa p s_0')\,s_1'+\kappa p\,s_0'',\\
+\Lambda_2-\nu\partial_\nu s_1&=(1+2\kappa p s_0')\,s_2'+\kappa p\,(s_1''+s_1'^2).
+\end{align}
+The first equation is solved by $s_0'=y(\varphi,\Lambda_0(\nu))$, whose mean is $\rmi\nu$. Here $1+2\kappa ps_0'=\sqrt{1+4\kappa p\Lambda_0}\ne0$. The function $s_0-\nu\partial_\nu s_0$ is periodic, because the increments of $s_0$ and $\nu\partial_\nu s_0$ over a period are both $2\pi\rmi\nu$. We choose $\Lambda_1$ such that $s_1'$ has mean $b_{\mathrm i}$. This is possible because $\int(1+4\kappa p\Lambda_0)^{-1/2}\,\rmd \varphi\ne0$. Then $\partial_\nu s_1$ is periodic, and we choose $\Lambda_2$ such that $s_2$ is periodic. All functions are smooth for $\nu\in[0,K]$. A direct calculation gives
+\begin{equation}\label{eq:e}
+e=-\sigma^{-2}\left(s_2+\nu\partial_\nu s_2+\kappa p\,(s_2''+2s_1's_2')\right)-\sigma^{-3}\kappa p\,s_2'^2 .
+\end{equation}
+This is periodic and vanishes at $\varphi=0$, which gives the bound for $e$. The increment of $S$ over a period is $2\pi\rmi M+2\pi b_{\mathrm i}$, and $|s|=\rme^{2\pi b_{\mathrm i}}$.
+
+Since $I$ is real on the real axis near $0$, $\Lambda_0(-\nu)=\overline{\Lambda_0(\nu)}$ for the analytic continuation to small $\nu<0$, and the same holds for all $s_j$ and $\Lambda_j$. So $\Im s_j'=O(\nu)$. For $\nu>0$ we have $\Im s_0'=\Im y>0$, and $y/\nu\to\rmi$ as $\nu\to0$, so $c\nu\le\Im s_0'\le C\nu$ on $[0,K]$. Hence $\partial_\varphi\Theta=\sigma\Im s_0'+O(\nu)$ is between $cM$ and $CM$ for $\sigma\ge\sigma_K$. The uniform statements about $\Psi=-\Re S$ are clear. For fixed $M$, the real parts of $\Lambda_j$ and $s_j$ are even in $\nu$ to all orders at $\nu=0$, and $\Re\Lambda_0=-\kappa\nu^2+O(\nu^4)$, $\Re s_0=O(\nu^2)$. At $\nu=0$ the second equation is $\Lambda_1=s_1'$, so that $\Re\Lambda_1=b_{\mathrm i}+O(\nu^2)$. Therefore $\Re S=b_{\mathrm i}\sigma+O(\ln\sigma)$.
+\end{proof}
+
+\subsection{Flat solutions decay faster than every Gaussian}\label{sec:gauss}
+
+\begin{proposition}\label{prop:gauss}
+Let $w$ be a flat solution of \eqref{eq:wpde}. Then for every $N$
+\begin{equation}
+\int_\sigma^{\sigma+1}\|w(\tau,\cdot)\|^2\,\rmd \tau=O(\rme^{-N\sigma^2}),\qquad\sigma\to\infty .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $K>0$, $M=K\sigma_*$ with $\sigma_*\ge\sigma_K$, and $f$, $g$ as in Lemmas \ref{lem:wkb} and \ref{lem:comoving}. Up to a constant factor of modulus one, $g$ is periodic in $\Theta$ with period $2\pi M$. We write $\langle\cdot,\cdot\rangle$ for the scalar product over a period in $\Theta$ and $|\cdot|_2$ for the norm. Integration by parts in $\Theta$ gives no boundary terms. Let $\mu=\eta\sigma^{-2}$ with $0<\eta\le1$ and
+\begin{equation}
+Q(\sigma)=(1-\mu)|g|_2^2-|\partial_\Theta g|_2^2=\Re\left\langle(\partial_\Theta^2+1-\mu)g,g\right\rangle .
+\end{equation}
+Put $h=(\partial_\Theta^2+1)g$ and $\varrho=(\Im e)\partial_\Theta g+(\Re e)g$. By \eqref{eq:g}
+\begin{equation}
+Q'=2\eta\sigma^{-3}|g|_2^2+2\big|\sqrt{\calA}\,h\big|_2^2-2\mu\Re\langle g,\calA h\rangle-2\Re\langle h,\varrho\rangle+2\mu\Re\langle g,\varrho\rangle .
+\end{equation}
+By Lemma \ref{lem:wkb}, for $\sigma\ge\sigma_*$,
+\begin{equation}
+\calA \le\frac{CM^2}\sigma\le CK^2\sigma,\qquad\frac{|\varrho|^2}{\calA}\le\frac{|e|^2}{\calA}\left(|g|^2+|\partial_\Theta g|^2\right)\le\frac C{M^2\sigma^3}\left(|g|^2+|\partial_\Theta g|^2\right).
+\end{equation}
+The last bound uses that $e$ vanishes where $p$ does. By the Cauchy--Schwarz inequality the third term of $Q'$ is at least $-\frac12|\sqrt{\calA}h|_2^2-CK^2\eta^2\sigma^{-3}|g|_2^2$, and the fourth is at least $-\frac12|\sqrt{\calA}h|_2^2-CM^{-2}\sigma^{-3}(|g|_2^2+|\partial_\Theta g|_2^2)$. The last term is at least $-C\eta\sigma^{-4}(|g|_2^2+|\partial_\Theta g|_2^2)$. Since $|\partial_\Theta g|_2^2\le|g|_2^2-Q$, there is a function $0\le\delta(\sigma)\le C\sigma^{-3}$ such that
+\begin{equation}
+Q'\ge\left(2\eta-CK^2\eta^2-CM^{-2}-C\eta\sigma^{-1}\right)\sigma^{-3}|g|_2^2+\delta Q .
+\end{equation}
+We fix $\eta$ depending on $K$, and then take $\sigma_*$ sufficiently large, so that the bracket is at least $\eta$. It follows that
+\begin{equation}
+\Big(\rme^{-\int_{\sigma_*}^\sigma\delta}Q\Big)'\ge c\,\eta\,\sigma^{-3}|g|_2^2,\qquad\sigma\ge\sigma_* .
+\end{equation}
+We have $|g|=\rme^{\Psi+b_{\mathrm i}(\varphi+\sigma)}|w|$. By the last statement of Lemma \ref{lem:wkb} and since $w$ is flat, $Q(\sigma)\to0$ as $\sigma\to\infty$. Integration from $\sigma_*$ to $\infty$ gives
+\begin{equation}\label{eq:flatkey}
+c\,\eta\int_{\sigma_*}^\infty\sigma^{-3}|g|_2^2\,\rmd \sigma\le-Q(\sigma_*)\le|\partial_\Theta g(\sigma_*)|_2^2 .
+\end{equation}
+Let $m(K)=\min_{[K/3,K]}(-\Re\Lambda_0)$. For $\sigma\in[2\sigma_*,3\sigma_*]$ the variable $M/\sigma'$, $\sigma_*\le\sigma'\le\sigma$, is in $[K/3,K]$, so
+\begin{equation}
+-\Re\Gamma(\sigma)+\Re\Gamma(\sigma_*)\ge\tfrac32m(K)\sigma_*^2-C_K\sigma_* .
+\end{equation}
+Since the remaining parts of $\Psi$ and $b_{\mathrm i}(\varphi+\sigma)$ are $O(\sigma_*)$, \eqref{eq:flatkey} gives
+\begin{equation}
+\int_{2\sigma_*}^{3\sigma_*}\|w\|^2\,\rmd \sigma\le\rme^{-3m(K)\sigma_*^2+C_K\sigma_*}\|w(\sigma_*)\|_1^2 .
+\end{equation}
+By Lemma \ref{lem:lambda} $m(K)\to\infty$ as $K\to\infty$.
+\end{proof}
+
+\subsection{A lower bound for solutions}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+Let $w$ be a flat solution of \eqref{eq:wpde} for which the conclusion of Proposition \ref{prop:gauss} holds. Then $w=0$.
+\end{proposition}
+
+The proof is by analytic continuation in $\sigma$ to a sector of half-angle larger than $\frac\pi4$. We use the coordinate $X\in\bbR$ on $(0,2\pi)$ with $\cot\frac\varphi2=\sinh X$. Then
+\begin{equation}\label{eq:X}
+\frac{\,\rmd \varphi}{\,\rmd X}=-\frac2{\cosh X},\qquad p=\frac2{\cosh^2X},\qquad\tanh X=\cos\tfrac\varphi2,\qquad\frac1{\cosh X}=\sin\tfrac\varphi2 .
+\end{equation}
+
+\subsubsection{Deformation}
+Fix $\frac\pi4<\omega_1<\omega_0<\frac\pi2$, $\sigma_1>\sigma_0$, $X_1>0$ and a small $\tau>0$. Let $T(X)$ be a smooth odd function with $T=0$ for $|X|\le X_1$, $T=1$ for large $X$, and $0\le T'\le\tau$. Let $\chi(r)$, $r\ge0$, be smooth and nondecreasing with $\chi=0$ near $0$ and $\chi=1$ for $r\ge1$. For $\vartheta\in\calD =\{|\Re\vartheta|<1,|\Im\vartheta|<\omega_0\}$ put
+\begin{equation}
+S(r)=\sigma_1+\int_0^r\rme^{\vartheta\chi(r')}\,\rmd r',\qquad V(r,X)=X-\vartheta\chi(r)T(X).
+\end{equation}
+For real $\vartheta$ the map $X\mapsto V$ defines a diffeomorphism $\varphi\mapsto\Phi$ of the circle by $\cot\frac\Phi2=\sinh V$. Let $u$ be as in \eqref{eq:u} and $U(r,\varphi)=u(S(r),\Phi)$. By \eqref{eq:X}
+\begin{gather}\label{eq:U}
+\partial_rU=\alpha\,\partial_\varphi U+\mathfrak m\,p\left(\partial_\varphi^2+\rho^{-1}(\partial_\varphi\rho)\,\partial_\varphi\right)U,\\
+\rho=\frac{\cosh V}{V_X\cosh X},\qquad\alpha=S'\rho-\frac{2V_r}{V_X\cosh X},\qquad\mathfrak m=\frac{\kappa S'}{S\,V_X^2}.\notag
+\end{gather}
+
+\begin{lemma}\label{lem:coef}
+For $\vartheta\in\calD $ the coefficients in \eqref{eq:U} are smooth $2\pi$-periodic functions of $\varphi$, holomorphic in $\vartheta$, and bounded with their derivatives, uniformly in $r$ and $\vartheta$. If $\tau$ is sufficiently small, then
+\begin{equation}
+|\Im\alpha|\le C\sqrt p,\qquad\Re\mathfrak m\ge\frac c{1+r},\qquad|\mathfrak m|\le\frac C{1+r} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $|\Im V|\le\omega_0<\frac\pi2$, $\cosh V\ne0$, and $|V_X-1|\le C\tau$. For large $|X|$, i.e.\ near $\varphi\in2\pi\bbZ$, we have $V_X=1$, and for small $\varphi>0$ by \eqref{eq:X}
+\begin{equation}
+\rho=\cosh(\vartheta\chi)-\cos\tfrac{\varphi}2\sinh(\vartheta\chi),\qquad S'\rho=1+\rme^{\vartheta\chi}\sinh(\vartheta\chi)\left(1-\cos\tfrac\varphi2\right).
+\end{equation}
+For $\varphi$ near $2\pi$ the same formula holds with $\varphi-2\pi$ in place of $\varphi$. The second term of $\alpha$ is $2\vartheta\chi'T\sin\frac\varphi2/V_X$, and near $0$ and $2\pi$ it equals $2\vartheta\chi'\sin\frac\varphi2$ and $2\vartheta\chi'\sin\frac{\varphi-2\pi}2$. This proves smoothness, periodicity and the bound for $\Im\alpha$. The number $S$ is a combination with nonnegative coefficients of $1$ and $\rme^{\vartheta\chi(r')}$, $r'\le r$, so that $\arg(S'/S)$ is between $0$ and $\Im\vartheta$. As $|\arg V_X^{-2}|\le C\tau$ and $\omega_0<\frac\pi2$, the bounds for $\mathfrak m$ follow.
+\end{proof}
+
+\begin{lemma}\label{lem:continuation}
+Let $\zeta$ be smooth with compact support in the interval $|X|<X_1$ of $(0,2\pi)$, and $\int\zeta\,\rmd \varphi=0$. The function $\ell(\sigma)=\int\zeta\,u(\sigma,\cdot)\,\rmd \varphi$ extends from $(\sigma_1+1,\infty)$ to an analytic function in a domain that contains a sector $\{|\arg(\sigma-\sigma_2)|<\omega_1\}$, $\sigma_2>0$, and $|\ell(\sigma)|\le C\rme^{C|\sigma|^2}$ in this sector.
+\end{lemma}
+\begin{proof}
+Let $H=\rme^{\rmi b\varphi}\partial_\varphi U$, which is periodic. By \eqref{eq:U}
+\begin{equation}\label{eq:H}
+\partial_rH=D\left(\alpha H+\mathfrak m\,p\,(D+\rho^{-1}\partial_\varphi\rho)H\right).
+\end{equation}
+We have $D^*=-D+2\Im b$. If $H$ is a solution, or a Galerkin approximation in the space of trigonometric polynomials of degree at most $N$, then by Lemma \ref{lem:coef}
+\begin{align}
+\frac{\rmd}{\rmd r}\|H\|^2&\le-2\int\Re(\mathfrak m)\,p\,|DH|^2+C\int|\Im\alpha|\,|H|\,|DH|+C\int p\,|\mathfrak m|\,|H|\,|DH|+C\|H\|^2\notag\\
+&\le-\frac c{1+r}\big\|\sqrt p\,DH\big\|^2+C(1+r)\|H\|^2 .
+\end{align}
+Here the real part of $\alpha$ contributes only to the last term, after integration by parts. Hence, uniformly for $\vartheta\in\calD $,
+\begin{equation}\label{eq:growth}
+\|H(r)\|\le C\rme^{C(1+r)^2}\|H(0)\| .
+\end{equation}
+The initial data at $r=0$ do not depend on $\vartheta$. Let $P_N$ be the projection onto trigonometric polynomials of degree at most $N$, write \eqref{eq:H} as $\partial_rH=LH$, and let $H_N$ be the Galerkin approximation, $\partial_rH_N=P_NLH_N$, with $H_N(0)=P_NH(0)$. It is the solution of a linear system of ordinary differential equations with coefficients holomorphic in $\vartheta$, hence it is holomorphic in $\vartheta$.
+
+Let $\vartheta$ be real. Then $H=\rme^{\rmi b\varphi}\partial_\varphi U$ is a smooth periodic solution of \eqref{eq:H}, since $u$ is smooth for $\sigma>\sigma_0$. The difference $\calR _N=H_N-P_NH$ satisfies
+\begin{equation}
+\partial_r\calR _N=P_NL\calR _N-P_NL(1-P_N)H,\qquad\calR _N(0)=0 .
+\end{equation}
+As $P_N$ commutes with $D$, the energy estimate holds for $\calR _N$ with the additional term $2\|\calR _N\|\,\|L(1-P_N)H\|$, and $\|L(1-P_N)H\|\to0$ uniformly on bounded intervals of $r$. So $H_N\to H$ in $L^2$, uniformly on bounded intervals of $r$.
+
+Let $Z'=\zeta$, $\operatorname{supp}Z\subset\{|X|<X_1\}$. The functions $-\int Z\,\rme^{-\rmi b\varphi}H_N\,\rmd \varphi$ are holomorphic in $\vartheta\in\calD $ and bounded by \eqref{eq:growth}, and they converge for real $\vartheta$. By Vitali's theorem they converge for all $\vartheta\in\calD $ to a function $\calF (\vartheta,r)$ holomorphic in $\vartheta$. The same holds for their derivatives in $r$, which are pairings of $H_N$ with functions that converge in $L^2$. Since $\Phi=\varphi$ on the support of $Z$, $\calF (\vartheta,r)=\ell(S(r))$ for real $\vartheta$. Therefore $\partial_r\calF \,\partial_\vartheta S=\partial_\vartheta\calF \,\partial_rS$ for real $\vartheta$, and by analyticity for all $\vartheta\in\calD $.
+
+Consider now $\vartheta=\rmi\omega$, $|\omega|<\omega_0$, and $r\ge1$. The last identity means that $\,\rmd \calF =(\partial_r\calF /\partial_rS)\,\rmd S$ in the variables $(\omega,r)$, i.e.\ $\calF $ is locally a holomorphic function of $\sigma=S$. We have $S=\sigma_1+c(\omega)+(r-1)\rme^{\rmi\omega}$ with $c(\omega)=\int_0^1\rme^{\rmi\omega\chi}$. The map $(\omega,r)\mapsto S$ is injective. Indeed $\Im S$ has the sign of $\omega$, and for $0\le\omega<\omega'<\omega_0$
+\begin{equation}
+\frac{\partial}{\partial\omega'}\Im\left(\rme^{-\rmi\omega}S(\omega',r)\right)=\int_0^r\chi\cos(\omega'\chi-\omega)\,\rmd r'>0,
+\end{equation}
+so that the ray with the parameter $\omega'$ is strictly on one side of the line which contains the ray with the parameter $\omega$. If $\sigma_2$ is large, the image contains the sector $|\arg(\sigma-\sigma_2)|<\omega_1$: for $\sigma$ in this sector $\Im(\rme^{-\rmi\omega}(\sigma-\sigma_1-c(\omega)))$ is negative for $\omega=\omega_1$ and positive for $\omega=-\omega_1$, so it vanishes for some $\omega$ between. It remains to show that $\sigma$ is on the ray $r\ge1$ and not on its extension. By symmetry let $\omega\ge0$, and let $\sigma=\sigma_2+\varrho\rme^{\rmi\theta}$, $|\theta|<\omega_1$. As $\Im(\rme^{-\rmi\omega}c(\omega))$ is between $-\sin\omega$ and $0$, we have $\varrho\sin(\theta-\omega)\ge(\sigma_2-\sigma_1-1)\sin\omega\ge0$. So $\varrho=0$ or $0\le\theta-\omega<\frac\pi2$, and
+\begin{equation}
+\Re\left(\rme^{-\rmi\omega}(\sigma-\sigma_1-c(\omega))\right)\ge(\sigma_2-\sigma_1)\cos\omega_1-1>0
+\end{equation}
+for large $\sigma_2$. For $\omega=0$ we have $\calF =\ell(\sigma_1+r)$. The bound follows from \eqref{eq:growth}, since $r\le C|\sigma|$.
+\end{proof}
+
+\begin{lemma}\label{lem:PL}
+Let $G$ be analytic in $|\arg z|\le\frac\pi2+\delta$, $0<\delta<\frac\pi2$, and continuous at $0$, with $|G(z)|\le C\rme^{C|z|}$ and $G(x)=O(\rme^{-Nx})$ as $x\to+\infty$ for every $N$. Then $G=0$.
+\end{lemma}
+\begin{proof}
+Let $a=N+\rmi a_2$ with $a_2=(C-N\sin\delta)/\cos\delta$. Then $\Re(az)=-C|z|$ for $\arg z=\frac\pi2+\delta$. So $G\rme^{az}$ is bounded on both sides of the sector $0\le\arg z\le\frac\pi2+\delta$, whose opening is less than $\pi$, and by the Phragm\'en--Lindel\"of theorem it is bounded in the sector. For large $N$ we have $a_2<0$, hence $\Re(az)\ge0$ for $0\le\arg z\le\frac\pi2$ and $\Re(a\rmi y)=|a_2|y$. The same holds in the lower half-plane. Therefore $G$ is bounded in the right half-plane and $|G(\rmi y)|\le C'\rme^{-|a_2||y|}$. Then $\int\ln|G(\rmi y)|\,\frac{\,\rmd y}{1+y^2}=-\infty$, which is impossible for a bounded analytic function $G\ne0$ in the half-plane.
+\end{proof}
+
+\begin{remark}
+It is essential that the sector in Lemma \ref{lem:PL} is larger than a half-plane. The function $1/\Gamma(1+z)$ satisfies the other conditions in $|\arg z|\le\frac\pi2$. This is why $\omega_1>\frac\pi4$ is needed.
+\end{remark}
+
+\begin{proof}[Proof of Proposition \ref{prop:lower}]
+Let $\zeta$ be a smooth function with compact support in $(0,2\pi)$ and mean zero, and choose $X_1$ accordingly. By \eqref{eq:u}, integrating by parts, $|\ell|+|\ell'|\le C\|u\|\le C\rme^{C\sigma}\|w\|$. Since $|\ell(\sigma)|^2\le2\int_\sigma^{\sigma+1}(|\ell|^2+|\ell'|^2)$, the assumption gives $\ell(\sigma)=O(\rme^{-N\sigma^2})$ for every $N$. By Lemma \ref{lem:continuation} the function $G(z)=\ell(\sigma_2+1+\sqrt z)$ satisfies the conditions of Lemma \ref{lem:PL} with $\frac\pi2+\delta<2\omega_1$. So $\ell=0$ for large $\sigma$, and by analyticity on $(\sigma_1+1,\infty)$. The number $1$ can be replaced by any $\epsilon>0$, if we take $\chi=1$ for $r\ge\epsilon$, and $\sigma_1>\sigma_0$ is arbitrary. Hence $\ell=0$ on $(\sigma_0,\infty)$. As $\zeta$ is arbitrary, $u$ does not depend on $\varphi$, and by \eqref{eq:u} it is a constant $c$. Then $w=c\,\rme^{\rmi b(\varphi+\sigma)}$. This is periodic only if $c=0$ or $b\in\bbZ$, and in the second case it is flat only if $c=0$.
+\end{proof}
+
+Propositions \ref{prop:gauss} and \ref{prop:lower} prove Theorem \ref{thm:uniq}.
+
+
+\section{Scripts}\label{app:scripts}
+\begin{itemize}
+\item \texttt{scripts/exactness.py} checks \eqref{eq:exact} at $x=\frac12$, $s=0.4$ and $\beta=\frac32,\sqrt2,1.236\dots,3,2\sqrt2,5$. The modes are computed from their expansions by Borel--Pad\'e summation, and $F_\beta$ from the backward equation (\texttt{scripts/backward.py}).
+\item \texttt{scripts/identities.py} checks the identities for the Kummer matrices, the gauge, the system \eqref{eq:system} and the divisors in Lemma~\ref{lem:ode}.
+\end{itemize}
+
+\printbibliography
+\end{document}

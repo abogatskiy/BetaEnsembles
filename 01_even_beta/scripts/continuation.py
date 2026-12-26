@@ -20,20 +20,20 @@ def _horner(c, x):
     return out
 
 
-def _times_lam(c, centre):
-    out = centre * c
+def _times_lam(c, center):
+    out = center * c
     out[1:] += c[:-1]
     return out
 
 
 def background(s, stop):
-    """Taylor expansions, at consecutive centres, of what enters the r-system: lam h, lam U, a, q."""
+    """Taylor expansions, at consecutive centers, of what enters the r-system: lam h, lam U, a, q."""
     k = (1 - mpfr(s)) / gmpy2.const_pi()
-    centre, state, steps = ZERO, (-k, -k, None), []
-    while centre < stop:
+    center, state, steps = ZERO, (-k, -k, None), []
+    while center < stop:
         U, h, U2 = (np.full(ORDER + 1, ZERO, dtype=object) for _ in range(3))
         U[0], h[0] = state[:2]
-        if centre:
+        if center:
             U[1] = state[2]
         for m in range(ORDER):
             U2[m] = U[: m + 1] @ U[m::-1]
@@ -41,21 +41,21 @@ def background(s, stop):
             # lam U'' + 2 U' = 2 lam U^3 - 2 h U - lam U
             g = 2 * (U2[: m + 1] @ U[m::-1]) - U[m]
             g1 = (2 * (U2[:m] @ U[m - 1 :: -1]) - U[m - 1]) if m > 1 else ((2 * U2[0] * U[0] - U[0]) if m else ZERO)
-            right = centre * g + g1 - 2 * (h[: m + 1] @ U[m::-1])
-            if not centre:
+            right = center * g + g1 - 2 * (h[: m + 1] @ U[m::-1])
+            if not center:
                 U[m + 1] = right / ((m + 2) * (m + 1))
             elif m + 2 <= ORDER:
-                U[m + 2] = (right / (m + 1) - (m + 2) * U[m + 1]) / (centre * (m + 2))
+                U[m + 2] = (right / (m + 1) - (m + 2) * U[m + 1]) / (center * (m + 2))
         U2[ORDER] = U @ U[::-1]
-        lU = _times_lam(U, centre)
+        lU = _times_lam(U, center)
         q = np.append(lU[1:] * np.arange(1, ORDER + 1), ZERO)
-        a = _times_lam(U2, centre) - h
+        a = _times_lam(U2, center) - h
         radius = min(abs(U[j]) ** (-ONE / j) for j in range(ORDER - 6, ORDER - 1) if U[j])
-        step = min(RATIO * radius, centre / 2) if centre else RATIO * radius
-        steps.append((centre, step, U, h, [_times_lam(h, centre), lU, a, q]))
+        step = min(RATIO * radius, center / 2) if center else RATIO * radius
+        steps.append((center, step, U, h, [_times_lam(h, center), lU, a, q]))
         dU = U[1:] * np.arange(1, ORDER + 1)
         state = (_horner(U, step), _horner(h, step), _horner(dU, step))
-        centre += step
+        center += step
     return steps
 
 
@@ -68,24 +68,24 @@ def even_value(n, x, steps):
     A0 = ops["A0"]
     entries = lambda A: [(i, j, int(A[i, j])) for i, j in zip(*np.nonzero(A))]
     e2, e0, e1, coupled = entries(ops["A2"]), entries(B0), entries(B1), [entries(A) for A in (AU, Aa, Aq)]
-    for centre, step, U, h, (lh, lU, a, q) in steps:
-        series = (lU, a, q) if centre else (lU, _times_lam(a, ZERO), _times_lam(q, ZERO))
+    for center, step, U, h, (lh, lU, a, q) in steps:
+        series = (lU, a, q) if center else (lU, _times_lam(a, ZERO), _times_lam(q, ZERO))
         d = np.full((ORDER + 1, size), ZERO, dtype=object)
-        d[0] = v if centre else [ONE] + [ZERO] * (size - 1)
-        for m in range(ORDER + (not centre)):
+        d[0] = v if center else [ONE] + [ZERO] * (size - 1)
+        for m in range(ORDER + (not center)):
             past = d[m::-1]
             right = lh[: m + 1] @ past
             for c, table in zip(series, coupled):
                 w = c[: m + 1] @ past
                 for i, j, e in table:
                     right[i] += e * w[j]
-            if centre:
-                w = centre * d[m] + (d[m - 1] if m else 0)
+            if center:
+                w = center * d[m] + (d[m - 1] if m else 0)
                 for i, j, e in e1:
                     right[i] += e * w[j]
                 for i, j, e in e0:
                     right[i] += e * d[m, j]
-                d[m + 1] = (right / n - m * d[m]) / (centre * (m + 1))
+                d[m + 1] = (right / n - m * d[m]) / (center * (m + 1))
             elif m:             # regular singular point: (n m - A0) d_m = right
                 if m > 1:
                     for i, j, e in e2:
@@ -93,10 +93,10 @@ def even_value(n, x, steps):
                 for i in range(size):
                     low = int(A0[i, i - 1]) * d[m, i - 1] if i else 0
                     d[m, i] = (right[i] + low) / (n * m - int(A0[i, i]))
-        last = lam <= centre + step
-        t = lam - centre if last else step
+        last = lam <= center + step
+        t = lam - center if last else step
         v = _horner(d, t)
-        if not centre:
+        if not center:
             v = v * np.array([t ** int(j) for j in degree], dtype=object)
         if last:
             break

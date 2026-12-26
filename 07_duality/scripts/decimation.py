@@ -24,7 +24,7 @@ def dens(b,m,th,n):
             w/=(t[i])**b*(1-V[i])**b
             for j in range(i):
                 w*=s(L*(t[i]-t[j]))**b/ t[i]**b
-        # (t_i-t_j)/t_i = 1-v_j...v_{i-1}; exact factor (1-v)^b only for neighbours, already divided once per i
+        # (t_i-t_j)/t_i = 1-v_j...v_{i-1}; exact factor (1-v)^b only for neighbors, already divided once per i
         return w*L**m
     A=side(th); B=side(a); K=np.ones((A.size,B.size))
     for i in range(m):

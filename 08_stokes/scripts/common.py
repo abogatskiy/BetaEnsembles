@@ -1,4 +1,4 @@
-"""Shared definitions: the Stokes operator S^+ = S_n S_1 on functions of the mode index c (modes with amplitude C_beta(c)^2, D_mode_rh normalisation).
+"""Shared definitions: the Stokes operator S^+ = S_n S_1 on functions of the mode index c (modes with amplitude C_beta(c)^2, D_mode_rh normalization).
 (S^+ f)(c) = sum_{l,j>=0} f_l(c) g_j(c) f(c - l n - j),
   f_l(c) = prod_{i=0}^{l-1} (1-w^i s)^2 / (q;q)_l,             s=e^{-2 pi i c}, w=e^{2 pi i n}, q=1/w      (n-family, e_q((1-s)^2 T_n))
   g_j(c) = w1^{-j} prod_{i=1}^{j} (1-w1^i Q)^2 / (q1;q1)_j,     Q=e^{-2 pi i c/n}, w1=e^{2 pi i/n}, q1=1/w1 (1-family, e_{q1}(w1^{-1}(1-w1 Q)^2 T_1))

@@ -9,7 +9,7 @@ import sys
 from functools import lru_cache
 from mpmath import mp, mpf, mpc, gamma, pi, sin, expj, matrix, lu_solve, factorial, binomial, quad, sqrt
 mp.dps=70; ORD=230; EPS=mpf(10)**-30
-PH=[mpf('.5'),mpf('.75'),mpf('1.1'),mpf('1.6'),mpf('2.15'),mpf('2.7'),+pi]; T=[0,2,4,6]   # centres; T: test angles among them
+PH=[mpf('.5'),mpf('.75'),mpf('1.1'),mpf('1.6'),mpf('2.15'),mpf('2.7'),+pi]; T=[0,2,4,6]   # centers; T: test angles among them
 def frob(n,tau):
     A=[(n-p)*(1-tau*(n-1)+2*tau*(n-p-1)) for p in range(n+1)]; B=[-(n-p)*(tau*(n-p-1)-tau*(n-1)) for p in range(n+1)]
     D=[p*(tau*(n-p)+1) for p in range(n+1)]; E=[(n-p)*(1+tau*(n-1-p)) for p in range(n+1)]; R=range(n+1)

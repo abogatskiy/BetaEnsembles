@@ -147,7 +147,7 @@ def _log_moments(z):
 
 
 def _panels(N, angle, levels=14):
-    """Panel edges on the circle, refined geometrically towards the jumps 0 and angle."""
+    """Panel edges on the circle, refined geometrically toward the jumps 0 and angle."""
 
     def refine(lo, hi):
         count = max(2, int(np.ceil((hi - lo) * max(N / (2 * np.pi), 2))))

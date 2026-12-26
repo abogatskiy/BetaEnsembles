@@ -47,7 +47,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of length $x$. We find the asymptotic expansion of $\bbE[s^X]$ as $x\to\infty$ for all $\Re\beta>0$ and $0<|s|\le1$: all exponentials $\rme^{-2\pi\rmi(b+k)x}$, $k\in\bbZ$, where $s=\rme^{-2\pi\rmi b}$, all orders in $1/x$, and the constants in front of them, which are the squares of the Fisher--Hartwig constants of the circular $\beta$-ensemble. The expansion follows from the backward equation of the process, in which the transport term is fast compared with the diffusion. The constant is found from cumulants by means of loop equations.
+Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of length $x$. We find the asymptotic expansion of $\bbE[s^X]$ as $x\to\infty$ for all $\Re\beta>0$ and $s\ne0$: all exponentials $\rme^{-2\pi\rmi(b+k)x}$, $k\in\bbZ$, where $s=\rme^{-2\pi\rmi b}$, all orders in $1/x$, and the constants in front of them, which are the squares of the Fisher--Hartwig constants of the circular $\beta$-ensemble. The expansion follows from the backward equation of the process, in which the transport term is fast compared with the diffusion. The constant is found from cumulants by means of loop equations.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -56,11 +56,11 @@ For $\beta>0$ consider the circular $\beta$-ensemble of $N$ points $\rme^{\rmi\t
 \begin{equation}\label{eq:cbe}
 \prod_{1\le i<j\le N}\left|\rme^{\rmi\theta_i}-\rme^{\rmi\theta_j}\right|^\beta .
 \end{equation}
-As $N\to\infty$ the rescaled points $N\theta_j/2\pi$ converge to the $\Sine_\beta$ process, of density one~\cite{KS,VV,Nakano}. Let $X$ be the number of its points in $[0,x]$, and $F_\beta(x;s)=\bbE[s^X]$, $|s|\le1$. Let $W$ be a standard Brownian motion, $\sigma_t=\sigma\rme^{-\beta t/4}$, and
+As $N\to\infty$ the rescaled points $N\theta_j/2\pi$ converge to the $\Sine_\beta$ process, of density one~\cite{KS,VV,Nakano}. Let $X$ be the number of its points in $[0,x]$, and $F_\beta(x;s)=\bbE[s^X]$, which is an entire function of $s$ (Lemma~\ref{lem:exp}). Let $W$ be a standard Brownian motion, $\sigma_t=\sigma\rme^{-\beta t/4}$, and
 \begin{equation}\label{eq:sde}
 \dd\alpha_t=\frac\beta4\sigma_t\dd t+2\sin\frac{\alpha_t}2\,\dd W_t .
 \end{equation}
-For $\alpha_0=0$ the limit $\alpha_\infty/2\pi$ exists and has the law of $X$ with $x=\sigma/2\pi$~\cite{KS,VV}. Hence $F_\beta(x;s)=u(2\pi x,0;s)$, where $u(\sigma,\alpha;s)$ is the bounded solution of
+For $\alpha_0=0$ the limit $\alpha_\infty/2\pi$ exists and has the law of $X$ with $x=\sigma/2\pi$~\cite{KS,VV}. Hence $F_\beta(x;s)=u(2\pi x,0;s)$, where for $|s|\le1$ the function $u(\sigma,\alpha;s)$ is the bounded solution of
 \begin{equation}\label{eq:pde}
 \partial_\sigma u=\partial_\alpha u+\frac{8}{\beta\sigma}\sin^2\!\frac\alpha2\,\partial_\alpha^2u
 \end{equation}
@@ -70,7 +70,7 @@ with $u(\sigma,2\pi;s)=s\,u(\sigma,0;s)$ and $u(0,\alpha;s)=1-(1-s)\frac\alpha{2
 \subsection{The question, and earlier work}
 For $\beta=2$ the function $F_2$ is a Fredholm determinant of the sine kernel, and its large-$x$ behavior is a Fisher--Hartwig problem with two jump singularities. The leading term goes back to Basor and Widom~\cite{BW} and Budylin and Buslaev~\cite{BB}. For general rational $\beta$ Forrester and Frankel~\cite{FF} evaluated the average with one jump, whose constant is $C_\beta(b)$ in~\eqref{eq:constant}, in terms of Barnes' function, and conjectured the asymptotics with several jumps. For an interval their conjecture gives the leading term with the constant $C_\beta(b)^2$. Fyodorov and Le Doussal~\cite{FLD} derived from it the cumulants of the number of points for all real $\beta$. Recently Chhaibi, M\'eliot, Najnudel and Nikeghbali proved Fisher--Hartwig asymptotics for the circular $\beta$-ensemble which are uniform for merging singularities~\cite[Theorem 11.11]{CMNN}. For real $s>0$ it yields the leading term of $F_\beta$ with its constant. We do not use it. These results do not cover the oscillating terms, which dominate or compete with the leading one for complex $s$, and the corrections in powers of $1/x$.
 
-For $\beta>0$ the complete expansion is stated in a preprint of Matuzas of December 13, 2026~\cite[Theorem 1.2]{Matuzas}: all exponentials, all powers of $1/x$ and the constants, for every $s\neq0$, with a remainder uniform for $\beta$ in compact subsets of $(0,\infty)$. It also contains the expansion of the pair correlation function and asymptotics of $\bbP(X=k)$. Its proof takes the constant from~\cite[Theorem 11.11]{CMNN} and carries it to all exponentials by pairing with solutions of the adjoint equation. Theorem~\ref{thm:full} below holds for complex $\beta$, $\Re\beta>0$, and $0<|s|\le1$. Our proof is different: the amplitudes are related by a shift rule in $b$, and the leading one is found from cumulants by means of loop equations, without asymptotics of the circular ensemble with two singularities.
+For $\beta>0$ the complete expansion is stated in a preprint of Matuzas of December 13, 2026~\cite[Theorem 1.2]{Matuzas}: all exponentials, all powers of $1/x$ and the constants, for every $s\neq0$, with a remainder uniform for $\beta$ in compact subsets of $(0,\infty)$. It also contains the expansion of the pair correlation function and asymptotics of $\bbP(X=k)$. Its proof takes the constant from~\cite[Theorem 11.11]{CMNN} and carries it to all exponentials by pairing with solutions of the adjoint equation. Theorem~\ref{thm:full} below holds for complex $\beta$, $\Re\beta>0$, and all $s\ne0$. Our proof is different: the amplitudes are related by a shift rule in $b$, and the leading one is found from cumulants by means of loop equations, without asymptotics of the circular ensemble with two singularities.
 
 \subsection{Main results}
 For $\Re\beta>0$ let
@@ -87,12 +87,13 @@ v_{i+1}'=-(\kappa b^2+i)v_i-\kappa(1-\cos\varphi)(\partial_\varphi-\rmi b)^2v_i
 \end{equation}
 determines $v_{i+1}$ up to its mean, and the mean is fixed by the solvability of the next equation, in which it has the coefficient $-(i+1)$. The numbers $c_i(\kappa,b)=v_i(0;\kappa,b)$ are polynomials,
 \[c_0=1,\qquad c_1=\rmi \kappa^2b^3,\qquad c_2=-\tfrac14\kappa b^2\left(2\kappa^3b^4+5\kappa^2b^2+(\kappa-2)^2\right).\]
+For $x>0$ the function $F_\beta(x;s)$ continues from $\beta>0$ to an analytic function of $(\beta,s)$, $\Re\beta>0$, $s\in\bbC$ (Lemma~\ref{lem:exp}). For $|s|\le1$ this is~\cite[Theorem 3]{EvenBeta}.
 \begin{theorem}\label{thm:full}
-Let $\Re\beta>0$ and $0<|s|\le1$. As $x\to\infty$,
+Let $\Re\beta>0$ and $s\ne0$. As $x\to\infty$,
 \begin{equation}\label{eq:full}
 F_\beta(x;s)\sim\sum_{k\in\bbZ}\rme^{-2\pi\rmi(b+k)x}(2\pi x)^{-4(b+k)^2/\beta}\,C_\beta(b+k)^2\sum_{i=0}^\infty\frac{c_i\big(\frac4\beta,b+k\big)}{(2\pi x)^i} .
 \end{equation}
-For every $K>0$ the difference between $F_\beta(x;s)$ and the sum of the terms with $\Re\frac{4(b+k)^2}\beta+i<K$ is $\calO(|s|^xx^{-K})$, uniformly for $(\beta,b)$ in compact subsets of $\{\Re\beta>0,\ \Im b\le0\}$.
+For every $K>0$ the difference between $F_\beta(x;s)$ and the sum of the terms with $\Re\frac{4(b+k)^2}\beta+i<K$ is $\calO(|s|^xx^{-K})$, uniformly for $(\beta,b)$ in compact subsets of $\{\Re\beta>0\}\times\bbC$.
 \end{theorem}
 The right side does not depend on the choice of $b$. If $|\Re b|<\frac12$ and $\beta>0$, the leading term has $k=0$. For $s=-1$ there are two leading terms, $k=0,-1$ with $b=\frac12$.
 \begin{corollary}\label{cor:parity}
@@ -100,7 +101,7 @@ For $\beta>0$, with $\delta=\min(1,8/\beta)$,
 \[\bbE\left[(-1)^X\right]=2\,C_\beta\big(\tfrac12\big)^2(2\pi x)^{-1/\beta}\left(\cos\pi x+\calO(x^{-\delta})\right).\]
 \end{corollary}
 \begin{corollary}\label{cor:derivative}
-Let $0<s<1$, $\beta>0$ and $\delta<\min(1,4/\beta)$. Then
+Let $s>0$, $\beta>0$ and $\delta<\min(1,4/\beta)$. Then
 \[\partial_\beta\ln F_\beta(x;s)=\frac{4b^2}{\beta^2}\ln(2\pi x)+2\,\partial_\beta\ln C_\beta(b)+\calO(x^{-\delta}).\]
 \end{corollary}
 \begin{proof}[Proof of the corollaries]
@@ -127,6 +128,8 @@ In terms of Barnes' function these are the identities (218) and (219) of~\cite{S
 
 \paragraph{Organization.} Section~\ref{sec:expansion} proves~\eqref{eq:full} with unknown amplitudes, which satisfy a shift rule in $b$. Section~\ref{sec:constant} finds the leading amplitude. The analytic estimates are in the appendices, and Appendix~\ref{app:scripts} lists verification scripts.
 
+\emph{Change on December 26, 2026:} Theorem~\ref{thm:full} was stated for $0<|s|\le1$ before.
+
 \section{The expansion}\label{sec:expansion}
 \subsection{Data}
 \begin{lemma}\label{lem:apriori}
@@ -135,19 +138,26 @@ For $|s|\le1$, $\Re\beta>0$ and $\sigma>0$ the function $u(\sigma,\cdot\,;s)$ is
 \begin{proof}
 For $\alpha=0$ this is~\cite[Theorem 3]{EvenBeta}, and we repeat its proof for $\alpha\in[0,2\pi]$. Let first $|s|=1$, $s\ne1$, and let $u_{\varepsilon,\sigma_0}(\sigma,\alpha)$ be the solution of the regularized problem~\cite[(5.1)]{EvenBeta}, in which $\sin^2\frac\alpha2$ is replaced by $\sin^2\frac\alpha2+\varepsilon$ and the initial values are given at $\sigma_0>0$. It is analytic in $\beta$ for $\Re\beta>0$, and $\|\partial_\alpha u_{\varepsilon,\sigma_0}\|\le|1-s|/\sqrt{2\pi}$ by the energy estimate~\cite[(5.3)]{EvenBeta}. Since $(s-1)u_{\varepsilon,\sigma_0}(\sigma,\alpha)=\int_\alpha^{\alpha+2\pi}\partial_{\alpha'}u_{\varepsilon,\sigma_0}(\sigma,\alpha')\dd\alpha'$ and $|\partial_\alpha u_{\varepsilon,\sigma_0}|$ is periodic, $|u_{\varepsilon,\sigma_0}|\le1$. For real $\beta$ let $\varepsilon\to0$ and then $\sigma_0\to0$. As in~\cite[Lemma 14]{EvenBeta}, $u_{\varepsilon,\sigma_0}(\sigma,\alpha)\to\bbE[s^{\alpha_\infty/2\pi}]=u(\sigma,\alpha;s)$ with $\alpha_0=\alpha$, because $\alpha_\infty\in2\pi\bbZ$ for every starting point~\cite[Section 4.3]{EvenBeta}. By Vitali's theorem the limits exist for $\Re\beta>0$ and are analytic in $\beta$, and both bounds are preserved. For $s=1$ we have $u=1$. For real $\beta$ the number $\alpha_\infty/2\pi$ takes values in $\{0,1,2,\dots\}$, so for $|s|<1$ the function $u$ is the Poisson integral in $s$ of its values on $|s|=1$. For $\Re\beta>0$ this integral is the analytic continuation, and it has the same bounds.
 \end{proof}
-For real $\beta$ we also need values of $s$ outside the unit disc.
+For $|s|>1$ we use that large values of $X$ are improbable.
 \begin{lemma}\label{lem:exp}
-\textup{(a)} For $r>1$ and $0\le\alpha\le2\pi$ we have $\bbE\,r^{\alpha_t/2\pi}\le C_r\,\rme^{(r-1)\sigma/2\pi}$ for $0\le t\le\infty$. In particular $F_\beta(x;\cdot)$ is entire.\\
-\textup{(b)} For $b\in\bbC$ let $u(\sigma,\alpha;s)=\bbE[s^{\alpha_\infty/2\pi}]$, where $\alpha_0=\alpha$. Then $u(\sigma,\alpha+2\pi;s)=s\,u(\sigma,\alpha;s)$, $u$ is a smooth solution of~\eqref{eq:pde} for $\sigma>0$, analytic in $b$, and $u$, $\partial_\alpha u$ are bounded for $\sigma=1$, locally uniformly in $b$.
+\textup{(a)} Let $\beta>0$. For $r>1$ and $0\le\alpha_0\le2\pi$ we have $\bbE\,r^{\alpha_t/2\pi}\le r^2\,\rme^{(r-1)\sigma/2\pi}$ for $0\le t\le\infty$. In particular $F_\beta(x;\cdot)$ is entire.\\
+\textup{(b)} For $\beta>0$ and $b\in\bbC$ let $u(\sigma,\alpha;s)=\bbE[s^{\alpha_\infty/2\pi}]$, where $\alpha_0=\alpha$. Then $u(\sigma,\alpha+2\pi;s)=s\,u(\sigma,\alpha;s)$, $u$ is a smooth solution of~\eqref{eq:pde} for $\sigma>0$, analytic in $b$, and $u$, $\partial_\alpha u$, $\partial_\alpha^2u$ are bounded for $\sigma=1$, $0\le\alpha\le2\pi$, locally uniformly in $b$.\\
+\textup{(c)} For $x>0$ the function $F_\beta(x;s)$ continues analytically in $(\beta,s)$ to $\Re\beta>0$, $s\in\bbC$, and so does $u(1,\cdot\,;s)$ as a function with values in $H^1(0,2\pi)$.
 \end{lemma}
 \begin{proof}
-(a) Let $f$ be the continuous function on $[0,\infty)$ that is linear on every interval $I_j=[2\pi j,2\pi(j+1)]$ and equal to $r^j$ at $2\pi j$. It is convex, and $0\le f'\le\frac{r-1}{2\pi}f$, since $f\ge r^j$ on $I_j$. The local times of $\alpha_t$ at the points $2\pi j$ vanish, because $\dd\langle\alpha\rangle_t=4\sin^2\frac{\alpha_t}2\dd t\le\epsilon^2\dd t$ when $|\alpha_t-2\pi j|\le\epsilon$. By the It\^o--Tanaka formula $f(\alpha_t)-\int_0^tf'(\alpha_\tau)\frac\beta4\sigma_\tau\dd\tau$ is a local martingale. Stopping it, we obtain from the lemmas of Gronwall and Fatou that $\bbE f(\alpha_t)\le f(\alpha)\exp\bigl(\frac{r-1}{2\pi}\int_0^t\frac\beta4\sigma_\tau\dd\tau\bigr)$, and $\int_0^\infty\frac\beta4\sigma_\tau\dd\tau=\sigma$. As $r^{\alpha/2\pi}\le rf(\alpha)$, the claim follows, for $t=\infty$ by Fatou's lemma.
+(a) Let $f$ be the continuous function on $[0,\infty)$ that is linear on every interval $I_j=[2\pi j,2\pi(j+1)]$ and equal to $r^j$ at $2\pi j$. It is convex, and $0\le f'\le\frac{r-1}{2\pi}f$, since $f\ge r^j$ on $I_j$. The local times of $\alpha_t$ at the points $2\pi j$ vanish, because $\dd\langle\alpha\rangle_t=4\sin^2\frac{\alpha_t}2\dd t\le\epsilon^2\dd t$ when $|\alpha_t-2\pi j|\le\epsilon$. By the It\^o--Tanaka formula $f(\alpha_t)-\int_0^tf'(\alpha_\tau)\frac\beta4\sigma_\tau\dd\tau$ is a local martingale. Stopping it, we obtain from the lemmas of Gronwall and Fatou that $\bbE f(\alpha_t)\le f(\alpha)\exp\bigl(\frac{r-1}{2\pi}\int_0^t\frac\beta4\sigma_\tau\dd\tau\bigr)$, and $\int_0^\infty\frac\beta4\sigma_\tau\dd\tau=\sigma$. As $r^{\alpha/2\pi}\le rf(\alpha)$ and $f(\alpha_0)\le r$, the claim follows, for $t=\infty$ by Fatou's lemma.
 
 (b) For $0<\sigma_0<\sigma$ let $t$ be defined by $\sigma_t=\sigma_0$, and $u_{\sigma_0}(\sigma,\alpha)=\bbE\,s^{\alpha_t/2\pi}$. The coefficients of the stochastic equation are smooth, so $u_{\sigma_0}$ is a classical solution of~\eqref{eq:pde}. By (a), applied with some $r>\max(|s|,|s|^{-1})$, the variables $s^{\alpha_t/2\pi}$ are uniformly integrable, and $u_{\sigma_0}\to u$ as $\sigma_0\to0$, boundedly on compact sets and locally uniformly bounded in $b$. The operator in~\eqref{eq:pde} is $\calL_0-\calL_1^2$ with
 \begin{equation}
 \calL_1=\sqrt{\tfrac8{\beta\sigma}}\,\sin\tfrac\alpha2\,\partial_\alpha,\qquad \calL_0=\partial_\sigma-\partial_\alpha+\tfrac2{\beta\sigma}\sin\alpha\,\partial_\alpha .
 \end{equation}
 For $\alpha\notin2\pi\bbZ$ the fields $\calL_0,\calL_1$ span the plane, and for $\alpha\in2\pi\bbZ$ the fields $\calL_0$ and $[\calL_1,\calL_0]$ do. By H\"ormander's theorem and the closed graph theorem the derivatives of $u_{\sigma_0}$ on a compact set are bounded by its supremum on a larger one, uniformly in $\sigma_0$. Hence $u_{\sigma_0}\to u$ locally uniformly with all derivatives, and $u$ has the stated properties.
+
+(c) The idea is that of~\cite[Lemma 24]{LQVV}: a bound for complex $\beta$ and a stronger one for real $\beta$ give decay for complex $\beta$. For $|s|\le1$ and $\Re\beta>0$ let $u$ be the function of Lemma~\ref{lem:apriori}, and let $p_j(\beta)$ be the coefficient of $s^j$ in $u(1,\cdot\,;s)$. By Lemma~\ref{lem:apriori} and Cauchy's formula it is an analytic function of $\beta$ with values in $H^1(0,2\pi)$, and its norm $\|p_j(\beta)\|$ is bounded by a constant independent of $j$ and $\beta$.
+
+Let $\beta>0$. Then $p_j(\beta)$ is the probability of $\alpha_\infty=2\pi j$ as a function of $\alpha_0$, and by (a) it is at most $C_rr^{-j}$ for every $r>1$, where $C_r$ does not depend on $\beta$. By (b) with $|s|=1$ the norms of $p_j(\beta)$, $j\ge0$, in $H^2(0,2\pi)$ are bounded for every $\beta$. For $m=1,2,\dots$ the set of $\beta\in[1,2]$ for which they are at most $m$ is closed, since $p_j$ is continuous in $H^1$. These sets cover $[1,2]$, so by Baire's theorem one of them contains an interval $I$. By interpolation between $L^2$ and $H^2$ we have $\|p_j(\beta)\|\le C_r'r^{-j/2}$ for $\beta\in I$ and all $r>1$.
+
+The function $\ln\|p_j(\beta)\|$ is subharmonic. By the two-constants theorem for every compact subset of $\{\Re\beta>0\}$ there is $\delta>0$ such that on it $\|p_j(\beta)\|\le C_r''r^{-\delta j}$ for all $j\ge0$ and $r>1$. Therefore $\sum_jp_j(\beta)s^j$ converges in $H^1(0,2\pi)$ locally uniformly in $(\beta,s)$, $s\in\bbC$. For the coefficients of $F_\beta(x;s)$, which are bounded by $1$ by Lemma~\ref{lem:apriori}, the same argument applies with (a) alone.
 \end{proof}
 
 \subsection{Iteration}
@@ -201,13 +211,13 @@ The function $\omega=Dw$ satisfies $\partial_\sigma\omega=\frac\kappa\sigma D\bi
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:full}]
-By Lemma~\ref{lem:apriori} the data are bounded for $(\beta,b)$ in compact sets with $\Re\beta>0$, $\Im b\le0$. The function $u$ is continuous in $(\beta,s)$ for $|s|=1$, by Vitali's theorem, and so is its Poisson integral for $|s|\le1$. For $|s|<1$ it is analytic in $\beta$ and in $s$, hence in both. So Proposition~\ref{prop:amp} gives functions $A_m(\kappa,b)$ which are analytic for $\Re\beta>0$, $\Im b<0$ and continuous for $\Im b\le0$.
+By Lemma~\ref{lem:exp}(c) the data $u(1,\cdot\,;s)$ are analytic in $(\beta,b)$ for $\Re\beta>0$, $b\in\bbC$, so they are bounded on compact sets. By Proposition~\ref{prop:amp} so are the solutions $w(\sigma,\theta;\kappa,b)$, $\sigma\ge1$, of~\eqref{eq:wpde} with these data, and there are functions $A_m(\kappa,b)$, analytic for $\Re\beta>0$, $b\in\bbC$. For $\Im b\le0$ the solution $w$ is given by~\eqref{eq:w} with the function $u$ of Lemma~\ref{lem:apriori}, so $F_\beta(x;s)=\rme^{-2\pi\rmi bx}w(\sigma,\sigma;\kappa,b)$ with $\sigma=2\pi x\ge1$. Both sides are analytic in $b$, so this holds for all $b$.
 
 The function $u=\rme^{-\rmi b\theta}w$ depends on $b$ only through $s$. If $b$ is replaced by $b-m$, then $w$ is replaced by $\rme^{-\rmi m\theta}w$, and $w_0$ by $w_m$. Therefore
 \begin{equation}\label{eq:shiftrule}
 A_m(\kappa,b)=A_0(\kappa,b-m).
 \end{equation}
-For $\beta>0$ and $\Re b=0$ we have $A_0(\kappa,b)=C_\beta(b)^2$ by Theorem~\ref{thm:constant}. Both sides are analytic in $(\beta,b)$, so they agree for $\Re\beta>0$, $\Im b<0$, and by continuity for $\Im b\le0$. Set $\theta=\sigma=2\pi x$ and $m=-k$ in~\eqref{eq:wexpansion}. Since $F_\beta(x;s)=\rme^{-2\pi\rmi bx}w(\sigma,\sigma;\kappa,b)$, this gives~\eqref{eq:full}.
+For $\beta>0$ and $\Re b=0$ we have $A_0(\kappa,b)=C_\beta(b)^2$ by Theorem~\ref{thm:constant}. Both sides are analytic in $(\beta,b)$, so they agree for all $\Re\beta>0$, $b\in\bbC$. Set $\theta=\sigma=2\pi x$ and $m=-k$ in~\eqref{eq:wexpansion}. This gives~\eqref{eq:full}.
 \end{proof}
 
 \section{The constant}\label{sec:constant}
@@ -373,7 +383,7 @@ or the same equation without $\Pi$. As $D^*=-D+\mathrm{const}$, integration by p
 \end{equation}
 with norms in $L^2(0,2\pi)$. Here $c,C$ depend only on a compact set of $(\kappa,b)$ with $\Re \kappa>0$. The diffusion coefficient vanishes at $\theta=\sigma$, but during one period this point moves around the circle.
 
-\emph{Weak solutions.} For complex $\kappa$ the function $w$ of~\eqref{eq:w} is a weak solution of~\eqref{eq:wpde}, locally bounded in $\sigma$ with values in $H^1(0,2\pi)$: for real $\beta$ this holds by Lemma~\ref{lem:exp}, and by Lemma~\ref{lem:apriori} the weak form of~\eqref{eq:pde} is analytic in $\beta$. The estimates of this appendix and of Section~\ref{sec:expansion} hold for such solutions, for the following reason. If $w(1,\cdot)$ is smooth, there is a smooth solution. Indeed, the equation with $p+\varepsilon$ in place of $p$ has one, and since $|\partial_\theta p|\le C\sqrt p$, integration by parts bounds all its $H^k$ norms uniformly in $\varepsilon$. By~\eqref{eq:energyrot} and the same estimate for $w$ the solution depends continuously on $w(1,\cdot)$ in $H^1$. So it suffices that a weak solution is determined by $w(1,\cdot)$, since then it is a limit of smooth solutions, locally uniformly in $\sigma$ with values in $H^1$. Let $w(1,\cdot)=0$, and let $J_\delta$ be the mollification in $\theta$. Then
+\emph{Weak solutions.} For complex $\kappa$ and $\Im b\le0$ the function $w$ of~\eqref{eq:w} is a weak solution of~\eqref{eq:wpde}, locally bounded in $\sigma$ with values in $H^1(0,2\pi)$: for real $\beta$ this holds by Lemma~\ref{lem:exp}, and by Lemma~\ref{lem:apriori} the weak form of~\eqref{eq:pde} is analytic in $\beta$. The estimates of this appendix and of Section~\ref{sec:expansion} hold for such solutions, for the following reason. If $w(1,\cdot)$ is smooth, there is a smooth solution. Indeed, the equation with $p+\varepsilon$ in place of $p$ has one, and since $|\partial_\theta p|\le C\sqrt p$, integration by parts bounds all its $H^k$ norms uniformly in $\varepsilon$. By~\eqref{eq:energyrot} and the same estimate for $w$ the solution depends continuously on $w(1,\cdot)$ in $H^1$. So it suffices that a weak solution is determined by $w(1,\cdot)$, since then it is a limit of smooth solutions, locally uniformly in $\sigma$ with values in $H^1$. Let $w(1,\cdot)=0$, and let $J_\delta$ be the mollification in $\theta$. Then
 \[\partial_\sigma J_\delta w=\frac\kappa\sigma\bigl(p\,D^2J_\delta w+[J_\delta,p]D^2w\bigr),\qquad[J_\delta,p]\partial_\theta^2w=[J_\delta,p\,\partial_\theta]\partial_\theta w .\]
 By Friedrichs' lemma the commutator $[J_\delta,p\,\partial_\theta]$ is bounded on $L^2$ uniformly in $\delta$ and tends to zero strongly as $\delta\to0$. The energy estimate for $J_\delta w$ and Gronwall's lemma give $w=0$.
 
@@ -456,6 +466,8 @@ Since $K_{h_J}$ is periodic, $Q(h_J)=\iint\partial_x\partial_tK_{h_J}\,(Y(x)-Y(0
 
 \section{Verification scripts}\label{app:scripts}
 The script \texttt{scripts/long\_intervals.py} checks Theorem~\ref{thm:full} at $\beta=2,4,6$ and $s=0.1,0.4,0.7$. It computes $F_\beta$ from the sine kernel problem and the linear equations of~\cite{EvenBeta}, fits the amplitudes by linear least squares, and compares those of $k=0,\pm1$ with $C_\beta(b+k)^2$, and the coefficient of $1/(2\pi x)$ with $c_1$. It uses \texttt{01\_even\_beta/scripts/even\_beta.py} of the same repository.
+
+The script \texttt{scripts/complex\_beta.py} solves~\eqref{eq:pde} for complex $\beta$. It checks the decay of the coefficients of $F_\beta(x;s)$ in Lemma~\ref{lem:exp}(c), compares their sum with the solution at $|s|>1$, and checks Theorem~\ref{thm:full} at $\beta=3+2\rmi$, $\frac32+\frac32\rmi$, $2$ and $s=3$, $-2+\rmi$, $0.3$.
 
 The script \texttt{scripts/edge\_constant.py} checks~\eqref{eq:C14}, compares~\eqref{eq:edge} for $\beta=1,2,4$ with the formulas of~\cite{BoBu}, and compares it for $\beta=1,2,3,4$ and $s=0.2,0.4,0.7$ with a simulation of the tridiagonal model of the Gaussian $\beta$-ensemble, with and without the terms $b\pm1$.
 

@@ -87,16 +87,16 @@ and as formal expansions
 \[\lim_{x\to\infty}\frac{F_\beta(x;s)}{F_{4/\beta}(x';s^{2/\beta})}=\Bigl(\frac{2\sin\pi b}{\beta\sin\pi b'}\Bigr)^2 .\]
 
 \begin{theorem}[Shift identity]\label{thm:shift}
-Let $\beta>0$, $n=\beta/2$, $N=n+1$, $m=n/N$. As formal expansions,
+Let $\beta>0$, $n=\beta/2$, $m=n/(n+1)$. As formal expansions,
 \begin{equation}\label{eq:SI}
-\M_{2n}(b;x)=\sum_{k\in\bbZ}\M_{2N}(b+k;mx)\,\M_{2m}\Bigl(\frac{b-kn}N;x\Bigr).
+\M_{2n}(b;x)=\sum_{k\in\bbZ}\M_{2n+2}(b+k;mx)\,\M_{2m}\Bigl(\frac{b-kn}{n+1};x\Bigr).
 \end{equation}
 The term $k$ is of relative order $x^{-2k^2}$.
 \end{theorem}
 The three values of $\beta$ are $\beta$, $\beta+2$ and $2\beta/(\beta+2)$. The relative size of the leading constants is a polynomial:
-\[\Bigl(\frac nN\Bigr)^{-2(b+k)^2/N}\frac{C_{2N}(b+k)^2\,C_{2m}\bigl(\frac{b-kn}N\bigr)^2}{C_{2n}(b)^2}=n^{-2k^2}P_k(b)^2,\]
+\[\Bigl(\frac n{n+1}\Bigr)^{-2(b+k)^2/(n+1)}\frac{C_{2n+2}(b+k)^2\,C_{2m}\bigl(\frac{b-kn}{n+1}\bigr)^2}{C_{2n}(b)^2}=n^{-2k^2}P_k(b)^2,\]
 where $P_{-k}(b)=P_k(-b)$, $P_0=1$ and, for $k\ge1$,
-\[P_k(b)=\prod_{i=0}^{k-1}\Bigl[\prod_{l=0}^{i-1}\bigl(b+1+l-(i-l)n\bigr)\prod_{l=0}^{i}\bigl(lN-b-i\bigr)\Bigr].\]
+\[P_k(b)=\prod_{i=0}^{k-1}\Bigl[\prod_{l=0}^{i-1}\bigl(b+1+l-(i-l)n\bigr)\prod_{l=0}^{i}\bigl(l(n+1)-b-i\bigr)\Bigr].\]
 
 Let $p,q\ge1$ be coprime. For a process $P$ on the circle with a number of points divisible by $q$, or a stationary process on the line, let $\calD_qP$ consist of every $q$-th point, the residue class of labels being chosen uniformly and independently of $P$. Let $\CE\beta N$ be the circular $\beta$-ensemble with $N$ points.
 \begin{theorem}[Decimation]\label{thm:dec}
@@ -109,11 +109,15 @@ For $p=1$ this is Forrester's theorem.
 \end{equation}
 Indeed, if $Y$ is the number of points of the decimated process in the interval, then $\bbE\,s^{qY}=\sum_j\bigl(\frac{\sin\pi qb_j}{q\sin\pi b_j}\bigr)^2F_{2p/q}(x;s_j)$, and similarly from the other side, where $\sin^2\pi qb_j=\sin^2\pi pb'_k$ for all $j,k$. When both sides are expanded into modes, the terms correspond one to one by \eqref{eq:Mdual}.
 
-\paragraph{Remark.} For integer $n$ and $N=n+1$ the superposition identity \cite[Corollary 3]{Superposition} and the exact expansion \cite[Theorem 1]{Exact} give, for $x>0$ and $0<s<1$,
-\begin{equation}\label{eq:function}
-F_{2n}(x;s)=\sum_{P\in\bbZ}E(b+P;mx)\,F_{2m}(x;s_P),\qquad s_P=\rme^{-2\pi\rmi(b+P)/N},
+\paragraph{Remark.} Theorem~\ref{thm:dual} holds for the modes themselves: for all $b$ and $x>0$ \cite[Theorem 4]{Stokes}
+\begin{equation}\label{eq:Mfun}
+\Bigl(\frac\beta2\Bigr)^2\frac{M_\beta(b;x)}{\sin^2\pi b}=\frac{M_{4/\beta}(b';x')}{\sin^2\pi b'} .
 \end{equation}
-where $E(a;y)=\frac{\sin^2\pi a}{N^2\sin^2(\pi a/N)}M_{2/N}(a/N;Ny)$. By \eqref{eq:Mdual} the functions $E(a;y)$ and $M_{2N}(a;y)$ have the same asymptotic expansion. If they are equal, then \eqref{eq:function} is \eqref{eq:SI} for functions, summed over $b+\bbZ$. We do not know whether the equalities \eqref{eq:Mdual} and \eqref{eq:SI} hold for the modes themselves.
+For integer $n$ the superposition identity \cite[Corollary 3]{Superposition}, the exact expansion \cite[Theorem 1]{Exact} and \eqref{eq:Mfun} give, for $x>0$ and $0<s<1$,
+\begin{equation}\label{eq:function}
+F_{2n}(x;s)=\sum_{P\in\bbZ}M_{2n+2}(b+P;mx)\,F_{2m}(x;s_P),\qquad s_P=\rme^{-2\pi\rmi(b+P)/(n+1)},\quad m=\frac n{n+1}.
+\end{equation}
+This is \eqref{eq:SI} for functions, summed over $b+\bbZ$. We do not know whether \eqref{eq:SI} holds for the modes themselves.
 
 \paragraph{Organization.} Sections \ref{sec:dec}, \ref{sec:dual} and \ref{sec:shift} prove Theorems \ref{thm:dec}, \ref{thm:dual} and \ref{thm:shift}. Appendix \ref{app:scripts} lists verification scripts.
 
@@ -225,14 +229,14 @@ c_i(a,b)=\Bigl(\frac a2\Bigr)^ic_i\Bigl(\frac4a,\frac{ab}2\Bigr),\qquad i\ge0 .
 Let first $a=2n$, $n=1,2,\dots$, and $b\in(0,1/n)$. Apply \eqref{eq:rational} with $p=n$, $q=1$, so that the left side is $F_{2n}(x;s)/\sin^2\pi b$ and the functions on the right are $F_{2/n}(nx;s'_k)$, $b'_k=(b+k)/n$. Expand all of them by \eqref{eq:full}. By Lemma \ref{lem:uniq} the coefficients of each exponential agree. The exponential $\rme^{-2\pi\rmi bx}$ comes from the single mode $b$ on the left and from the single mode $b/n$, $k=0$, on the right, and the leading coefficients of both do not vanish. Comparison of the following coefficients gives \eqref{eq:ci}. Both sides of \eqref{eq:ci}, multiplied by a power of $a$, are polynomials in $a$ and $b$, which agree for infinitely many $a$ and, for each of them, on an interval of $b$. Hence they agree identically.
 
 \section{The shift identity}\label{sec:shift}
-In this section $n>0$, $N=n+1$, $m=n/N$.
+In this section $n>0$, $m=n/(n+1)$.
 \subsection{Constants}
 We write $C_n$ for $C_{2n}$.
 \begin{lemma}\label{lem:C}
 As meromorphic functions of $b$,
 \begin{gather}
 \frac{C_n(b+1)}{C_n(b)}=\frac{\Gamma((1+b)/n)}{\Gamma(-b/n)},\qquad\frac{C_n(b-n)}{C_n(b)}=n^{2b-n}\frac{\Gamma(1-b)}{\Gamma(1+b-n)},\label{eq:S}\\
-C_n(b)=\Bigl(1+\frac1n\Bigr)^{b^2/N}C_N(b)\,C_m(b/N).\label{eq:split}
+C_n(b)=\Bigl(1+\frac1n\Bigr)^{b^2/(n+1)}C_{n+1}(b)\,C_m(b/(n+1)).\label{eq:split}
 \end{gather}
 \end{lemma}
 \begin{proof}
@@ -240,28 +244,28 @@ In the first quotient the product over $j<J$ telescopes to $\prod_{j<J}\frac{j-b
 
 For \eqref{eq:split} let $|b|<\min(1,m)$. By the product $\Gamma(1+u)^2/(\Gamma(1+u+b)\Gamma(1+u-b))=\prod_{i\ge1}(1-b^2/(i+u)^2)$,
 \[\ln C_n(b)=-\gamma_nb^2-\sum_{k\ge2}\frac{b^{2k}}k\,S_n(k),\quad S_n(k)=\sum_{i\ge1,\,j\ge0}(i+nj)^{-2k},\quad\gamma_n=\lim_{J\to\infty}\Bigl(\sum_{j<J}\sum_{i\ge1}(i+nj)^{-2}-\frac{\ln J}n\Bigr).\]
-Divide the pairs $(i,j)$ into those with $i>j$ and those with $i\le j$. In the first set $i=j+i'$, $i'\ge1$, and $i+nj=i'+Nj$. In the second $j=i+j'$, $j'\ge0$, and $i+nj=N(i+mj')$. Hence $S_n(k)=S_N(k)+N^{-2k}S_m(k)$. For $\gamma_n$ the first set gives $\gamma_N+\frac{\ln J}N+o(1)$. The second is the triangle $i\ge1$, $j'\ge0$, $i+j'<J$. It differs from the strip $j'<J$ by the sum over $i\ge J-j'$, which is
+Divide the pairs $(i,j)$ into those with $i>j$ and those with $i\le j$. In the first set $i=j+i'$, $i'\ge1$, and $i+nj=i'+(n+1)j$. In the second $j=i+j'$, $j'\ge0$, and $i+nj=(n+1)(i+mj')$. Hence $S_n(k)=S_{n+1}(k)+(n+1)^{-2k}S_m(k)$. For $\gamma_n$ the first set gives $\gamma_{n+1}+\frac{\ln J}{n+1}+o(1)$. The second is the triangle $i\ge1$, $j'\ge0$, $i+j'<J$. It differs from the strip $j'<J$ by the sum over $i\ge J-j'$, which is
 \[\int_0^J\!\!\int_{J-t}^\infty\frac{\rmd\xi\,\rmd t}{(\xi+mt)^2}+o(1)=-\frac{\ln m}{1-m}+o(1).\]
-Since $1-m=1/N$ and $\frac1N+\frac1{N^2m}=\frac1n$, this gives $\gamma_n=\gamma_N+N^{-2}\gamma_m+N^{-1}\ln m$, and \eqref{eq:split} follows.
+Since $1-m=1/(n+1)$ and $\frac1{n+1}+\frac1{(n+1)^2m}=\frac1n$, this gives $\gamma_n=\gamma_{n+1}+(n+1)^{-2}\gamma_m+(n+1)^{-1}\ln m$, and \eqref{eq:split} follows.
 \end{proof}
-Let $c_k=(b-kn)/N$. To obtain $r_k=m^{-2(b+k)^2/N}C_N(b+k)^2C_m(c_k)^2/C_n(b)^2=n^{-2k^2}P_k(b)^2$, note that $r_0=1$ by \eqref{eq:split} and $r_{-k}(b)=r_k(-b)$ since $C$ is even. Let $k\ge1$. Since $c_{i+1}=c_i-m$, \eqref{eq:S} gives
-\[\frac{C_N(b+k)}{C_N(b)}\,\frac{C_m(c_k)}{C_m(c_0)}=\prod_{i<k}m^{2c_i-m}\,\frac{\Gamma(\frac{1+b+i}N)}{\Gamma(\frac{1+b-in}N)}\,\frac{\Gamma(\frac{N+in-b}N)}{\Gamma(-\frac{b+i}N)} .\]
+Let $c_k=(b-kn)/(n+1)$. To obtain $r_k=m^{-2(b+k)^2/(n+1)}C_{n+1}(b+k)^2C_m(c_k)^2/C_n(b)^2=n^{-2k^2}P_k(b)^2$, note that $r_0=1$ by \eqref{eq:split} and $r_{-k}(b)=r_k(-b)$ since $C$ is even. Let $k\ge1$. Since $c_{i+1}=c_i-m$, \eqref{eq:S} gives
+\[\frac{C_{n+1}(b+k)}{C_{n+1}(b)}\,\frac{C_m(c_k)}{C_m(c_0)}=\prod_{i<k}m^{2c_i-m}\,\frac{\Gamma(\frac{1+b+i}{n+1})}{\Gamma(\frac{1+b-in}{n+1})}\,\frac{\Gamma(\frac{n+1+in-b}{n+1})}{\Gamma(-\frac{b+i}{n+1})} .\]
 The arguments in the first quotient differ by $i$ and those in the second by $i+1$, so the Gamma functions give
-\[\prod_{i<k}N^{-(2i+1)}\prod_{l=0}^{i-1}(b+1+l-(i-l)n)\prod_{l=0}^i(lN-b-i)=N^{-k^2}P_k(b),\]
+\[\prod_{i<k}(n+1)^{-(2i+1)}\prod_{l=0}^{i-1}(b+1+l-(i-l)n)\prod_{l=0}^i(l(n+1)-b-i)=(n+1)^{-k^2}P_k(b),\]
 and the powers of $m$ in $r_k$ combine to $m^{-2k^2}$.
 
 \subsection{Proof of Theorem \ref{thm:shift}}
 Let $f_n(b,t)=\sum_ic_i(2/n,b)t^i$. After division by $C_n(b)^2\rme^{-2\pi\rmi bx}(2\pi x)^{-2b^2/n}$ the identity \eqref{eq:SI} reads, with $t=1/(2\pi x)$,
 \begin{equation}\label{eq:SIf}
-f_n(b,t)=\sum_{k\in\bbZ}r_k\,t^{2k^2}f_N(b+k,t/m)\,f_m(c_k,t).
+f_n(b,t)=\sum_{k\in\bbZ}r_k\,t^{2k^2}f_{n+1}(b+k,t/m)\,f_m(c_k,t).
 \end{equation}
-Each coefficient of the difference of the two sides is a rational function of $n$ and $b$ with denominators which are powers of $n$ and $N$. It is therefore enough to prove \eqref{eq:SIf} for all integers $n\ge1$ and $b\in(0,1)$.
+Each coefficient of the difference of the two sides is a rational function of $n$ and $b$ with denominators which are powers of $n$ and $n+1$. It is therefore enough to prove \eqref{eq:SIf} for all integers $n\ge1$ and $b\in(0,1)$.
 
-Put $a_p=b+p$ and $\tau_p=\rme^{-2\pi\rmi a_p/N}$, $0\le p\le n$. These are the roots of $\tau^N=s$, and the superposition identity \cite[Corollary 3]{Superposition} reads
-\[F_{2n}(x;s)=\sum_{p=0}^n\Bigl(\frac{\sin\pi a_p}{N\sin(\pi a_p/N)}\Bigr)^2F_{2/N}(nx;\tau_p)\,F_{2m}(x;\tau_p).\]
-The factors are bounded by $1$, so by \eqref{eq:full} the asymptotic expansion of a product is the product of the expansions, which run over the modes $a_p/N+l$ and $a_p/N+l'$, $l,l'\in\bbZ$. By \eqref{eq:Mdual}, with $a=a_p+Nl$,
-\[\Bigl(\frac{\sin\pi a_p}{N\sin(\pi a_p/N)}\Bigr)^2\M_{2/N}(a_p/N+l;nx)=\M_{2N}(a;mx),\]
-since $\sin^2$ has period $\pi$. With $P=p+Nl$ and $k=l-l'$ the term $(p,l,l')$ becomes $\M_{2N}(b+P;mx)\,\M_{2m}(\frac{b+P}N-k;x)$, of exponential $\rme^{-2\pi\rmi(b+P-k)x}$, and $(p,l,l')\mapsto(P,k)$ is a bijection onto $\bbZ^2$. By Lemma \ref{lem:uniq} the terms with $P-k=0$ add up to the expansion of the single mode $\M_{2n}(b;x)$ of the left side, which is \eqref{eq:SI}.\qed
+Put $a_p=b+p$ and $\tau_p=\rme^{-2\pi\rmi a_p/(n+1)}$, $0\le p\le n$. These are the roots of $\tau^{n+1}=s$, and the superposition identity \cite[Corollary 3]{Superposition} reads
+\[F_{2n}(x;s)=\sum_{p=0}^n\Bigl(\frac{\sin\pi a_p}{(n+1)\sin(\pi a_p/(n+1))}\Bigr)^2F_{2/(n+1)}(nx;\tau_p)\,F_{2m}(x;\tau_p).\]
+The factors are bounded by $1$, so by \eqref{eq:full} the asymptotic expansion of a product is the product of the expansions, which run over the modes $a_p/(n+1)+l$ and $a_p/(n+1)+l'$, $l,l'\in\bbZ$. By \eqref{eq:Mdual}, with $a=a_p+(n+1)l$,
+\[\Bigl(\frac{\sin\pi a_p}{(n+1)\sin(\pi a_p/(n+1))}\Bigr)^2\M_{2/(n+1)}(a_p/(n+1)+l;nx)=\M_{2n+2}(a;mx),\]
+since $\sin^2$ has period $\pi$. With $P=p+(n+1)l$ and $k=l-l'$ the term $(p,l,l')$ becomes $\M_{2n+2}(b+P;mx)\,\M_{2m}(\frac{b+P}{n+1}-k;x)$, of exponential $\rme^{-2\pi\rmi(b+P-k)x}$, and $(p,l,l')\mapsto(P,k)$ is a bijection onto $\bbZ^2$. By Lemma \ref{lem:uniq} the terms with $P-k=0$ add up to the expansion of the single mode $\M_{2n}(b;x)$ of the left side, which is \eqref{eq:SI}.\qed
 
 \appendix
 \section{Verification scripts}\label{app:scripts}

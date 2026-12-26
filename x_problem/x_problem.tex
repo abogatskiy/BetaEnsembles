@@ -49,39 +49,39 @@ Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of l
 
 \section{Introduction}\label{sec:intro}
 \subsection{Setting}
-Let $\beta>0$, $n=\beta/2$, $\kappa=4/\beta$. Let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$ \cite{KS,VV}, $F_\beta(x;s)=\bbE[s^X]$, $\sigma=2\pi x$ and
+Let $\beta>0$, $n=\beta/2$, $\kappa=4/\beta$. Let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$~\cite{KS,VV}, $F_\beta(x;s)=\bbE[s^X]$, $\sigma=2\pi x$ and
 \[C_\beta(c)=\lim_{N\to\infty}N^{2c^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma(1+nj)^2}{\Gamma(1+nj+c)\,\Gamma(1+nj-c)} .\]
 With $\lambda=\pi nx$ and $w=1+z^2$ the backward equation of the process is
 \begin{equation}\label{eq:pde}
-n\lambda\,\partial_\lambda u=\partial_z(w\,\partial_zu)-\lambda w\,\partial_zu .
+n\lambda\,\partial_\lambda f=\partial_z(w\,\partial_zf)-\lambda w\,\partial_zf .
 \end{equation}
 The \emph{mode} $m_c(\lambda,z)$, $c\in\bbC$, is the solution on $\lambda>0$, $z\in\bbR$ with $m_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}m_c(\lambda,+\infty)$, whose large-$\lambda$ asymptotics contains the single exponential $\rme^{-\rmi c\sigma}$, normalized by
 \begin{equation}\label{eq:mode}
 M_\beta(c;x)\coloneqq m_c(\lambda,+\infty)\sim C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\sum_{i\ge0}\frac{c_i(\kappa,c)}{\sigma^i},\qquad c_0=1,\quad x\to+\infty .
 \end{equation}
-The modes are entire in $c$, and $F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x)$ for $s=\rme^{-2\pi\rmi b}$ \cite[Theorem 1]{Exact}. They continue analytically to $|\arg x|<2\pi$ \cite[Theorem 1]{Stokes}, and for $|\arg x|<\pi$ they decay in horizontal strips of the $c$-plane faster than any exponential. So their Fourier transform
+The modes are entire in $c$, and $F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x)$ for $s=\rme^{-2\pi\rmi b}$~\cite[Theorem 1]{Exact}. They continue analytically to $|\arg x|<2\pi$~\cite[Theorem 1]{Stokes}, and for $|\arg x|<\pi$ they decay in horizontal strips of the $c$-plane faster than any exponential. So their Fourier transform
 \[P_\beta(u;x)\coloneqq\int_\bbR M_\beta(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c\]
 is entire in $u$. It extends the probabilities, $P_\beta(M;x)=\bbP(X=M)$ for $M\in\bbZ$.
 
 The modes at $-x$ are expressed by the modes at $x$. Let $T,T_1$ be the shifts $(Tf)(u)=f(u-1)$, $(T_1f)(u)=f(u-\frac1n)$, $\omega=\rme^{2\pi\rmi n}$, $\tilde\omega=\rme^{2\pi\rmi/n}$,
-\begin{equation}\label{eq:L}
-L=(1-\omega^{u+1})\,T^{-1},\qquad L_1=\tilde\omega\,(1-\rme^{2\pi\rmi u})\,T_1^{-1},\qquad e_\omega(L)=\sum_{k\ge0}\frac{L^k}{(\omega;\omega)_k},\qquad E_u=u+nu(u-1),
+\begin{equation}\label{eq:B}
+B=(1-\omega^{u+1})\,T^{-1},\qquad B_1=\tilde\omega\,(1-\rme^{2\pi\rmi u})\,T_1^{-1},\qquad e_\omega(B)=\sum_{k\ge0}\frac{B^k}{(\omega;\omega)_k},\qquad E_u=u+nu(u-1),
 \end{equation}
 where $(\omega;\omega)_k=\prod_{j=1}^k(1-\omega^j)$ is the $q$-Pochhammer symbol.
 We assume that $n$ satisfies, with some $C$,
 \begin{equation}\label{eq:D}
 \operatorname{dist}(kn,\bbZ)\ge\rme^{-Ck},\qquad k=1,2,\dots
 \end{equation}
-This holds for all irrational algebraic $\beta$ and for almost every $\beta$. Then by \cite[Theorem 2]{Small}
+This holds for all irrational algebraic $\beta$ and for almost every $\beta$. Then by~\cite[Theorem 2]{Small}
 \begin{equation}\label{eq:rule}
-P_\beta(\cdot\,;\rme^{\rmi\pi}x)=\hat\calS_\beta\,P_\beta(\cdot\,;x),\qquad \hat\calS_\beta=\rme^{\rmi\pi E_u}\,e_\omega(L)^2\,e_{\tilde\omega}(L_1)^2 .
+P_\beta(\cdot\,;\rme^{\rmi\pi}x)=\hat\calS_\beta\,P_\beta(\cdot\,;x),\qquad \hat\calS_\beta=\rme^{\rmi\pi E_u}\,e_\omega(B)^2\,e_{\tilde\omega}(B_1)^2 .
 \end{equation}
-In the variable $c$ this is the integral transform $\calS_\beta$ of \cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
+In the variable $c$ this is the integral transform $\calS_\beta$ of~\cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
 
 \subsection{The question, and earlier work}
-Relation \eqref{eq:rule} has the form of a jump condition. In the variable $y=x^2$ the half-plane $\Re x>0$ is the plane with a cut along the negative axis, and the values on the two sides of the cut are related by $\hat\calS_\beta$, which does not depend on $x$. The question is whether the modes are determined by this relation, their leading terms at infinity and their behaviour at $x=0$.
+Relation~\eqref{eq:rule} has the form of a jump condition. In the variable $y=x^2$ the half-plane $\Re x>0$ is the plane with a cut along the negative axis, and the values on the two sides of the cut are related by $\hat\calS_\beta$, which does not depend on $x$. The question is whether the modes are determined by this relation, their leading terms at infinity and their behaviour at $x=0$.
 
-For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function \cite{JMMS}. In the theory of isomonodromic tau functions relations of this kind, together with expansions at the singular points, are used to find connection constants \cite{ILT,LNR}. For all $\beta$ the function $F_\beta$ is characterized by a Riemann--Hilbert (RH) problem in the auxiliary variable $z$, at fixed $x$ \cite{AllBeta}. The problem below does not contain $z$.
+For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function~\cite{JMMS}. In the theory of isomonodromic tau functions relations of this kind, together with expansions at the singular points, are used to find connection constants~\cite{ILT,LNR}. For all $\beta$ the function $F_\beta$ is characterized by a Riemann--Hilbert (RH) problem in the auxiliary variable $z$, at fixed $x$~\cite{AllBeta}. The problem below does not contain $z$.
 
 \subsection{Main results}
 \begin{theorem}[Borel summability]\label{thm:sector}
@@ -89,15 +89,15 @@ Let $\beta>0$. The series $V_c(t)=\sum_{i\ge1}c_i(\kappa,c)\,t^{i-1}/(i-1)!$ con
 \begin{equation}\label{eq:borel}
 M_\beta(c;x)=C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\Bigl(1+\int_0^\infty\rme^{-\sigma t}\,V_c(t)\,\rmd t\Bigr).
 \end{equation}
-The expansion \eqref{eq:mode} holds for $|\arg x|\le\pi-\delta$ with every $\delta>0$, uniformly for $c$ in compact sets.
+The expansion~\eqref{eq:mode} holds for $|\arg x|\le\pi-\delta$ with every $\delta>0$, uniformly for $c$ in compact sets.
 \end{theorem}
-For rational $\beta$ this is \cite[Theorem 3]{Stokes}.
+For rational $\beta$ this is~\cite[Theorem 3]{Stokes}.
 
-The behaviour at $x=0$ is described by the eigenvectors of $\hat\calS_\beta$. There are an operator $\Xi=\sum_{j,l\ge0}a_j(u)b_l(u)T^{-j}T_1^{-l}$, whose coefficients are given by three-term recursions, and explicit $\gamma_u$, $g_u$ such that \cite[Theorems 1, 2]{Small}
+The behaviour at $x=0$ is described by the eigenvectors of $\hat\calS_\beta$. There are an operator $\Xi=\sum_{j,l\ge0}a_j(u)b_l(u)T^{-j}T_1^{-l}$, and functions $\gamma_u$, $g_u$, all explicit (Appendix~\ref{app:g}), such that~\cite[Theorems 1, 2]{Small}
 \begin{equation}\label{eq:small}
 \hat\calS_\beta=\Xi\,\rme^{\rmi\pi E_u}\,\Xi^{-1},\qquad(\Xi^{-1}P_\beta)(u;x)=\gamma_u\,x^{E_u}g_u(\pi nx),\qquad\Im u\ne0,
 \end{equation}
-where the $g_u$ are entire, even, and $g_u(0)=1$. The points $u$ and $1-\frac1n-u$ have the same exponent $E_u$, and $g_u$ depends only on $E_u$ (Lemma~\ref{lem:g}). Let $J$ be the set of the numbers $1-\frac ln$ and $1-l$, $l\ge2$, which are larger than $u_0\coloneqq\frac{n-1}{2n}$. It is finite, and empty for $\frac13\le n\le3$.
+where the $g_u$ are entire, even, and $g_u(0)=1$. The points $u$ and $1-\frac1n-u$ have the same exponent $E_u$, and $g_u$ depends only on $E_u$ (Lemma~\ref{lem:g}). Let $J$ be the set of the numbers $1-\frac ln$ and $1-l$, $l\ge2$, which are larger than $u_0\coloneqq\frac{n-1}{2n}$. This set is finite, and empty for $\frac13\le n\le3$.
 
 We look for a function $Y(c;x)$, $c\in\bbC$, $\Re x\ge0$, $x\ne0$, with the following properties. It is continuous, holomorphic in $c$ and, for $\Re x>0$, in $x$, and $\calO(\rme^{-\rho|\Re c|})$ in every strip $|\Im c|\le C$ for every $\rho$, locally uniformly in $x$. Let $P_Y(u;x)=\int_\bbR Y(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c$.
 \begin{enumerate}
@@ -107,27 +107,27 @@ We look for a function $Y(c;x)$, $c\in\bbC$, $\Re x\ge0$, $x\ne0$, with the foll
 \[(\Xi^{-1}P_Y)(u;x)=\gamma_u\,x^{E_u}\,Q(E_u;x^2),\]
 where $Q(E;y)$ is bounded as $y\to0$ and has moderate growth in $u$: there is $d$ such that $|Q(E_u;y)|\le C(h,r)(1+|u|)^d$ for $|\Im u|\ge h$, $0<|y|\le r$, for all $h,r>0$. The Taylor coefficients of $Q$ in $y$ are bounded as $E\to E_v$, $v\in J$.
 \end{enumerate}
-By (i) and \eqref{eq:small} $Q$ is single valued in $y$, so by (iii) it is entire in $y$. Condition (iii) is the analogue of the condition $Y=(\text{holomorphic})\cdot x^E\cdot(\text{connection matrix})$ at a regular singular point.
+By (i) and~\eqref{eq:small} $Q$ is single valued in $y$, so by (iii) it is entire in $y$. Condition (iii) is the analogue of the condition $Y=(\text{holomorphic})\cdot x^E\cdot(\text{connection matrix})$ at a regular singular point.
 \begin{theorem}[RH problem in $x$]\label{thm:RH}
-Let $n=\beta/2$ satisfy \eqref{eq:D}. Then $Y=M_\beta$ is the unique solution of \textup{(i)}--\textup{(iii)}.
+Let $n=\beta/2$ satisfy~\eqref{eq:D}. Then $Y=M_\beta$ is the unique solution of \textup{(i)}--\textup{(iii)}.
 \end{theorem}
 The generating function is $F_\beta(x;\rme^{-2\pi\rmi b})=\sum_kY(b+k;x)$. Without (ii) all solutions are described as follows.
 \begin{theorem}\label{thm:all}
-Let $n$ satisfy \eqref{eq:D}. The functions $Y$ with \textup{(i)} and \textup{(iii)} are
+Let $n$ satisfy~\eqref{eq:D}. The functions $Y$ with \textup{(i)} and \textup{(iii)} are
 \begin{equation}\label{eq:all}
 Y(c;x)=\sum_{0\le k\le d/2}e_k(x^2)\,(x\partial_x)^kM_\beta(c;x)
 \end{equation}
 with entire functions $e_k$, where $d$ is the exponent in \textup{(iii)}.
 \end{theorem}
-\paragraph{Remark.} The conditions cannot be weakened to bounds on the positive axis or to a power bound at zero. The function $\bigl(1+\frac{\sin x}x\bigr)M_\beta$ satisfies (i), (iii), and (ii) for $x\to+\infty$, but not in the half-plane. The function $(1+x^{-2})M_\beta$ satisfies (i) and (ii), and (iii) without the boundedness at $y=0$.
+\paragraph{Remark.} The conditions cannot be weakened to bounds on the positive axis or to a power bound at zero. The function $\bigl(1+\frac{\sin x}x\bigr)M_\beta(c;x)$ satisfies (i), (iii), and (ii) for $x\to+\infty$, but not in the half-plane. The function $(1+x^{-2})M_\beta(c;x)$ satisfies (i) and (ii), and (iii) without the boundedness at $y=0$.
 \paragraph{Remark.} If $Y$ satisfies (i), (iii) and $Y(c;x)=\calO(|x|^CM_\beta(c;x))$ in $|\arg x|\le\frac\pi2$ for every $c$ with $C_\beta(c)\ne0$, then the $e_k$ are polynomials. So the solutions of power growth are the $\bbC[x^2,x\partial_x]$-module generated by $M_\beta$.
 
-\paragraph{Organization.} Section~\ref{sec:sector} proves Theorem~\ref{thm:sector}. The Borel transform is a contour integral over the half-lines $\arg x=\pm\pi$, on which the half-turn formula of \cite{Stokes} gives estimates uniform in rational $\beta$. Section~\ref{sec:unique} proves Theorems \ref{thm:all} and \ref{thm:RH}. Appendix~\ref{app:g} contains estimates for $g_u$ and $\gamma_u$, Appendix~\ref{app:scripts} lists verification scripts.
+\paragraph{Organization.} Section~\ref{sec:sector} proves Theorem~\ref{thm:sector}. The Borel transform is a contour integral over the half-lines $\arg x=\pm\pi$, on which the half-turn formula of~\cite{Stokes} gives estimates uniform in rational $\beta$. Section~\ref{sec:unique} proves Theorems~\ref{thm:all} and~\ref{thm:RH}. Appendix~\ref{app:g} contains estimates for $g_u$ and $\gamma_u$, Appendix~\ref{app:scripts} lists verification scripts.
 
 \section{Borel summability}\label{sec:sector}
 In this section $c$ is in a compact set and $n$ in a compact subset of $(0,\infty)$. Constants depend only on these sets, unless stated otherwise. Let
 \[h_c(\sigma)=\rme^{\rmi c\sigma}\sigma^{\kappa c^2}M_\beta(c;x),\qquad\sigma=2\pi x,\quad|\arg\sigma|\le\pi .\]
-For rational $n$ Theorem~\ref{thm:sector} is known \cite[Theorem 3]{Stokes}. We express $V_c$ by the values of $h_c$ at $\arg\sigma=\pm\pi$ and estimate these uniformly in $n$.
+For rational $n$ Theorem~\ref{thm:sector} is known~\cite[Theorem 3]{Stokes}. We express $V_c$ by the values of $h_c$ at $\arg\sigma=\pm\pi$ and estimate these uniformly in $n$.
 
 \subsection{The two edges}
 \begin{lemma}\label{lem:real}
@@ -135,19 +135,19 @@ There is $K$ such that for $\sigma\ge1$, $|\Im c|\le y_0$ and every $\rho>0$
 \[|M_\beta(c;x)|\le C(\rho,y_0)\,\sigma^K\,\rme^{\sigma\Im c}\,\rme^{-\rho|\Re c|} .\]
 \end{lemma}
 \begin{proof}
-Let $\cot\frac\varphi2=z$, $p=1-\cos\varphi=2/w$, $D=\partial_\varphi-\rmi c$ and $m_c=\rme^{-\rmi c(\varphi+\sigma)}W$. Then $W$ is $2\pi$-periodic in $\varphi$ and \eqref{eq:pde} is
+Let $\cot\frac\varphi2=z$, $p=1-\cos\varphi=2/w$, $D=\partial_\varphi-\rmi c$ and $m_c=\rme^{-\rmi c(\varphi+\sigma)}W$. Then $W$ is $2\pi$-periodic in $\varphi$ and~\eqref{eq:pde} is
 \begin{equation}\label{eq:W}
 \partial_\sigma W-\partial_\varphi W=\frac\kappa\sigma\,p\,D^2W .
 \end{equation}
 Let $\|\cdot\|$ be the norm of $L^2(0,2\pi)$. Integration by parts gives
 \[\frac{\rmd}{\rmd\sigma}\|W\|^2=\frac{2\kappa}\sigma\Re\int\bigl(-p\,|DW|^2-p'\,DW\,\overline W+2(\Im c)\,p\,DW\,\overline W\bigr)\rmd\varphi\le\frac C\sigma\|W\|^2,\]
-since $p'^2\le2p$. The function $DW$ satisfies \eqref{eq:W} with the additional term $\frac\kappa\sigma p'D(DW)$ on the right, so the same estimate holds for it. Hence $\|W\|+\|DW\|\le\sigma^K(\|W\|+\|DW\|)|_{\sigma=1}$, where $K$ does not depend on $\Re c$. At $\sigma=1$ the right side is $\calO(\rme^{-\rho|\Re c|})$ \cite[Proposition 13]{Exact}. Finally $|\partial_\varphi|W||\le|DW|+|\Im c||W|$, so $|W(\sigma,0)|\le C(\|W\|+\|DW\|)$.
+since $p'^2\le2p$. The function $DW$ satisfies~\eqref{eq:W} with the additional term $\frac\kappa\sigma p'D(DW)$ on the right, so the same estimate holds for it. Hence $\|W\|+\|DW\|\le\sigma^K(\|W\|+\|DW\|)|_{\sigma=1}$, where $K$ does not depend on $\Re c$. At $\sigma=1$ the right side is $\calO(\rme^{-\rho|\Re c|})$~\cite[Proposition 13]{Exact}. Finally $|\partial_\varphi|W||\le|DW|+|\Im c||W|$, so $|W(\sigma,0)|\le C(\|W\|+\|DW\|)$.
 \end{proof}
 \begin{lemma}\label{lem:edge}
 For every $\eta>0$ we have $|h_c(\rme^{\pm\rmi\pi}\sigma)|\le C(\eta)\,\rme^{\eta\sigma}$, $\sigma\ge1$.
 \end{lemma}
 \begin{proof}
-By the symmetry $\overline{M_\beta(c;\bar x)}=M_\beta(-\bar c;x)$ it suffices to consider $\rme^{\rmi\pi}$. By \cite[Theorem 1]{Stokes}
+By the symmetry $\overline{M_\beta(c;\bar x)}=M_\beta(-\bar c;x)$ it suffices to consider $\rme^{\rmi\pi}$. By~\cite[Theorem 1]{Stokes}
 \begin{equation}\label{eq:S}
 M_\beta(c;\rme^{\rmi\pi}x)=g(c)^2\int_{\bbR-\rmi a}\Phi_{\mathsf b}(-\rmi\mathsf bu)\,\hat\phi(u)\,\rme^{2\pi\rmi cu}\,\rmd u,\qquad\hat\phi(u)=\int_{\bbR+\rmi y}\frac{\rme^{-2\pi\rmi c'^2/n}}{g(c')^2}\,M_\beta(-c';x)\,\rme^{-2\pi\rmi c'u}\,\rmd c',
 \end{equation}
@@ -158,7 +158,7 @@ First, the shift $u\to u+1$ on the line $\Im u=-a$ multiplies $\Phi_{\mathsf b}(
 Second, the shift $c'\to c'+n$ multiplies $\rme^{-\rmi\pi(n-1)c'/2n}g(c')$ by $1-\rme^{-2\pi\rmi(c'+n)}$. For $y\ne0$ this is bounded from above and below on $\Im c'=y$, so $|g(c')|^{-2}\le C(y)\rme^{C(y)|\Re c'|}$. With Lemma~\ref{lem:real} for large $\rho$ we get
 \[|\hat\phi(u)|\le C(y,a)\,\sigma^K\,\rme^{-y\sigma}\,\rme^{2\pi y\Re u},\qquad\Im u=-a .\]
 
-Let $|\Im c|\ge2\eta$. In \eqref{eq:S} we take $y=\Im c-\eta$ for $\Re u>0$ and $y=\Im c+\eta$ for $\Re u<0$. The integrand is at most $C\sigma^K\rme^{(\eta-\Im c)\sigma}\rme^{(\eta-2\pi\eta)|\Re u|}$. Since $|h_c(\rme^{\rmi\pi}\sigma)|=|\sigma^{\kappa c^2}\rme^{\rmi\pi\kappa c^2}|\,\rme^{\sigma\Im c}\,|M_\beta(c;\rme^{\rmi\pi}x)|$, this gives $|h_c(\rme^{\rmi\pi}\sigma)|\le C|g(c)|^2\sigma^{K'}\rme^{\eta\sigma}$.
+Let $|\Im c|\ge2\eta$. In~\eqref{eq:S} we take $y=\Im c-\eta$ for $\Re u>0$ and $y=\Im c+\eta$ for $\Re u<0$. The integrand is at most $C\sigma^K\rme^{(\eta-\Im c)\sigma}\rme^{(\eta-2\pi\eta)|\Re u|}$. Since $|h_c(\rme^{\rmi\pi}\sigma)|=|\sigma^{\kappa c^2}\rme^{\rmi\pi\kappa c^2}|\,\rme^{\sigma\Im c}\,|M_\beta(c;\rme^{\rmi\pi}x)|$, this gives $|h_c(\rme^{\rmi\pi}\sigma)|\le C|g(c)|^2\sigma^{K'}\rme^{\eta\sigma}$.
 
 For the other $c$ we take the mean value of the subharmonic function $\ln|h_c|$ over the boundary of the square with centre $c$ and side $8\eta$, with respect to harmonic measure. On the two horizontal sides the bound is proved. On the parts of the vertical sides with $|\Im c|<2\eta$ we take $y=-3\eta$ for $\Re u>0$ and $y=3\eta$ for $\Re u<0$, which gives $C|g(c)|^2\sigma^{K'}\rme^{5\eta\sigma}$. The function $\ln|g|$ is integrable on these sides, uniformly in $n$ and $c$, because $g$ is on compact sets a product of a bounded number of factors $(1-\rme^{-2\pi\rmi(c+jn)})^{-1}$ and a bounded function. Replacing $\eta$ by $\eta/6$ we get the lemma.
 \end{proof}
@@ -168,48 +168,48 @@ For the other $c$ we take the mean value of the subharmonic function $\ln|h_c|$ 
 The series $V_c(t)$ converges for $|t|\le r_0$, with $r_0>0$ and a bound independent of $n$ and $c$. It is continuous in $n$.
 \end{lemma}
 \begin{proof}
-Let $W=C_\beta(c)^2\sigma^{-\kappa c^2}\sum_{i\ge0}g_i(\varphi)\sigma^{-i}$, $g_0=1$, be the formal solution of \eqref{eq:W}, so that $c_i=g_i(0)$. Then
+Let $W=C_\beta(c)^2\sigma^{-\kappa c^2}\sum_{i\ge0}g_i(\varphi)\sigma^{-i}$, $g_0=1$, be the formal solution of~\eqref{eq:W}, so that $c_i=g_i(0)$. Then
 \[\partial_\varphi g_{i+1}=-(i+\kappa c^2)g_i-\kappa pD^2g_i .\]
 So $g_i$ is a trigonometric polynomial of degree at most $i$. The mean value of the right side vanishes if and only if
 \begin{equation}\label{eq:mean}
 \bar g_i=\frac\kappa i\,\frac1{2\pi}\int_0^{2\pi}\cos\varphi\;D^2(g_i-\bar g_i)\,\rmd\varphi,\qquad\bar g_i=\frac1{2\pi}\int_0^{2\pi}g_i\,\rmd\varphi,\quad i\ge1 .
 \end{equation}
-Let $\|g\|_1=\sum_k|\hat g(k)|$. In \eqref{eq:mean} only the Fourier coefficients with $k=\pm1$ contribute, so $|\bar g_i|\le C\|g_i-\bar g_i\|_1$. The operator $D^2$ multiplies the $k$-th coefficient by $-(k-c)^2$, and $\partial_\varphi^{-1}$ divides it by $\rmi k$, so $\|g_{i+1}-\bar g_{i+1}\|_1\le C(i+1)\|g_i\|_1$. Hence $|c_i|\le\|g_i\|_1\le C^ii!$.
+Let $\|g\|_1=\sum_k|\hat g(k)|$. In~\eqref{eq:mean} only the Fourier coefficients with $k=\pm1$ contribute, so $|\bar g_i|\le C\|g_i-\bar g_i\|_1$. The operator $D^2$ multiplies the $k$-th coefficient by $-(k-c)^2$, and $\partial_\varphi^{-1}$ divides it by $\rmi k$, so $\|g_{i+1}-\bar g_{i+1}\|_1\le C(i+1)\|g_i\|_1$. Hence $|c_i|\le\|g_i\|_1\le C^ii!$.
 \end{proof}
 \begin{lemma}\label{lem:order}
 Let $n$ be fixed. Then $|h_c(\sigma)|\le C(n)\,\rme^{C(n)|\sigma|^2}$ for $|\sigma|\ge1$, $|\arg\sigma|<\pi$.
 \end{lemma}
 \begin{proof}
-Let $z=\sinh\zeta$. Then $w=\cosh^2\zeta$, and \eqref{eq:pde} for $u=m_c$ and the equation which follows from it for $v=w\,\partial_zu$ are
+Let $z=\sinh\zeta$. Then $w=\cosh^2\zeta$, and~\eqref{eq:pde} for $f=m_c$ and the equation which follows from it for $v=w\,\partial_zf$ are
 \begin{equation}\label{eq:eta}
-n\lambda\,\partial_\lambda u=u_{\zeta\zeta}+(\tanh\zeta-\lambda\cosh\zeta)\,u_\zeta,\qquad n\lambda\,\partial_\lambda v=v_{\zeta\zeta}-(\tanh\zeta+\lambda\cosh\zeta)\,v_\zeta .
+n\lambda\,\partial_\lambda f=f_{\zeta\zeta}+(\tanh\zeta-\lambda\cosh\zeta)\,f_\zeta,\qquad n\lambda\,\partial_\lambda v=v_{\zeta\zeta}-(\tanh\zeta+\lambda\cosh\zeta)\,v_\zeta .
 \end{equation}
-Fix $\theta=\arg\lambda$ and consider the curve $\zeta=\xi+\rmi\chi(\xi)$, $\xi\in\bbR$, where $\chi$ is smooth, $\chi=\theta$ for $\xi\le-\xi_1$, $\chi=-\theta$ for $\xi\ge\xi_1$, $\chi(0)=0$ and $|\chi'|\le\frac12$. At its ends $\lambda z\to\pm\infty$ along the real direction. There $u$ and $v$ have limits \cite[Section 2.2]{Stokes}, and by analyticity in $\lambda$ the limits at the left end are $\rme^{-2\pi\rmi c}$ times those at the right end.
+Fix $\theta=\arg\lambda$ and consider the curve $\zeta=\xi+\rmi\chi(\xi)$, $\xi\in\bbR$, where $\chi$ is smooth, $\chi=\theta$ for $\xi\le-\xi_1$, $\chi=-\theta$ for $\xi\ge\xi_1$, $\chi(0)=0$ and $|\chi'|\le\frac12$. At its ends $\lambda z\to\pm\infty$ along the real direction. There $f$ and $v$ have limits~\cite[Section 2.2]{Stokes}, and by analyticity in $\lambda$ the limits at the left end are $\rme^{-2\pi\rmi c}$ times those at the right end.
 
 On the curve $\partial_\zeta=(1+\rmi\chi')^{-1}\partial_\xi$, and $\Re(1+\rmi\chi')^{-2}$ is bounded from below by a positive constant. The coefficient of the drift is
-\[\frac{\lambda\cosh\zeta}{1+\rmi\chi'}=|\lambda|(a_1+\rmi a_2),\qquad a_1=\tfrac12\rme^{|\xi|}+\calO(\rme^{-|\xi|}),\quad a_2=\calO(\rme^{-|\xi|})\qquad(|\xi|\ge\xi_1).\]
-Let $\varpi=\varpi_0(\xi)/\cosh\xi$ with a smooth positive function $\varpi_0$, which is constant for $\xi\le-\xi_1$ and for $\xi\ge\xi_1$ and satisfies $|\rme^{-2\pi\rmi c}|^2\varpi_0(-\infty)=\varpi_0(+\infty)$. Then $\varpi'$ and $(a_1\varpi)'$ are $\calO(\varpi)$. Let $\|u\|_\varpi^2=\int|u|^2\varpi\,\rmd\xi$. We multiply the first equation \eqref{eq:eta} by $\bar u\varpi$, integrate and take the real part. The boundary terms of
-\[-|\lambda|\Re\int a_1u'\bar u\,\varpi\,\rmd\xi=\frac{|\lambda|}2\int(a_1\varpi)'|u|^2\,\rmd\xi-\frac{|\lambda|}2\bigl[a_1\varpi|u|^2\bigr]_{-\infty}^{\infty}\]
+\[\frac{\lambda\cosh\zeta}{1+\rmi\chi'}=|\lambda|(\alpha_1+\rmi \alpha_2),\qquad \alpha_1=\tfrac12\rme^{|\xi|}+\calO(\rme^{-|\xi|}),\quad \alpha_2=\calO(\rme^{-|\xi|})\qquad(|\xi|\ge\xi_1).\]
+Let $\varpi=\varpi_0(\xi)/\cosh\xi$ with a smooth positive function $\varpi_0$, which is constant for $\xi\le-\xi_1$ and for $\xi\ge\xi_1$ and satisfies $|\rme^{-2\pi\rmi c}|^2\varpi_0(-\infty)=\varpi_0(+\infty)$. Then $\varpi'$ and $(\alpha_1\varpi)'$ are $\calO(\varpi)$. Let $\|f\|_\varpi^2=\int|f|^2\varpi\,\rmd\xi$. We multiply the first equation~\eqref{eq:eta} by $\bar f\varpi$, integrate and take the real part. The boundary terms of
+\[-|\lambda|\Re\int \alpha_1f'\bar f\,\varpi\,\rmd\xi=\frac{|\lambda|}2\int(\alpha_1\varpi)'|f|^2\,\rmd\xi-\frac{|\lambda|}2\bigl[\alpha_1\varpi|f|^2\bigr]_{-\infty}^{\infty}\]
 cancel by the choice of $\varpi_0$, so with some $\epsilon>0$
-\[\tfrac n2|\lambda|\,\partial_{|\lambda|}\|u\|_\varpi^2\le-\epsilon\|u'\|_\varpi^2+C(1+|\lambda|)\bigl(\|u'\|_\varpi\|u\|_\varpi+\|u\|_\varpi^2\bigr)\le C(1+|\lambda|^2)\|u\|_\varpi^2 .\]
-Hence $\|u\|_\varpi\le C\rme^{C|\lambda|^2}$, and the same holds for $v$. Finally $u_\zeta=v/\cosh\zeta$, so $|u(+\infty)-u(\xi)|\le C\|v\|_\varpi$ for $\xi\ge\xi_1$, and averaging over $\xi\in[\xi_1,\xi_1+1]$ we get $|u(+\infty)|\le C(\|u\|_\varpi+\|v\|_\varpi)$.
+\[\tfrac n2|\lambda|\,\partial_{|\lambda|}\|f\|_\varpi^2\le-\epsilon\|f'\|_\varpi^2+C(1+|\lambda|)\bigl(\|f'\|_\varpi\|f\|_\varpi+\|f\|_\varpi^2\bigr)\le C(1+|\lambda|^2)\|f\|_\varpi^2 .\]
+Hence $\|f\|_\varpi\le C\rme^{C|\lambda|^2}$, and the same holds for $v$. Finally $f_\zeta=v/\cosh\zeta$, so $|f(+\infty)-f(\xi)|\le C\|v\|_\varpi$ for $\xi\ge\xi_1$, and averaging over $\xi\in[\xi_1,\xi_1+1]$ we get $|f(+\infty)|\le C(\|f\|_\varpi+\|v\|_\varpi)$.
 \end{proof}
 
-\subsection{Proof of Theorem \ref{thm:sector}}
-\emph{Rational $n$.} By \cite[Theorem 3]{Stokes} the statements hold, and $h_c$ is bounded for $|\arg\sigma|\le\pi-\delta$, $|\sigma|\ge1$. So for $t>0$ the function $C_\beta(c)^2V_c(t)$ is the inverse Laplace transform of $h_c-C_\beta(c)^2$, and
+\subsection{Proof of Theorem~\ref{thm:sector}}
+\emph{Rational $n$.} By~\cite[Theorem 3]{Stokes} the statements hold, and $h_c$ is bounded for $|\arg\sigma|\le\pi-\delta$, $|\sigma|\ge1$. So for $t>0$ the function $C_\beta(c)^2V_c(t)$ is the inverse Laplace transform of $h_c-C_\beta(c)^2$, and
 \begin{equation}\label{eq:Gamma}
 C_\beta(c)^2\,V_c(t)=\frac1{2\pi\rmi}\int_\Gamma\rme^{\sigma t}\,h_c(\sigma)\,\rmd\sigma,
 \end{equation}
-where $\Gamma$ consists of the rays $\arg\sigma=\pm(\pi-\delta)$, $|\sigma|\ge1$, and an arc of the unit circle. The constant $C_\beta(c)^2$ does not contribute. In the sector $\pi-\delta\le\arg\sigma\le\pi$, $\delta<\frac\pi4$, the function $h_c(\sigma)\rme^{2\eta\sigma}$ is bounded on the sides, by Lemma~\ref{lem:edge}, and is $\calO(\rme^{C|\sigma|^2})$ inside, by Lemma~\ref{lem:order}. By the Phragm\'en--Lindel\"of principle it is bounded. So for $\Re t>2\eta$ the rays can be rotated to $\arg\sigma=\pm\pi$. On the new contour Lemma~\ref{lem:edge} holds, and on the unit circle $h_c$ is bounded uniformly in $n$ \cite[Proposition 8]{Stokes}. Hence
+where $\Gamma$ consists of the rays $\arg\sigma=\pm(\pi-\delta)$, $|\sigma|\ge1$, and an arc of the unit circle. The constant $C_\beta(c)^2$ does not contribute. In the sector $\pi-\delta\le\arg\sigma\le\pi$, $\delta<\frac\pi4$, the function $h_c(\sigma)\rme^{2\eta\sigma}$ is bounded on the sides, by Lemma~\ref{lem:edge}, and is $\calO(\rme^{C|\sigma|^2})$ inside, by Lemma~\ref{lem:order}. By the Phragm\'en--Lindel\"of principle it is bounded. So for $\Re t>2\eta$ the rays can be rotated to $\arg\sigma=\pm\pi$. On the new contour Lemma~\ref{lem:edge} holds, and on the unit circle $h_c$ is bounded uniformly in $n$~\cite[Proposition 8]{Stokes}. Hence
 \begin{equation}\label{eq:Vb}
 |C_\beta(c)^2\,V_c(t)|\le C(\eta)\,\rme^{|t|},\qquad\Re t\ge3\eta,
 \end{equation}
 and $C(\eta)$ does not depend on $n$.
 
-\emph{All $n$.} Let $n_l\to n$ with rational $n_l$. By Lemma~\ref{lem:borel} and \eqref{eq:Vb} the functions $C_\beta(c)^2V_c(t)$ for $n_l$ are bounded by $C(\delta)\rme^{|t|}$ in $|\arg t|\le\frac\pi2-\delta$, uniformly in $l$, and they converge for $|t|\le r_0$. By Vitali's theorem they converge in the sector. The limit is the continuation of $C_\beta(c)^2V_c$ for $n$ and has the same bound. Since $M_\beta$ is continuous in $\beta$, \eqref{eq:borel} holds for $n$ by dominated convergence for $\sigma>1$. If $C_\beta(c)=0$, the continuation of $V_c$ is obtained from the values on a small circle about $c$ by Cauchy's formula. For $\Re t<0$ we use $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, i.e.\ $V_{-c}(-t)=-V_c(t)$. Rotating the path of integration in \eqref{eq:borel} within $|\arg t|<\frac\pi2$ and applying Watson's lemma we get \eqref{eq:mode} for $|\arg x|\le\pi-\delta$.\qed
+\emph{All $n$.} Let $n_l\to n$ with rational $n_l$. By Lemma~\ref{lem:borel} and~\eqref{eq:Vb} the functions $C_\beta(c)^2V_c(t)$ for $n_l$ are bounded by $C(\delta)\rme^{|t|}$ in $|\arg t|\le\frac\pi2-\delta$, uniformly in $l$, and they converge for $|t|\le r_0$. By Vitali's theorem they converge in the sector. The limit is the continuation of $C_\beta(c)^2V_c$ for $n$ and has the same bound. Since $M_\beta$ is continuous in $\beta$,~\eqref{eq:borel} holds for $n$ by dominated convergence for $\sigma>1$. If $C_\beta(c)=0$, the continuation of $V_c$ is obtained from the values on a small circle about $c$ by Cauchy's formula. For $\Re t<0$ we use $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, i.e.\ $V_{-c}(-t)=-V_c(t)$. Rotating the path of integration in~\eqref{eq:borel} within $|\arg t|<\frac\pi2$ and applying Watson's lemma we get~\eqref{eq:mode} for $|\arg x|\le\pi-\delta$.\qed
 
 \section{Uniqueness}\label{sec:unique}
-Let $n$ satisfy \eqref{eq:D}, $\vartheta=x\partial_x$, and let $Y$ satisfy (i) and (iii). Let $Q_Y$ be the function $Q$ of (iii). The entries of $\Xi^{\pm1}$ at $(u,u+j+\frac ln)$ are bounded by $C^{j+l}$ for $\Im u$ in compact subsets of $\bbR\setminus0$ \cite[Lemma 5]{Small}. We have $E_u=E_{u_0}+n(u-u_0)^2$, so $u\mapsto E_u$ maps $\{\Im u\ne0\}$ onto $\bbC\setminus[E_{u_0},\infty)$.
+Let $n$ satisfy~\eqref{eq:D}, $\vartheta=x\partial_x$, and let $Y$ satisfy (i) and (iii). Let $Q_Y$ be the function $Q$ of (iii). The entries of $\Xi^{\pm1}$ at $(u,u+j+\frac ln)$ are bounded by $C^{j+l}$ for $\Im u$ in compact subsets of $\bbR\setminus0$~\cite[Lemma 5]{Small}. We have $E_u=E_{u_0}+n(u-u_0)^2$, so $u\mapsto E_u$ maps $\{\Im u\ne0\}$ onto $\bbC\setminus[E_{u_0},\infty)$.
 
 The operators $x^2$ and $\vartheta$ commute with $\hat\calS_\beta$. By Lemma~\ref{lem:g} $M_\beta$ satisfies (iii) with $d=0$ and $Q=g$, where $g(E_u;y)=g_u(\lambda)$, $y=x^2$. So $e(x^2)\vartheta^kM_\beta$ satisfies (i) and (iii) with $d=2k$ for every entire $e$, and
 \begin{equation}\label{eq:Qk}
@@ -231,7 +231,7 @@ By Lemma~\ref{lem:gamma} $\gamma_v$ decays faster than any exponential as $\Re v
 \begin{equation}\label{eq:lines}
 |P_Y(u;x)|\le C\rme^{C|u|}\,x^{E^*(\Re u)-nh^2},\qquad E^*(r)=\min_{r'\ge r}E_{r'} .
 \end{equation}
-Let $\Re u\ge u_0-\epsilon$. Then $\Re(E_v-E_u)=2n(v-u)(\Re u-u_0)+n(v-u)^2$ is larger than some $\delta>0$ for all $v\neq u$ in \eqref{eq:sum}, and we may take $\delta\le2$. Hence
+Let $\Re u\ge u_0-\epsilon$. Then $\Re(E_v-E_u)=2n(v-u)(\Re u-u_0)+n(v-u)^2$ is larger than some $\delta>0$ for all $v\neq u$ in~\eqref{eq:sum}, and we may take $\delta\le2$. Hence
 \begin{equation}\label{eq:lim}
 x^{-E_u}P_Y(u;x)=p_0(u)+\calO(\rme^{C|u|}x^\delta),\qquad|\Im u|=h .
 \end{equation}
@@ -240,42 +240,52 @@ x^{-E_u}P_Y(u;x)=p_0(u)+\calO(\rme^{C|u|}x^\delta),\qquad|\Im u|=h .
 \begin{equation}\label{eq:strip}
 |x^{-E_u}P_Y(u;x)|\le C\rme^{C|u|}\,x^{-n(h^2+\epsilon^2)} .
 \end{equation}
-Let $r=\Re u$ and let $\ell$ be the linear function which is tangent to the convex function $E^*$ at $r$. Consider $P_Y(u';x)\,x^{-\ell(u')}\,\rme^{(u'-r)^2}$ in the strip $|\Im u'|\le h$. For fixed $x$ it tends to zero as $\Re u'\to\pm\infty$, since $P_Y$ grows at most exponentially. On the boundary it is at most $C\rme^{C|r|}x^{-nh^2}$ by \eqref{eq:lines} and $E^*\ge\ell$. By the maximum principle $|P_Y(u;x)|\le C\rme^{C|u|}x^{E^*(r)-nh^2}$, and $\Re E_u\le E_r\le E^*(r)+n\epsilon^2$.
+Let $r=\Re u$ and let $\ell$ be the linear function which is tangent to the convex function $E^*$ at $r$. Consider $P_Y(u';x)\,x^{-\ell(u')}\,\rme^{(u'-r)^2}$ in the strip $|\Im u'|\le h$. For fixed $x$ it tends to zero as $\Re u'\to\pm\infty$, since $P_Y$ grows at most exponentially. On the boundary it is at most $C\rme^{C|r|}x^{-nh^2}$ by~\eqref{eq:lines} and $E^*\ge\ell$. By the maximum principle $|P_Y(u;x)|\le C\rme^{C|u|}x^{E^*(r)-nh^2}$, and $\Re E_u\le E_r\le E^*(r)+n\epsilon^2$.
 
 \emph{Step 3: continuation of $p_0$.} Let $x^2\le x'\le x$ and let $\Delta$ be the difference of the functions $x^{-E_u}P_Y(u;x)$ for $x$ and $x'$. It is $\calO(x^\delta)$ on $|\Im u|=h$, and $\calO(x^{-2n(h^2+\epsilon^2)})$ in the strip. In a rectangle $|\Re u-r|\le\frac\epsilon2$, $|\Im u|\le h$ the harmonic measure of the vertical sides is less than $\frac12$ for $|\Re u-r|\le\frac\epsilon4$ if $h/\epsilon$ is small. By the two-constants theorem $\Delta=\calO(x^{\delta/2-n(h^2+\epsilon^2)})$ there, and the exponent is positive. So $x^{-E_u}P_Y(u;x)$ converges as $x\to0$ locally uniformly in $\Re u>u_0-\frac\epsilon2$, $|\Im u|<h$. The limit is holomorphic, is equal to $p_0$ for $\Im u\ne0$, and is $\calO(\rme^{C|u|})$.
 
 \emph{Step 4.} The function $Q_Y(E;0)$ is holomorphic on $\bbC\setminus[E_{u_0},\infty)$. By Step 3 $Q_Y(E_u;0)=p_0(u)/\gamma_u$ is meromorphic for $\Re u>u_0-\frac\epsilon2$, with poles at most at the zeros of $\gamma_u$. By Lemma~\ref{lem:gamma} these are in $J$, and by (iii) there are no poles. Near $u=u_0$ the function is even in $u-u_0$. So $Q_Y(E;0)$ is entire in $E$. For $|\Im u|\ge h$ it is $\calO((1+|u|)^d)$. In the half-strip $|\Im u|\le h$, $\Re u\ge C$ it is $\calO(\rme^{C|u|^2\ln|u|})$ by Lemma~\ref{lem:gamma}, so the Phragm\'en--Lindel\"of principle gives the same bound there. Hence $Q_Y(E;0)=\calO((1+|E|)^{d/2})$, and by Liouville's theorem it is a polynomial of degree at most $d/2$.
 \end{proof}
 
-\subsection{Proof of Theorem \ref{thm:all}}
-Let $\phi_0(E)=Q_Y(E;0)$. By \eqref{eq:Qk} $Y-\phi_0(\vartheta)M_\beta$ satisfies (i) and (iii) with the same $d$, and its function $Q$ vanishes at $y=0$. So $Y_1=x^{-2}(Y-\phi_0(\vartheta)M_\beta)$ satisfies (i) and (iii) with the same $d$, where the bounds follow from the maximum principle in $y$. Repeating this we get polynomials $\phi_m$ of degree at most $d/2$ and functions $Y_m$ with
+\subsection{Proof of Theorem~\ref{thm:all}}
+Let $\phi_0(E)=Q_Y(E;0)$. By~\eqref{eq:Qk} $Y-\phi_0(\vartheta)M_\beta$ satisfies (i) and (iii) with the same $d$, and its function $Q$ vanishes at $y=0$. So $Y_1=x^{-2}(Y-\phi_0(\vartheta)M_\beta)$ satisfies (i) and (iii) with the same $d$, where the bounds follow from the maximum principle in $y$. Repeating this we get polynomials $\phi_m$ of degree at most $d/2$ and functions $Y_m$ with
 \[Y=\sum_{m<N}x^{2m}\phi_m(\vartheta)M_\beta+x^{2N}Y_N,\qquad N=1,2,\dots\]
-Let $\phi_m(E)=\sum_k\phi_{mk}E^k$, $e_k(y)=\sum_m\phi_{mk}y^m$. By \eqref{eq:Qk} we have, as formal power series in $y$,
+Let $\phi_m(E)=\sum_k\phi_{mk}E^k$, $e_k(y)=\sum_m\phi_{mk}y^m$. By~\eqref{eq:Qk} we have, as formal power series in $y$,
 \begin{equation}\label{eq:sys}
 Q_Y(E;y)=\sum_{0\le k\le d/2}e_k(y)\,(E+2y\partial_y)^kg(E;y).
 \end{equation}
-Take \eqref{eq:sys} at $\lfloor d/2\rfloor+1$ different points $E=E_i$ outside $[E_{u_0},\infty)$. This is a linear system for the $e_k$ with entire coefficients, and its determinant at $y=0$ is the Vandermonde determinant of the $E_i$. So the series $e_k$ converge near $0$ and extend to meromorphic functions on $\bbC$. A pole at $y_1$ is excluded if the determinant does not vanish at $y_1$ for some choice of the $E_i$, i.e.\ if the functions $E\mapsto(E+2y\partial_y)^kg(E;y)|_{y=y_1}$ are linearly independent. By Lemma~\ref{lem:g} they are $E^k(g_\infty+o(1))$, $g_\infty\neq0$, as $u\to\infty$ on $\Im u=1$, so this is the case. Hence the $e_k$ are entire and \eqref{eq:sys} holds for all $y$. Since $P_Y$ is determined by $Q_Y$, this is \eqref{eq:all}. The converse was shown above.\qed
+Take~\eqref{eq:sys} at $\lfloor d/2\rfloor+1$ different points $E=E_i$ outside $[E_{u_0},\infty)$. This is a linear system for the $e_k$ with entire coefficients, and its determinant at $y=0$ is the Vandermonde determinant of the $E_i$. So the series $e_k$ converge near $0$ and extend to meromorphic functions on $\bbC$. A pole at $y_1$ is excluded if the determinant does not vanish at $y_1$ for some choice of the $E_i$, i.e.\ if the functions $E\mapsto(E+2y\partial_y)^kg(E;y)|_{y=y_1}$ are linearly independent. By Lemma~\ref{lem:g} they are $E^k(g_\infty+o(1))$, $g_\infty\neq0$, as $u\to\infty$ on $\Im u=1$, so this is the case. Hence the $e_k$ are entire and~\eqref{eq:sys} holds for all $y$. Since $P_Y$ is determined by $Q_Y$, this is~\eqref{eq:all}. The converse was shown above.\qed
 
-\subsection{Proof of Theorem \ref{thm:RH}}
-By \eqref{eq:rule}, Theorem~\ref{thm:sector} and Lemma~\ref{lem:g} $M_\beta$ is a solution. Let $Y$ be a solution, so that \eqref{eq:all} holds. The expansions of Theorem~\ref{thm:sector} hold in a larger sector, so they can be differentiated, and
+\subsection{Proof of Theorem~\ref{thm:RH}}
+By~\eqref{eq:rule}, Theorem~\ref{thm:sector} and Lemma~\ref{lem:g} $M_\beta$ is a solution. Let $Y$ be a solution, so that~\eqref{eq:all} holds. The expansions of Theorem~\ref{thm:sector} hold in a larger sector, so they can be differentiated, and
 \[\frac{\vartheta^kM_\beta(c;x)}{M_\beta(c;x)}=(-2\pi\rmi cx)^k\bigl(1+\calO(\tfrac1x)\bigr),\qquad c\ne0,\ C_\beta(c)\neq0,\ |\arg x|\le\tfrac\pi2 .\]
-We divide \eqref{eq:all} by $M_\beta(c;x)$ and take $\lfloor d/2\rfloor+1$ different values of $c$. By (ii) the left sides tend to $1$. The matrix $\bigl((-2\pi\rmi c_i)^k(1+\calO(\frac1x))\bigr)$ has a bounded inverse for large $|x|$, so
+We divide~\eqref{eq:all} by $M_\beta(c;x)$ and take $\lfloor d/2\rfloor+1$ different values of $c$. By (ii) the left sides tend to $1$. The matrix $\bigl((-2\pi\rmi c_i)^k(1+\calO(\frac1x))\bigr)$ has a bounded inverse for large $|x|$, so
 \[e_0(x^2)\to1,\qquad x^ke_k(x^2)\to0\quad(k\ge1),\qquad x\to\infty,\ |\arg x|\le\tfrac\pi2 .\]
 As $x$ runs over this half-plane, $x^2$ runs over the whole plane. By Liouville's theorem $e_0=1$ and $e_k=0$ for $k\ge1$, i.e.\ $Y=M_\beta$. If the left sides are only $\calO(|x|^C)$, the same argument shows that the $e_k$ are polynomials.\qed
 
 \appendix
 \section{Estimates for \texorpdfstring{$g_u$ and $\gamma_u$}{g and gamma}}\label{app:g}
-We recall the definitions \cite[Section 1.3]{Small}. Let $\Gamma_2(\cdot)=\Gamma_2(\cdot\,|\,1,n)$ be Barnes' double gamma function. Then
+We recall the formulas of~\cite[Section 1.3]{Small}. The coefficients of $\Xi$ are given by $a_0=b_0=1$, $a_{-1}=b_{-1}=0$ and, with $\varOmega=\omega^u$, $\varOmega_1=\tilde\omega\rme^{2\pi\rmi u}$,
+\begin{align*}
+(\omega^j-1)\Bigl(\varOmega-\frac{\omega^{1-j}}\varOmega\Bigr)a_j(u)&=2\Bigl(1-\frac1\varOmega\Bigr)(1-\omega\varOmega)\,a_{j-1}(u+1)+\frac{(1-\omega\varOmega)(1-\omega^2\varOmega)}{\omega\varOmega}\,a_{j-2}(u+2),\\
+(\tilde\omega^l-1)\Bigl(\varOmega_1-\frac{\tilde\omega^{1-l}}{\varOmega_1}\Bigr)b_l(u)&=2\Bigl(1-\frac1{\varOmega_1}\Bigr)(\tilde\omega-\varOmega_1)\,b_{l-1}\bigl(u+\tfrac1n\bigr)+\frac{(\tilde\omega-\varOmega_1)(1-\varOmega_1)}{\varOmega_1}\,b_{l-2}\bigl(u+\tfrac2n\bigr).
+\end{align*}
+Let $\Gamma_2(\cdot)=\Gamma_2(\cdot\,|\,1,n)$ be Barnes' double gamma function. Then
 \begin{equation}\label{eq:gamma}
 \gamma_u=\frac{(2\pi n)^{nu(u-1)}(2\pi)^u}{\Gamma(u+1)}\,\frac{q(nu)}{q(0)},\qquad q(\nu)=\frac{\Gamma_2(1+2\nu)\,\Gamma_2(2-n+2\nu)}{\Gamma_2(1+\nu)^4\,\Gamma_2(1+n+\nu)\,\Gamma_2(2-n+\nu)},
 \end{equation}
-and $g_u(\lambda)=\sum_m\lambda^{2m}\sum_{|k|\le2m}c^{(m)}_k$ with $c_k^{(0)}=\delta_{k0}$ and
+and $g_u(\lambda)=\sum_m\lambda^{2m}\sum_{|k|\le2m}c^{(m)}_k(u)$ with $c_k^{(0)}(u)=\delta_{k0}$ and
 \begin{equation}\label{eq:rec}
-\bigl(2nm-k(k+2nu+1-n)\bigr)c_k^{(m)}=\sum_{|j|\le2}r_j(nu+k-j)\,c_{k-j}^{(m-1)} .
+\bigl(2nm-k(k+2nu+1-n)\bigr)c_k^{(m)}(u)=\sum_{|j|\le2}r_j(nu+k-j)\,c_{k-j}^{(m-1)}(u) .
 \end{equation}
-The $r_j(\nu)$ are rational functions with zeros of the denominators at $2\nu\in n+\bbZ$, and as $\nu\to\infty$
+Here, with $d_i=2\nu-n+i$ and $e=\nu(\nu+1-n)$,
+\begin{gather*}
+r_{-2}(\nu)=\frac{e(\nu-n)(\nu-1)}{d_{-2}d_{-1}d_0d_1},\qquad r_{-1}(\nu)=\frac{n(n-2)e}{d_{-2}d_0d_1d_2},\qquad r_0(\nu)=-\frac{2e(e+n^2-2n)}{d_{-1}d_0d_2d_3},\\
+r_1(\nu)=\frac{n(n-2)e}{d_0d_1d_2d_4},\qquad r_2(\nu)=\frac{e(\nu+1)(\nu+2-n)}{d_1d_2d_3d_4} .
+\end{gather*}
+The denominators vanish only at $2\nu\in n+\bbZ$, and as $\nu\to\infty$
 \begin{equation}\label{eq:r}
-r_0\to-\tfrac18,\qquad r_{\pm1}\to0,\qquad r_{\pm2}\to\tfrac1{16} .
+r_0(\nu)\to-\tfrac18,\qquad r_{\pm1}(\nu)\to0,\qquad r_{\pm2}(\nu)\to\tfrac1{16} .
 \end{equation}
 \begin{lemma}\label{lem:g}
 \begin{enumerate}
@@ -285,28 +295,28 @@ r_0\to-\tfrac18,\qquad r_{\pm1}\to0,\qquad r_{\pm2}\to\tfrac1{16} .
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) By \cite[Section 4]{Small} the coefficients of $g_u$ are the values at $t=\infty$ of the solutions $h_m(t)$, $h_0(\infty)=1$, of a chain of equations which contains $u$ only through $E_u$. For $m\ge1$ they are the solutions which are bounded at $t=+\infty$ and have at $t=0$ exponents in $nu+\bbZ$ and $n-1-nu+\bbZ$. These two sets are exchanged by $u\to1-\frac1n-u$.
+(a) By~\cite[Section 4]{Small} the coefficients of $g_u$ are the values at $t=\infty$ of the solutions $h_m(t)$, $h_0(\infty)=1$, of a chain of equations which contains $u$ only through $E_u$. For $m\ge1$ they are the solutions which are bounded at $t=+\infty$ and have at $t=0$ exponents in $nu+\bbZ$ and $n-1-nu+\bbZ$. These two sets are exchanged by $u\to1-\frac1n-u$.
 
-(b) Let $S_m=\sum_k|c_k^{(m)}|$. For $|\Im u|\ge h$ the $r_j(nu+k)$ are bounded. The divisor in \eqref{eq:rec} is $2nm$ for $k=0$ and has the absolute value $|k|\,|k+2nu+1-n-\frac{2nm}k|\ge2nh|k|$ for $k\ne0$. Let $K>0$. For $0<|k|\le K$ the divisor is less than $K$ for at most $C(K)$ values of $m$, uniformly in $u$. So with the exception of $C(K)$ values of $m$ all divisors are at least $\min(1,2nh)K$, and $S_m\le C(K,h)(C/\min(1,2nh)K)^m$, where $C$ does not depend on $K$. Since $K$ is arbitrary, $\sum_mS_mr^{2m}$ converges uniformly in $u$. As $|u|\to\infty$, the divisors with $k\ne0$ and fixed $m$ tend to infinity, so $c^{(m)}_k\to0$ for $k\neq0$, and $2nm\,c_0^{(m)}=-\frac18c_0^{(m-1)}+o(1)$ by \eqref{eq:r}.
+(b) Let $S_m(u)=\sum_k|c_k^{(m)}(u)|$. For $|\Im u|\ge h$ the $r_j(nu+k)$ are bounded. The divisor in~\eqref{eq:rec} is $2nm$ for $k=0$ and has the absolute value $|k|\,|k+2nu+1-n-\frac{2nm}k|\ge2nh|k|$ for $k\ne0$. Let $K>0$. For $0<|k|\le K$ the divisor is less than $K$ for at most $C(K)$ values of $m$, uniformly in $u$. So with the exception of $C(K)$ values of $m$ all divisors are at least $\min(1,2nh)K$, and $S_m(u)\le C(K,h)(C/\min(1,2nh)K)^m$, where $C$ does not depend on $K$. Since $K$ is arbitrary, $\sum_mS_m(u)r^{2m}$ converges uniformly in $u$. As $|u|\to\infty$, the divisors with $k\ne0$ and fixed $m$ tend to infinity, so $c^{(m)}_k(u)\to0$ for $k\neq0$, and $2nm\,c_0^{(m)}=-\frac18c_0^{(m-1)}+o(1)$ by~\eqref{eq:r}.
 
-(c) Let $\eta_u=u-u_0$. A divisor in \eqref{eq:rec} vanishes if $\eta_u=\frac mk-\frac k{2n}$, and the $r_j(nu+k)$ have poles only at $\eta_u\in\frac1{2n}\bbZ$. For $u=1-\frac ln$ we have $\eta_u=\frac12-\frac{2l-1}{2n}$, and for $u=1-l$ we have $\eta_u=\frac12-l+\frac1{2n}$. Since $n$ is irrational, the first condition gives $k=2l-1$, $m=\frac k2$ in the first case and $k=-1$, $m=l-\frac12$ in the second. These $m$ are not integers. The second condition is not satisfied either.
+(c) A divisor in~\eqref{eq:rec} vanishes if $u-u_0=\frac mk-\frac k{2n}$, and the $r_j(nu+k)$ have poles only at $u-u_0\in\frac1{2n}\bbZ$. For $u=1-\frac ln$ we have $u-u_0=\frac12-\frac{2l-1}{2n}$, and for $u=1-l$ we have $u-u_0=\frac12-l+\frac1{2n}$. Since $n$ is irrational, the first condition gives $k=2l-1$, $m=\frac k2$ in the first case and $k=-1$, $m=l-\frac12$ in the second. These $m$ are not integers. The second condition is not satisfied either.
 \end{proof}
 \begin{lemma}\label{lem:gamma}
 On the lines $|\Im u|=h>0$ we have $|\gamma_u|\le C(h)\rme^{-|\Re u|^2}$. For $\Re u>u_0-\epsilon$, $\epsilon$ small, $\gamma_u$ is holomorphic and its zeros are in $J$. For $|\Im u|\le h$ and large $\Re u$ we have $|\gamma_u|^{-1}\le\rme^{C|u|^2\ln|u|}$.
 \end{lemma}
 \begin{proof}
-Let $\nu=n(u-1)$. By \cite[(4.13)]{Small}
+Let $\nu=n(u-1)$. By~\cite[(4.13)]{Small}
 \[\frac{\gamma_u}{\gamma_{u-1}}=(\pi n)^{2\nu+1}\,\frac{\Gamma(\nu+n)\,\Gamma(\nu+2-n)\,\Gamma(\nu+1)^2}{\Gamma(2\nu+n+1)\,\Gamma(2\nu+2-n)\,(2\nu+1)\,4^\nu\,\Gamma(\nu+\frac12)^2} .\]
 By Stirling's formula this is $\rme^{-2\nu\ln\nu+\calO(\nu)}$ as $\Re\nu\to+\infty$ in a strip, and by the reflection formula its absolute value is $\rme^{2|\nu|\ln|\nu|+\calO(|\nu|)}$ as $\Re\nu\to-\infty$ on a line $\Im\nu=\mathrm{const}\neq0$. This gives the first and the third statement, since $\gamma_u$ is holomorphic and non-zero for $\Im u\ne0$.
 
-The function $\Gamma_2$ has no zeros, and its poles are at $-i-jn$, $i,j\ge0$. So by \eqref{eq:gamma} $\gamma_u$ has poles at most at $2nu=-1-i-jn$ and $2nu=n-2-i-jn$, and zeros at most at $u=-1-i$ and at $nu=-1-i-jn$, $-1-n-i-jn$, $n-2-i-jn$. Since $2nu_0=n-1$, all these points satisfy $u<u_0$, except for some of the zeros $u=-1-i$ and $u=1-\frac{2+i}n$.
+The function $\Gamma_2$ has no zeros, and its poles are at $-i-jn$, $i,j\ge0$. So by~\eqref{eq:gamma} $\gamma_u$ has poles at most at $2nu=-1-i-jn$ and $2nu=n-2-i-jn$, and zeros at most at $u=-1-i$ and at $nu=-1-i-jn$, $-1-n-i-jn$, $n-2-i-jn$. Since $2nu_0=n-1$, all these points satisfy $u<u_0$, except for some of the zeros $u=-1-i$ and $u=1-\frac{2+i}n$.
 \end{proof}
 
 \section{Verification scripts}\label{app:scripts}
-The following scripts, distributed with this paper, check the results. None of the proofs relies on numerical values. The second script uses \texttt{small\_x.py} of \cite{Small}.
+The following scripts, distributed with this paper, check the results. None of the proofs relies on numerical values. The second script uses \texttt{small\_x.py} of~\cite{Small}.
 \begin{description}
-\item[\texttt{algebra.py}] In exact arithmetic: the recursion of Lemma~\ref{lem:borel} with \eqref{eq:mean}, equations \eqref{eq:eta}, the symmetry in Lemma~\ref{lem:g}(a) and the limits \eqref{eq:r}.
-\item[\texttt{x\_problem.py}] For irrational $n$: the modes at $\arg x=0,\frac\pi4,\frac\pi2,\frac{3\pi}4$, computed from the expansions at $x=0$, against three terms of \eqref{eq:mode}; the limit in Lemma~\ref{lem:g}(b); the zeros of $\gamma_u$ and the formula for $\gamma_u/\gamma_{u-1}$ in Lemma~\ref{lem:gamma}.
+\item[\texttt{algebra.py}] In exact arithmetic: the recursion of Lemma~\ref{lem:borel} with~\eqref{eq:mean}, equations~\eqref{eq:eta}, the symmetry in Lemma~\ref{lem:g}(a) and the limits~\eqref{eq:r}.
+\item[\texttt{x\_problem.py}] For irrational $n$: the modes at $\arg x=0,\frac\pi4,\frac\pi2,\frac{3\pi}4$, computed from the expansions at $x=0$, against three terms of~\eqref{eq:mode}; the limit in Lemma~\ref{lem:g}(b); the zeros of $\gamma_u$ and the formula for $\gamma_u/\gamma_{u-1}$ in Lemma~\ref{lem:gamma}.
 \end{description}
 
 \setlength\bibhang{0pt}

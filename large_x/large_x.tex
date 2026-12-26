@@ -34,13 +34,14 @@
 \newtheorem{definition}{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\Sine}{\mathrm{Sine}}
+\DeclareMathOperator{\cum}{cum}
 \newcommand{\CE}[2]{\mathrm C{#1}\mathrm E_{#2}}
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
 
 \providecommand{\rmd}{\mathrm d}
 
 \title{The complete large-interval expansion of the counting statistics of the $\Sine_\beta$ process}
-\author{Alexander Bogatskiy}\date{December 25, 2026}
+\author{Alexander Bogatskiy}\date{December 26, 2026}
 
 \begin{document}
 \maketitle
@@ -54,19 +55,19 @@ For $\beta>0$ consider the circular $\beta$-ensemble of $N$ points $\rme^{\rmi\t
 \begin{equation}\label{eq:cbe}
 \prod_{1\le i<j\le N}\left|\rme^{\rmi\theta_i}-\rme^{\rmi\theta_j}\right|^\beta .
 \end{equation}
-As $N\to\infty$ the rescaled points $N\theta_j/2\pi$ converge to the $\Sine_\beta$ process, of density one \cite{KS,VV,Nakano}. Let $X$ be the number of its points in $[0,x]$, and $F_\beta(x;s)=\bbE[s^X]$, $|s|\le1$. Let $W$ be a standard Brownian motion, $\sigma_t=\sigma\rme^{-\beta t/4}$, and
+As $N\to\infty$ the rescaled points $N\theta_j/2\pi$ converge to the $\Sine_\beta$ process, of density one~\cite{KS,VV,Nakano}. Let $X$ be the number of its points in $[0,x]$, and $F_\beta(x;s)=\bbE[s^X]$, $|s|\le1$. Let $W$ be a standard Brownian motion, $\sigma_t=\sigma\rme^{-\beta t/4}$, and
 \begin{equation}\label{eq:sde}
 \dd\alpha_t=\frac\beta4\sigma_t\dd t+2\sin\frac{\alpha_t}2\,\dd W_t .
 \end{equation}
-For $\alpha_0=0$ the limit $\alpha_\infty/2\pi$ exists and has the law of $X$ with $x=\sigma/2\pi$ \cite{KS,VV}. Hence $F_\beta(x;s)=u(2\pi x,0)$, where $u(\sigma,\alpha)$ is the bounded solution of
+For $\alpha_0=0$ the limit $\alpha_\infty/2\pi$ exists and has the law of $X$ with $x=\sigma/2\pi$~\cite{KS,VV}. Hence $F_\beta(x;s)=u(2\pi x,0;s)$, where $u(\sigma,\alpha;s)$ is the bounded solution of
 \begin{equation}\label{eq:pde}
 \partial_\sigma u=\partial_\alpha u+\frac{8}{\beta\sigma}\sin^2\!\frac\alpha2\,\partial_\alpha^2u
 \end{equation}
-with $u(\sigma,2\pi)=s\,u(\sigma,0)$ and $u(0,\alpha)=1-(1-s)\frac\alpha{2\pi}$ on $[0,2\pi]$. Throughout,
-\[s=\rme^{-2\pi\rmi b},\qquad a=\frac4\beta,\qquad\sigma=2\pi x .\]
+with $u(\sigma,2\pi;s)=s\,u(\sigma,0;s)$ and $u(0,\alpha;s)=1-(1-s)\frac\alpha{2\pi}$ on $[0,2\pi]$. Throughout,
+\[s=\rme^{-2\pi\rmi b},\qquad \kappa=\frac4\beta,\qquad\sigma=2\pi x .\]
 
 \subsection{The question, and earlier work}
-For $\beta=2$ the function $F_2$ is a Fredholm determinant of the sine kernel, and its large-$x$ behaviour is a Fisher--Hartwig problem with two jump singularities. The leading term goes back to Basor and Widom \cite{BW} and Budylin and Buslaev \cite{BB}. For general $\beta$ the form of the asymptotics was predicted by Forrester and Frankel \cite{FF}. Recently Chhaibi, M\'eliot, Najnudel and Nikeghbali proved Fisher--Hartwig asymptotics for the circular $\beta$-ensemble which are uniform for merging singularities \cite[Theorem 11.11]{CMNN}. For real $s>0$ it yields the leading term of $F_\beta$ with its constant. We do not use it. The oscillating terms, which dominate or compete with the leading one for complex $s$, the corrections in powers of $1/x$, and complex $\beta$ are not covered by these results.
+For $\beta=2$ the function $F_2$ is a Fredholm determinant of the sine kernel, and its large-$x$ behaviour is a Fisher--Hartwig problem with two jump singularities. The leading term goes back to Basor and Widom~\cite{BW} and Budylin and Buslaev~\cite{BB}. For general $\beta$ the form of the asymptotics was predicted by Forrester and Frankel~\cite{FF}. Recently Chhaibi, M\'eliot, Najnudel and Nikeghbali proved Fisher--Hartwig asymptotics for the circular $\beta$-ensemble which are uniform for merging singularities~\cite[Theorem 11.11]{CMNN}. For real $s>0$ it yields the leading term of $F_\beta$ with its constant. We do not use it. The oscillating terms, which dominate or compete with the leading one for complex $s$, the corrections in powers of $1/x$, and complex $\beta$ are not covered by these results.
 
 \subsection{Main results}
 For $\Re\beta>0$ let
@@ -75,14 +76,14 @@ C_\beta(b)=\lim_{N\to\infty}N^{2b^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma\left(1+\
 \end{equation}
 Then $C_2(b)=G(1+b)G(1-b)$ with Barnes' function $G$, and $C_{2n}(b)=\prod_{i=1}^nG\left(\frac{i+b}n\right)G\left(\frac{i-b}n\right)/G\left(\frac in\right)^2$. The equation
 \begin{equation}\label{eq:wphi}
-\partial_\sigma w-\partial_\varphi w=\frac a\sigma\,(1-\cos\varphi)(\partial_\varphi-\rmi b)^2w
+\partial_\sigma w-\partial_\varphi w=\frac\kappa\sigma\,(1-\cos\varphi)(\partial_\varphi-\rmi b)^2w
 \end{equation}
-has a unique formal solution $w=\sigma^{-ab^2}\sum_{i\ge0}v_i(\varphi)\sigma^{-i}$ with $v_0=1$ and trigonometric polynomials $v_i=v_i(\varphi;a,b)$ of degree at most $i$. Indeed
+has a unique formal solution $w=\sigma^{-\kappa b^2}\sum_{i\ge0}v_i(\varphi;\kappa,b)\,\sigma^{-i}$ with $v_0=1$ and trigonometric polynomials $v_i(\varphi;\kappa,b)$ in $\varphi$ of degree at most $i$. Indeed
 \begin{equation}\label{eq:recursion}
-v_{i+1}'=-(ab^2+i)v_i-a(1-\cos\varphi)(\partial_\varphi-\rmi b)^2v_i
+v_{i+1}'=-(\kappa b^2+i)v_i-\kappa(1-\cos\varphi)(\partial_\varphi-\rmi b)^2v_i
 \end{equation}
-determines $v_{i+1}$ up to its mean, and the mean is fixed by the solvability of the next equation, in which it has the coefficient $-(i+1)$. The numbers $c_i(a,b)=v_i(0;a,b)$ are polynomials,
-\[c_0=1,\qquad c_1=\rmi a^2b^3,\qquad c_2=-\tfrac14ab^2\left(2a^3b^4+5a^2b^2+(a-2)^2\right).\]
+determines $v_{i+1}$ up to its mean, and the mean is fixed by the solvability of the next equation, in which it has the coefficient $-(i+1)$. The numbers $c_i(\kappa,b)=v_i(0;\kappa,b)$ are polynomials,
+\[c_0=1,\qquad c_1=\rmi \kappa^2b^3,\qquad c_2=-\tfrac14\kappa b^2\left(2\kappa^3b^4+5\kappa^2b^2+(\kappa-2)^2\right).\]
 \begin{theorem}\label{thm:full}
 Let $\Re\beta>0$ and $0<|s|\le1$. As $x\to\infty$,
 \begin{equation}\label{eq:full}
@@ -100,52 +101,52 @@ Let $0<s<1$, $\beta>0$ and $\delta<\min(1,4/\beta)$. Then
 \[\partial_\beta\ln F_\beta(x;s)=\frac{4b^2}{\beta^2}\ln(2\pi x)+2\,\partial_\beta\ln C_\beta(b)+\calO(x^{-\delta}).\]
 \end{corollary}
 \begin{proof}[Proof of the corollaries]
-For Corollary~\ref{cor:parity} take $b=\frac12$ in \eqref{eq:full} and note that $c_1$ is odd in $b$. For Corollary~\ref{cor:derivative}, $s^{-x}(2\pi x)^{4b^2/\beta}F_\beta(x;s)-C_\beta(b)^2$, continued to complex $\beta$ near a point of $(0,\infty)$, is analytic and $\calO(x^{-\delta})$ uniformly by Theorem~\ref{thm:full}. Apply Cauchy's formula.
+For Corollary~\ref{cor:parity} take $b=\frac12$ in~\eqref{eq:full} and note that $c_1(\kappa,b)$ is odd in $b$. For Corollary~\ref{cor:derivative}, $s^{-x}(2\pi x)^{4b^2/\beta}F_\beta(x;s)-C_\beta(b)^2$, continued to complex $\beta$ near a point of $(0,\infty)$, is analytic and $\calO(x^{-\delta})$ uniformly by Theorem~\ref{thm:full}. Apply Cauchy's formula.
 \end{proof}
-Section~\ref{sec:expansion} proves \eqref{eq:full} with unknown amplitudes, which satisfy a shift rule in $b$. Section~\ref{sec:constant} finds the leading amplitude. The analytic estimates are in the appendices.
+Section~\ref{sec:expansion} proves~\eqref{eq:full} with unknown amplitudes, which satisfy a shift rule in $b$. Section~\ref{sec:constant} finds the leading amplitude. The analytic estimates are in the appendices.
 
 \section{The expansion}\label{sec:expansion}
 \subsection{Data}
 \begin{lemma}\label{lem:apriori}
-For $|s|\le1$, $\Re\beta>0$ and $\sigma>0$ the function $u(\sigma,\cdot)$ is analytic in $\beta$, and $\|\partial_\alpha u(\sigma,\cdot)\|_{L^2(0,2\pi)}\le\sqrt{2/\pi}$, $|u(\sigma,0)|\le1$.
+For $|s|\le1$, $\Re\beta>0$ and $\sigma>0$ the function $u(\sigma,\cdot\,;s)$ is analytic in $\beta$, and $\|\partial_\alpha u(\sigma,\cdot\,;s)\|_{L^2(0,2\pi)}\le\sqrt{2/\pi}$, $|u(\sigma,0;s)|\le1$.
 \end{lemma}
 \begin{proof}
-For $\alpha=0$ this is \cite[Theorem 3]{EvenBeta}, and the proof applies to every starting point $\alpha\in[0,2\pi]$. For $|s|=1$ the bound for the derivative is the energy estimate \cite[(5.3)]{EvenBeta}. For real $\beta$ the value $u(\sigma,\alpha)$ is the expectation of $s^{X'}$ with $X'\in\{0,1,2,\dots\}$, so for $|s|<1$ it is the Poisson integral in $s$ of its values on $|s|=1$, and by analyticity this remains true for $\Re\beta>0$.
+For $\alpha=0$ this is~\cite[Theorem 3]{EvenBeta}, and the proof applies to every starting point $\alpha\in[0,2\pi]$. For $|s|=1$ the bound for the derivative is the energy estimate~\cite[(5.3)]{EvenBeta}. For real $\beta$ the value $u(\sigma,\alpha;s)$ is the expectation of $s^{X'}$ with $X'\in\{0,1,2,\dots\}$, so for $|s|<1$ it is the Poisson integral in $s$ of its values on $|s|=1$, and by analyticity this remains true for $\Re\beta>0$.
 \end{proof}
 For real $\beta$ we also need values of $s$ outside the unit disc.
 \begin{lemma}\label{lem:exp}
 \textup{(a)} For $r>1$ and $0\le\alpha\le2\pi$ we have $\bbE\,r^{\alpha_t/2\pi}\le C_r\,\rme^{(r-1)\sigma/2\pi}$ for $0\le t\le\infty$. In particular $F_\beta(x;\cdot)$ is entire.\\
-\textup{(b)} For $b\in\bbC$ let $u(\sigma,\alpha)=\bbE[s^{\alpha_\infty/2\pi}]$, where $\alpha_0=\alpha$. Then $u(\sigma,\alpha+2\pi)=s\,u(\sigma,\alpha)$, $u$ is a smooth solution of \eqref{eq:pde} for $\sigma>0$, analytic in $b$, and $u$, $\partial_\alpha u$ are bounded for $\sigma=1$, locally uniformly in $b$.
+\textup{(b)} For $b\in\bbC$ let $u(\sigma,\alpha;s)=\bbE[s^{\alpha_\infty/2\pi}]$, where $\alpha_0=\alpha$. Then $u(\sigma,\alpha+2\pi;s)=s\,u(\sigma,\alpha;s)$, $u$ is a smooth solution of~\eqref{eq:pde} for $\sigma>0$, analytic in $b$, and $u$, $\partial_\alpha u$ are bounded for $\sigma=1$, locally uniformly in $b$.
 \end{lemma}
 \begin{proof}
-(a) Let $f$ be the continuous function on $[0,\infty)$ that is linear on every interval $I_j=[2\pi j,2\pi(j+1)]$ and equal to $r^j$ at $2\pi j$. It is convex, and $0\le f'\le\frac{r-1}{2\pi}f$, since $f\ge r^j$ on $I_j$. The local times of $\alpha_t$ at $a\in2\pi\bbZ$ vanish, because $\dd\langle\alpha\rangle_t=4\sin^2\frac{\alpha_t}2\dd t\le\epsilon^2\dd t$ when $|\alpha_t-a|\le\epsilon$. By the It\^o--Tanaka formula $f(\alpha_t)-\int_0^tf'(\alpha_\tau)\frac\beta4\sigma_\tau\dd\tau$ is a local martingale. Stopping it, we obtain from the lemmas of Gronwall and Fatou that $\bbE f(\alpha_t)\le f(\alpha)\exp\bigl(\frac{r-1}{2\pi}\int_0^t\frac\beta4\sigma_\tau\dd\tau\bigr)$, and $\int_0^\infty\frac\beta4\sigma_\tau\dd\tau=\sigma$. As $r^{\alpha/2\pi}\le rf(\alpha)$, the claim follows, for $t=\infty$ by Fatou's lemma.
+(a) Let $f$ be the continuous function on $[0,\infty)$ that is linear on every interval $I_j=[2\pi j,2\pi(j+1)]$ and equal to $r^j$ at $2\pi j$. It is convex, and $0\le f'\le\frac{r-1}{2\pi}f$, since $f\ge r^j$ on $I_j$. The local times of $\alpha_t$ at the points $2\pi j$ vanish, because $\dd\langle\alpha\rangle_t=4\sin^2\frac{\alpha_t}2\dd t\le\epsilon^2\dd t$ when $|\alpha_t-2\pi j|\le\epsilon$. By the It\^o--Tanaka formula $f(\alpha_t)-\int_0^tf'(\alpha_\tau)\frac\beta4\sigma_\tau\dd\tau$ is a local martingale. Stopping it, we obtain from the lemmas of Gronwall and Fatou that $\bbE f(\alpha_t)\le f(\alpha)\exp\bigl(\frac{r-1}{2\pi}\int_0^t\frac\beta4\sigma_\tau\dd\tau\bigr)$, and $\int_0^\infty\frac\beta4\sigma_\tau\dd\tau=\sigma$. As $r^{\alpha/2\pi}\le rf(\alpha)$, the claim follows, for $t=\infty$ by Fatou's lemma.
 
-(b) For $0<\sigma_0<\sigma$ let $t$ be defined by $\sigma_t=\sigma_0$, and $u_{\sigma_0}(\sigma,\alpha)=\bbE\,s^{\alpha_t/2\pi}$. The coefficients of the stochastic equation are smooth, so $u_{\sigma_0}$ is a classical solution of \eqref{eq:pde}. By (a), applied with some $r>\max(|s|,|s|^{-1})$, the variables $s^{\alpha_t/2\pi}$ are uniformly integrable, and $u_{\sigma_0}\to u$ as $\sigma_0\to0$, boundedly on compact sets and locally uniformly bounded in $b$. The operator in \eqref{eq:pde} is $X_0-X_1^2$ with
+(b) For $0<\sigma_0<\sigma$ let $t$ be defined by $\sigma_t=\sigma_0$, and $u_{\sigma_0}(\sigma,\alpha)=\bbE\,s^{\alpha_t/2\pi}$. The coefficients of the stochastic equation are smooth, so $u_{\sigma_0}$ is a classical solution of~\eqref{eq:pde}. By (a), applied with some $r>\max(|s|,|s|^{-1})$, the variables $s^{\alpha_t/2\pi}$ are uniformly integrable, and $u_{\sigma_0}\to u$ as $\sigma_0\to0$, boundedly on compact sets and locally uniformly bounded in $b$. The operator in~\eqref{eq:pde} is $\calL_0-\calL_1^2$ with
 \begin{equation}
-X_1=\sqrt{\tfrac8{\beta\sigma}}\,\sin\tfrac\alpha2\,\partial_\alpha,\qquad X_0=\partial_\sigma-\partial_\alpha+\tfrac2{\beta\sigma}\sin\alpha\,\partial_\alpha .
+\calL_1=\sqrt{\tfrac8{\beta\sigma}}\,\sin\tfrac\alpha2\,\partial_\alpha,\qquad \calL_0=\partial_\sigma-\partial_\alpha+\tfrac2{\beta\sigma}\sin\alpha\,\partial_\alpha .
 \end{equation}
-For $\alpha\notin2\pi\bbZ$ the fields $X_0,X_1$ span the plane, and for $\alpha\in2\pi\bbZ$ the fields $X_0$ and $[X_1,X_0]$ do. By H\"ormander's theorem and the closed graph theorem the derivatives of $u_{\sigma_0}$ on a compact set are bounded by its supremum on a larger one, uniformly in $\sigma_0$. Hence $u_{\sigma_0}\to u$ locally uniformly with all derivatives, and $u$ has the stated properties.
+For $\alpha\notin2\pi\bbZ$ the fields $\calL_0,\calL_1$ span the plane, and for $\alpha\in2\pi\bbZ$ the fields $\calL_0$ and $[\calL_1,\calL_0]$ do. By H\"ormander's theorem and the closed graph theorem the derivatives of $u_{\sigma_0}$ on a compact set are bounded by its supremum on a larger one, uniformly in $\sigma_0$. Hence $u_{\sigma_0}\to u$ locally uniformly with all derivatives, and $u$ has the stated properties.
 \end{proof}
 
 \subsection{Iteration}
 Let $D=\partial_\theta-\rmi b$ and
 \begin{equation}\label{eq:w}
-u(\sigma,\alpha)=\rme^{-\rmi b(\alpha+\sigma)}\,w(\sigma,\alpha+\sigma).
+u(\sigma,\alpha;s)=\rme^{-\rmi b(\alpha+\sigma)}\,w(\sigma,\alpha+\sigma;\kappa,b).
 \end{equation}
-Then $w$ is $2\pi$-periodic in $\theta$, $F_\beta(x;s)=s^x\,w(\sigma,\sigma)$, and
+Then $w$ is $2\pi$-periodic in $\theta$, $F_\beta(x;s)=s^x\,w(\sigma,\sigma;\kappa,b)$, and
 \begin{equation}\label{eq:wpde}
-\partial_\sigma w=\frac a\sigma\left(1-\cos(\theta-\sigma)\right)D^2w .
+\partial_\sigma w=\frac\kappa\sigma\left(1-\cos(\theta-\sigma)\right)D^2w .
 \end{equation}
-In the coordinate $\theta$ the coefficient rotates with unit speed, which for large $\sigma$ is fast compared with the diffusion. Let $w=\sum_mw_m(\sigma)\rme^{\rmi m\theta}$ and $\mu_m=a(m-b)^2$. Let $\|\cdot\|$ be the norm in $H^1(0,2\pi)$. For $J\ge0$ let
+In the coordinate $\theta$ the coefficient rotates with unit speed, which for large $\sigma$ is fast compared with the diffusion. We omit $\kappa$ and $b$ where they are fixed. Let $w=\sum_mw_m(\sigma)\rme^{\rmi m\theta}$ and $\mu_m=\kappa(m-b)^2$. Let $\|\cdot\|$ be the norm in $H^1(0,2\pi)$. For $J\ge0$ let
 \begin{equation}
-E_m(\sigma,\theta)=\rme^{\rmi m\theta}\sigma^{-\mu_m}\sum_{i=0}^Jv_i(\theta-\sigma;a,b-m)\,\sigma^{-i} .
+E_m(\sigma,\theta;\kappa,b)=\rme^{\rmi m\theta}\sigma^{-\mu_m}\sum_{i=0}^Jv_i(\theta-\sigma;\kappa,b-m)\,\sigma^{-i} .
 \end{equation}
-Since $D\rme^{\rmi m\theta}=\rme^{\rmi m\theta}\left(\partial_\theta-\rmi(b-m)\right)$, by \eqref{eq:recursion} the function $E_m$ satisfies \eqref{eq:wpde} up to a trigonometric polynomial of degree at most $|m|+J+1$ with coefficients $\calO(\sigma^{-\Re\mu_m-J-1})$.
+Since $D\rme^{\rmi m\theta}=\rme^{\rmi m\theta}\left(\partial_\theta-\rmi(b-m)\right)$, by~\eqref{eq:recursion} the function $E_m$ satisfies~\eqref{eq:wpde} up to a trigonometric polynomial of degree at most $|m|+J+1$ with coefficients $\calO(\sigma^{-\Re\mu_m-J-1})$.
 
 \begin{lemma}\label{lem:step}
 Let $\rho\in\bbR$, $0<\gamma<1$, and $\Re\mu_m\ne\rho+\gamma$ for all $m\in\bbZ$. For $\sigma\ge1$ let
 \begin{equation}
-\partial_\sigma f=\frac a\sigma\left(1-\cos(\theta-\sigma)\right)D^2f+g,\qquad\|f\|=\calO(\sigma^{-\rho}),\qquad\|g\|=\calO(\sigma^{-\rho-\gamma-1}),
+\partial_\sigma f=\frac\kappa\sigma\left(1-\cos(\theta-\sigma)\right)D^2f+g,\qquad\|f\|=\calO(\sigma^{-\rho}),\qquad\|g\|=\calO(\sigma^{-\rho-\gamma-1}),
 \end{equation}
 where $g$ is a trigonometric polynomial in $\theta$ of bounded degree. Then the limits $A_m=\lim_{\sigma\to\infty}\sigma^{\mu_m}f_m(\sigma)$ exist for $\Re\mu_m<\rho+\gamma$, they are zero for $\Re\mu_m<\rho$, and
 \begin{equation}
@@ -156,35 +157,35 @@ If the assumptions hold uniformly for parameters in a compact set, with $|\Re\mu
 \begin{proof}
 By the equation,
 \begin{equation}\label{eq:primitiveg}
-\left(\sigma^{\mu_m}f_m\right)'=\sigma^{\mu_m-1}\sum_{j=\pm1}\gamma_{m,j}\,\rme^{-\rmi j\sigma}f_{m-j}+\sigma^{\mu_m}g_m ,\qquad\gamma_{m,\pm1}=-\tfrac a2\,\bigl(\rmi(m\mp1-b)\bigr)^2,
+\left(\sigma^{\mu_m}f_m\right)'=\sigma^{\mu_m-1}\sum_{j=\pm1}\gamma_{m,j}\,\rme^{-\rmi j\sigma}f_{m-j}+\sigma^{\mu_m}g_m ,\qquad\gamma_{m,\pm1}=-\tfrac\kappa2\,\bigl(\rmi(m\mp1-b)\bigr)^2,
 \end{equation}
-We have $f_m=\calO(\sigma^{-\rho})$ and hence $f_m'=\calO(\sigma^{-\rho-1})$. We integrate \eqref{eq:primitiveg}, and integrate the factors $\rme^{-\rmi j\sigma}$ by parts. The boundary terms are $\calO(\sigma^{\Re\mu_m-\rho-1})$, the remaining integrand is $\calO(\sigma^{\Re\mu_m-\rho-2})$, and the last term is $\calO(\sigma^{\Re\mu_m-\rho-\gamma-1})$. If $\Re\mu_m<\rho+\gamma$, integration from $\sigma$ to $\infty$ gives the existence of $A_m$ and $f_m=A_m\sigma^{-\mu_m}+\calO(\sigma^{-\rho-\gamma})$, and $A_m=0$ if $\Re\mu_m<\rho$. If $\Re\mu_m>\rho+\gamma$, integration from $1$ to $\sigma$ gives $f_m=\calO(\sigma^{-\rho-\gamma})$.
+We have $f_m=\calO(\sigma^{-\rho})$ and hence $f_m'=\calO(\sigma^{-\rho-1})$. We integrate~\eqref{eq:primitiveg}, and integrate the factors $\rme^{-\rmi j\sigma}$ by parts. The boundary terms are $\calO(\sigma^{\Re\mu_m-\rho-1})$, the remaining integrand is $\calO(\sigma^{\Re\mu_m-\rho-2})$, and the last term is $\calO(\sigma^{\Re\mu_m-\rho-\gamma-1})$. If $\Re\mu_m<\rho+\gamma$, integration from $\sigma$ to $\infty$ gives the existence of $A_m$ and $f_m=A_m\sigma^{-\mu_m}+\calO(\sigma^{-\rho-\gamma})$, and $A_m=0$ if $\Re\mu_m<\rho$. If $\Re\mu_m>\rho+\gamma$, integration from $1$ to $\sigma$ gives $f_m=\calO(\sigma^{-\rho-\gamma})$.
 
 
-Let $M$ be large and $\Pi$ the orthogonal projection onto the span of $\rme^{\rmi m\theta}$, $|m|>M$. Then $\Pi g=0$, $\Re\mu_{\pm M}>\rho+\gamma$, and $\omega=\Pi Df$ satisfies the truncated equation \eqref{eq:trunc} with an additional term which contains only the coefficients $f_{\pm M}$. Its norm in $L^2$ is $\calO(\sigma^{-\rho-\gamma-1})$. Let $e_j=\|\omega(2\pi j)\|_{L^2}$. By Duhamel's formula and Lemma~\ref{lem:high}, for large $j$
+Let $M$ be large and $\Pi$ the orthogonal projection onto the span of $\rme^{\rmi m\theta}$, $|m|>M$. Then $\Pi g=0$, $\Re\mu_{\pm M}>\rho+\gamma$, and $\omega=\Pi Df$ satisfies the truncated equation~\eqref{eq:trunc} with an additional term which contains only the coefficients $f_{\pm M}$. Its norm in $L^2$ is $\calO(\sigma^{-\rho-\gamma-1})$. Let $e_j=\|\omega(2\pi j)\|_{L^2}$. By Duhamel's formula and Lemma~\ref{lem:high}, for large $j$
 \[e_{j+1}\le\Bigl(1-\frac{cM^2}{4\pi j}\Bigr)e_j+C_Mj^{-\rho-\gamma-1}.\]
-If also $\frac{cM^2}{4\pi}>\rho+\gamma$, we get $e_j=\calO(j^{-\rho-\gamma})$, and by \eqref{eq:energyrot} $\|\omega(\sigma)\|_{L^2}=\calO(\sigma^{-\rho-\gamma})$.
+If also $\frac{cM^2}{4\pi}>\rho+\gamma$, we get $e_j=\calO(j^{-\rho-\gamma})$, and by~\eqref{eq:energyrot} $\|\omega(\sigma)\|_{L^2}=\calO(\sigma^{-\rho-\gamma})$.
 \end{proof}
 
 \begin{proposition}\label{prop:amp}
-Let $B$ be a compact set of $(a,b)$, $\Re a>0$, on which $\|w(1,\cdot)\|$ is bounded. There are functions $A_m$ on $B$ such that for every $K>0$ and large $J$
+Let $B$ be a compact set of $(\kappa,b)$, $\Re \kappa>0$, on which $\|w(1,\cdot\,;\kappa,b)\|$ is bounded. There are functions $A_m(\kappa,b)$ on $B$ such that for every $K>0$ and large $J$
 \begin{equation}\label{eq:wexpansion}
-w=\sum_{\Re\mu_m<K}A_mE_m+\calO(\sigma^{-K})
+w(\sigma,\theta;\kappa,b)=\sum_{\Re\mu_m<K}A_m(\kappa,b)\,E_m(\sigma,\theta;\kappa,b)+\calO(\sigma^{-K})
 \end{equation}
-in $H^1(0,2\pi)$, uniformly on $B$. If the data depend analytically on parameters on which $a,b$ depend analytically, so do the $A_m$.
+in $H^1(0,2\pi)$, uniformly on $B$. If the data depend analytically on parameters on which $\kappa,b$ depend analytically, so do the $A_m$.
 \end{proposition}
 \begin{proof}
-The function $\omega=Dw$ satisfies $\partial_\sigma\omega=\frac a\sigma D\bigl((1-\cos(\theta-\sigma))D\omega\bigr)$, so \eqref{eq:energyrot} gives $\|w\|=\calO(\sigma^A)$, the mean $w_0$ being estimated by the equation. Let $J$ be so large that $\Re\mu_m+J>K+1$ for all $m$. We apply Lemma~\ref{lem:step} to $f=w$, $\rho=-A$, with some $\gamma\in[\frac13,\frac23]$, and subtract from $w$ the functions $A_mE_m$ with the numbers $A_m$ obtained. We have $E_m-\rme^{\rmi m\theta}\sigma^{-\mu_m}=\calO(\sigma^{-\Re\mu_m-1})$, and $A_m\ne0$ only if $\Re\mu_m\ge\rho$, so the difference is $\calO(\sigma^{-\rho-\gamma})$. It satisfies the equation of the lemma with $g=\calO(\sigma^{-K-2})$. We apply the lemma to the difference with $\rho+\gamma$ in place of $\rho$, and so on. The numbers $A_m$ of each step belong to new values of $m$, and do not depend on $K$, $J$. Near a given point the numbers $\gamma$ can be chosen constant, so the limits which define $A_m$ are locally uniform.
+The function $\omega=Dw$ satisfies $\partial_\sigma\omega=\frac\kappa\sigma D\bigl((1-\cos(\theta-\sigma))D\omega\bigr)$, so~\eqref{eq:energyrot} gives $\|w\|=\calO(\sigma^A)$, the mean $w_0$ being estimated by the equation. Let $J$ be so large that $\Re\mu_m+J>K+1$ for all $m$. We apply Lemma~\ref{lem:step} to $f=w$, $\rho=-A$, with some $\gamma\in[\frac13,\frac23]$, and subtract from $w$ the functions $A_mE_m$ with the numbers $A_m$ obtained. We have $E_m-\rme^{\rmi m\theta}\sigma^{-\mu_m}=\calO(\sigma^{-\Re\mu_m-1})$, and $A_m\ne0$ only if $\Re\mu_m\ge\rho$, so the difference is $\calO(\sigma^{-\rho-\gamma})$. It satisfies the equation of the lemma with $g=\calO(\sigma^{-K-2})$. We apply the lemma to the difference with $\rho+\gamma$ in place of $\rho$, and so on. The numbers $A_m$ of each step belong to new values of $m$, and do not depend on $K$, $J$. Near a given point the numbers $\gamma$ can be chosen constant, so the limits which define $A_m$ are locally uniform.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:full}]
-By Lemma~\ref{lem:apriori} the data are bounded for $(\beta,b)$ in compact sets with $\Re\beta>0$, $\Im b\le0$. The function $u$ is continuous in $(\beta,s)$ for $|s|=1$, by Vitali's theorem, and so is its Poisson integral for $|s|\le1$. For $|s|<1$ it is analytic in $\beta$ and in $s$, hence in both. So Proposition~\ref{prop:amp} gives functions $A_m(\beta,b)$ which are analytic for $\Re\beta>0$, $\Im b<0$ and continuous for $\Im b\le0$.
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+By Lemma~\ref{lem:apriori} the data are bounded for $(\beta,b)$ in compact sets with $\Re\beta>0$, $\Im b\le0$. The function $u$ is continuous in $(\beta,s)$ for $|s|=1$, by Vitali's theorem, and so is its Poisson integral for $|s|\le1$. For $|s|<1$ it is analytic in $\beta$ and in $s$, hence in both. So Proposition~\ref{prop:amp} gives functions $A_m(\kappa,b)$ which are analytic for $\Re\beta>0$, $\Im b<0$ and continuous for $\Im b\le0$.
 
 The function $u=\rme^{-\rmi b\theta}w$ depends on $b$ only through $s$. If $b$ is replaced by $b-m$, then $w$ is replaced by $\rme^{-\rmi m\theta}w$, and $w_0$ by $w_m$. Therefore
 \begin{equation}\label{eq:shiftrule}
-A_m(\beta,b)=A_0(\beta,b-m).
+A_m(\kappa,b)=A_0(\kappa,b-m).
 \end{equation}
-For $\beta>0$ and $\Re b=0$ we have $A_0(\beta,b)=C_\beta(b)^2$ by Theorem~\ref{thm:constant}. Both sides are analytic in $(\beta,b)$, so they agree for $\Re\beta>0$, $\Im b<0$, and by continuity for $\Im b\le0$. Set $\theta=\sigma=2\pi x$ and $m=-k$ in \eqref{eq:wexpansion}. Since $F_\beta(x;s)=\rme^{-2\pi\rmi bx}w(\sigma,\sigma)$, this gives \eqref{eq:full}.
+For $\beta>0$ and $\Re b=0$ we have $A_0(\kappa,b)=C_\beta(b)^2$ by Theorem~\ref{thm:constant}. Both sides are analytic in $(\beta,b)$, so they agree for $\Re\beta>0$, $\Im b<0$, and by continuity for $\Im b\le0$. Set $\theta=\sigma=2\pi x$ and $m=-k$ in~\eqref{eq:wexpansion}. Since $F_\beta(x;s)=\rme^{-2\pi\rmi bx}w(\sigma,\sigma;\kappa,b)$, this gives~\eqref{eq:full}.
 \end{proof}
 
 \section{The constant}\label{sec:constant}
@@ -194,32 +195,32 @@ In this section $\beta>0$ is fixed.
 \begin{theorem}\label{thm:constant}
 Let $\beta>0$ and $|\Re b|<\frac12$, $s=\rme^{-2\pi\rmi b}$. As $x\to\infty$,
 \begin{equation}\label{eq:constantmain}
-F_\beta(x;s)=s^x\,(2\pi x)^{-a b^2}\left(C_\beta(b)^2+\calO(x^{-\delta})\right),\qquad0<\delta<\min\left(1,a(1-2|\Re b|)\right),
+F_\beta(x;s)=s^x\,(2\pi x)^{-\kappa b^2}\left(C_\beta(b)^2+\calO(x^{-\delta})\right),\qquad0<\delta<\min\left(1,\kappa(1-2|\Re b|)\right),
 \end{equation}
 locally uniformly in $b$.
 \end{theorem}
 
-Since $C_\beta$ is even and $C_\beta(0)=1$, near $s=1$ we have $\ln C_\beta(b)=\sum_{k\ge1}\frac{c_k}{k!}(\ln s)^k$ with $c_k=0$ for odd $k$. We show that the cumulants $\kappa_k(X)$ converge to $2c_k$, up to the logarithm in the variance. The number of points of the circular $\beta$-ensemble in an arc is the difference of two statistics with one jump each. Their cumulants are known, and we show that their joint cumulants are negligible.
+Since $C_\beta$ is even and $C_\beta(0)=1$, near $s=1$ we have $\ln C_\beta(b)=\sum_{k\ge1}\frac{d_k}{k!}(\ln s)^k$ with $d_k=0$ for odd $k$. We denote cumulants and joint cumulants by $\cum$. We show that the cumulants $\cum_k(X)$ converge to $2d_k$, up to the logarithm in the variance. The number of points of the circular $\beta$-ensemble in an arc is the difference of two statistics with one jump each. Their cumulants are known, and we show that their joint cumulants are negligible.
 
-\medskip\noindent\textbf{The generating function near $s=1$.} Let $\alpha_t$ be the solution of the equation in \eqref{eq:sde} with $\alpha_0=\alpha\in\bbR$. For $0\le\alpha\le2\pi$ we have $\alpha_t\ge0$ by comparison, and $m_t=\alpha_t-\int_0^t\frac\beta4\sigma_\tau\dd\tau$ is a martingale, bounded in $L^1$. So $m_t$ and $\alpha_t$ converge almost surely. A continuous martingale has finite quadratic variation on the event that it converges, so $\int_0^\infty4\sin^2\frac{\alpha_t}2\dd t<\infty$, and $\alpha_\infty\in2\pi\bbZ$. The same holds for all $\alpha$, since $\alpha_t+2\pi$ solves the equation with $-W$ in place of $W$.
+\medskip\noindent\textbf{The generating function near $s=1$.} Let $\alpha_t$ be the solution of the equation in~\eqref{eq:sde} with $\alpha_0=\alpha\in\bbR$. For $0\le\alpha\le2\pi$ we have $\alpha_t\ge0$ by comparison, and $m_t=\alpha_t-\int_0^t\frac\beta4\sigma_\tau\dd\tau$ is a martingale, bounded in $L^1$. So $m_t$ and $\alpha_t$ converge almost surely. A continuous martingale has finite quadratic variation on the event that it converges, so $\int_0^\infty4\sin^2\frac{\alpha_t}2\dd t<\infty$, and $\alpha_\infty\in2\pi\bbZ$. The same holds for all $\alpha$, since $\alpha_t+2\pi$ solves the equation with $-W$ in place of $W$.
 
 \begin{lemma}\label{lem:near}
-There is an analytic function $A$ in $|\Re b|<\frac12$ with $A(0)=1$ and $s^{-x}\sigma^{ab^2}F_\beta(x;s)=A(b)+\calO(\sigma^{-\delta})$ locally uniformly. Here $A=A_0$, and $\delta$ is as in Theorem \ref{thm:constant}. If $\ln A(b)=\sum_{k\ge1}\frac{a_k}{k!}(\ln s)^k$ near $b=0$, then $a_1=0$ and, as $x\to\infty$,
+There is an analytic function $A$ in $|\Re b|<\frac12$ with $A(0)=1$ and $s^{-x}\sigma^{\kappa b^2}F_\beta(x;s)=A(b)+\calO(\sigma^{-\delta})$ locally uniformly. Here $A(b)=A_0(\kappa,b)$, and $\delta$ is as in Theorem~\ref{thm:constant}. If $\ln A(b)=\sum_{k\ge1}\frac{a_k}{k!}(\ln s)^k$ near $b=0$, then $a_1=0$ and, as $x\to\infty$,
 \begin{equation}\label{eq:ak}
-\kappa_2(X)=\frac2{\beta\pi^2}\ln2\pi x+a_2+o(1),\qquad\kappa_k(X)=a_k+o(1)\quad(k\ge3).
+\cum_2(X)=\frac2{\beta\pi^2}\ln2\pi x+a_2+o(1),\qquad\cum_k(X)=a_k+o(1)\quad(k\ge3).
 \end{equation}
 \end{lemma}
 \begin{proof}
-By Lemma \ref{lem:exp} the data are bounded. For $m\ne0$ we have $\Re(\mu_m-\mu_0)=a(m^2-2m\Re b)\ge a(1-2|\Re b|)>0$, so Proposition \ref{prop:amp} gives the expansion with leading term $A_0\sigma^{-ab^2}$. For $b=0$ we have $F_\beta=1$. By Cauchy's formula the Taylor coefficients of the logarithm at $b=0$ converge. As $ab^2=-\frac{(\ln s)^2}{\beta\pi^2}$ and $\bbE X=x$, this gives \eqref{eq:ak} and $a_1=0$.
+By Lemma~\ref{lem:exp} the data are bounded. For $m\ne0$ we have $\Re(\mu_m-\mu_0)=\kappa(m^2-2m\Re b)\ge \kappa(1-2|\Re b|)>0$, so Proposition~\ref{prop:amp} gives the expansion with leading term $A_0\sigma^{-\kappa b^2}$. For $b=0$ we have $F_\beta=1$. By Cauchy's formula the Taylor coefficients of the logarithm at $b=0$ converge. As $\kappa b^2=-\frac{(\ln s)^2}{\beta\pi^2}$ and $\bbE X=x$, this gives~\eqref{eq:ak} and $a_1=0$.
 \end{proof}
 
-It remains to prove $a_k=2c_k$ for $k\ge2$.
+It remains to prove $a_k=2d_k$ for $k\ge2$.
 
-\medskip\noindent\textbf{The circular ensemble.} Let $\theta_1,\dots,\theta_N$ be the points of the circular $\beta$-ensemble \eqref{eq:cbe}. Distances on the circle $\bbR/2\pi\bbZ$ are denoted by $|\cdot|$ and are at most $\pi$. Let
+\medskip\noindent\textbf{The circular ensemble.} Let $\theta_1,\dots,\theta_N$ be the points of the circular $\beta$-ensemble~\eqref{eq:cbe}. Distances on the circle $\bbR/2\pi\bbZ$ are denoted by $|\cdot|$ and are at most $\pi$. Let
 \begin{equation}\label{eq:Y}
-\mathsf y(t)=\frac12-\frac t{2\pi}\quad(0<t<2\pi),\qquad Y(\phi)=\sum_{j=1}^N\mathsf y(\theta_j-\phi),\qquad\nu=\sum_j\delta_{\theta_j}-\frac N{2\pi}\dd\theta .
+y(t)=\frac12-\frac t{2\pi}\quad(0<t<2\pi),\qquad Y(\phi)=\sum_{j=1}^Ny(\theta_j-\phi),\qquad\nu=\sum_j\delta_{\theta_j}-\frac N{2\pi}\dd\theta .
 \end{equation}
-The function $\mathsf y$ has mean zero and one jump, of size $1$, at $0$. For $0<\theta<2\pi$ the number $X_N$ of points in $(0,\theta)$ satisfies
+The function $y$ has mean zero and one jump, of size $1$, at $0$. For $0<\theta<2\pi$ the number $X_N$ of points in $(0,\theta)$ satisfies
 \begin{equation}\label{eq:diff}
 X_N-\frac{N\theta}{2\pi}=Y(0)-Y(\theta) .
 \end{equation}
@@ -227,13 +228,13 @@ As $\phi$ increases, $Y$ has slope $\frac N{2\pi}$ and jumps by $-1$ at the poin
 \begin{equation}\label{eq:nuY}
 \nu(v)=\int v\dd\nu=\int_0^{2\pi}v'(\phi)\left(Y(\phi)-Y(\phi_0)\right)\dd\phi
 \end{equation}
-for smooth $v$ and every $\phi_0$. By Selberg's integral in the form of Morris, see \cite[(1.17), (1.18)]{FW},
+for smooth $v$ and every $\phi_0$. By Selberg's integral in the form of Morris, see~\cite[(1.17), (1.18)]{FW},
 \begin{equation}\label{eq:morris}
 \bbE\left[s^{Y(\phi)}\right]=\prod_{j=0}^{N-1}\frac{\Gamma\left(1+\frac{\beta j}2\right)^2}{\Gamma\left(1+\frac{\beta j}2+b\right)\Gamma\left(1+\frac{\beta j}2-b\right)}=N^{-2b^2/\beta}\,C_\beta(b)\left(1+\calO(N^{-1})\right),
 \end{equation}
-locally uniformly near $b=0$. So $\kappa_k(Y(\phi))\to c_k$ for $k\ge3$ and $\kappa_2(Y(\phi))=\frac1{\beta\pi^2}\ln N+c_2+o(1)$.
+locally uniformly near $b=0$. So $\cum_k(Y(\phi))\to d_k$ for $k\ge3$ and $\cum_2(Y(\phi))=\frac1{\beta\pi^2}\ln N+d_2+o(1)$.
 
-Until the end of the proof of Lemma \ref{lem:cdecay} constants $C$ depend on $\beta$ and on the exponents and orders of cumulants, but not on $N$ or on positions, and $\|\cdot\|_q$ is the norm in $L^q$ of the probability space. We use two estimates, proved in Appendix~\ref{app:cue}: Lemma~\ref{lem:moments} for the moments of increments of $Y$, and Lemma~\ref{lem:hJ} for the functions of a single scale.
+Until the end of the proof of Lemma~\ref{lem:cdecay} constants $C$ depend on $\beta$ and on the exponents and orders of cumulants, but not on $N$ or on positions, and $\|\cdot\|_q$ is the norm in $L^q$ of the probability space. We use two estimates, proved in Appendix~\ref{app:cue}: Lemma~\ref{lem:moments} for the moments of increments of $Y$, and Lemma~\ref{lem:hJ} for the functions of a single scale.
 
 Let $\calH f(x)=\frac1{2\pi}\,\mathrm{PV}\!\int f(t)\cot\frac{x-t}2\dd t$ be the Hilbert transform on the circle, so that $\calH\rme^{\rmi mx}=-\rmi\operatorname{sgn}(m)\rme^{\rmi mx}$ and $\calH^2f=-f$ if $f$ has mean zero. For a smooth function $h$ let
 \begin{equation}
@@ -241,13 +242,13 @@ K_h(x,t)=\tfrac12(h(x)-h(t))\cot\tfrac{x-t}2,\qquad Q(h)=\iint K_h\dd\nu\dd\nu .
 \end{equation}
 
 \begin{lemma}[loop equation]\label{lem:cloop}
-Let $h,v_1,\dots,v_m$ be smooth, $m\ge1$, $X_l=\nu(v_l)$ and $\mu=\sum_j\delta_{\theta_j}$. Then
+Let $h,v_1,\dots,v_m$ be smooth, $m\ge1$, $\nu_l=\nu(v_l)$ and $\mu=\sum_j\delta_{\theta_j}$. Then
 \begin{multline}\label{eq:cloop}
-\frac{\beta N}2\,\kappa\bigl(\nu(\calH h),X_1,\dots,X_m\bigr)=\frac\beta2\,\kappa\bigl(Q(h),X_1,\dots,X_m\bigr)+\Bigl(1-\frac\beta2\Bigr)\kappa\bigl(\nu(h'),X_1,\dots,X_m\bigr)\\+\sum_{l=1}^m\kappa\bigl(\mu(hv_l'),(X_i)_{i\ne l}\bigr).
+\frac{\beta N}2\,\cum\bigl(\nu(\calH h),\nu_1,\dots,\nu_m\bigr)=\frac\beta2\,\cum\bigl(Q(h),\nu_1,\dots,\nu_m\bigr)+\Bigl(1-\frac\beta2\Bigr)\cum\bigl(\nu(h'),\nu_1,\dots,\nu_m\bigr)\\+\sum_{l=1}^m\cum\bigl(\mu(hv_l'),(\nu_i)_{i\ne l}\bigr).
 \end{multline}
 \end{lemma}
 \begin{proof}
-For small $\epsilon$ the map $\theta\mapsto\theta+\epsilon h(\theta)$ is a diffeomorphism of the circle. If it is applied to all $\theta_j$, the density \eqref{eq:cbe} is multiplied by
+For small $\epsilon$ the map $\theta\mapsto\theta+\epsilon h(\theta)$ is a diffeomorphism of the circle. If it is applied to all $\theta_j$, the density~\eqref{eq:cbe} is multiplied by
 \begin{equation}
 \prod_{i<j}\left|\frac{\sin\frac12\left(\theta_i-\theta_j+\epsilon(h(\theta_i)-h(\theta_j))\right)}{\sin\frac12(\theta_i-\theta_j)}\right|^\beta .
 \end{equation}
@@ -258,7 +259,7 @@ The quotient is smooth in $(\epsilon,\theta)$ and positive, with logarithmic der
 As $K_h(x,x)=h'(x)$, the first sum is $\frac12\iint K_h\dd\mu\dd\mu-\frac12\mu(h')$. We insert $\mu=\nu+\frac N{2\pi}\dd\theta$ and use $\int K_h(x,t)\dd t=-\pi\calH h(x)$. So $\frac12\iint K_h\dd\mu\dd\mu=\frac12Q(h)-\frac N2\nu(\calH h)+\mathrm{const}$. We divide by $\bbE\,\rme^{\sum t_lX_l}$, and differentiate once in every $t_l$ at $t=0$.
 \end{proof}
 
-\medskip\noindent\textbf{Decomposition into scales.} Let $\chi\ge0$ be a smooth even function with support in $[-1,1]$ and integral $1$, and $\chi_\ell(t)=\ell^{-1}\chi(t/\ell)$. Let $\ell_j=2^j/N$ and let $M$ be the integer with $\frac14<\ell_M\le\frac12$. Put $g_0=\mathsf y$, $g_j=\mathsf y*\chi_{\ell_j}$ for $1\le j\le M$, $g_{M+1}=0$, and
+\medskip\noindent\textbf{Decomposition into scales.} Let $\chi\ge0$ be a smooth even function with support in $[-1,1]$ and integral $1$, and $\chi_\ell(t)=\ell^{-1}\chi(t/\ell)$. Let $\ell_j=2^j/N$ and let $M$ be the integer with $\frac14<\ell_M\le\frac12$. Put $g_0=y$, $g_j=y*\chi_{\ell_j}$ for $1\le j\le M$, $g_{M+1}=0$, and
 \begin{equation}\label{eq:vj}
 v_j=g_j-g_{j+1},\qquad V_j^\phi=\nu(v_j(\cdot-\phi)),\qquad Y(\phi)=\sum_{j=0}^MV_j^\phi .
 \end{equation}
@@ -271,111 +272,111 @@ Let $\calH h_J=v_J$ with $h_J=-\calH v_J$, $1\le J\le M$.
 \begin{lemma}\label{lem:cdecay}
 Let $k\ge2$, $\phi_1,\dots,\phi_k\in\{0,\theta\}$ and $J=\max j_i\ge1$. There are $C$, $C'$ depending only on $\beta$ and $k$ with the following properties.
 \begin{enumerate}\itemsep0pt
-\item[\textup{(a)}] If $k\ge3$, then $\bigl|\bigl\langle\kappa\bigl(V_{j_1}^{\phi_1},\dots,V_{j_k}^{\phi_k}\bigr)\bigr\rangle\bigr|\le CJ^{C'}2^{-J}$.
-\item[\textup{(b)}] If $k=2$, then $\beta\,\kappa\bigl(V_{j_1}^{\phi_1},V_{j_2}^{\phi_2}\bigr)=\varpi+\calO\bigl(J^{C'}2^{-J}\bigr)$, where $\varpi$ depends on $N$, $\theta$, $j_i$ and $\phi_i$, but not on $\beta$.
+\item[\textup{(a)}] If $k\ge3$, then $\bigl|\bigl\langle\cum\bigl(V_{j_1}^{\phi_1},\dots,V_{j_k}^{\phi_k}\bigr)\bigr\rangle\bigr|\le CJ^{C'}2^{-J}$.
+\item[\textup{(b)}] If $k=2$, then $\beta\,\cum\bigl(V_{j_1}^{\phi_1},V_{j_2}^{\phi_2}\bigr)=\varpi+\calO\bigl(J^{C'}2^{-J}\bigr)$, where $\varpi$ depends on $N$, $\theta$, $j_i$ and $\phi_i$, but not on $\beta$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Let $j_1=J$. We apply \eqref{eq:cloop} with $h=h_J(\cdot-\phi_1)$, $m=k-1$ and $X_l=V_{j_{l+1}}^{\phi_{l+1}}$; from now on $v_l$, $\phi_l$, $j_l$ denote the function, the centre and the index of $X_l$. Functions with $j_l=0$ are first replaced by $v_l*\chi_\epsilon$ with $\epsilon>0$. The constants below do not depend on $\epsilon$, because $\nu(v_l*\chi_\epsilon)$ is an average of translates of $V_0$, and at the end we let $\epsilon\to0$ with fixed $N$ in the averaged inequality, by dominated convergence. After division by $\frac{\beta N}2$ the first two terms on the right of \eqref{eq:cloop} are $\calO(J^{C'}2^{-J})$ by Lemma \ref{lem:hJ} and H\"older's inequality. In the last term we write $h=h(\phi_l)+(h-h(\phi_l))$.
+Let $j_1=J$. We apply~\eqref{eq:cloop} with $h=h_J(\cdot-\phi_1)$, $m=k-1$ and $\nu_l=V_{j_{l+1}}^{\phi_{l+1}}$; from now on $v_l$, $\phi_l$, $j_l$ denote the function, the centre and the index of $\nu_l$. Functions with $j_l=0$ are first replaced by $v_l*\chi_\epsilon$ with $\epsilon>0$. The constants below do not depend on $\epsilon$, because $\nu(v_l*\chi_\epsilon)$ is an average of translates of $V_0$, and at the end we let $\epsilon\to0$ with fixed $N$ in the averaged inequality, by dominated convergence. After division by $\frac{\beta N}2$ the first two terms on the right of~\eqref{eq:cloop} are $\calO(J^{C'}2^{-J})$ by Lemma~\ref{lem:hJ} and H\"older's inequality. In the last term we write $h=h(\phi_l)+(h-h(\phi_l))$.
 
-\emph{The second part.} Let $j_l\ge1$. On the support of $v_l'$, whose length is $\calO(\ell_{j_l})$ with $\ell_{j_l}\le\ell_J$, we have $|h-h(\phi_l)|\le C\ell_{j_l}/\ell_J$ by \eqref{eq:hJ}. So $\frac1N(h-h(\phi_l))v_l'$ is $\frac1{N\ell_J}=2^{-J}$ times a function that satisfies the same bounds as $v_{j_l}$, and the norm in $L^q$ of its integral with respect to $\nu$ is at most $CJ^{1/2}2^{-J}$, as in Lemma \ref{lem:hJ}. Let $j_l=0$. Then $v_l'=\chi_\epsilon(\cdot-\phi_l)-\chi_{\ell_1}*\chi_\epsilon(\cdot-\phi_l)$. On the support of the first term $|h-h(\phi_l)|\le C\epsilon/\ell_J$, and $\chi_\epsilon\le C/\epsilon$. So this term contributes at most $C\ell_J^{-1}$ times the number of points at distance at most $\epsilon$ from $\phi_l$, which is bounded by $N$ and tends to zero in probability as $\epsilon\to0$. The other term is estimated as before. If $m\ge2$, we may replace $\mu$ by $\nu$ in the cumulant, and the second part contributes $\calO(J^{C'}2^{-J})$. If $m=1$, the cumulant is the expectation. Since $\bbE\nu=0$, the whole last term in \eqref{eq:cloop} is $\frac N{2\pi}\int hv_1'\dd t$, which does not depend on $\beta$. This proves (b) with $\varpi=\frac1\pi\int hv_1'\dd t$.
+\emph{The second part.} Let $j_l\ge1$. On the support of $v_l'$, whose length is $\calO(\ell_{j_l})$ with $\ell_{j_l}\le\ell_J$, we have $|h-h(\phi_l)|\le C\ell_{j_l}/\ell_J$ by~\eqref{eq:hJ}. So $\frac1N(h-h(\phi_l))v_l'$ is $\frac1{N\ell_J}=2^{-J}$ times a function that satisfies the same bounds as $v_{j_l}$, and the norm in $L^q$ of its integral with respect to $\nu$ is at most $CJ^{1/2}2^{-J}$, as in Lemma~\ref{lem:hJ}. Let $j_l=0$. Then $v_l'=\chi_\epsilon(\cdot-\phi_l)-\chi_{\ell_1}*\chi_\epsilon(\cdot-\phi_l)$. On the support of the first term $|h-h(\phi_l)|\le C\epsilon/\ell_J$, and $\chi_\epsilon\le C/\epsilon$. So this term contributes at most $C\ell_J^{-1}$ times the number of points at distance at most $\epsilon$ from $\phi_l$, which is bounded by $N$ and tends to zero in probability as $\epsilon\to0$. The other term is estimated as before. If $m\ge2$, we may replace $\mu$ by $\nu$ in the cumulant, and the second part contributes $\calO(J^{C'}2^{-J})$. If $m=1$, the cumulant is the expectation. Since $\bbE\nu=0$, the whole last term in~\eqref{eq:cloop} is $\frac N{2\pi}\int hv_1'\dd t$, which does not depend on $\beta$. This proves (b) with $\varpi=\frac1\pi\int hv_1'\dd t$.
 
-\emph{The first part, $m\ge2$.} We have $\nu(v_l')=-\partial_{\phi_l}\nu(v_l)$, where $v_l$ is translated with $\phi_l$. Let $G(\theta)=\kappa(X_1,\dots,X_m)$. By rotation invariance the simultaneous translation of all functions does not change the cumulant. Hence the first part is
+\emph{The first part, $m\ge2$.} We have $\nu(v_l')=-\partial_{\phi_l}\nu(v_l)$, where $v_l$ is translated with $\phi_l$. Let $G(\theta)=\cum(\nu_1,\dots,\nu_m)$. By rotation invariance the simultaneous translation of all functions does not change the cumulant. Hence the first part is
 \begin{equation}
 -\frac2{\beta N}\,\bigl(h(\theta)-h(0)\bigr)\,G'(\theta),\qquad h(\theta)-h(0)=\pm e(\theta),\quad e=h_J-h_J(0),
 \end{equation}
-because $h_J$ is even; it is zero if all $\phi_l$ coincide. We have $|G|\le CJ^{C'}$, $|e|\le C$, and $\int_0^\pi|e'|\dd\theta\le C$ by \eqref{eq:hJ}. Moreover, $|e|+\theta|e'|\le C\theta/\ell_J\le CL2^{-J}$ for $\theta\le4\pi L/N$. Averaging over $\theta$, which runs through an interval of length $2\pi L/N$, and integrating by parts we obtain at most
+because $h_J$ is even; it is zero if all $\phi_l$ coincide. We have $|G|\le CJ^{C'}$, $|e|\le C$, and $\int_0^\pi|e'|\dd\theta\le C$ by~\eqref{eq:hJ}. Moreover, $|e|+\theta|e'|\le C\theta/\ell_J\le CL2^{-J}$ for $\theta\le4\pi L/N$. Averaging over $\theta$, which runs through an interval of length $2\pi L/N$, and integrating by parts we obtain at most
 \begin{equation}
 \frac C{N}\cdot\frac NL\cdot J^{C'}\min(1,L2^{-J})\le CJ^{C'}2^{-J}.\qedhere
 \end{equation}
 \end{proof}
 
 \begin{lemma}[mixing]\label{lem:mixing}
-Let $R>0$, and let $\Pi_0$ and $\Pi_y$ be the restrictions of the $\Sine_\beta$ process with density $\frac1{2\pi}$ to $[0,R]$ and to $[y,y+R]$, the latter translated by $-y$. As $y\to\infty$, $(\Pi_0,\Pi_y)$ converges in law to a pair of independent copies of $\Pi_0$.
+Let $R>0$, and let $\Pi_0$ and $\Pi_\xi$ be the restrictions of the $\Sine_\beta$ process with density $\frac1{2\pi}$ to $[0,R]$ and to $[\xi,\xi+R]$, the latter translated by $-\xi$. As $\xi\to\infty$, $(\Pi_0,\Pi_\xi)$ converges in law to a pair of independent copies of $\Pi_0$.
 \end{lemma}
 \begin{proof}
-By \cite{VV} the numbers of points in $[0,\lambda]$, $\lambda\ge0$, are jointly distributed as $\alpha_\lambda(\infty)/2\pi$, where
+By~\cite{VV} the numbers of points in $[0,\lambda]$, $\lambda\ge0$, are jointly distributed as $\alpha_\lambda(\infty)/2\pi$, where
 \begin{equation}\label{eq:carousel}
 \dd\alpha_\lambda=\lambda f\dd t+\Re\bigl((\rme^{-\rmi\alpha_\lambda}-1)\dd Z\bigr),\qquad f(t)=\tfrac\beta4\rme^{-\beta t/4},\qquad\alpha_\lambda(0)=0,
 \end{equation}
-and $Z$ is a complex Brownian motion with standard real and imaginary parts. Let $\alpha_\mu^y=\alpha_{y+\mu}-\alpha_y$ and $\dd Z^y=\rme^{-\rmi\alpha_y}\dd Z$. Then $Z^y$ is a complex Brownian motion, and $\alpha_\mu^y$ solves \eqref{eq:carousel} with $\mu$, $Z^y$ in place of $\lambda$, $Z$.
+and $Z$ is a complex Brownian motion with standard real and imaginary parts. Let $\alpha_\mu^\xi =\alpha_{\xi+\mu}-\alpha_\xi$ and $\dd Z^\xi =\rme^{-\rmi\alpha_\xi}\dd Z$. Then $Z^\xi$ is a complex Brownian motion, and $\alpha_\mu^\xi$ solves~\eqref{eq:carousel} with $\mu$, $Z^\xi$ in place of $\lambda$, $Z$.
 
-Fix $T>0$. We have $\dd\langle Z,Z^y\rangle=0$ and $\dd\langle Z,\overline{Z^y}\rangle=2\rme^{\rmi\alpha_y}\dd t$. By It\^o's formula $\rme^{\rmi\alpha_y}yf\dd t$ is the sum of $-\rmi\dd(\rme^{\rmi\alpha_y})$ and of terms $\rme^{\rmi\alpha_y}\dd N_y$ and $\rme^{\rmi\alpha_y}\dd t$ with coefficients bounded independently of $y$, where $N_y$ is the martingale part of $\alpha_y$. We divide by $yf$, which is at least $cy$ on $[0,T]$, and integrate by parts. So $\int_0^t\rme^{\rmi\alpha_y}\dd\tau\to0$ in probability, uniformly for $t\le T$. Hence $(Z,Z^y)$ converges in law on $[0,T]$ to a pair of independent Brownian motions, by the martingale characterization. For finitely many $\lambda_i,\mu_j\in[0,R]$ the family $(Z,Z^y,\alpha_{\lambda_i},\alpha^y_{\mu_j})$ is tight, and each limit solves the equations \eqref{eq:carousel}, whose coefficients are Lipschitz continuous, with independent Brownian motions. Therefore $(\alpha_{\lambda_i}(T))_i$ and $(\alpha_{\mu_j}^y(T))_j$ are asymptotically independent. The difference $\alpha_\mu^y(\infty)-\alpha_\mu^y(T)$ has the same law as $\alpha_\mu(\infty)-\alpha_\mu(T)$ and tends to zero in probability as $T\to\infty$, uniformly in $y$. So the numbers of points in finitely many intervals are asymptotically independent, with the right marginals.
+Fix $T>0$. We have $\dd\langle Z,Z^\xi\rangle=0$ and $\dd\langle Z,\overline{Z^\xi}\rangle=2\rme^{\rmi\alpha_\xi}\dd t$. By It\^o's formula $\rme^{\rmi\alpha_\xi}\xi f\dd t$ is the sum of $-\rmi\dd(\rme^{\rmi\alpha_\xi})$ and of terms $\rme^{\rmi\alpha_\xi}\dd N_\xi$ and $\rme^{\rmi\alpha_\xi}\dd t$ with coefficients bounded independently of $\xi$, where $N_\xi$ is the martingale part of $\alpha_\xi$. We divide by $\xi f$, which is at least $c\xi$ on $[0,T]$, and integrate by parts. So $\int_0^t\rme^{\rmi\alpha_\xi}\dd\tau\to0$ in probability, uniformly for $t\le T$. Hence $(Z,Z^\xi )$ converges in law on $[0,T]$ to a pair of independent Brownian motions, by the martingale characterization. For finitely many $\lambda_i,\mu_j\in[0,R]$ the family $(Z,Z^\xi,\alpha_{\lambda_i},\alpha^\xi _{\mu_j})$ is tight, and each limit solves the equations~\eqref{eq:carousel}, whose coefficients are Lipschitz continuous, with independent Brownian motions. Therefore $(\alpha_{\lambda_i}(T))_i$ and $(\alpha_{\mu_j}^\xi (T))_j$ are asymptotically independent. The difference $\alpha_\mu^\xi (\infty)-\alpha_\mu^\xi (T)$ has the same law as $\alpha_\mu(\infty)-\alpha_\mu(T)$ and tends to zero in probability as $T\to\infty$, uniformly in $\xi$. So the numbers of points in finitely many intervals are asymptotically independent, with the right marginals.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:constant}]
-We let first $N\to\infty$ with fixed $L$, and then $L\to\infty$. As $N\to\infty$ the point process $\{N\theta_j\}$ converges to $\Sine_\beta$ with density $\frac1{2\pi}$ \cite{KS,VV,Nakano}. All moments of local statistics are bounded by Lemma \ref{lem:moments}, so their cumulants converge. In particular $\kappa_k(X_N)\to\kappa_k(X)$ for the number $X_N$ in \eqref{eq:diff} with $\theta=2\pi x/N$, and by dominated convergence $\langle\kappa_k(X_N)\rangle\to\langle\kappa_k(X)\rangle$.
+\begin{proof}[Proof of Theorem~\ref{thm:constant}]
+We let first $N\to\infty$ with fixed $L$, and then $L\to\infty$. As $N\to\infty$ the point process $\{N\theta_j\}$ converges to $\Sine_\beta$ with density $\frac1{2\pi}$~\cite{KS,VV,Nakano}. All moments of local statistics are bounded by Lemma~\ref{lem:moments}, so their cumulants converge. In particular $\cum_k(X_N)\to\cum_k(X)$ for the number $X_N$ in~\eqref{eq:diff} with $\theta=2\pi x/N$, and by dominated convergence $\langle\cum_k(X_N)\rangle\to\langle\cum_k(X)\rangle$.
 
-\emph{Mixed cumulants.} Let $k\ge2$, $0<a<k$, and let $\kappa_{a,k-a}$ be the joint cumulant of $a$ copies of $Y(0)$ and $k-a$ copies of $Y(\theta)$. By \eqref{eq:vj} it is a sum of cumulants of $V^0_j$, $V^\theta_j$. For $J_0\ge1$ let $\Sigma_{<J_0}$ be the sum of the terms with all indices less than $J_0$. It is a finite sum. For fixed $j$ the variables $V_j^0$ and $V_j^\theta$ are functions of the points in windows of fixed size in the variable $N\theta_j$, near $0$ and near $2\pi x$. These functions are continuous at almost every configuration, because the only discontinuity, that of $v_0$, is at one point. So as $N\to\infty$ each term converges to the corresponding cumulant for $\Sine_\beta$. By Lemma \ref{lem:mixing}, translation invariance and boundedness of moments the latter tends to zero as $x\to\infty$, since a joint cumulant of two independent non-empty groups vanishes. Hence
+\emph{Mixed cumulants.} Let $k\ge2$, $0<l<k$, and let $\cum_{l,k-l}$ be the joint cumulant of $l$ copies of $Y(0)$ and $k-l$ copies of $Y(\theta)$. By~\eqref{eq:vj} it is a sum of cumulants of $V^0_j$, $V^\theta_j$. For $J_0\ge1$ let $\Sigma_{<J_0}$ be the sum of the terms with all indices less than $J_0$. It is a finite sum. For fixed $j$ the variables $V_j^0$ and $V_j^\theta$ are functions of the points in windows of fixed size in the variable $N\theta_j$, near $0$ and near $2\pi x$. These functions are continuous at almost every configuration, because the only discontinuity, that of $v_0$, is at one point. So as $N\to\infty$ each term converges to the corresponding cumulant for $\Sine_\beta$. By Lemma~\ref{lem:mixing}, translation invariance and boundedness of moments the latter tends to zero as $x\to\infty$, since a joint cumulant of two independent non-empty groups vanishes. Hence
 \begin{equation}\label{eq:lowterms}
 \lim_{x\to\infty}\lim_{N\to\infty}\Sigma_{<J_0}=0\qquad\text{for every }J_0 .
 \end{equation}
 Since $|\Sigma_{<J_0}|$ is bounded uniformly in $N$ and $x$, the same holds for the averages: $\langle\Sigma_{<J_0}\rangle$ tends to zero if first $N\to\infty$ and then $L\to\infty$.
 
-\emph{Case $k\ge3$.} There are at most $CJ^{k-1}$ terms with $\max j_i=J$. By Lemma \ref{lem:cdecay}(a) and \eqref{eq:lowterms},
+\emph{Case $k\ge3$.} There are at most $CJ^{k-1}$ terms with $\max j_i=J$. By Lemma~\ref{lem:cdecay}(a) and~\eqref{eq:lowterms},
 \begin{equation}
-\limsup_{L\to\infty}\limsup_{N\to\infty}|\langle\kappa_{a,k-a}\rangle|\le C\sum_{J\ge J_0}J^{C'}2^{-J}
+\limsup_{L\to\infty}\limsup_{N\to\infty}|\langle\cum_{l,k-l}\rangle|\le C\sum_{J\ge J_0}J^{C'}2^{-J}
 \end{equation}
-for every $J_0$, so the left side is zero. By \eqref{eq:diff}
+for every $J_0$, so the left side is zero. By~\eqref{eq:diff}
 \begin{equation}
-\kappa_k(X_N)=(1+(-1)^k)\,\kappa_k(Y(0))+\sum_{0<a<k}\tbinom ka(-1)^{k-a}\kappa_{a,k-a}.
+\cum_k(X_N)=(1+(-1)^k)\,\cum_k(Y(0))+\sum_{0<l<k}\tbinom kl(-1)^{k-l}\cum_{l,k-l}.
 \end{equation}
-With \eqref{eq:morris}, $\langle\kappa_k(X)\rangle\to(1+(-1)^k)c_k=2c_k$ as $L\to\infty$. By \eqref{eq:ak} $a_k=2c_k$.
+With~\eqref{eq:morris}, $\langle\cum_k(X)\rangle\to(1+(-1)^k)d_k=2d_k$ as $L\to\infty$. By~\eqref{eq:ak} $a_k=2d_k$.
 
-\emph{Case $k=2$.} Let $\operatorname{Cov}_\beta$ be the covariance of $Y(0)$ and $Y(\theta)$. By Lemma \ref{lem:cdecay}(b) the terms with $J\ge J_0$ in $\beta\operatorname{Cov}_\beta$ are independent of $\beta$ up to $C\sum_{J\ge J_0}J^{C'}2^{-J}$, where $C$ is taken for the two values $\beta$ and $2$. With \eqref{eq:lowterms} for both values we get
+\emph{Case $k=2$.} Let $\operatorname{Cov}_\beta$ be the covariance of $Y(0)$ and $Y(\theta)$. By Lemma~\ref{lem:cdecay}(b) the terms with $J\ge J_0$ in $\beta\operatorname{Cov}_\beta$ are independent of $\beta$ up to $C\sum_{J\ge J_0}J^{C'}2^{-J}$, where $C$ is taken for the two values $\beta$ and $2$. With~\eqref{eq:lowterms} for both values we get
 \begin{equation}
 \lim_{x\to\infty}\limsup_{N\to\infty}|\beta\operatorname{Cov}_\beta-2\operatorname{Cov}_2|=0 .
 \end{equation}
-For $\beta=2$ we use $\bbE|\sum_j\rme^{\rmi m\theta_j}|^2=\min(m,N)$, $m\ge1$, and $\mathsf y(t)=\frac1\pi\sum_{m\ge1}\frac{\sin mt}m$. Then
+For $\beta=2$ we use $\bbE|\sum_j\rme^{\rmi m\theta_j}|^2=\min(m,N)$, $m\ge1$, and $y(t)=\frac1\pi\sum_{m\ge1}\frac{\sin mt}m$. Then
 \begin{equation}
 \operatorname{Cov}_2=\frac1{2\pi^2}\sum_{m\ge1}\frac{\min(m,N)}{m^2}\cos m\theta=-\frac1{2\pi^2}\ln\Bigl(2\sin\frac\theta2\Bigr)-\frac1{2\pi^2}\sum_{m>N}\Bigl(\frac1m-\frac N{m^2}\Bigr)\cos m\theta .
 \end{equation}
-The coefficients in the last sum have total variation $\calO(1/N)$, so by partial summation it is $\calO(1/(N\theta))=\calO(1/x)$. Thus $\operatorname{Cov}_\beta=-\frac1{\beta\pi^2}\ln\frac{2\pi x}N+\varepsilon$, where $\limsup_{N\to\infty}|\varepsilon|\to0$ as $x\to\infty$. By \eqref{eq:morris}
+The coefficients in the last sum have total variation $\calO(1/N)$, so by partial summation it is $\calO(1/(N\theta))=\calO(1/x)$. Thus $\operatorname{Cov}_\beta=-\frac1{\beta\pi^2}\ln\frac{2\pi x}N+\varepsilon$, where $\limsup_{N\to\infty}|\varepsilon|\to0$ as $x\to\infty$. By~\eqref{eq:morris}
 \begin{equation}
-\kappa_2(X_N)=2\kappa_2(Y(0))-2\operatorname{Cov}_\beta=\frac2{\beta\pi^2}\ln N+2c_2+\frac2{\beta\pi^2}\ln\frac{2\pi x}N-2\varepsilon+o(1),
+\cum_2(X_N)=2\cum_2(Y(0))-2\operatorname{Cov}_\beta=\frac2{\beta\pi^2}\ln N+2d_2+\frac2{\beta\pi^2}\ln\frac{2\pi x}N-2\varepsilon+o(1),
 \end{equation}
-and $\kappa_2(X)=\frac2{\beta\pi^2}\ln2\pi x+2c_2+o(1)$ as $x\to\infty$. By \eqref{eq:ak} $a_2=2c_2$.
+and $\cum_2(X)=\frac2{\beta\pi^2}\ln2\pi x+2d_2+o(1)$ as $x\to\infty$. By~\eqref{eq:ak} $a_2=2d_2$.
 
-Since also $a_1=0=2c_1$, the functions $\ln A$ and $2\ln C_\beta$ have the same Taylor series at $b=0$. So $A=C_\beta^2$ near $0$, and by analyticity in $|\Re b|<\frac12$. With Lemma \ref{lem:near} this proves the theorem.
+Since also $a_1=0=2d_1$, the functions $\ln A$ and $2\ln C_\beta$ have the same Taylor series at $b=0$. So $A=C_\beta^2$ near $0$, and by analyticity in $|\Re b|<\frac12$. With Lemma~\ref{lem:near} this proves the theorem.
 \end{proof}
 \appendix
 \section{The rotating degeneracy}\label{app:rot}
 Let $\Pi$ be as in the proof of Lemma~\ref{lem:step}, $p(\theta,\sigma)=1-\cos(\theta-\sigma)$, and consider
 \begin{equation}\label{eq:trunc}
-\partial_\sigma\omega=\frac a\sigma\,\Pi D\left(p\,D\omega\right),\qquad\omega=\Pi\omega,
+\partial_\sigma\omega=\frac\kappa\sigma\,\Pi D\left(p\,D\omega\right),\qquad\omega=\Pi\omega,
 \end{equation}
 or the same equation without $\Pi$. As $D^*=-D+\mathrm{const}$, integration by parts gives
 \begin{equation}\label{eq:energyrot}
 \frac{\dd}{\dd\sigma}\|\omega\|^2\le-\frac{c}\sigma\|\sqrt p\,D\omega\|^2+\frac C\sigma\|\omega\|^2 ,
 \end{equation}
-with norms in $L^2(0,2\pi)$. Here $c,C$ depend only on a compact set of $(a,b)$ with $\Re a>0$. The degeneracy of $p$ does no harm: the solutions of the equations with $p+\varepsilon$ in place of $p$ satisfy the estimates uniformly in $\varepsilon$. The diffusion coefficient vanishes at $\theta=\sigma$, but during one period this point moves around the circle.
+with norms in $L^2(0,2\pi)$. Here $c,C$ depend only on a compact set of $(\kappa,b)$ with $\Re \kappa>0$. The degeneracy of $p$ does no harm: the solutions of the equations with $p+\varepsilon$ in place of $p$ satisfy the estimates uniformly in $\varepsilon$. The diffusion coefficient vanishes at $\theta=\sigma$, but during one period this point moves around the circle.
 
 \begin{lemma}\label{lem:high}
-There are $c,M_0>0$, depending only on the compact set of $(a,b)$, such that for $M\ge M_0$ and $\tau\ge\tau_M$ the solutions of \eqref{eq:trunc} satisfy
+There are $c,M_0>0$, depending only on the compact set of $(\kappa,b)$, such that for $M\ge M_0$ and $\tau\ge\tau_M$ the solutions of~\eqref{eq:trunc} satisfy
 \begin{equation}
 \|\omega(\tau+2\pi)\|^2\le\left(1-\frac{cM^2}\tau\right)\|\omega(\tau)\|^2 .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Let $\calE=\|\omega(\tau)\|^2$, $\calE_1=\|\omega(\tau+2\pi)\|^2$ and $L=\frac1\tau\int_\tau^{\tau+2\pi}\|\sqrt p\,D\omega\|^2\dd\sigma$. By \eqref{eq:energyrot} $\|\omega\|^2\le2\calE$ on $[\tau,\tau+2\pi]$ for large $\tau$, and
+Let $e=\|\omega(\tau)\|^2$, $e_1=\|\omega(\tau+2\pi)\|^2$ and $L=\frac1\tau\int_\tau^{\tau+2\pi}\|\sqrt p\,D\omega\|^2\dd\sigma$. By~\eqref{eq:energyrot} $\|\omega\|^2\le2e$ on $[\tau,\tau+2\pi]$ for large $\tau$, and
 \begin{equation}\label{eq:first}
-\calE_1\le\left(1+\frac C\tau\right)\calE-cL .
+e_1\le\left(1+\frac C\tau\right)e-cL .
 \end{equation}
 Let $\chi_1^2+\chi_2^2=1$ be a smooth partition of unity on the circle such that in the coordinate $\theta-\tau$ the supports of $\chi_1$ and $\chi_2$ are contained in $[-\frac15,\pi+\frac15]$ and $[\pi-\frac15,2\pi+\frac15]$. Let $I_1=[\tau+\pi+1,\tau+2\pi-1]$ and $I_2=[\tau+1,\tau+\pi-1]$. Then $p\ge c$ for $\theta\in\operatorname{supp}\chi_j$ and $\sigma\in I_j$.
 
-We first estimate the growth of $\|\chi_j\omega\|^2$. We multiply \eqref{eq:trunc} by $\chi_j^2\overline\omega$ and write $\Pi\chi_j^2\omega=\chi_j^2\omega-(1-\Pi)\chi_j^2\omega$. In the first term integration by parts gives a non-positive term and terms bounded by $\frac C\sigma\left(\|\sqrt p\,D\omega\|+\|\omega\|\right)\|\omega\|$. In the second term $D^*$ acts on a trigonometric polynomial of degree $M$, so that it is bounded by $\frac{CM}\sigma\left(\|\sqrt p\,D\omega\|+\|\omega\|\right)\|\omega\|$. Integrating in $\sigma$, we see that $\|\chi_j\omega\|^2$ increases between any two times in $[\tau,\tau+2\pi]$ at most by $CM\left(\sqrt{L\calE/\tau}+\calE/\tau\right)$. Hence
+We first estimate the growth of $\|\chi_j\omega\|^2$. We multiply~\eqref{eq:trunc} by $\chi_j^2\overline\omega$ and write $\Pi\chi_j^2\omega=\chi_j^2\omega-(1-\Pi)\chi_j^2\omega$. In the first term integration by parts gives a non-positive term and terms bounded by $\frac C\sigma\left(\|\sqrt p\,D\omega\|+\|\omega\|\right)\|\omega\|$. In the second term $D^*$ acts on a trigonometric polynomial of degree $M$, so that it is bounded by $\frac{CM}\sigma\left(\|\sqrt p\,D\omega\|+\|\omega\|\right)\|\omega\|$. Integrating in $\sigma$, we see that $\|\chi_j\omega\|^2$ increases between any two times in $[\tau,\tau+2\pi]$ at most by $CM\left(\sqrt{Le/\tau}+e/\tau\right)$. Hence
 \begin{equation}\label{eq:avg}
-\calE_1=\sum_{j=1,2}\|\chi_j\omega(\tau+2\pi)\|^2\le\sum_{j=1,2}\frac1{|I_j|}\int_{I_j}\|\chi_j\omega\|^2\dd\sigma+CM\left(\sqrt{\frac{L\calE}\tau}+\frac{\calE}\tau\right).
+e_1=\sum_{j=1,2}\|\chi_j\omega(\tau+2\pi)\|^2\le\sum_{j=1,2}\frac1{|I_j|}\int_{I_j}\|\chi_j\omega\|^2\dd\sigma+CM\left(\sqrt{\frac{Le}\tau}+\frac{e}\tau\right).
 \end{equation}
-In the integral we split $\chi_j\omega$ into modes with $|m|\le M/2$ and $|m|>M/2$. Since $\omega$ has only modes with $|m|>M$ and $\chi_j$ is smooth, the first part has squared norm at most $CM^{-2}\calE$. The second part has squared norm at most $4M^{-2}\|\partial_\theta(\chi_j\omega)\|^2\le CM^{-2}\left(\|\chi_jD\omega\|^2+\|\omega\|^2\right)$, and for $\sigma\in I_j$ we have $\|\chi_jD\omega\|^2\le C\|\sqrt p\,D\omega\|^2$. Therefore
+In the integral we split $\chi_j\omega$ into modes with $|m|\le M/2$ and $|m|>M/2$. Since $\omega$ has only modes with $|m|>M$ and $\chi_j$ is smooth, the first part has squared norm at most $CM^{-2}e$. The second part has squared norm at most $4M^{-2}\|\partial_\theta(\chi_j\omega)\|^2\le CM^{-2}\left(\|\chi_jD\omega\|^2+\|\omega\|^2\right)$, and for $\sigma\in I_j$ we have $\|\chi_jD\omega\|^2\le C\|\sqrt p\,D\omega\|^2$. Therefore
 \begin{equation}\label{eq:second}
-\calE_1\le\frac C{M^2}\left(\tau L+\calE\right)+CM\left(\sqrt{\frac{L\calE}\tau}+\frac{\calE}\tau\right).
+e_1\le\frac C{M^2}\left(\tau L+e\right)+CM\left(\sqrt{\frac{Le}\tau}+\frac{e}\tau\right).
 \end{equation}
-Let $\eta>0$. If $L\ge\eta M^2\calE/\tau$, the claim follows from \eqref{eq:first} for $M\ge M_0(\eta)$. If $L<\eta M^2\calE/\tau$, then \eqref{eq:second} gives
+Let $\eta>0$. If $L\ge\eta M^2e/\tau$, the claim follows from~\eqref{eq:first} for $M\ge M_0(\eta)$. If $L<\eta M^2e/\tau$, then~\eqref{eq:second} gives
 \begin{equation}
-\calE_1\le\left(C\eta+\frac C{M^2}+\frac{CM^2\sqrt\eta+CM}\tau\right)\calE .
+e_1\le\left(C\eta+\frac C{M^2}+\frac{CM^2\sqrt\eta+CM}\tau\right)e .
 \end{equation}
-We choose $\eta$ such that $C\eta\le\frac18$, then $M_0$, and then $\tau_M$, so that $\calE_1\le\frac12\calE$.
+We choose $\eta$ such that $C\eta\le\frac18$, then $M_0$, and then $\tau_M$, so that $e_1\le\frac12e$.
 \end{proof}
 
 \section{Two estimates for the circular ensemble}\label{app:cue}
@@ -385,11 +386,11 @@ In this appendix the notation is that of Section~\ref{sec:constant}.
 For $q\ge1$ there is $C$ with $\|Y(\phi)-Y(\phi')\|_q\le C\,\ln^{1/2}(2+N|\phi-\phi'|)$ for all $N$, $\phi$, $\phi'$.
 \end{lemma}
 \begin{proof}
-We may assume that $\phi=0$, $\phi'=\theta\in(0,\pi]$ and $q\ge2$. We use the description of the ensemble in \cite[Theorem 1.9, Lemma 2.1, Proposition 2.2]{KS}. Let $\gamma_0,\dots,\gamma_{N-2}$ be independent variables in the unit disc, where $\gamma_k$ has the density proportional to $(1-|z|^2)^{\beta(k+1)/2-1}$, and
+We may assume that $\phi=0$, $\phi'=\theta\in(0,\pi]$ and $q\ge2$. We use the description of the ensemble in~\cite[Theorem 1.9, Lemma 2.1, Proposition 2.2]{KS}. Let $\gamma_0,\dots,\gamma_{N-2}$ be independent variables in the unit disc, where $\gamma_k$ has the density proportional to $(1-|z|^2)^{\beta(k+1)/2-1}$, and
 \begin{equation}
 \psi_0=\theta,\qquad\psi_{k+1}=\psi_k+\theta+\Upsilon(\psi_k,\gamma_k),\qquad\Upsilon(\psi,\gamma)=2\Im\ln\frac{1-\gamma}{1-\gamma\rme^{\rmi\psi}} .
 \end{equation}
-Then $\psi_k\ge0$, and $X_N$ is distributed as the number of points of $\omega+2\pi\bbZ$ in $(0,\psi_{N-1})$, where $\omega$ is uniform on $(0,2\pi)$ and independent of the $\gamma_k$. This number differs from $\psi_{N-1}/2\pi$ by at most one. Let $\calF_k$ be generated by $\gamma_0,\dots,\gamma_{k-1}$. Since the law of $\gamma_k$ is invariant under rotations, $\bbE[\Upsilon(\psi_k,\gamma_k)|\calF_k]=0$. So $\bbE\psi_k=(k+1)\theta$, and by \eqref{eq:diff} it suffices to estimate the martingale $\calM=\psi_{N-1}-N\theta$.
+Then $\psi_k\ge0$, and $X_N$ is distributed as the number of points of $\omega+2\pi\bbZ$ in $(0,\psi_{N-1})$, where $\omega$ is uniform on $(0,2\pi)$ and independent of the $\gamma_k$. This number differs from $\psi_{N-1}/2\pi$ by at most one. Let $\calF_k$ be generated by $\gamma_0,\dots,\gamma_{k-1}$. Since the law of $\gamma_k$ is invariant under rotations, $\bbE[\Upsilon(\psi_k,\gamma_k)|\calF_k]=0$. So $\bbE\psi_k=(k+1)\theta$, and by~\eqref{eq:diff} it suffices to estimate the martingale $\varDelta=\psi_{N-1}-N\theta$.
 
 We have $|\Upsilon|\le2\pi$ and $\Upsilon(\psi,\gamma)=\Im\sum_{l\ge1}\frac2l(\rme^{\rmi l\psi}-1)\gamma^l$. By Parseval's formula, for $\gamma$ uniform on $|\gamma|=\varrho$ and $\psi\ge0$,
 \begin{equation}
@@ -399,7 +400,7 @@ because $|\rme^{\rmi l\psi}-1|^2\le\min(4,2l\psi)$. As $\bbE|\gamma_k|^2=\frac2{
 \begin{equation}\label{eq:bracket}
 \bbE\left[\Upsilon(\psi_k,\gamma_k)^2|\calF_k\right]\le\frac C{k+1}\,\bar\psi_k,\qquad\bar\psi_k=\min(1,\psi_k).
 \end{equation}
-By the inequality of Burkholder and Rosenthal, $\|\calM\|_q\le C\bigl(\|\langle\calM\rangle\|_{q/2}^{1/2}+1\bigr)$, where $\langle\calM\rangle$ is the sum of the left sides of \eqref{eq:bracket}. The terms with $(k+1)\theta\ge1$ contribute at most $C\ln(2+N\theta)$ to $\|\langle\calM\rangle\|_{q/2}$. For $(k+1)\theta<1$ we have $\|\bar\psi_k\|_{q/2}\le(\bbE\bar\psi_k)^{2/q}\le((k+1)\theta)^{2/q}$, since $q\ge2$, and $\sum_{k+1<1/\theta}(k+1)^{-1}((k+1)\theta)^{2/q}\le C$.
+By the inequality of Burkholder and Rosenthal, $\|\varDelta\|_q\le C\bigl(\|\langle\varDelta\rangle\|_{q/2}^{1/2}+1\bigr)$, where $\langle\varDelta\rangle$ is the sum of the left sides of~\eqref{eq:bracket}. The terms with $(k+1)\theta\ge1$ contribute at most $C\ln(2+N\theta)$ to $\|\langle\varDelta\rangle\|_{q/2}$. For $(k+1)\theta<1$ we have $\|\bar\psi_k\|_{q/2}\le(\bbE\bar\psi_k)^{2/q}\le((k+1)\theta)^{2/q}$, since $q\ge2$, and $\sum_{k+1<1/\theta}(k+1)^{-1}((k+1)\theta)^{2/q}\le C$.
 \end{proof}
 \begin{lemma}\label{lem:hJ}
 Let $1\le J\le M$, $h_J=-\calH v_J$ and $d(x)=\ell_J+|x|$. Then $\calH h_J=v_J$, $h_J$ is even, and
@@ -409,9 +410,9 @@ Let $1\le J\le M$, $h_J=-\calH v_J$ and $d(x)=\ell_J+|x|$. Then $\calH h_J=v_J$,
 For $q\ge1$ we have $\|V_J^\phi\|_q\le CJ^{1/2}$, $\|V_0^\phi\|_q\le C$, $\frac1N\|Q(h_J)\|_q\le CJ\,2^{-J}$ and $\frac1N\|\nu(h_J')\|_q\le CJ^{1/2}2^{-J}$. The last two bounds also hold for translates of $h_J$.
 \end{lemma}
 \begin{proof}
-For $J<M$ and $|x|\ge2\ell_{J+1}$, \eqref{eq:hJ} follows by differentiating the kernel. For smaller $|x|$, and for $J=M$, we use $\calH v_J^{(m)}$ and $|\calH f|\le C(\ell\sup|f'|+\sup|f|)$ for $f$ supported in an interval of length $C\ell$.
+For $J<M$ and $|x|\ge2\ell_{J+1}$,~\eqref{eq:hJ} follows by differentiating the kernel. For smaller $|x|$, and for $J=M$, we use $\calH v_J^{(m)}$ and $|\calH f|\le C(\ell\sup|f'|+\sup|f|)$ for $f$ supported in an interval of length $C\ell$.
 
-By \eqref{eq:nuY} with $\phi_0=\phi$ and Lemma \ref{lem:moments}, $\|V_J^\phi\|_q\le C\sup_{|t|\le\ell_{J+1}}\ln^{1/2}(2+N|t|)\int|v_J'|\dd t\le CJ^{1/2}$ for $J<M$; for $J=M$ the same holds with $|t|\le\pi$. Since $\chi$ is even, $V_0^\phi=\int\chi_{\ell_1}(t)(Y(\phi)-Y(\phi+t))\dd t$, which gives the bound for $V_0^\phi$. In the same way $\frac1N\|\nu(h_J')\|_q\le\frac CN\int\ell_Jd^{-3}\ln^{1/2}(2+N|x|)\dd x\le CJ^{1/2}/(N\ell_J)$.
+By~\eqref{eq:nuY} with $\phi_0=\phi$ and Lemma~\ref{lem:moments}, $\|V_J^\phi\|_q\le C\sup_{|t|\le\ell_{J+1}}\ln^{1/2}(2+N|t|)\int|v_J'|\dd t\le CJ^{1/2}$ for $J<M$; for $J=M$ the same holds with $|t|\le\pi$. Since $\chi$ is even, $V_0^\phi=\int\chi_{\ell_1}(t)(Y(\phi)-Y(\phi+t))\dd t$, which gives the bound for $V_0^\phi$. In the same way $\frac1N\|\nu(h_J')\|_q\le\frac CN\int\ell_Jd^{-3}\ln^{1/2}(2+N|x|)\dd x\le CJ^{1/2}/(N\ell_J)$.
 
 For $Q$ we claim that
 \begin{equation}\label{eq:K}
@@ -421,14 +422,14 @@ If $|x-t|\le\frac12\max(d(x),d(t))$, then $d(x)$ and $d(t)$ are comparable, also
 \begin{equation}
 C\left(\frac{|h_J'(x)|+|h_J'(t)|}{|x-t|^2}+\frac{|h_J(x)|+|h_J(t)|}{|x-t|^3}\right)\le C\ell_J\left(\frac1{d(t)^2d(x)^2}+\frac1{d(t)\,d(x)^3}\right).
 \end{equation}
-Since $K_{h_J}$ is periodic, $Q(h_J)=\iint\partial_x\partial_tK_{h_J}\,(Y(x)-Y(0))(Y(t)-Y(0))\dd x\dd t$, and by H\"older's inequality and Lemma \ref{lem:moments}
+Since $K_{h_J}$ is periodic, $Q(h_J)=\iint\partial_x\partial_tK_{h_J}\,(Y(x)-Y(0))(Y(t)-Y(0))\dd x\dd t$, and by H\"older's inequality and Lemma~\ref{lem:moments}
 \begin{equation}
 \|Q(h_J)\|_q\le C\ell_J\Bigl(\int d(x)^{-2}\ln^{1/2}(2+N|x|)\dd x\Bigr)^2\le C\ell_J^{-1}J .\qedhere
 \end{equation}
 \end{proof}
 
 \section{Verification script}\label{app:scripts}
-The script \texttt{scripts/long\_intervals.py} checks Theorem~\ref{thm:full} at $\beta=2,4,6$ and $s=0.1,0.4,0.7$. It computes $F_\beta$ from the sine kernel problem and the linear equations of \cite{EvenBeta}, fits the amplitudes of $k=0,\pm1,\pm2$ by linear least squares, and compares them with $C_\beta(b+k)^2$, and the coefficient of $1/(2\pi x)$ with $c_1$. It uses \texttt{even\_beta/scripts/even\_beta.py} of the same repository.
+The script \texttt{scripts/long\_intervals.py} checks Theorem~\ref{thm:full} at $\beta=2,4,6$ and $s=0.1,0.4,0.7$. It computes $F_\beta$ from the sine kernel problem and the linear equations of~\cite{EvenBeta}, fits the amplitudes of $k=0,\pm1,\pm2$ by linear least squares, and compares them with $C_\beta(b+k)^2$, and the coefficient of $1/(2\pi x)$ with $d_1$. It uses \texttt{even\_beta/scripts/even\_beta.py} of the same repository.
 
 \printbibliography
 \end{document}

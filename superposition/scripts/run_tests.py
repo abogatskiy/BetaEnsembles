@@ -1,5 +1,5 @@
 """Test of formula (C): direct continuation (curved contours, tracked arguments) against the sum of real integrals weighted by (C).
-usage: run_tests.py case_index ...    Columns: relative difference; then the controls, which must not be small."""
+usage: run_tests.py A B2 ... (labels or their first letters)    Columns: relative difference; then the controls, which must not be small."""
 import numpy as np, sys, time
 import continuation as C
 

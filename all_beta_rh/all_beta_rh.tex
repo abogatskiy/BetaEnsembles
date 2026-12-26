@@ -41,7 +41,7 @@
 \def\up{{\uparrow}}\def\dn{{\downarrow}}\def\ww{\mathsf w}
 \def\cB{\mathcal B}
 \title{The backward equation of the $\Sine_\beta$ process: analytic continuation and a Riemann--Hilbert problem}
-\author{Alexander Bogatskiy}\date{December 25, 2026}
+\author{Alexander Bogatskiy}\date{December 26, 2026}
 
 \begin{document}
 \maketitle
@@ -55,70 +55,71 @@ Let $\beta>0$, $n=\beta/2$, and let $F_\beta(x;s)=\bbE[s^X]$, where $X$ is the n
 \begin{equation}\label{eq:sde}
 \dd\alpha_t=\frac\beta4\sigma_t\dd t+2\sin\frac{\alpha_t}2\,\dd W_t .
 \end{equation}
-For $\alpha_0=0$ the limit $\alpha_\infty/2\pi$ exists and has the law of $X$ with $x=\sigma/2\pi$ \cite{KS,VV}. Throughout, $0<|s|\le1$, $s\ne1$,
-\[\lambda=\pi nx,\qquad z=\cot\frac\alpha2,\quad0<\alpha<2\pi,\qquad w=1+z^2,\qquad\ell_s=1-(1-s)\frac\alpha{2\pi}.\]
-Let $u=u(\lambda,z;s)$ be the bounded solution of
+For $\alpha_0=0$ the limit $\alpha_\infty/2\pi$ exists and has the law of $X$ with $x=\sigma/2\pi$~\cite{KS,VV}. Throughout, $0<|s|\le1$, $s\ne1$,
+\[\lambda=\pi nx,\qquad z=\cot\frac\alpha2,\quad0<\alpha<2\pi,\qquad w=1+z^2,\qquad\ell_s(\alpha)=1-(1-s)\frac\alpha{2\pi}.\]
+Let $u(\lambda,z;s)$ be the bounded solution of
 \begin{equation}\label{eq:pde}
 n\lambda\,\partial_\lambda u=\partial_z(w\,\partial_zu)-\lambda w\,\partial_zu
 \end{equation}
-with $u(0,\cdot)=\ell_s$ and $u(\lambda,-\infty)=s\,u(\lambda,+\infty)$. In the variables $\sigma=2\lambda/n$ and $\alpha$ it is $u=\bbE[s^{X_\alpha}]$, where $2\pi X_\alpha$ is the limit of the solution of \eqref{eq:sde} with $\alpha_0=\alpha$, and $F_\beta(x;s)=u(\pi nx,+\infty;s)$.
+with $u(0,z;s)=\ell_s(\alpha)$ and $u(\lambda,-\infty;s)=s\,u(\lambda,+\infty;s)$. In the variables $\sigma=2\lambda/n$ and $\alpha$ it is $\bbE[s^{X_{\sigma,\alpha}}]$, where $2\pi X_{\sigma,\alpha}$ is the limit of the solution of~\eqref{eq:sde} with $\alpha_0=\alpha$. Let $F(\lambda;s)=u(\lambda,+\infty;s)$. Then $F_\beta(x;s)=F(\pi nx;s)$.
 
 \subsection{The question, and earlier work}
-For $\beta=2$ the function $F_\beta$ is a Fredholm determinant of the sine kernel, characterized by a $2\times2$ Riemann--Hilbert (RH) problem \cite{IIKS} and by the Painlev\'e~V equation \cite{JMMS}. For general $\beta$ the known characterization is equation \eqref{eq:pde}. Vir\'ag \cite[\S15, Question 9]{Virag} asked whether the Painlev\'e equation can be deduced from this equation. For even $\beta$ the function $F_\beta$ is expressed through the sine kernel RH problem and $\beta/2$ linear ordinary differential equations \cite{EvenBeta}. The question here is whether \eqref{eq:pde} has a RH problem for other values of $\beta$.
+For $\beta=2$ the function $F_\beta$ is a Fredholm determinant of the sine kernel, characterized by a $2\times2$ Riemann--Hilbert (RH) problem~\cite{IIKS} and by the Painlev\'e~V equation~\cite{JMMS}. For general $\beta$ the known characterization is equation~\eqref{eq:pde}. Vir\'ag~\cite[\S15, Question 9]{Virag} asked whether the Painlev\'e equation can be deduced from this equation. For even $\beta$ the function $F_\beta$ is expressed through the sine kernel RH problem and $\beta/2$ linear ordinary differential equations~\cite{EvenBeta}. The question here is whether~\eqref{eq:pde} has a RH problem for other values of $\beta$.
 
-Monodromy matrices containing shift operators occur for the equations of Belavin, Polyakov and Zamolodchikov at any central charge \cite[Section 3.4]{ILT}. Equation \eqref{eq:pde} is a confluent case of such an equation, with central charge $13-6(n+n^{-1})$, and the form of Theorem~\ref{thm:shift} is what one expects formally from a confluence. We are not aware of an earlier statement of it for $F_\beta$.
+Monodromy matrices containing shift operators occur for the equations of Belavin, Polyakov and Zamolodchikov at any central charge~\cite[Section 3.4]{ILT}. Equation~\eqref{eq:pde} is a confluent case of such an equation, with central charge $13-6(n+n^{-1})$, and the form of Theorem~\ref{thm:shift} is what one expects formally from a confluence. We are not aware of an earlier statement of it for $F_\beta$.
 
 \subsection{Main results}
 Let $\calU$ be the universal cover of $\bbC\setminus\{\pm\rmi\}$. For a function $f$ on $\bbR$ which continues to $\calU$ let $f^\up$ be the function which on $z<0$ is the continuation of $f|_{z>0}$ above $\rmi$, continued from there to $z>0$ through $z=0$; let $f^\dn$ be defined in the same way with the continuation below $-\rmi$. For $\gamma>0$ let
-\[\Sigma_\gamma=\{\lambda\ne0:|\arg\lambda|<\gamma\},\qquad\calD_\gamma(r)=\{r\rme^g:g\in\bbC,\ |g|<\gamma\}.\]
+\[\Sigma_\gamma=\{\lambda\ne0:|\arg\lambda|<\gamma\},\qquad\Sigma_\gamma(r)=\{r\rme^g:g\in\bbC,\ |g|<\gamma\}.\]
 \begin{theorem}[Analyticity]\label{thm:H1}
-There is $\gamma_0>0$, depending only on $n$, such that $u$ extends to a holomorphic function on $\Sigma_{\gamma_0}\times\calU$.
+There is $\gamma_0>0$, depending only on $n$, such that $u(\lambda,z;s)$ extends to a holomorphic function of $(\lambda,z)$ on $\Sigma_{\gamma_0}\times\calU$.
 \end{theorem}
-A \emph{combination of continuations} is a finite linear combination, with coefficients independent of $\lambda$ and $z$, of functions obtained from $u$ by the operations $f\mapsto f^{\up}$, $f\mapsto f^{\dn}$ and their inverses.
+A \emph{combination of continuations} is a finite linear combination, with coefficients independent of $\lambda$ and $z$, of functions obtained from $u(\lambda,z;s)$, at a fixed $s$, by the operations $f\mapsto f^{\up}$, $f\mapsto f^{\dn}$ and their inverses.
 \begin{theorem}[Behaviour at infinity]\label{thm:H2}
 Let $f$ be a combination of continuations and $\delta>0$.
 \begin{enumerate}
-\item[\textup{(i)}] Suppose that $f(\lambda,z)=o(\rme^{\lambda z}z^{n-2})$ as $z\to+\infty$ for $\lambda$ in an open interval of $(0,\infty)$. Then $f=L(\lambda)+\calO(1/z)$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$, locally uniformly in $\lambda>0$, with $L$ holomorphic on $\Sigma_{\gamma_0}$. Moreover $f$ is bounded on $\{0<\lambda\le\Lambda,\ z>0\}$ for every $\Lambda$.
-\item[\textup{(ii)}] Suppose that $f(\lambda,z)\to0$ as $z\to-\infty$ for $\lambda$ in an open interval of $(0,\infty)$. Then $f=\rme^{\lambda z}(-z)^{n-2}(G(\lambda)+\calO(1/z))$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$, locally uniformly in $\lambda>0$, with $G$ holomorphic on $\Sigma_{\gamma_0}$. Moreover $f$ is bounded on $\{0<\lambda\le\Lambda,\ z<0\}$ for every $\Lambda$.
+\item[\textup{(i)}] Suppose that $f(\lambda,z)=o(\rme^{\lambda z}z^{n-2})$ as $z\to+\infty$ for $\lambda$ in an open interval of $(0,\infty)$. Then $f(\lambda,z)=L(\lambda)+\calO(1/z)$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$, locally uniformly in $\lambda>0$, with $L$ holomorphic on $\Sigma_{\gamma_0}$. Moreover $f$ is bounded on $\{0<\lambda\le\Lambda,\ z>0\}$ for every $\Lambda$.
+\item[\textup{(ii)}] Suppose that $f(\lambda,z)\to0$ as $z\to-\infty$ for $\lambda$ in an open interval of $(0,\infty)$. Then $f(\lambda,z)=\rme^{\lambda z}(-z)^{n-2}(G(\lambda)+\calO(1/z))$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$, locally uniformly in $\lambda>0$, with $G$ holomorphic on $\Sigma_{\gamma_0}$. Moreover $f$ is bounded on $\{0<\lambda\le\Lambda,\ z<0\}$ for every $\Lambda$.
 \end{enumerate}
 \end{theorem}
 \begin{theorem}[The two continuations]\label{thm:shift}
-Let $s'=\rme^{2\pi\rmi n}s\ne1$ and $R(s)=(u(s)-s\,u(s)^\up)/(1-s)^2$. Then for all $\lambda>0$
+Let $s'=\rme^{2\pi\rmi n}s\ne1$ and $R(\lambda,z;s)=\bigl(u(\lambda,z;s)-s\,u^\up(\lambda,z;s)\bigr)/(1-s)^2$. Then for all $\lambda>0$ and $z\in\calU$
 \begin{equation}\label{eq:shift}
-R(s')=\frac{u(s)-s\,u(s)^\dn}{(1-s)^2}.
+R(\lambda,z;s')=\frac{u(\lambda,z;s)-s\,u^\dn(\lambda,z;s)}{(1-s)^2}.
 \end{equation}
 \end{theorem}
-Theorems~\ref{thm:H2} and \ref{thm:shift} show that the pair $u,R$ solves a RH problem in $z$ with jumps built from functions of $s$ and the rotation $(Tf)(s)=f(\rme^{2\pi\rmi n}s)$ (Section~\ref{sec:op}). Its jump on the segment $[-\rmi,\rmi]$ is that of the sine kernel problem, and $\beta$ enters only through $T$ and the exponent $n-2$.
+Theorems~\ref{thm:H2} and~\ref{thm:shift} show that the pair $u,R$ solves a RH problem in $z$ with jumps built from functions of $s$ and the rotation $(Tf)(s)=f(\rme^{2\pi\rmi n}s)$ (Section~\ref{sec:op}). Its jump on the segment $[-\rmi,\rmi]$ is that of the sine kernel problem, and $\beta$ enters only through $T$ and the exponent $n-2$.
 
 Let $A_n$ be the universal $C^*$-algebra generated by unitaries $S,T$ with $TS=\rme^{2\pi\rmi n}ST$, the rotation algebra, and $\tau$ its trace with $\tau(S^jT^k)=\delta_{j0}\delta_{k0}$. Fix $r>0$, let $s=rS$, and put
 \begin{equation}\label{eq:mono}
 A_\up=\begin{pmatrix}s^{-1}&-s^{-1}(1-s)^2\\s^{-1}&2-s^{-1}\end{pmatrix},\qquad A_\dn=\begin{pmatrix}1&0\\0&T\end{pmatrix}^{-1}\!A_\up\begin{pmatrix}1&0\\0&T\end{pmatrix}.
 \end{equation}
 \begin{definition}\label{def:W}
-Let $\calH$ be a Hilbert space with a representation of $A_n$, or $\calH=A_n$. A column $y=(v,R)^{\mathsf T}$ of holomorphic $\calH$-valued functions on $\calU$ is \emph{admissible} if $y^\up=A_\up y$ and $y^\dn=A_\dn y$; $y=\calO(|\ln|z\mp\rmi||)$ at $\pm\rmi$; $v=\calO(1)$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$, continued from $z>0$; and $R=\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$, continued from $z<0$, for every $\delta>0$. The space of admissible columns is $\calW_\lambda(\calH)$.
+Let $\calH$ be a Hilbert space with a representation of $A_n$, or $\calH=A_n$. A column $y=(v,R)^{\mathrm T}$ of holomorphic $\calH$-valued functions on $\calU$ is \emph{admissible} if $y^\up=A_\up y$ and $y^\dn=A_\dn y$; $y=\calO(|\ln|z\mp\rmi||)$ at $\pm\rmi$; $v=\calO(1)$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$, continued from $z>0$; and $R=\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$, continued from $z<0$, for every $\delta>0$. The space of admissible columns is $\calW_\lambda(\calH)$.
 \end{definition}
-Taking $(Tf)(s)=f(\rme^{2\pi\rmi n}s)$, the relations \eqref{eq:shift} imply that the pair $(u,R)$ has the monodromy \eqref{eq:mono}.
+Taking $(Tf)(s)=f(\rme^{2\pi\rmi n}s)$, the relations~\eqref{eq:shift} imply that the pair $(u,R)$ has the monodromy~\eqref{eq:mono}.
 \begin{theorem}[Dimension]\label{thm:dim}
 Let $n,r,\lambda>0$. Admissibility is the kernel condition for a Toeplitz operator over $A_n$ which is Fredholm and surjective, and
 \[\dim_\tau\calW_\lambda\bigl(L^2(A_n,\tau)\bigr)=n .\]
 \end{theorem}
 \begin{corollary}[Rational $\beta$]\label{cor:rational}
-Let $n=p/q$ in lowest terms and $\calH=\bbC^q$ a representation of $A_n$. Then $\dim\calW_\lambda(\calH)=p$, and on $\calW_\lambda$ equation \eqref{eq:pde} is a system of $p$ linear ordinary differential equations in $\lambda$.
+Let $n=p/q$ in lowest terms and $\calH=\bbC^q$ a representation of $A_n$. Then $\dim\calW_\lambda(\calH)=p$, and on $\calW_\lambda$ equation~\eqref{eq:pde} is a system of $p$ linear ordinary differential equations in $\lambda$.
 \end{corollary}
-In particular, if $s^q\ne1$, the functions $u(s_j)$, $R(s_j)$, $s_j=\rme^{2\pi\rmi j/q}s$, form an element of $\calW_\lambda(\bbC^q)$, a solution of a system of $p$ equations. For even $\beta=2p$ this matches the $\beta/2$ equations of \cite{EvenBeta}.
+In particular, if $s^q\ne1$, the functions $u(\lambda,z;s_j)$, $R(\lambda,z;s_j)$, $s_j=\rme^{2\pi\rmi j/q}s$, form an element of $\calW_\lambda(\bbC^q)$, a solution of a system of $p$ equations. For even $\beta=2p$ this matches the $\beta/2$ equations of~\cite{EvenBeta}.
 \begin{corollary}[Irrational $\beta$]\label{cor:irrational}
 For irrational $n$, $\calW_\lambda(A_n)$ is a finitely generated projective $A_n$-module of trace $n$.
 \end{corollary}
 
-The proofs of Theorems~\ref{thm:H1} and \ref{thm:H2} are analytic estimates and are given in Appendices~\ref{sec:H1} and \ref{sec:infty}.
+The proofs of Theorems~\ref{thm:H1} and~\ref{thm:H2} are analytic estimates and are given in Appendices~\ref{sec:H1} and~\ref{sec:infty}.
 
 \section{The two continuations}\label{sec:proof}
+In the proofs we write $u(s)$ and $R(s)$ for the functions $u(\lambda,z;s)$ and $R(\lambda,z;s)$ of $(\lambda,z)$. Where $s$ is fixed, we also omit it: $u=u(s)$, $F=F(\lambda;s)$.
 
 \begin{lemma}\label{lem:unip}
-Let $M$ be the continuation along a loop around $\rmi$ or around $-\rmi$. On solutions of \eqref{eq:pde} that are holomorphic on $\Sigma_\gamma\times\calU$ we have $(M-1)^2=0$.
+Let $M$ be the continuation along a loop around $\rmi$ or around $-\rmi$. On solutions of~\eqref{eq:pde} that are holomorphic on $\Sigma_\gamma\times\calU$ we have $(M-1)^2=0$.
 \end{lemma}
 \begin{proof}
-Let $y=\ln(z-\rmi)$ and $\theta=w\partial_z=(z+\rmi)\partial_y$. Equation \eqref{eq:pde} is $\theta^2u=\lambda w(n\partial_\lambda u+\theta u)$, hence $u_{yy}=\calO(\rme^{\Re y})(\partial u,u_y,u)$, and the coefficients are holomorphic for $\Re y<0$. Start the iteration at $y_0$ with $\Re y_0$ very negative and go in the direction $\Re y\to-\infty$. The kernel is at most $C(1+|y|)(1+|y'|)\rme^{\Re y'}$, so the $j$-th iterate is at most $(1+|y|)(C\epsilon j)^j/j!$ with $\epsilon=\int(1+|y'|)^2\rme^{\Re y'}|\dd y'|$ small. Therefore $u=A+By+o(1)$, where $A,B$ are holomorphic in $\lambda$, locally uniformly in $\Im y$. If $A=B=0$, then $u=\int_{-\infty}^y(y-y')\,\calO(\rme^{\Re y'})(\partial u,u_y,u)\,\dd y'$, and iteration gives $u=0$. The loop maps $(A,B)$ to $(A\pm2\pi\rmi B,B)$, so $(M-1)^2u$ has $A=B=0$. A change of the base point conjugates $M$.
+Let $y=\ln(z-\rmi)$ and $\theta=w\partial_z=(z+\rmi)\partial_y$. Equation~\eqref{eq:pde} is $\theta^2u=\lambda w(n\partial_\lambda u+\theta u)$, hence $u_{yy}=\calO(\rme^{\Re y})(\partial u,u_y,u)$, and the coefficients are holomorphic for $\Re y<0$. Start the iteration at $y_0$ with $\Re y_0$ very negative and go in the direction $\Re y\to-\infty$. The kernel is at most $C(1+|y|)(1+|y'|)\rme^{\Re y'}$, so the $j$-th iterate is at most $(1+|y|)(C\epsilon j)^j/j!$ with $\epsilon=\int(1+|y'|)^2\rme^{\Re y'}|\dd y'|$ small. Therefore $u=A+By+o(1)$, where $A,B$ are holomorphic in $\lambda$, locally uniformly in $\Im y$. If $A=B=0$, then $u=\int_{-\infty}^y(y-y')\,\calO(\rme^{\Re y'})(\partial u,u_y,u)\,\dd y'$, and iteration gives $u=0$. The loop maps $(A,B)$ to $(A\pm2\pi\rmi B,B)$, so $(M-1)^2u$ has $A=B=0$. A change of the base point conjugates $M$.
 \end{proof}
 
 Consequently $M^{-1}=2-M$ and
@@ -127,12 +128,12 @@ Consequently $M^{-1}=2-M$ and
 \end{equation}
 
 
-\begin{proof}[Proof of Theorem \ref{thm:shift}]
+\begin{proof}[Proof of Theorem~\ref{thm:shift}]
 Let
 \begin{equation}
 \tilde R=\frac{u-s\,u^\dn}{(1-s)^2},\qquad v=\tilde R-s'M_\up^{-1}\tilde R .
 \end{equation}
-By \eqref{eq:inv} for $M_\dn$ and for $M_\up$,
+By~\eqref{eq:inv} for $M_\dn$ and for $M_\up$,
 \begin{equation}\label{eq:alg}
 u=\tilde R-s\,M_\dn^{-1}\tilde R,\qquad v-s'v^\up=(1-s')^2\tilde R .
 \end{equation}
@@ -141,27 +142,27 @@ On $z>0$ let $\tilde R_\up=M_\up^{-1}\tilde R$, $\tilde R_\dn=M_\dn^{-1}\tilde R
 v=u+s\,\tilde R_\dn-s'\tilde R_\up\qquad(z>0).
 \end{equation}
 
-\emph{Step 1: $v$ is bounded and has limits.} As $z\to-\infty$ we have $u\to sF$, and $u^\dn\to F$ by Theorem \ref{thm:H2}(i). So $\tilde R\to0$, and by Theorem \ref{thm:H2}(ii), in the variable $t$,
+\emph{Step 1: $v$ is bounded and has limits.} As $z\to-\infty$ we have $u\to sF$, and $u^\dn\to F$ by Theorem~\ref{thm:H2}(i). So $\tilde R\to0$, and by Theorem~\ref{thm:H2}(ii), in the variable $t$,
 \begin{equation}
 p\tilde R=\tilde G+\calO(1/t),\qquad|\arg(-t)|\le\tfrac{3\pi}2-\delta .
 \end{equation}
-Along the upper arc from $t<0$ to $t>0$ the function $(t^2+\lambda^2)^{\nu/2}$ is continued to $\rme^{-\rmi\pi\nu}=\rme^{-\rmi\pi n}$ times its positive branch, and along the lower arc to $\rme^{\rmi\pi n}$ times this branch. With the positive branch of $p$ on $t>0$, \eqref{eq:vE} gives
+Along the upper arc from $t<0$ to $t>0$ the function $(t^2+\lambda^2)^{\nu/2}$ is continued to $\rme^{-\rmi\pi\nu}=\rme^{-\rmi\pi n}$ times its positive branch, and along the lower arc to $\rme^{\rmi\pi n}$ times this branch. With the positive branch of $p$ on $t>0$,~\eqref{eq:vE} gives
 \begin{equation}\label{eq:cancel}
 pv\to\bigl(s\,\rme^{\rmi\pi n}-s'\rme^{-\rmi\pi n}\bigr)\tilde G=0,\qquad t\to+\infty .
 \end{equation}
-By Theorem \ref{thm:H2}(i) $v\to L$ as $z\to+\infty$ and $v^\up\to L$ as $z\to-\infty$, locally uniformly in $\lambda>0$. By \eqref{eq:alg} $v\to s'L$ as $z\to-\infty$. So for $\lambda>0$ the function $v$ is continuous in $\alpha\in[0,2\pi]$ with $v|_{\alpha=2\pi}=s'v|_{\alpha=0}$.
+By Theorem~\ref{thm:H2}(i) $v\to L$ as $z\to+\infty$ and $v^\up\to L$ as $z\to-\infty$, locally uniformly in $\lambda>0$. By~\eqref{eq:alg} $v\to s'L$ as $z\to-\infty$. So for $\lambda>0$ the function $v$ is continuous in $\alpha\in[0,2\pi]$ with $v|_{\alpha=2\pi}=s'v|_{\alpha=0}$.
 
-\emph{Step 2: the limit $\lambda\to0$ for fixed $z$.} The functions $u(\epsilon\lambda,z)$, $0<\epsilon\le1$, are holomorphic for $\lambda$ near $1$ and locally bounded on $\calU$ by Lemma \ref{lem:ck}. A limit as $\epsilon\to0$ is $\ell_s$ for real $\lambda$ and $z$, hence it is the continuation of $\ell_s$. So $u\to\ell_s$ locally uniformly on $\calU$ as $\lambda\to0$ in $\Sigma_{\gamma'}$. Since $\alpha$ changes by $-2\pi$ along both arcs, $M_{\up,\dn}\ell_s=\ell_s+1-s$. Therefore $\tilde R\to1-\frac\alpha{2\pi}$, $M_\up^{-1}\tilde R\to-\frac\alpha{2\pi}$, and $v\to1-(1-s')\frac\alpha{2\pi}=\ell_{s'}$.
+\emph{Step 2: the limit $\lambda\to0$ for fixed $z$.} The functions $u(\epsilon\lambda,z)$, $0<\epsilon\le1$, are holomorphic for $\lambda$ near $1$ and locally bounded on $\calU$ by Lemma~\ref{lem:ck}. A limit as $\epsilon\to0$ is $\ell_s$ for real $\lambda$ and $z$, hence it is the continuation of $\ell_s$. So $u\to\ell_s$ locally uniformly on $\calU$ as $\lambda\to0$ in $\Sigma_{\gamma'}$. Since $\alpha$ changes by $-2\pi$ along both arcs, $M_{\up,\dn}\ell_s=\ell_s+1-s$. Therefore $\tilde R\to1-\frac\alpha{2\pi}$, $M_\up^{-1}\tilde R\to-\frac\alpha{2\pi}$, and $v\to1-(1-s')\frac\alpha{2\pi}=\ell_{s'}$.
 
-\emph{Step 3: uniformity.} Let $\epsilon>0$. By \eqref{eq:holder} and Step 2 with $x=K$, $F\to1$ as $\lambda\to0$ in $\Sigma_{\gamma'}$, and there are $K$ and $r_\epsilon$ such that for $\lambda\in\calD_{\gamma'}(r)$, $r\le r_\epsilon$, on the contour \eqref{eq:contour}
+\emph{Step 3: uniformity.} Let $\epsilon>0$. By~\eqref{eq:holder} and Step 2 with $x=K$, $F\to1$ as $\lambda\to0$ in $\Sigma_{\gamma'}$, and there are $K$ and $r_\epsilon$ such that for $\lambda\in\Sigma_{\gamma'}(r)$, $r\le r_\epsilon$, on the contour~\eqref{eq:contour}
 \begin{equation}
 |u-1|\le\epsilon\ (x\ge K),\qquad|u-s|\le\epsilon\ (x\le-K).
 \end{equation}
-Constants solve \eqref{eq:pde}, and all estimates of Section \ref{sec:infty} are linear with constants independent of $r$. We apply them to differences. In what follows $K$ is replaced by $\rme K$ where Lemma \ref{lem:arcs} is used, and $\gamma'$ decreases.
+Constants solve~\eqref{eq:pde}, and all estimates of Section~\ref{sec:infty} are linear with constants independent of $r$. We apply them to differences. In what follows $K$ is replaced by $\rme K$ where Lemma~\ref{lem:arcs} is used, and $\gamma'$ decreases.
 
-By Lemma \ref{lem:arcs} for $|t|\le T$ and Lemma \ref{lem:slow}(b), (a) for $|t|\ge T$, applied to $u-1$, we have $|u^\dn-1|\le C\epsilon$ for $x\le-K$. As $(1-s)^2\tilde R=(u-s)-s(u^\dn-1)$, $|\tilde R|\le C\epsilon$ for $x\le-K$. By Lemmas \ref{lem:weights}(a), \ref{lem:slow}(b), (a) for $|t|\ge T$ and Lemma \ref{lem:arcs} for $|t|\le T$, $|\tilde R_{\up,\dn}|\le C\epsilon(1+|p|^{-1})$ for $x\ge K$. Hence by \eqref{eq:vE} $|v-1|\le C\epsilon$ for $x\ge K$, $|t|\le T$, and $|p(v-1)|\le C\epsilon$ for $t\ge T$. By \eqref{eq:cancel} $p(v-1)\to0$ as $t\to\infty$. Lemmas \ref{lem:weights}(b) and \ref{lem:slow}(b) show that $|v-1|\le C\epsilon$ for all $x\ge K$. Then $|v^\up-1|\le C\epsilon$ for $x\le-K$, as for $u$, and by \eqref{eq:alg} $|v-s'|\le C\epsilon$ for $x\le-K$. Since also $|\ell_{s'}-1|\le C/K$ for $x\ge K$ and $|\ell_{s'}-s'|\le C/K$ for $x\le-K$, together with Step 2 this gives $v\to\ell_{s'}$ as $\lambda\to0$, $\lambda>0$, uniformly on $\bbR$.
+By Lemma~\ref{lem:arcs} for $|t|\le T$ and Lemma~\ref{lem:slow}(b), (a) for $|t|\ge T$, applied to $u-1$, we have $|u^\dn-1|\le C\epsilon$ for $x\le-K$. As $(1-s)^2\tilde R=(u-s)-s(u^\dn-1)$, $|\tilde R|\le C\epsilon$ for $x\le-K$. By Lemmas~\ref{lem:weights}(a),~\ref{lem:slow}(b), (a) for $|t|\ge T$ and Lemma~\ref{lem:arcs} for $|t|\le T$, $|\tilde R_{\up,\dn}|\le C\epsilon(1+|p|^{-1})$ for $x\ge K$. Hence by~\eqref{eq:vE} $|v-1|\le C\epsilon$ for $x\ge K$, $|t|\le T$, and $|p(v-1)|\le C\epsilon$ for $t\ge T$. By~\eqref{eq:cancel} $p(v-1)\to0$ as $t\to\infty$. Lemmas~\ref{lem:weights}(b) and~\ref{lem:slow}(b) show that $|v-1|\le C\epsilon$ for all $x\ge K$. Then $|v^\up-1|\le C\epsilon$ for $x\le-K$, as for $u$, and by~\eqref{eq:alg} $|v-s'|\le C\epsilon$ for $x\le-K$. Since also $|\ell_{s'}-1|\le C/K$ for $x\ge K$ and $|\ell_{s'}-s'|\le C/K$ for $x\le-K$, together with Step 2 this gives $v\to\ell_{s'}$ as $\lambda\to0$, $\lambda>0$, uniformly on $\bbR$.
 
-\emph{Conclusion.} By Steps 1 and 3 and Proposition \ref{prop:sector}, $v-u(s')$ satisfies the assumptions of Lemma \ref{lem:unique} with $\lambda_0=0$ and $s'$ in place of $s$; here $|s'|=|s|\le1$. So $v=u(s')$, and the second identity in \eqref{eq:alg} is \eqref{eq:shift}.
+\emph{Conclusion.} By Steps 1 and 3 and Proposition~\ref{prop:sector}, $v-u(s')$ satisfies the assumptions of Lemma~\ref{lem:unique} with $\lambda_0=0$ and $s'$ in place of $s$; here $|s'|=|s|\le1$. So $v=u(s')$, and the second identity in~\eqref{eq:alg} is~\eqref{eq:shift}.
 \end{proof}
 
 \section{The Riemann--Hilbert problem}\label{sec:op}
@@ -170,7 +171,7 @@ Let $s$ also denote the multiplication of functions of $s$ by $s$, and put $K=(1
 \begin{equation}
 a=u^\up,\quad b=(1-s)R\quad(\operatorname{Im}z>0),\qquad a=u^\dn,\quad b=K[(1-s)R]\quad(\operatorname{Im}z<0),
 \end{equation}
-and for $z>0$ let $a=u$ and $b=[(2-s)u-u^{\up}]/(1-s)$ for $\operatorname{Im}z>0$, with $\dn$ in place of $\up$ for $\operatorname{Im}z<0$. A matrix of operators acts on the row $Y=(a,b)$ from the right by $(a,b)\binom{X_1}{X_2}=X_1a+X_2b$. By \eqref{eq:shift} and Theorem \ref{thm:H2}, $Y$ has the following properties.
+and for $z>0$ let $a=u$ and $b=[(2-s)u-u^{\up}]/(1-s)$ for $\operatorname{Im}z>0$, with $\dn$ in place of $\up$ for $\operatorname{Im}z<0$. A matrix of operators acts on the row $Y=(a,b)$ from the right by $(a,b)\binom{X_1}{X_2}=X_1a+X_2b$. By~\eqref{eq:shift} and Theorem~\ref{thm:H2}, $Y$ has the following properties.
 \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
 \item $Y$ is analytic off $\bbR\cup[-\rmi,\rmi]$.
 \item On both halves of $[-\rmi,\rmi]$,
@@ -183,19 +184,19 @@ Y_-=Y_+\begin{pmatrix}1&0\\s^{-1}(1-s)(1-K)&K\end{pmatrix}\ (z<0),\qquad
 Y_-=Y_+\begin{pmatrix}1&s^{-1}(K-1)(1-s)\\0&s^{-1}Ks\end{pmatrix}\ (z>0).
 \end{equation}
 \item At $\pm\rmi$ the singularity is at most logarithmic.
-\item Let $\delta>0$. The function $u$, continued from $z>0$, tends to $F_\beta$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$. The function $R$, continued from $z<0$, is $\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$.
+\item Let $\delta>0$. The function $u$, continued from $z>0$, tends to $F(\lambda;s)$ as $z\to\infty$, $|\arg z|\le\frac{3\pi}2-\delta$. The function $R$, continued from $z<0$, is $\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$, $|\arg(-z)|\le\frac{3\pi}2-\delta$.
 \end{enumerate}
 The matrix $J$ is the jump matrix of the sine kernel problem. The number $n$ enters only through $T$ and the power $z^{n-2}$; the factor $s^{-1}Ks=\rme^{2\pi\rmi n}K$ agrees with this power. The jumps are generated by functions of $s$ and by $T$, with $Ts=\rme^{2\pi\rmi n}sT$: on a circle $|s|=\mathrm{const}$ this is a rotation algebra. For $n\in\bbZ$ we have $K=1$, the jumps on the real line disappear, and the jumps are those of $\beta=2$. For $n=p/q$ and $s^q\ne1$ the problem is of size $2q\times2q$ with constant jumps.
 
 
-Finally, let $s_j$ be the values of $s$ on an orbit of the rotation and $s_j'=\rme^{2\pi\rmi n}s_j$. By Theorem~\ref{thm:shift} and \eqref{eq:inv},
+Finally, let $s_j$ be the values of $s$ on an orbit of the rotation and $s_j'=\rme^{2\pi\rmi n}s_j$. By Theorem~\ref{thm:shift} and~\eqref{eq:inv},
 \[
 u(s_j)^\up=s_j^{-1}\big(u(s_j)-(1-s_j)^2R(s_j)\big),\quad R(s_j)^\up=u(s_j)^\up+s_jR(s_j),\quad u(s_j)^\dn=s_j^{-1}\big(u(s_j)-(1-s_j)^2R(s_j')\big),
 \]
-and $R(s_j')^\dn=u(s_j)^\dn+s_jR(s_j')$. So the pair $(u,R)$ has the monodromy \eqref{eq:mono}. With Theorem~\ref{thm:H2} it is admissible.
+and $R(s_j')^\dn=u(s_j)^\dn+s_jR(s_j')$. So the pair $(u,R)$ has the monodromy~\eqref{eq:mono}. With Theorem~\ref{thm:H2} it is admissible.
 
 \section{The index}\label{sec:index}
-In this section and the next $\mathsf A$ is a unital $C^*$-algebra with a tracial state $\tau$, an invertible element $s$ and a unitary $T$ with $Ts=\rme^{2\pi\rmi n}sT$; we write $\tau$ also for $\tau\otimes\operatorname{Tr}$ on $M_2(\mathsf A)$. By \eqref{eq:mono} the matrices $N_{\up,\dn}=A_{\up,\dn}-1$ satisfy
+In this section and the next $\calA$ is a unital $C^*$-algebra with a tracial state $\tau$, an invertible element $s$ and a unitary $T$ with $Ts=\rme^{2\pi\rmi n}sT$; we write $\tau$ also for $\tau\otimes\operatorname{Tr}$ on $M_2(\calA)$. By~\eqref{eq:mono} the matrices $N_{\up,\dn}=A_{\up,\dn}-1$ satisfy
 \begin{equation}\label{eq:nil}
 N_\up=s^{-1}\binom{1-s}1\bigl(1,\,s-1\bigr),\qquad N_{\up,\dn}^2=0,\qquad\tau(N_{\up,\dn})=0 .
 \end{equation}
@@ -205,86 +206,86 @@ For differentiable functions with invertible values,
 \end{equation}
 
 \begin{lemma}[Frame in a disc]\label{lem:in}
-For every disc $B=\{|z|<\varrho\}$, $\varrho>1$, there is a function $\Phi$ on the part of $\calU$ over $B$ with values in $GL_2(\mathsf A)$ such that a column $y$ has the monodromy \eqref{eq:mono} and the bound at $\pm\rmi$ over $B$ if and only if $y=\Phi c$ with $c$ holomorphic in $B$. The function $\tau(\Phi^{-1}\Phi')$ is holomorphic in $B$, and $\Phi$ does not depend on $\lambda$.
+For every disc $B=\{|z|<\varrho\}$, $\varrho>1$, there is a function $\Phi$ on the part of $\calU$ over $B$ with values in $GL_2(\calA)$ such that a column $y$ has the monodromy~\eqref{eq:mono} and the bound at $\pm\rmi$ over $B$ if and only if $y=\Phi c$ with $c$ holomorphic in $B$. The function $\tau(\Phi^{-1}\Phi')$ is holomorphic in $B$, and $\Phi$ does not depend on $\lambda$.
 \end{lemma}
 \begin{proof}
-Take a slightly larger disc $B'$ and $\Omega_\pm=B'\cap\{\pm\Im z>-\frac12\}$. Let $\Psi_\pm=\exp\bigl(\pm\frac\epsilon{2\pi\rmi}\ln(z\mp\rmi)N_{\up,\dn}\bigr)$ on $\Omega_\pm$, with $\epsilon=\pm1$ given by the orientation. Since $\exp N=1+N$, $\Psi_\pm$ has the required monodromy about $\pm\rmi$. So over $\Omega_\pm$ the columns in question are $\Psi_\pm c_\pm$ with $c_\pm$ holomorphic. On the convex set $\Omega_+\cap\Omega_-$ the function $g_0=\Psi_+^{-1}\Psi_-$ is holomorphic and invertible, and we may assume $g_0(0)=1$. We need $g_0=h_+h_-^{-1}$ with $h_\pm$ holomorphic and invertible in $\Omega_\pm\cap B$. With $g_t(z)=g_0(tz)$ and a fine partition of $[0,1]$, $g_0$ is a product of factors $g_{t_i}g_{t_{i-1}}^{-1}$ close to $1$ on a slightly smaller set, hence a product of exponentials of holomorphic functions. Approximating these by polynomials we get an entire $\hat g$ with values in $GL_2(\mathsf A)$ such that $g_0\hat g^{-1}$ is close to $1$ on the closure of a smaller overlap. Cartan's lemma for functions close to $1$, an iteration of the additive decomposition by Cauchy integrals which is valid in every Banach algebra, gives $g_0\hat g^{-1}=h_+k_-^{-1}$, and $h_-=\hat g^{-1}k_-$. Let $\Phi=\Psi_+h_+=\Psi_-h_-$. By \eqref{eq:add}, $\tau(\Phi^{-1}\Phi')=\tau(\Psi_\pm^{-1}\Psi_\pm')+\tau(h_\pm^{-1}h_\pm')$, and the first term is a multiple of $\tau(N)/(z\mp\rmi)=0$.
+Take a slightly larger disc $B'$ and $\Omega_\pm=B'\cap\{\pm\Im z>-\frac12\}$. Let $\Psi_\pm=\exp\bigl(\pm\frac\epsilon{2\pi\rmi}\ln(z\mp\rmi)N_{\up,\dn}\bigr)$ on $\Omega_\pm$, with $\epsilon=\pm1$ given by the orientation. Since $\exp N=1+N$, $\Psi_\pm$ has the required monodromy about $\pm\rmi$. So over $\Omega_\pm$ the columns in question are $\Psi_\pm c_\pm$ with $c_\pm$ holomorphic. On the convex set $\Omega_+\cap\Omega_-$ the function $g_0=\Psi_+^{-1}\Psi_-$ is holomorphic and invertible, and we may assume $g_0(0)=1$. We need $g_0=h_+h_-^{-1}$ with $h_\pm$ holomorphic and invertible in $\Omega_\pm\cap B$. With $g_t(z)=g_0(tz)$ and a fine partition of $[0,1]$, $g_0$ is a product of factors $g_{t_i}g_{t_{i-1}}^{-1}$ close to $1$ on a slightly smaller set, hence a product of exponentials of holomorphic functions. Approximating these by polynomials we get an entire $\hat g$ with values in $GL_2(\calA)$ such that $g_0\hat g^{-1}$ is close to $1$ on the closure of a smaller overlap. Cartan's lemma for functions close to $1$, an iteration of the additive decomposition by Cauchy integrals which is valid in every Banach algebra, gives $g_0\hat g^{-1}=h_+k_-^{-1}$, and $h_-=\hat g^{-1}k_-$. Let $\Phi=\Psi_+h_+=\Psi_-h_-$. By~\eqref{eq:add}, $\tau(\Phi^{-1}\Phi')=\tau(\Psi_\pm^{-1}\Psi_\pm')+\tau(h_\pm^{-1}h_\pm')$, and the first term is a multiple of $\tau(N)/(z\mp\rmi)=0$.
 \end{proof}
 
 \begin{lemma}[Frame at infinity]\label{lem:out}
-There is a function $\Phi_\infty$ over $\{|z|>\varrho\}$, $\varrho$ large, with values in $GL_2(\mathsf A)$ such that the columns with the monodromy \eqref{eq:mono} and the growth conditions of Definition~\ref{def:W} are $\Phi_\infty c$ with $c$ holomorphic in $\{|z|>\varrho\}\cup\{\infty\}$, and $\tau(\Phi_\infty^{-1}\Phi_\infty')=\lambda+(n-2)/z+\calO(z^{-2})$. It can be chosen holomorphic in $\lambda$ near any point of $(0,\infty)$.
+There is a function $\Phi_\infty$ over $\{|z|>\varrho\}$, $\varrho$ large, with values in $GL_2(\calA)$ such that the columns with the monodromy~\eqref{eq:mono} and the growth conditions of Definition~\ref{def:W} are $\Phi_\infty c$ with $c$ holomorphic in $\{|z|>\varrho\}\cup\{\infty\}$, and $\tau(\Phi_\infty^{-1}\Phi_\infty')=\lambda+(n-2)/z+\calO(z^{-2})$. It can be chosen holomorphic in $\lambda$ near any point of $(0,\infty)$.
 \end{lemma}
 \begin{proof}
-Let $\nu=n-2$, $S_1=\{-\frac{3\pi}2<\arg z<\frac\pi2\}$, $S_2=\{-\frac\pi2<\arg z<\frac{3\pi}2\}$. For $z>0$ let $E_{\up,\dn}$ be the continuations of $TR$ from $z<0$ along the upper and the lower arc. By \eqref{eq:mono},
+Let $\nu=n-2$, $S_1=\{-\frac{3\pi}2<\arg z<\frac\pi2\}$, $S_2=\{-\frac\pi2<\arg z<\frac{3\pi}2\}$. For $z>0$ let $E_{\up,\dn}$ be the continuations of $TR$ from $z<0$ along the upper and the lower arc. By~\eqref{eq:mono},
 \[
 E_\dn=s^{-1}(TR-v),\qquad E_\up=Ts^{-1}(R-v)=\rme^{-2\pi\rmi n}E_\dn+\rme^{-2\pi\rmi n}s^{-1}v-Ts^{-1}v .
 \]
-So $Y_1=(v,E_\dn)^{\mathsf T}$ and $Y_2=(v,E_\up)^{\mathsf T}$ are constant invertible transforms $C_iy$ of $y$. The growth conditions say that $Y_i=D_i\hat y_i$ with $\hat y_i$ bounded in closed subsectors of $S_i$, where
+So $Y_1=(v,E_\dn)^{\mathrm T}$ and $Y_2=(v,E_\up)^{\mathrm T}$ are constant invertible transforms $C_iy$ of $y$. The growth conditions say that $Y_i=D_i\hat y_i$ with $\hat y_i$ bounded in closed subsectors of $S_i$, where
 \[
 D_1=\operatorname{diag}(1,\rme^{2\pi\rmi n}\rme^{\lambda z}z^\nu),\qquad D_2=\operatorname{diag}(1,\rme^{\lambda z}z^\nu)
 \]
-are \emph{scalar} matrices. For $\Re z>0$ the relation above gives $\hat y_2=G_+\hat y_1$ with $G_+=1+\calO(|\rme^{-\lambda z}z^{-\nu}|)$. For $\Re z<0$ we have $E_\up=E_\dn=TR$, the second diagonal entries of $D_1$ and $D_2$ agree, and $v^\up-v^\dn=-s^{-1}(1-s)^2(1-T)R$, so $\hat y_2=G_-\hat y_1$ with $G_-=1+\calO(|\rme^{\lambda z}z^\nu|)$. Consider the RH problem $H_2=G_\pm H_1$ on the rays $\pm z>\varrho/2$, where $H_1,H_2$ are the boundary values from below and above of a function $H$ with $H(\infty)=1$. The Cauchy operator on $L^2$ of the rays, tensored with the identity, is bounded on the Hilbert module $L^2\otimes\mathsf A^2$ with the same norm, and $G_\pm-1$ is small for large $\varrho$. So a Neumann series solves the problem. The rays can be rotated, so for $|z|>\varrho$ the function $H_i$ extends to closed subsectors of $S_i$ and is $1+\calO(1/z)$ there. Then $c=H_i^{-1}\hat y_i$ does not depend on $i$, is single valued and bounded. Put $\Phi_\infty=C_i^{-1}D_iH_i$. Finally $\tau(D_i^{-1}D_i')=\lambda+\nu/z$ and $\tau(H_i^{-1}H_i')=\calO(z^{-2})$.
+are \emph{scalar} matrices. For $\Re z>0$ the relation above gives $\hat y_2=G_+\hat y_1$ with $G_+=1+\calO(|\rme^{-\lambda z}z^{-\nu}|)$. For $\Re z<0$ we have $E_\up=E_\dn=TR$, the second diagonal entries of $D_1$ and $D_2$ agree, and $v^\up-v^\dn=-s^{-1}(1-s)^2(1-T)R$, so $\hat y_2=G_-\hat y_1$ with $G_-=1+\calO(|\rme^{\lambda z}z^\nu|)$. Consider the RH problem $H_2=G_\pm H_1$ on the rays $\pm z>\varrho/2$, where $H_1,H_2$ are the boundary values from below and above of a function $H$ with $H(\infty)=1$. The Cauchy operator on $L^2$ of the rays, tensored with the identity, is bounded on the Hilbert module $L^2\otimes\calA^2$ with the same norm, and $G_\pm-1$ is small for large $\varrho$. So a Neumann series solves the problem. The rays can be rotated, so for $|z|>\varrho$ the function $H_i$ extends to closed subsectors of $S_i$ and is $1+\calO(1/z)$ there. Then $c=H_i^{-1}\hat y_i$ does not depend on $i$, is single valued and bounded. Put $\Phi_\infty=C_i^{-1}D_iH_i$. Finally $\tau(D_i^{-1}D_i')=\lambda+\nu/z$ and $\tau(H_i^{-1}H_i')=\calO(z^{-2})$.
 \end{proof}
 
 Let $\Gamma$ be a circle on which both frames are defined, $g=\Phi^{-1}\Phi_\infty$, and $H_{\le0},H_{<0}\subset L^2(\Gamma)$ the closed spans of $z^k$ with $k\le0$ and $k<0$. Let $P=P_{<0}$ and
 \[
-\mathsf T_g:H_{\le0}\otimes\calH^2\to H_{<0}\otimes\calH^2,\qquad\mathsf T_gc=P(gc).
+\calT_g:H_{\le0}\otimes\calH^2\to H_{<0}\otimes\calH^2,\qquad\calT_gc=P(gc).
 \]
-The admissible columns are the $y=\Phi c_{\rm in}=\Phi_\infty c_{\rm out}$ with $c_{\rm in}=g\,c_{\rm out}$, so $\calW_\lambda(\calH)\cong\ker\mathsf T_g$. We write $H^1$ for $\operatorname{coker}\mathsf T_g$. It is the space of functions near $\Gamma$ modulo sums of admissible ones over the inside and over the outside of $\Gamma$, and it does not depend on $\Gamma$ and the frames.
+The admissible columns are the $y=\Phi c_{\rm in}=\Phi_\infty c_{\rm out}$ with $c_{\rm in}=g\,c_{\rm out}$, so $\calW_\lambda(\calH)\cong\ker\calT_g$. We write $H^1$ for $\operatorname{coker}\calT_g$. It is the space of functions near $\Gamma$ modulo sums of admissible ones over the inside and over the outside of $\Gamma$, and it does not depend on $\Gamma$ and the frames.
 
 \begin{proposition}\label{prop:index}
-$\mathsf T_g$ is Fredholm over $\mathsf A$, and $\dim_\tau\ker\mathsf T_g-\dim_\tau\operatorname{coker}\mathsf T_g=n$.
+$\calT_g$ is Fredholm over $\calA$, and $\dim_\tau\ker\calT_g-\dim_\tau\operatorname{coker}\calT_g=n$.
 \end{proposition}
 \begin{proof}
-Let $\mathsf T'$ be the restriction of $\mathsf T_g$ to $H_{<0}\otimes\mathsf A^2$. Since $\tau(1_{\mathsf A^2})=2$, $\operatorname{ind}\mathsf T_g=\operatorname{ind}\mathsf T'+2$. With $h=g^{-1}$ and $\mathsf S=PhP$,
+Let $\calT'$ be the restriction of $\calT_g$ to $H_{<0}\otimes\calA^2$. Since $\tau(1_{\calA^2})=2$, $\operatorname{ind}\calT_g=\operatorname{ind}\calT'+2$. With $h=g^{-1}$ and $\calS=PhP$,
 \[
-1-\mathsf S\mathsf T'=Ph(1-P)gP,\qquad1-\mathsf T'\mathsf S=Pg(1-P)hP .
+1-\calS\calT'=Ph(1-P)gP,\qquad1-\calT'\calS=Pg(1-P)hP .
 \]
 The Laurent coefficients $g_m,h_m$ of $g,h$ on $\Gamma$ decrease exponentially, so both operators are of trace class for $\operatorname{Tr}\otimes\tau$, and
 \[
-\operatorname{ind}\mathsf T'=\sum_{m\in\bbZ}m\,\tau(g_mh_{-m})=\frac1{2\pi\rmi}\oint_\Gamma\tau(g'g^{-1})\dd z .
+\operatorname{ind}\calT'=\sum_{m\in\bbZ}m\,\tau(g_mh_{-m})=\frac1{2\pi\rmi}\oint_\Gamma\tau(g'g^{-1})\dd z .
 \]
-By \eqref{eq:add} and Lemmas~\ref{lem:in} and \ref{lem:out} this is $n-2$.
+By~\eqref{eq:add} and Lemmas~\ref{lem:in} and~\ref{lem:out} this is $n-2$.
 \end{proof}
 
 \section{Constancy in $\lambda$}\label{sec:const}
-Let $\calL=n\lambda\partial_\lambda-\partial_z(w\partial_z\,\cdot\,)+\lambda w\,\partial_z$ be the operator of equation \eqref{eq:pde}. A \emph{horizontal family} is a holomorphic family $y(\lambda)\in\calW_\lambda$ with $\calL y=0$.
+Let $\calL=n\lambda\partial_\lambda-\partial_z(w\partial_z\,\cdot\,)+\lambda w\,\partial_z$ be the operator of equation~\eqref{eq:pde}. A \emph{horizontal family} is a holomorphic family $y(\lambda)\in\calW_\lambda$ with $\calL y=0$.
 
 \begin{lemma}\label{lem:L}
 $\calL$ maps holomorphic families of admissible columns to admissible columns, over subsets of $\bbC$ and near $z=\infty$.
 \end{lemma}
 \begin{proof}
-The matrices \eqref{eq:mono} do not depend on $\lambda,z$, so $\calL$ preserves the monodromy. At $\pm\rmi$ an admissible column is $a+b\ln(z\mp\rmi)$ with holomorphic $a,b$, and $\calL$ preserves this form since $w(\pm\rmi)=0$. Near infinity consider $Y_i=D_iH_ic$, where $H_ic$ has an asymptotic series in $1/z$ which can be differentiated. All terms of $\calL v$ are $\calO(1)$. In $\calL\bigl(\rme^{\lambda z}z^{n-2}(k_0+k_1/z+\dots)\bigr)$ the terms of order $\rme^{\lambda z}z^n$ cancel, and the coefficient of $\rme^{\lambda z}z^{n-1}$ is $k_0\lambda\bigl(n-2(n-2)-2+(n-2)\bigr)=0$. Finally $\calL$ commutes with $C_i$.
+The matrices~\eqref{eq:mono} do not depend on $\lambda,z$, so $\calL$ preserves the monodromy. At $\pm\rmi$ an admissible column is $a+b\ln(z\mp\rmi)$ with holomorphic $a,b$, and $\calL$ preserves this form since $w(\pm\rmi)=0$. Near infinity consider $Y_i=D_iH_ic$, where $H_ic$ has an asymptotic series in $1/z$ which can be differentiated. All terms of $\calL v$ are $\calO(1)$. In $\calL\bigl(\rme^{\lambda z}z^{n-2}(k_0+k_1/z+\dots)\bigr)$ the terms of order $\rme^{\lambda z}z^n$ cancel, and the coefficient of $\rme^{\lambda z}z^{n-1}$ is $k_0\lambda\bigl(n-2(n-2)-2+(n-2)\bigr)=0$. Finally $\calL$ commutes with $C_i$.
 \end{proof}
 
 \begin{theorem}\label{thm:const}
-The $\mathsf A$-modules $H^1$ at any two $\lambda>0$ are isomorphic, and every element of $\calW_{\lambda_0}(\calH)$ is the value of a unique horizontal family on $(0,\infty)$.
+The $\calA$-modules $H^1$ at any two $\lambda>0$ are isomorphic, and every element of $\calW_{\lambda_0}(\calH)$ is the value of a unique horizontal family on $(0,\infty)$.
 \end{theorem}
-The principle is that a coherent module with a connection is locally free. The following proof applies over $\mathsf A$.
+The principle is that a coherent module with a connection is locally free. The following proof applies over $\calA$.
 \begin{proof}
-It suffices to work near $\lambda_0$. Let $X=H_{\le0}\otimes\mathsf A^2$, $Y=H_{<0}\otimes\mathsf A^2$ and $h=g^{-1}$. We have $\mathsf T_g\,PhP=1-K$ with $K=Pg(1-P)hP$. For the projection $Q$ onto the span of $z^{-1},\dots,z^{-m}$, $m$ large, $\|(1-Q)K\|<\frac12$ near $\lambda_0$. Hence $\bbT=(\mathsf T_g,e):X\oplus\mathsf A^{2m}\to Y$, where $e$ is the inclusion of $QY\cong\mathsf A^{2m}$, has the right inverse $\bbS=(PhP,\,QK)\bigl(1-(1-Q)K\bigr)^{-1}$. Let $\calK=\ker\bbT$, $\Pi=1-\bbS\bbT$ the projection onto it, and $d(x,a)=a$ on $\calK$. Since $\bbT$ is surjective,
+It suffices to work near $\lambda_0$. Let $X=H_{\le0}\otimes\calA^2$, $Y=H_{<0}\otimes\calA^2$ and $h=g^{-1}$. We have $\calT_g\,PhP=1-K$ with $K=Pg(1-P)hP$. For the projection $Q$ onto the span of $z^{-1},\dots,z^{-m}$, $m$ large, $\|(1-Q)K\|<\frac12$ near $\lambda_0$. Hence $\calT=(\calT_g,e):X\oplus\calA^{2m}\to Y$, where $e$ is the inclusion of $QY\cong\calA^{2m}$, has the right inverse $\calS=(PhP,\,QK)\bigl(1-(1-Q)K\bigr)^{-1}$. Let $\calK=\ker\calT$, $\Pi=1-\calS\calT$ the projection onto it, and $d(x,a)=a$ on $\calK$. Since $\calT$ is surjective,
 \begin{equation}\label{eq:coh}
-\ker\mathsf T_g=\ker d,\qquad\operatorname{coker}\mathsf T_g\cong\mathsf A^{2m}/d(\calK).
+\ker\calT_g=\ker d,\qquad\operatorname{coker}\calT_g\cong\calA^{2m}/d(\calK).
 \end{equation}
-If $(x,a)\in\calK$, then $gx+ea$ is holomorphic inside $\Gamma$, so $x$ extends across $\Gamma$. By Lemma~\ref{lem:L}, $\calL_{\rm in}=\Phi^{-1}\calL\Phi$ preserves functions holomorphic inside $\Gamma$, $\calL_{\rm out}=\Phi_\infty^{-1}\calL\Phi_\infty$ preserves functions holomorphic outside $\Gamma$ and at $\infty$, and $\calL_{\rm in}g=g\,\calL_{\rm out}$. So $\calL_Y=P\calL_{\rm in}$ satisfies $\calL_Y\mathsf T_gx=\mathsf T_g\calL_{\rm out}x$. For the basis $\epsilon_i$ of $\mathsf A^{2m}$ let $(x_i,\gamma_i)=\bbS\,\calL_Ye\epsilon_i$, so that $\calL_Ye\epsilon_i=\mathsf T_gx_i+e\gamma_i$, and let $\gamma$ be the matrix with columns $\gamma_i$. Applying $\calL_Y$ to $\mathsf T_gx+ea=0$ we see that
+If $(x,a)\in\calK$, then $gx+ea$ is holomorphic inside $\Gamma$, so $x$ extends across $\Gamma$. By Lemma~\ref{lem:L}, $\calL_{\rm in}=\Phi^{-1}\calL\Phi$ preserves functions holomorphic inside $\Gamma$, $\calL_{\rm out}=\Phi_\infty^{-1}\calL\Phi_\infty$ preserves functions holomorphic outside $\Gamma$ and at $\infty$, and $\calL_{\rm in}g=g\,\calL_{\rm out}$. So $\calL_Y=P\calL_{\rm in}$ satisfies $\calL_Y\calT_gx=\calT_g\calL_{\rm out}x$. For the basis $\epsilon_i$ of $\calA^{2m}$ let $(x_i,\gamma_i)=\calS\,\calL_Ye\epsilon_i$, so that $\calL_Ye\epsilon_i=\calT_gx_i+e\gamma_i$, and let $\gamma$ be the matrix with columns $\gamma_i$. Applying $\calL_Y$ to $\calT_gx+ea=0$ we see that
 \[
 \nabla(x,a)=\Bigl(\calL_{\rm out}x+\sum_ix_ia_i,\ n\lambda a'+\gamma a\Bigr)
 \]
-maps families in $\calK$ to families in $\calK$, and $d\nabla=(n\lambda\partial_\lambda+\gamma)d$. Now $\nabla k=n\lambda\Pi k'+\mathcal Bk$ with bounded $\mathcal B(\lambda)$ on $\calK(\lambda)$, and $(1-\Pi)k'=\Pi'k$ on $\calK$. So $\nabla k=0$ is the linear equation $n\lambda k'=(n\lambda\Pi'-\mathcal B\Pi)k$ with bounded holomorphic coefficients, whose solutions stay in $\calK$ if they start there. Let $G_0(\lambda):\calK(\lambda_0)\to\calK(\lambda)$ and $G_1(\lambda)$ be the solution operators of $\nabla k=0$ and of $n\lambda a'+\gamma a=0$. They are invertible, $\mathsf A$-linear, and $d(\lambda)G_0(\lambda)=G_1(\lambda)d(\lambda_0)$. By \eqref{eq:coh} they induce the isomorphisms. On $\ker d$, where $a=0$, the equation is $\calL_{\rm out}x=0$, so $\Phi_\infty x$ is a horizontal family. For a representation $\calH$ tensor with $\calH$.
+maps families in $\calK$ to families in $\calK$, and $d\nabla=(n\lambda\partial_\lambda+\gamma)d$. Now $\nabla k=n\lambda\Pi k'+\varUpsilon k$ with bounded $\varUpsilon(\lambda)$ on $\calK(\lambda)$, and $(1-\Pi)k'=\Pi'k$ on $\calK$. So $\nabla k=0$ is the linear equation $n\lambda k'=(n\lambda\Pi'-\varUpsilon\Pi)k$ with bounded holomorphic coefficients, whose solutions stay in $\calK$ if they start there. Let $G_0(\lambda):\calK(\lambda_0)\to\calK(\lambda)$ and $G_1(\lambda)$ be the solution operators of $\nabla k=0$ and of $n\lambda a'+\gamma a=0$. They are invertible, $\calA$-linear, and $d(\lambda)G_0(\lambda)=G_1(\lambda)d(\lambda_0)$. By~\eqref{eq:coh} they induce the isomorphisms. On $\ker d$, where $a=0$, the equation is $\calL_{\rm out}x=0$, so $\Phi_\infty x$ is a horizontal family. For a representation $\calH$ tensor with $\calH$.
 \end{proof}
 
 \section{The cokernel}\label{sec:coker}
-We show that $\mathsf T_g$ is surjective over $\mathsf A=A_n$. Since $H^1$ does not depend on $\lambda$, one value of $\lambda$ is enough.
+We show that $\calT_g$ is surjective over $\calA=A_n$. Since $H^1$ does not depend on $\lambda$, one value of $\lambda$ is enough.
 
 \subsection{Integer $n$}
-Here $A_n=C(\bbT^2)$, so $s=r\rme^{\rmi\theta}\ne0$ and $T=f$, $|f|=1$, are numbers, and surjectivity at every point suffices. The columns of Definition~\ref{def:W} are the sections of a vector bundle of rank $2$ and, by Proposition~\ref{prop:index}, of degree $n-2$, and $H^1$ is its first cohomology. If $s=1$, the columns with $v=0$, $R=\rme^{\lambda z}\times$(polynomial of degree $\le n-2$) form a subbundle $\calO(n-2)$ with quotient $\calO$, so $H^1=0$. Let $s\ne1$, let the bundle be $\calO(k)\oplus\calO(n-2-k)$ with $k\ge n-2-k$, and suppose that $H^1\ne0$. Then $k\ge n$. Let $y$ be a section of $\calO(k)$ without zeros in $\bbC$, and $\theta=w\partial_z$. Since $\det A_{\up,\dn}=1$, the function $\det(y,\theta y)$ is single valued with at most logarithmic singularities, hence entire. In the notation of Lemma~\ref{lem:out}, $\hat y_i=\calO(z^{-k})$, so $\rme^{-\lambda z}\det(y,\theta y)=\calO(z^{n-2k})$ with $n-2k<0$. Hence $\det(y,\theta y)=0$, and $y=\varphi\,c$ with a scalar function $\varphi$ and a constant vector $c$, a common eigenvector of $A_\up$ and $A_\dn$ with eigenvalue $1$. By \eqref{eq:nil}, $c\sim(1-s,1)^{\mathsf T}$ and $c\sim(1-s,f^{-1})^{\mathsf T}$. So $f=1$, $\varphi$ is entire, $(1-s)\varphi=\calO(1)$ in the sector of $v$, hence $\varphi$ is constant, and $\varphi=\calO(\rme^{\lambda z}z^{n-2})$ for $z\to-\infty$ gives $\varphi=0$, a contradiction.
+Here $A_n=C(\bbT^2)$, so $s=r\rme^{\rmi\theta}\ne0$ and $T=f$, $|f|=1$, are numbers, and surjectivity at every point suffices. The columns of Definition~\ref{def:W} are the sections of a vector bundle of rank $2$ and, by Proposition~\ref{prop:index}, of degree $n-2$, and $H^1$ is its first cohomology. If $s=1$, the columns with $v=0$, $R=\rme^{\lambda z}\times$(polynomial of degree $\le n-2$) form a subbundle $\calO(n-2)$ with quotient $\calO$, so $H^1=0$. Let $s\ne1$, let the bundle be $\calO(k)\oplus\calO(n-2-k)$ with $k\ge n-2-k$, and suppose that $H^1\ne0$. Then $k\ge n$. Let $y$ be a section of $\calO(k)$ without zeros in $\bbC$, and $\theta=w\partial_z$. Since $\det A_{\up,\dn}=1$, the function $\det(y,\theta y)$ is single valued with at most logarithmic singularities, hence entire. In the notation of Lemma~\ref{lem:out}, $\hat y_i=\calO(z^{-k})$, so $\rme^{-\lambda z}\det(y,\theta y)=\calO(z^{n-2k})$ with $n-2k<0$. Hence $\det(y,\theta y)=0$, and $y=\varphi\,c$ with a scalar function $\varphi$ and a constant vector $c$, a common eigenvector of $A_\up$ and $A_\dn$ with eigenvalue $1$. By~\eqref{eq:nil}, $c\sim(1-s,1)^{\mathrm T}$ and $c\sim(1-s,f^{-1})^{\mathrm T}$. So $f=1$, $\varphi$ is entire, $(1-s)\varphi=\calO(1)$ in the sector of $v$, hence $\varphi$ is constant, and $\varphi=\calO(\rme^{\lambda z}z^{n-2})$ for $z\to-\infty$ gives $\varphi=0$, a contradiction.
 
 \subsection{Large $\lambda$}
 Let $0<n<1$ and $\|n\|=\min(n,1-n)$. We use the representations on $\ell^2(\bbZ)$,
 \[
 s_j=\rme^{-2\pi\rmi(b-jn)},\qquad(sy)_j=s_jy_j,\qquad(Ty)_j=y_{j+1},\qquad\Im b=\frac{\ln r}{2\pi}.
 \]
-Their sum over $\Re b$ is faithful, so it suffices that $\mathsf T_g$ is surjective on $\ell^2(\bbZ)$ with bounds uniform in $\Re b$. Now write $y$ as a row $(v_j,R_j)_{j\in\bbZ}$. Outside the strip $|\Im z|\le1$ continue $v_j$ through the right and $R_j$ through the left half of each of the lines $\pm\rmi+\bbR$. Let $c_j=x_j+\rmi\operatorname{Im}b$ be the number in $b-jn+\bbZ$ with $x_j\in[-\frac12,\frac12)$, so that $s_j=\rme^{-2\pi\rmi c_j}$ and $m_j=n-c_{j-1}+c_j\in\{0,1\}$, and let $y=xD$ with
+Their sum over $\Re b$ is faithful, so it suffices that $\calT_g$ is surjective on $\ell^2(\bbZ)$ with bounds uniform in $\Re b$. Now write $y$ as a row $(v_j,R_j)_{j\in\bbZ}$. Outside the strip $|\Im z|\le1$ continue $v_j$ through the right and $R_j$ through the left half of each of the lines $\pm\rmi+\bbR$. Let $c_j=x_j+\rmi\operatorname{Im}b$ be the number in $b-jn+\bbZ$ with $x_j\in[-\frac12,\frac12)$, so that $s_j=\rme^{-2\pi\rmi c_j}$ and $m_j=n-c_{j-1}+c_j\in\{0,1\}$, and let $y=xD$ with
 \[
 D=\operatorname{diag}(\omega_{v_j};\ \rme^{\lambda z}\omega_{R_j}),\quad\omega_{v_j}=\Bigl(\frac{z-\rmi}{z+\rmi}\Bigr)^{c_j},\quad\omega_{R_j}=(z-\rmi)^{-c_j}(z+\rmi)^{c_{j-1}},
 \]
@@ -298,7 +299,7 @@ x_{v_j}=\calO(1),\qquad x_{R_j}=\calO(z^{m_j-2}).
 K_c(\zeta)=\begin{pmatrix}\zeta^{-c}U(-c,1,\zeta)&k_1\,\xi^{c}U(1+c,1,\xi)\\k_2\,\zeta^{-c}U(1-c,1,\zeta)&\xi^{c}U(c,1,\xi)\end{pmatrix},\quad
 \begin{aligned}k_1&=\frac{-2\pi\rmi\,\rme^{-\rmi\pi c}}{\Gamma(-c)^2(1-s)^2},\\k_2&=\frac{\Gamma(1-c)^2(1-s)^2\rme^{\rmi\pi(c-1)}}{-2\pi\rmi}.\end{aligned}
 \end{equation}
-By the connection formula for $U$ \cite[\S13.2]{DLMF}, $K_c$ has the constant-coefficient form of the jumps at $\rmi$, $\det K_c=1$, $K_c\operatorname{diag}(\zeta^c,\zeta^{-c})$ is logarithmic at $0$, and $K_c=1+K_1\zeta^{-1}+\calO(\zeta^{-2})$ with $K_1=\bigl(\begin{smallmatrix}-c^2&-k_1\\k_2&c^2\end{smallmatrix}\bigr)$, uniformly in the sectors of \eqref{eq:growth}. The analogous matrix at $-\rmi$, with $c\to-c$ and reflection, has the constants $k_1^-=2\pi\rmi\,\rme^{-\rmi\pi c}/(\Gamma(c)^2(1-s)^2)$, $k_2^-=\Gamma(1+c)^2(1-s)^2\rme^{\rmi\pi(c+1)}/(2\pi\rmi)$. For $|\Re c|\le\frac12$ all four constants are bounded and $k_1,k_1^-$ are bounded away from $0$, including the limit $c=0$.
+By the connection formula for $U$~\cite[\S13.2]{DLMF}, $K_c$ has the constant-coefficient form of the jumps at $\rmi$, $\det K_c=1$, $K_c\operatorname{diag}(\zeta^c,\zeta^{-c})$ is logarithmic at $0$, and $K_c=1+K_1\zeta^{-1}+\calO(\zeta^{-2})$ with $K_1=\bigl(\begin{smallmatrix}-c^2&-k_1\\k_2&c^2\end{smallmatrix}\bigr)$, uniformly in the sectors of~\eqref{eq:growth}. The analogous matrix at $-\rmi$, with $c\to-c$ and reflection, has the constants $k_1^-=2\pi\rmi\,\rme^{-\rmi\pi c}/(\Gamma(c)^2(1-s)^2)$, $k_2^-=\Gamma(1+c)^2(1-s)^2\rme^{\rmi\pi(c+1)}/(2\pi\rmi)$. For $|\Re c|\le\frac12$ all four constants are bounded and $k_1,k_1^-$ are bounded away from $0$, including the limit $c=0$.
 
 Let $\mathsf P$ be given near $\rmi$ on each block $(v_j,R_j)$ by $G_jK_{c_j}(\lambda(z-\rmi))G_j^{-1}$, $G_j=\operatorname{diag}(1,t_j^{-1})$, where $t_j=\rme^{-\rmi\lambda}\lambda^{-2c_j}h_j(z)$ and the holomorphic factor $h_j$ is a constant times $(z+\rmi)^{-c_j-c_{j-1}}$, chosen so that $\mathsf P$ has the jumps $J_x$. Near $-\rmi$ the blocks are $(v_j,R_{j+1})$ and $t_j^-=\rme^{\rmi\lambda}\lambda^{2c_j}h_j^-$. For real $\lambda$ the diagonal entries of $\mathsf P-1$ on circles about $\pm\rmi$ are $\calO(1/\lambda)$, and the others have the orders
 \begin{equation}\label{eq:sizes}
@@ -308,7 +309,7 @@ Let $\mathsf P$ be given near $\rmi$ on each block $(v_j,R_j)$ by $G_jK_{c_j}(\l
 \end{aligned}
 \end{equation}
 
-\emph{Resonant sites.} Fix $0<\delta<\frac12\|n\|$ and call $j$ resonant if $|x_j|>\frac12-\delta$. Entries of other sites are $\calO(\lambda^{-2\delta})$. At a resonant site two entries of \eqref{eq:sizes} can be of order $1$: $(v_j,R_j)$ and $(R_{j+1},v_j)$ if $x_j<0$, and the other two if $x_j>0$. Since $c_j-c_{j+1}\in n+\bbZ$, neighbouring sites are not both resonant, so the sets $\{R_j,v_j,R_{j+1}\}$ of resonant sites are disjoint. Let $\mathsf P^0$ be $1$ plus the leading parts of these entries. For $x_j<0$ it is $1+\phi E_{v_jR_j}$ at $\rmi$ and $1+\psi E_{R_{j+1}v_j}$ at $-\rmi$, where $\phi,\psi$ have simple poles with residues $a,b'$. Put
+\emph{Resonant sites.} Fix $0<\delta<\frac12\|n\|$ and call $j$ resonant if $|x_j|>\frac12-\delta$. Entries of other sites are $\calO(\lambda^{-2\delta})$. At a resonant site two entries of~\eqref{eq:sizes} can be of order $1$: $(v_j,R_j)$ and $(R_{j+1},v_j)$ if $x_j<0$, and the other two if $x_j>0$. Since $c_j-c_{j+1}\in n+\bbZ$, neighbouring sites are not both resonant, so the sets $\{R_j,v_j,R_{j+1}\}$ of resonant sites are disjoint. Let $\mathsf P^0$ be $1$ plus the leading parts of these entries. For $x_j<0$ it is $1+\phi E_{v_jR_j}$ at $\rmi$ and $1+\psi E_{R_{j+1}v_j}$ at $-\rmi$, where $\phi,\psi$ have simple poles with residues $a,b'$. Put
 \[
 M^0=1+\frac a{z-\rmi}E_{v_jR_j}+\frac{b'}{z+\rmi}E_{R_{j+1}v_j}+\frac{ab'}{2\rmi(z-\rmi)}E_{R_{j+1}R_j},
 \]
@@ -321,46 +322,46 @@ For real $\lambda\ge\lambda_0$ there is $\widehat M$ with values in $B(\ell^2(\b
 Let $\mathsf E=\widehat M$, $\mathsf E^0=M^0$ outside the circles and $\mathsf E=\widehat M\mathsf P^{-1}$, $\mathsf E^0=M^0(\mathsf P^0)^{-1}$ inside. The function $\mathsf E(\mathsf E^0)^{-1}$ must have the jump $\mathsf E^0\mathsf P(\mathsf P^0)^{-1}(\mathsf E^0)^{-1}=1+\calO(\lambda^{-2\delta})$ on the circles, and on the half-lines outside them jumps that differ from $1$ by $\calO(\lambda^C\rme^{-c\lambda|z\mp\rmi|})$. The norm of a matrix with one entry in each row and column is the supremum of the entries, so these are bounds in operator norm, and the Cauchy operator tensored with the identity has its scalar norm. So a Neumann series solves the problem. At the intersections of circles and half-lines the jumps are consistent, and the singularities at $\pm\rmi$ are removable. The half-lines can be rotated, which gives the expansion at infinity.
 \end{proof}
 
-\emph{The cokernel.} Now $\widehat MD$ is a frame of admissible rows over all of $\bbC$, so a row $\rho$ near $\Gamma$ is admissible inside if it extends holomorphically to the disc, and outside if $x=\rho\widehat M$ satisfies \eqref{eq:growth}. Let $J_0=\{j:m_j=0\}$ and
+\emph{The cokernel.} Now $\widehat MD$ is a frame of admissible rows over all of $\bbC$, so a row $\rho$ near $\Gamma$ is admissible inside if it extends holomorphically to the disc, and outside if $x=\rho\widehat M$ satisfies~\eqref{eq:growth}. Let $J_0=\{j:m_j=0\}$ and
 \[
-\mathsf B:\ell^2(\bbZ)\to\ell^2(J_0),\qquad\mathsf B\rho=\bigl((\rho,0)M_1\bigr)_{R_j},\quad j\in J_0,
+B:\ell^2(\bbZ)\to\ell^2(J_0),\qquad B\rho=\bigl((\rho,0)M_1\bigr)_{R_j},\quad j\in J_0,
 \]
-where $(\rho,0)$ is the row with $v$ components $\rho$. By \eqref{eq:growth}, $\rho$ is admissible outside if and only if it is holomorphic at $\infty$, $\rho=\rho^{(0)}+\rho^{(1)}/z+\dots$, with $\rho^{(0)}_{R_j}=0$ for all $j$ and $(\rho^{(1)}+\rho^{(0)}M_1)_{R_j}=0$ for $j\in J_0$. So a function $\eta$ near $\Gamma$ with principal part $\eta^{(1)}/z+\dots$ is a sum of admissible functions if $\mathsf B\rho=-(\eta^{(1)}_{R_j})_{J_0}$ has a solution. Hence $H^1=0$ if $\mathsf B$ is surjective.
+where $(\rho,0)$ is the row with $v$ components $\rho$. By~\eqref{eq:growth}, $\rho$ is admissible outside if and only if it is holomorphic at $\infty$, $\rho=\rho^{(0)}+\rho^{(1)}/z+\dots$, with $\rho^{(0)}_{R_j}=0$ for all $j$ and $(\rho^{(1)}+\rho^{(0)}M_1)_{R_j}=0$ for $j\in J_0$. So a function $\eta$ near $\Gamma$ with principal part $\eta^{(1)}/z+\dots$ is a sum of admissible functions if $B\rho=-(\eta^{(1)}_{R_j})_{J_0}$ has a solution. Hence $H^1=0$ if $B$ is surjective.
 
-Let $\alpha_j,\beta_{j-1}$ be the leading parts of the residues at $\pm\rmi$ of the entries $(v_j,R_j)$ and $(v_{j-1},R_j)$ of $\mathsf P$. By \eqref{eq:sizes} there is $\kappa>0$ with
+Let $\alpha_j,\beta_{j-1}$ be the leading parts of the residues at $\pm\rmi$ of the entries $(v_j,R_j)$ and $(v_{j-1},R_j)$ of $\mathsf P$. By~\eqref{eq:sizes} there is $\kappa>0$ with
 \begin{equation}\label{eq:ab}
 \kappa\le|\alpha_j|\lambda^{1+2x_j}\le\kappa^{-1},\qquad\kappa\le|\beta_{j-1}|\lambda^{1-2x_{j-1}}\le\kappa^{-1}.
 \end{equation}
-Let $\mathsf w$ be the diagonal matrix of the $w_j=\max(|\alpha_j|,|\beta_{j-1}|)$. We claim that $(M_1)_{vR}=(\mathsf B_0+\calO(\lambda^{-2\delta}))\mathsf w$, where $\mathsf B_0\mathsf w$ has the entries $\alpha_j$ at $(v_j,R_j)$, $\beta_{j-1}$ at $(v_{j-1},R_j)$, and no others. On the circles $\mathsf E=1+\calC[\mathsf E(\mathsf P-1)]$, up to the contributions of the half-lines, with the Cauchy operator $\calC$. Hence
+Let $\varDelta$ be the diagonal matrix of the $\varDelta_j=\max(|\alpha_j|,|\beta_{j-1}|)$. We claim that $(M_1)_{vR}=(B_0+\calO(\lambda^{-2\delta}))\varDelta$, where $B_0\varDelta$ has the entries $\alpha_j$ at $(v_j,R_j)$, $\beta_{j-1}$ at $(v_{j-1},R_j)$, and no others. On the circles $\mathsf E=1+\calC[\mathsf E(\mathsf P-1)]$, up to the contributions of the half-lines, with the Cauchy operator $\calC$. Hence
 \[
 \mathsf E_{vR}=\calC\bigl[\mathsf E_{vv}\mathsf P_{vR}+\mathsf E_{vR}(\mathsf P_{RR}-1)\bigr]+\dots
 \]
-Here $\mathsf P_{RR}-1$ is diagonal and $\calO(1/\lambda)$, $\mathsf P_{vR}\mathsf w^{-1}$ is bounded, on the half-lines the entries in columns $R$ are exponentially small multiples of $w_j$, and $\mathsf E_{vv}=1+\calO(\lambda^{-2\delta})$ since $\mathsf E^0_{vv}=1$. So $\mathsf E_{vR}\mathsf w^{-1}$ is bounded, and up to a constant factor $(M_1)_{vR}\mathsf w^{-1}$ is the integral over the circles of $\mathsf P_{vR}\mathsf w^{-1}+\calO(\lambda^{-2\delta})$, which proves the claim.
+Here $\mathsf P_{RR}-1$ is diagonal and $\calO(1/\lambda)$, $\mathsf P_{vR}\varDelta^{-1}$ is bounded, on the half-lines the entries in columns $R$ are exponentially small multiples of $\varDelta_j$, and $\mathsf E_{vv}=1+\calO(\lambda^{-2\delta})$ since $\mathsf E^0_{vv}=1$. So $\mathsf E_{vR}\varDelta^{-1}$ is bounded, and up to a constant factor $(M_1)_{vR}\varDelta^{-1}$ is the integral over the circles of $\mathsf P_{vR}\varDelta^{-1}+\calO(\lambda^{-2\delta})$, which proves the claim.
 
-So it suffices that $\mathsf B_0$ has a bounded right inverse, i.e.\ to solve
+So it suffices that $B_0$ has a bounded right inverse, i.e.\ to solve
 \begin{equation}\label{eq:run}
-\rho_j\alpha_j+\rho_{j-1}\beta_{j-1}=w_jd_j,\qquad j\in J_0 .
+\rho_j\alpha_j+\rho_{j-1}\beta_{j-1}=\varDelta_jd_j,\qquad j\in J_0 .
 \end{equation}
-The condition $j\in J_0$ means $x_{j-1}-x_j=n$. So $J_0$ is a union of maximal intervals $j_0<j\le j_1$ on which $x$ decreases by $n$ at each step, $j_1-j_0\le1/n$, and the equations of different intervals have no unknown in common. The number $x_j+x_{j-1}$ decreases along an interval. Let $j_*$ be the last $j$ with $x_j+x_{j-1}>0$, or $j_0$ if there is none, and put $\rho_{j_*}=0$. For $j>j_*$ solve \eqref{eq:run} for $\rho_j$ successively upwards; by \eqref{eq:ab} $|\beta_{j-1}/\alpha_j|$ and $w_j/|\alpha_j|$ are bounded. For $j\le j_*$ solve for $\rho_{j-1}$ downwards, where $|\alpha_j/\beta_{j-1}|$ and $w_j/|\beta_{j-1}|$ are bounded. The norm of the solution is bounded in terms of $\kappa$ and $n$. Hence $\mathsf B$ is surjective for large $\lambda$, uniformly in $\Re b$.
+The condition $j\in J_0$ means $x_{j-1}-x_j=n$. So $J_0$ is a union of maximal intervals $j_0<j\le j_1$ on which $x$ decreases by $n$ at each step, $j_1-j_0\le1/n$, and the equations of different intervals have no unknown in common. The number $x_j+x_{j-1}$ decreases along an interval. Let $j_*$ be the last $j$ with $x_j+x_{j-1}>0$, or $j_0$ if there is none, and put $\rho_{j_*}=0$. For $j>j_*$ solve~\eqref{eq:run} for $\rho_j$ successively upwards; by~\eqref{eq:ab} $|\beta_{j-1}/\alpha_j|$ and $\varDelta_j/|\alpha_j|$ are bounded. For $j\le j_*$ solve for $\rho_{j-1}$ downwards, where $|\alpha_j/\beta_{j-1}|$ and $\varDelta_j/|\beta_{j-1}|$ are bounded. The norm of the solution is bounded in terms of $\kappa$ and $n$. Hence $B$ is surjective for large $\lambda$, uniformly in $\Re b$.
 
 \subsection{Proof of Theorem~\ref{thm:dim} and its corollaries}
 \begin{proof}[Proof of Theorem~\ref{thm:dim}]
-For integer $n$, and for $0<n<1$, surjectivity over $A_n$ was proved above, at one $\lambda$ and hence, by Theorem~\ref{thm:const}, at all $\lambda$. If $n>1$ is not an integer, $n=n'+l$ with $n'\in(0,1)$, then $A_n=A_{n'}$, the matrices \eqref{eq:mono} are the same, and columns admissible for $n'$ are admissible for $n$. So $H^1=0$ for $n'$ implies $H^1=0$ for $n$. The dimension follows from Proposition~\ref{prop:index}.
+For integer $n$, and for $0<n<1$, surjectivity over $A_n$ was proved above, at one $\lambda$ and hence, by Theorem~\ref{thm:const}, at all $\lambda$. If $n>1$ is not an integer, $n=n'+l$ with $n'\in(0,1)$, then $A_n=A_{n'}$, the matrices~\eqref{eq:mono} are the same, and columns admissible for $n'$ are admissible for $n$. So $H^1=0$ for $n'$ implies $H^1=0$ for $n$. The dimension follows from Proposition~\ref{prop:index}.
 \end{proof}
-\begin{proof}[Proof of Corollaries~\ref{cor:rational} and \ref{cor:irrational}]
-By surjectivity, $1-\mathsf T_g^*(\mathsf T_g\mathsf T_g^*)^{-1}\mathsf T_g$ is a projection onto $\ker\mathsf T_g$ over $A_n$. So the kernel is a finitely generated projective module, of trace $n$. For $n=p/q$ a representation on $\bbC^q$ has trace $\operatorname{Tr}/q$, so $\dim\calW_\lambda=p$. By Theorem~\ref{thm:const} these spaces are spanned by $p$ horizontal families.
+\begin{proof}[Proof of Corollaries~\ref{cor:rational} and~\ref{cor:irrational}]
+By surjectivity, $1-\calT_g^*(\calT_g\calT_g^*)^{-1}\calT_g$ is a projection onto $\ker\calT_g$ over $A_n$. So the kernel is a finitely generated projective module, of trace $n$. For $n=p/q$ a representation on $\bbC^q$ has trace $\operatorname{Tr}/q$, so $\dim\calW_\lambda=p$. By Theorem~\ref{thm:const} these spaces are spanned by $p$ horizontal families.
 \end{proof}
-For irrational $n$ the trace is injective on $K_0(A_n)$ \cite{PV,Rieffel81}, and $A_n$ has cancellation \cite{Rieffel83}, so Corollary~\ref{cor:irrational} determines the module $\calW_\lambda(A_n)$ up to isomorphism.
+For irrational $n$ the trace is injective on $K_0(A_n)$~\cite{PV,Rieffel81}, and $A_n$ has cancellation~\cite{Rieffel83}, so Corollary~\ref{cor:irrational} determines the module $\calW_\lambda(A_n)$ up to isomorphism.
 
 \appendix
 \section{Analyticity in a sector}\label{sec:H1}
 
 \subsection{Uniqueness}
 \begin{lemma}\label{lem:unique}
-Let $|s|\le1$ and $0\le\lambda_0<\lambda_1$. Let $D$ be continuous on $[\lambda_0,\lambda_1]\times[0,2\pi]$ as a function of $(\lambda,\alpha)$, with $D(\lambda,2\pi)=s\,D(\lambda,0)$, $D(\lambda_0,\cdot)=0$, and let $D$ be a classical solution of \eqref{eq:pde} for $\lambda>\lambda_0$, $0<\alpha<2\pi$. Then $D=0$.
+Let $|s|\le1$ and $0\le\lambda_0<\lambda_1$. Let $D$ be continuous on $[\lambda_0,\lambda_1]\times[0,2\pi]$ as a function of $(\lambda,\alpha)$, with $D(\lambda,2\pi)=s\,D(\lambda,0)$, $D(\lambda_0,\cdot)=0$, and let $D$ be a classical solution of~\eqref{eq:pde} for $\lambda>\lambda_0$, $0<\alpha<2\pi$. Then $D=0$.
 \end{lemma}
 \begin{proof}
-Extend $D$ to $\alpha\ge0$ by $D(\lambda,\alpha+2\pi)=s\,D(\lambda,\alpha)$. The extension is continuous, and bounded since $|s|\le1$. Let $\alpha_t$, $\sigma_t$ be as in \eqref{eq:sde}, $\lambda_t=n\sigma_t/2$. After $\alpha_t$ has reached a point $2\pi k$ it is larger than $2\pi k$ at all later times: near this point $\dd(\alpha_t-2\pi k)=\frac\beta4\sigma_t\dd t+(\alpha_t-2\pi k)\,c_t\,\dd W_t$ with bounded $c_t$, and the solution of this linear equation is the integral of a positive function. Hence, except at the hitting times $T_1<T_2<\dots$ of $2\pi\bbZ$, the path is in an open interval where $D$ is a classical solution. By It\^o's formula $D(\lambda_t,\alpha_t)$ is a bounded martingale on $[T_k+\eta,T_{k+1}]$, and by continuity of $D$ we may let $\eta\to0$. So $D(\lambda,\alpha)=\bbE\,D(\lambda_t,\alpha_t)$ as long as $\lambda_t>\lambda_0$. As $\lambda_t\to\lambda_0$ the right side tends to $0$, because $D(\lambda_0,\cdot)=0$ and $D$ is uniformly continuous on $[\lambda_0,\lambda_1]\times[0,2\pi]$.
+Extend $D$ to $\alpha\ge0$ by $D(\lambda,\alpha+2\pi)=s\,D(\lambda,\alpha)$. The extension is continuous, and bounded since $|s|\le1$. Let $\alpha_t$, $\sigma_t$ be as in~\eqref{eq:sde}, $\lambda_t=n\sigma_t/2$. After $\alpha_t$ has reached a point $2\pi k$ it is larger than $2\pi k$ at all later times: near this point $\dd(\alpha_t-2\pi k)=\frac\beta4\sigma_t\dd t+(\alpha_t-2\pi k)\,c_t\,\dd W_t$ with bounded $c_t$, and the solution of this linear equation is the integral of a positive function. Hence, except at the hitting times $T_1<T_2<\dots$ of $2\pi\bbZ$, the path is in an open interval where $D$ is a classical solution. By It\^o's formula $D(\lambda_t,\alpha_t)$ is a bounded martingale on $[T_k+\eta,T_{k+1}]$, and by continuity of $D$ we may let $\eta\to0$. So $D(\lambda,\alpha)=\bbE\,D(\lambda_t,\alpha_t)$ as long as $\lambda_t>\lambda_0$. As $\lambda_t\to\lambda_0$ the right side tends to $0$, because $D(\lambda_0,\cdot)=0$ and $D$ is uniformly continuous on $[\lambda_0,\lambda_1]\times[0,2\pi]$.
 \end{proof}
 
 \subsection{Energy estimate on a rotated contour}
@@ -370,7 +371,7 @@ Let $\chi$ be a smooth even function on $\bbR$ with $\chi(y)=0$ for $|y|\le1$, $
 \begin{equation}\label{eq:contour}
 \lambda=r\rme^g,\qquad z=x\,\rme^{-g\chi(rx)},\quad x\in\bbR,\qquad\zeta=\partial_xz,\quad P=\rme^{-g\chi(rx)} .
 \end{equation}
-Thus $z=x$ for $|x|\le1/r$ and $\lambda z=rx$ for $|x|\ge2/r$. By \eqref{eq:pde} the function $\eta=w\,\partial_zu$ satisfies
+Thus $z=x$ for $|x|\le1/r$ and $\lambda z=rx$ for $|x|\ge2/r$. By~\eqref{eq:pde} the function $\eta=w\,\partial_zu$ satisfies
 \begin{equation}\label{eq:eta}
 n\lambda\,\partial_\lambda\eta=w(\partial_z^2\eta-\lambda\,\partial_z\eta).
 \end{equation}
@@ -380,12 +381,12 @@ nr\,m\,\partial_r\tilde\eta=P\,\partial_x(\zeta^{-1}\partial_x\tilde\eta)-\lambd
 \end{equation}
 
 \begin{lemma}\label{lem:energy}
-There are $\gamma_0,C>0$, depending only on $n$ and $\chi$, such that the following holds for $|g|<\gamma_0$ and $|s|=1$. Let $\tilde\eta$ be a solution of \eqref{eq:etax} which is a smooth function of $\theta=2\operatorname{arccot}x\in(0,2\pi)$ and extends smoothly by $\tilde\eta(\theta+2\pi)=s\,\tilde\eta(\theta)$. Then $E(r)=\int_\bbR|m|\,|\tilde\eta|^2\dd x$ satisfies $E'\le C(1+r)E$.
+There are $\gamma_0,C>0$, depending only on $n$ and $\chi$, such that the following holds for $|g|<\gamma_0$ and $|s|=1$. Let $\tilde\eta$ be a solution of~\eqref{eq:etax} which is a smooth function of $\theta=2\operatorname{arccot}x\in(0,2\pi)$ and extends smoothly by $\tilde\eta(\theta+2\pi)=s\,\tilde\eta(\theta)$. Then $E(r)=\int_\bbR|m|\,|\tilde\eta|^2\dd x$ satisfies $E'\le C(1+r)E$.
 \end{lemma}
 \begin{proof}
 Let $D=\int|\partial_x\tilde\eta|^2\dd x$ and $m=|m|\rme^{\rmi\psi}$. For $|rx|\le1$ we have $m=1/(1+x^2)$ and $\psi=0$; for $|rx|\ge2$ we have $m=1/(\rme^{2g}+x^2)$, so that $\psi=\calO(|g|/(1+x^2))$ and $\partial_x\psi=\calO(|g|/(1+x^2))$. In the layer $1\le|rx|\le2$ we have $\psi=\calO(|g|)$ and $\partial_x\psi,\partial_xP=\calO(|g|r)$. The measure $|m|\dd x$ is equivalent to $\dd x/(1+x^2)$, i.e.\ to $\dd\theta$.
 
-We multiply \eqref{eq:etax} by $\rme^{-\rmi\psi}\overline{\tilde\eta}$, integrate, and take the real part. Boundary terms at $x=\pm\infty$ cancel, because $|\tilde\eta|^2$ is $2\pi$-periodic in $\theta$ and the coefficients have equal limits at $\pm\infty$. The left side is $\frac{nr}2E'-\frac{nr}2\int\partial_r|m|\,|\tilde\eta|^2$, and $r\partial_r|m|=\calO(|g|/(1+x^2))$ is supported in the layer. The first term on the right gives
+We multiply~\eqref{eq:etax} by $\rme^{-\rmi\psi}\overline{\tilde\eta}$, integrate, and take the real part. Boundary terms at $x=\pm\infty$ cancel, because $|\tilde\eta|^2$ is $2\pi$-periodic in $\theta$ and the coefficients have equal limits at $\pm\infty$. The left side is $\frac{nr}2E'-\frac{nr}2\int\partial_r|m|\,|\tilde\eta|^2$, and $r\partial_r|m|=\calO(|g|/(1+x^2))$ is supported in the layer. The first term on the right gives
 \begin{equation}
 -\int\Re\bigl(\rme^{-\rmi\psi}P\zeta^{-1}\bigr)|\partial_x\tilde\eta|^2-\Re\int\partial_x(\rme^{-\rmi\psi}P)\,\zeta^{-1}\,\partial_x\tilde\eta\,\overline{\tilde\eta},
 \end{equation}
@@ -407,17 +408,17 @@ Hence $\frac{nr}2E'\le-(1-C|g|)D+C|g|(r+r^2)E$, and it suffices that $C\gamma_0<
 The factor $r$ in front of $E$ is what makes the bound uniform as $r\to0$. With $z$ rotated by a constant angle one obtains only $rE'\le C|g|E$.
 
 \begin{proposition}\label{prop:sector}
-Let $0<|s|\le1$, $s\ne1$. For $x\in\bbR$, $r>0$ the function $g\mapsto u(r\rme^g,x\,\rme^{-g\chi(rx)})$, defined for real $g$ near $0$, extends holomorphically to $|g|<\gamma_0$. For $r\le\Lambda$ the extensions are bounded by a constant $C_\Lambda$, and with the extension of $F$ to $\Sigma_{\gamma_0}$
+Let $0<|s|\le1$, $s\ne1$. For $x\in\bbR$, $r>0$ the function $g\mapsto u(r\rme^g,x\,\rme^{-g\chi(rx)};s)$, defined for real $g$ near $0$, extends holomorphically to $|g|<\gamma_0$. For $r\le\Lambda$ the extensions are bounded by a constant $C_\Lambda$, and with $\lambda=r\rme^g$ and the extension of $F(\cdot\,;s)$ to $\Sigma_{\gamma_0}$
 \begin{equation}\label{eq:holder}
-|u-F|\le C_\Lambda(1+|x|)^{-1/2}\ (x>0),\qquad|u-sF|\le C_\Lambda(1+|x|)^{-1/2}\ (x<0).
+|u-F(\lambda;s)|\le C_\Lambda(1+|x|)^{-1/2}\ (x>0),\qquad|u-s\,F(\lambda;s)|\le C_\Lambda(1+|x|)^{-1/2}\ (x<0).
 \end{equation}
 \end{proposition}
 \begin{proof}
-\emph{The case $|s|=1$.} Let $k=1-\cos\theta$. Since $\partial_x=-k\,\partial_\theta$, division of \eqref{eq:etax} by $k$ gives an equation on the circle whose coefficients are smooth, also at $\theta=0$, holomorphic in $g$, and whose second order term is $P\partial_\theta(\zeta^{-1}k\,\partial_\theta\tilde\eta)$. We replace $k$ by $k+\varepsilon$ in this term, $0<\varepsilon\le1$. The problem is then strongly parabolic. We solve it for $r\ge r_0$ in the space of $s$-periodic functions with the initial value $\tilde\eta(r_0,\cdot)=(1-s)/\pi$ on $(0,2\pi)$, which is $w\,\partial_z\ell_s$. The coefficient $nrm/k$ of $\partial_r\tilde\eta$ is smooth and close to $\frac{nr}2$. Division by it gives $\partial_r\tilde\eta=\partial_\theta(A\,\partial_\theta\tilde\eta)+B\,\partial_\theta\tilde\eta$ with $\Re A\ge c(\varepsilon,r_0)>0$ on bounded intervals of $r$. Let $H^{\pm1}_s$ be the Sobolev spaces of $s$-periodic functions of $\theta$. By a theorem of Lions the map
+\emph{The case $|s|=1$.} Let $k=1-\cos\theta$. Since $\partial_x=-k\,\partial_\theta$, division of~\eqref{eq:etax} by $k$ gives an equation on the circle whose coefficients are smooth, also at $\theta=0$, holomorphic in $g$, and whose second order term is $P\partial_\theta(\zeta^{-1}k\,\partial_\theta\tilde\eta)$. We replace $k$ by $k+\varepsilon$ in this term, $0<\varepsilon\le1$. The problem is then strongly parabolic. We solve it for $r\ge r_0$ in the space of $s$-periodic functions with the initial value $\tilde\eta(r_0,\cdot)=(1-s)/\pi$ on $(0,2\pi)$, which is $w\,\partial_z\ell_s$. The coefficient $nrm/k$ of $\partial_r\tilde\eta$ is smooth and close to $\frac{nr}2$. Division by it gives $\partial_r\tilde\eta=\partial_\theta(A\,\partial_\theta\tilde\eta)+B\,\partial_\theta\tilde\eta$ with $\Re A\ge c(\varepsilon,r_0)>0$ on bounded intervals of $r$. Let $H^{\pm1}_s$ be the Sobolev spaces of $s$-periodic functions of $\theta$. By a theorem of Lions the map
 \begin{equation}
 \eta\mapsto\bigl(\partial_r\eta-\partial_\theta(A\,\partial_\theta\eta)-B\,\partial_\theta\eta,\ \eta(r_0)\bigr)
 \end{equation}
-is an isomorphism from $L^2(H^1_s)\cap H^1(H^{-1}_s)$ onto $L^2(H^{-1}_s)\times L^2$. As a bounded operator it is holomorphic in $g$, hence so is its inverse. So the solution $\tilde\eta_{\varepsilon,r_0}$ is holomorphic in $g$, and it is smooth for $r>r_0$. The proof of Lemma \ref{lem:energy} applies, with the additional terms
+is an isomorphism from $L^2(H^1_s)\cap H^1(H^{-1}_s)$ onto $L^2(H^{-1}_s)\times L^2$. As a bounded operator it is holomorphic in $g$, hence so is its inverse. So the solution $\tilde\eta_{\varepsilon,r_0}$ is holomorphic in $g$, and it is smooth for $r>r_0$. The proof of Lemma~\ref{lem:energy} applies, with the additional terms
 \begin{equation}
 -\varepsilon\int\Re\bigl(\rme^{-\rmi\psi}P\zeta^{-1}\bigr)|\partial_\theta\tilde\eta|^2\dd\theta-\varepsilon\Re\int\partial_\theta(\rme^{-\rmi\psi}P)\,\zeta^{-1}\,\partial_\theta\tilde\eta\,\overline{\tilde\eta}\,\dd\theta\le\varepsilon\,C_{r_0}E .
 \end{equation}
@@ -427,29 +428,29 @@ As $s\ne1$, there is a unique $s$-periodic $\tilde u_{\varepsilon,r_0}$ with $\p
 \begin{equation}
 nr\,\partial_r\tilde u-nr\,\frac{\partial_rz}\zeta\,\partial_x\tilde u+\zeta^{-1}(k+\varepsilon)\,\partial_\theta\tilde\eta+\lambda\tilde\eta
 \end{equation}
-has zero derivative in $x$ by the equation for $\tilde\eta$, and it is $s$-periodic, so it vanishes. For $\varepsilon=0$ this is \eqref{eq:pde}.
+has zero derivative in $x$ by the equation for $\tilde\eta$, and it is $s$-periodic, so it vanishes. For $\varepsilon=0$ this is~\eqref{eq:pde}.
 
-Let $g$ be real. Then \eqref{eq:contour} is a real change of variables. As $\varepsilon\to0$, by interior parabolic estimates, which hold up to $r=r_0$, and the uniform H\"older bound in $\theta$, a subsequence of $\tilde u_{\varepsilon,r_0}$ converges, uniformly in $\theta$, to a solution of \eqref{eq:pde} which is continuous up to $\theta=0,2\pi$ and has the initial value $\ell_s$ at $\lambda_0=r_0\rme^g$. By Lemma \ref{lem:unique} the limit is $\bbE\,\ell_s(\alpha_T)$, with $T$ defined by $\lambda_T=\lambda_0$, and as $r_0\to0$ this converges to $u$. By Vitali's theorem the functions $\tilde u_{\varepsilon,r_0}$ converge for all $|g|<\gamma_0$, the limit is holomorphic, and the bounds are preserved.
+Let $g$ be real. Then~\eqref{eq:contour} is a real change of variables. As $\varepsilon\to0$, by interior parabolic estimates, which hold up to $r=r_0$, and the uniform H\"older bound in $\theta$, a subsequence of $\tilde u_{\varepsilon,r_0}$ converges, uniformly in $\theta$, to a solution of~\eqref{eq:pde} which is continuous up to $\theta=0,2\pi$ and has the initial value $\ell_s$ at $\lambda_0=r_0\rme^g$. By Lemma~\ref{lem:unique} the limit is $\bbE\,\ell_s(\alpha_T)$, with $T$ defined by $\lambda_T=\lambda_0$, and as $r_0\to0$ this converges to $u$. By Vitali's theorem the functions $\tilde u_{\varepsilon,r_0}$ converge for all $|g|<\gamma_0$, the limit is holomorphic, and the bounds are preserved.
 
 \emph{The case $|s|<1$.} For $\lambda>0$ the function $u(\lambda,z;s)$ is the Poisson integral in $s$ of its values for $|s|=1$. The Poisson integral of the extensions is holomorphic in $g$ with the same bounds. The same applies to $u-F$ and to $u-sF$, which are power series in $s$.
 \end{proof}
 
 \subsection{Continuation in \texorpdfstring{$z$}{z}}
-We write $\partial=\lambda\partial_\lambda$. By Cauchy's formula, if $f$ is holomorphic on $\calD_\gamma(r)$ and $\gamma'<\gamma$, then
+We write $\partial=\lambda\partial_\lambda$. By Cauchy's formula, if $f$ is holomorphic on $\Sigma_\gamma(r)$ and $\gamma'<\gamma$, then
 \begin{equation}\label{eq:cauchy}
-\sup_{\calD_{\gamma'}(r)}|\partial f|\le(\gamma-\gamma')^{-1}\sup_{\calD_\gamma(r)}|f| .
+\sup_{\Sigma_{\gamma'}(r)}|\partial f|\le(\gamma-\gamma')^{-1}\sup_{\Sigma_\gamma(r)}|f| .
 \end{equation}
 This is uniform in $r$.
 
 \begin{lemma}\label{lem:ck}
-Consider $V_{yy}+aV_y=b\,\partial V+cV$ on a path $y\in[0,l]$, where $a,b,c$ are continuous in $y$, holomorphic in $\lambda\in\calD_\gamma(r)$, and bounded by $K$. For data $V,V_y$ at $y=0$ that are holomorphic on $\calD_\gamma(r)$ and bounded by $M$ there is a unique solution holomorphic in $\lambda$, and $|V|,|V_y|\le C(K,l,\gamma,\gamma')M$ on $\calD_{\gamma'}(r)$, $\gamma'<\gamma$.
+Consider $V_{yy}+aV_y=b\,\partial V+cV$ on a path $y\in[0,l]$, where $a,b,c$ are continuous in $y$, holomorphic in $\lambda\in\Sigma_\gamma(r)$, and bounded by $K$. For data $V,V_y$ at $y=0$ that are holomorphic on $\Sigma_\gamma(r)$ and bounded by $M$ there is a unique solution holomorphic in $\lambda$, and $|V|,|V_y|\le C(K,l,\gamma,\gamma')M$ on $\Sigma_{\gamma'}(r)$, $\gamma'<\gamma$.
 \end{lemma}
 \begin{proof}
-Solving the left side we get $V=V_0+\int_0^yk(y,y')(b\,\partial V+cV)\dd y'$ with $|k|\le C|y-y'|$ and $|V_0|\le CM$. In the $j$-th iterate we use \eqref{eq:cauchy} $j$ times with steps $(\gamma-\gamma')/j$. It is at most $(C'j)^jl^{2j}M/(2j)!$, and the sum converges for all $l$. The difference of two solutions with equal data is bounded by the $j$-th iterate for every $j$, so it vanishes.
+Solving the left side we get $V=V_0+\int_0^yk(y,y')(b\,\partial V+cV)\dd y'$ with $|k|\le C|y-y'|$ and $|V_0|\le CM$. In the $j$-th iterate we use~\eqref{eq:cauchy} $j$ times with steps $(\gamma-\gamma')/j$. It is at most $(C'j)^jl^{2j}M/(2j)!$, and the sum converges for all $l$. The difference of two solutions with equal data is bounded by the $j$-th iterate for every $j$, so it vanishes.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:H1}]
-Let $\lambda\in\calD_{\gamma_0}(r)$ and $|x|<1/r$, so that $z=x$. The function $u$ is bounded and holomorphic in $\lambda$, and it satisfies \eqref{eq:pde} in the sense of distributions in $x$, since this holds for real $\lambda$. As $\partial u$ is bounded on smaller discs, $u$ has bounded second derivatives in $x$, and $\partial_xu$ is holomorphic in $\lambda$. Now apply Lemma \ref{lem:ck} with data at $z=0$ along paths in $\bbC\setminus\{\pm\rmi\}$, where the coefficients are bounded. Every $\lambda\in\Sigma_{\gamma_0}$ has a neighbourhood of the form $\calD_\gamma$ in $\Sigma_{\gamma_0}$, and the equation gives holomorphy in $z$. This continuation is equal to $u$ for real $z$ near $0$. For $\lambda>0$ the equation is uniformly parabolic for $z$ in compact sets, with analytic coefficients, so $u(\lambda,\cdot)$ is real analytic on $\bbR$, and the two functions agree for all real $z$.
+\begin{proof}[Proof of Theorem~\ref{thm:H1}]
+Let $\lambda\in\Sigma_{\gamma_0}(r)$ and $|x|<1/r$, so that $z=x$. The function $u$ is bounded and holomorphic in $\lambda$, and it satisfies~\eqref{eq:pde} in the sense of distributions in $x$, since this holds for real $\lambda$. As $\partial u$ is bounded on smaller discs, $u$ has bounded second derivatives in $x$, and $\partial_xu$ is holomorphic in $\lambda$. Now apply Lemma~\ref{lem:ck} with data at $z=0$ along paths in $\bbC\setminus\{\pm\rmi\}$, where the coefficients are bounded. Every $\lambda\in\Sigma_{\gamma_0}$ has a neighbourhood of the form $\Sigma_\gamma(r)$ in $\Sigma_{\gamma_0}$, and the equation gives holomorphy in $z$. This continuation is equal to $u$ for real $z$ near $0$. For $\lambda>0$ the equation is uniformly parabolic for $z$ in compact sets, with analytic coefficients, so $u(\lambda,\cdot)$ is real analytic on $\bbR$, and the two functions agree for all real $z$.
 \end{proof}
 
 The same argument, with $t=\lambda z=rx$ as variable, shows that $\partial_tu$ is bounded and holomorphic in $\lambda$ for real $|t|\ge2$.
@@ -457,7 +458,7 @@ The same argument, with $t=\lambda z=rx$ as variable, shows that $\partial_tu$ i
 \section{Asymptotics at infinity}\label{sec:infty}
 
 \subsection{The equation in the variable \texorpdfstring{$t=\lambda z$}{t}}
-Put $V(\lambda,t)=u(\lambda,t/\lambda)$, and let $\partial=\lambda\partial_\lambda$ now denote the derivative at fixed $t$. The estimate \eqref{eq:cauchy} is unchanged. Equation \eqref{eq:pde} becomes
+Put $V(\lambda,t)=u(\lambda,t/\lambda)$, and let $\partial=\lambda\partial_\lambda$ now denote the derivative at fixed $t$. The estimate~\eqref{eq:cauchy} is unchanged. Equation~\eqref{eq:pde} becomes
 \begin{equation}\label{eq:V}
 n\,\partial V=(t^2+\lambda^2)(V_{tt}-V_t)+(2-n)\,tV_t .
 \end{equation}
@@ -465,7 +466,7 @@ Let $\nu=n-2$ and
 \begin{equation}
 p=\rme^{-t}(t^2+\lambda^2)^{-\nu/2},\qquad(t^2+\lambda^2)^{-\nu/2}=|t|^{-\nu}(1+\lambda^2/t^2)^{-\nu/2}\ \text{on the real axis}.
 \end{equation}
-Then \eqref{eq:V} and the resulting equation for $h=pV$ are
+Then~\eqref{eq:V} and the resulting equation for $h=pV$ are
 \begin{equation}\label{eq:two}
 (pV_t)_t=p\,\frac{n\,\partial V}{t^2+\lambda^2},\qquad(p^{-1}h_t)_t=p^{-1}\,\frac{n\,\partial h+bh}{t^2+\lambda^2},\qquad b=\frac{\nu\bigl(t^2+(n-1)\lambda^2\bigr)}{t^2+\lambda^2}.
 \end{equation}
@@ -481,9 +482,9 @@ In this section $\Lambda>0$, $0<\gamma'<\gamma\le\gamma_0$ and $\delta>0$ are fi
 
 \begin{lemma}\label{lem:slow}
 \begin{enumerate}
-\item[\textup{(a)}] For every bounded holomorphic $F$ on $\calD_\gamma(r)$ there is a solution $V=\cB[F]$ of \eqref{eq:model}, holomorphic for $\lambda\in\calD_{\gamma'}(r)$, $|t|>T$, $|\arg t|<\frac{3\pi}2-\delta$, with $|V-F|\le C|t|^{-1}\sup|F|$.
-\item[\textup{(b)}] Let $V$ be a solution of \eqref{eq:model} for real $t\ge T$, holomorphic in $\lambda\in\calD_\gamma(r)$, with $\int_T^\infty|V|^2t^{-2}\dd t\le\mu^2$ for all $\lambda\in\calD_\gamma(r)$. Then $V=\cB[F]$ on $\calD_{\gamma'}(r)$, where $F=\lim_{t\to\infty}V$ satisfies $|F|\le C\mu$.
-\item[\textup{(c)}] Let $V$ be a solution of \eqref{eq:dual} for real $t\ge T$, holomorphic in $\lambda\in\calD_\gamma(r)$, with $|V|,|V_t|\le\mu$ at $t=T$. Then there is a holomorphic function $G$ on $\calD_{\gamma'}(r)$ with $|V|\le C\mu$ and $|V-G|\le C\mu/t$ for $t\ge T$.
+\item[\textup{(a)}] For every bounded holomorphic $F$ on $\Sigma_\gamma(r)$ there is a solution $V=\cB[F]$ of~\eqref{eq:model}, holomorphic for $\lambda\in\Sigma_{\gamma'}(r)$, $|t|>T$, $|\arg t|<\frac{3\pi}2-\delta$, with $|V-F|\le C|t|^{-1}\sup|F|$.
+\item[\textup{(b)}] Let $V$ be a solution of~\eqref{eq:model} for real $t\ge T$, holomorphic in $\lambda\in\Sigma_\gamma(r)$, with $\int_T^\infty|V|^2t^{-2}\dd t\le\mu^2$ for all $\lambda\in\Sigma_\gamma(r)$. Then $V=\cB[F]$ on $\Sigma_{\gamma'}(r)$, where $F=\lim_{t\to\infty}V$ satisfies $|F|\le C\mu$.
+\item[\textup{(c)}] Let $V$ be a solution of~\eqref{eq:dual} for real $t\ge T$, holomorphic in $\lambda\in\Sigma_\gamma(r)$, with $|V|,|V_t|\le\mu$ at $t=T$. Then there is a holomorphic function $G$ on $\Sigma_{\gamma'}(r)$ with $|V|\le C\mu$ and $|V-G|\le C\mu/t$ for $t\ge T$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -491,9 +492,9 @@ In this section $\Lambda>0$, $0<\gamma'<\gamma\le\gamma_0$ and $\delta>0$ are fi
 \begin{equation}\label{eq:volterra}
 V(t)=F+\int_{\Gamma_t}k(t,\tau)\,(n\,\partial V+bV)(\tau)\,\dd\tau,\qquad k(t,\tau)=\frac1{\tau^2+\lambda^2}\int_t^\tau\frac{\varpi(\tau)}{\varpi(\tau')}\dd\tau' .
 \end{equation}
-For $|\arg t|\le\frac{3\pi}4$ let $\Gamma_t$ be the horizontal half-line from $t$ to $+\infty$. For $\frac{3\pi}4<\arg t<\frac{3\pi}2-\delta$ we go from $t$ in the direction $\rme^{\rmi(\pi-\delta)/2}$ until $\arg\tau=\frac{3\pi}4$, and then horizontally; for negative $\arg t$ we take the mirror image. The first part passes the origin at a distance at least $|t|\sin\frac\delta2$. So $|\tau|\ge c|t|$ on $\Gamma_t$, $\Gamma_\tau\subset\Gamma_t$ for $\tau\in\Gamma_t$, $\int_{\Gamma_t}|\tau|^{-2}|\dd\tau|\le C/|t|$, and $\Re(\tau-\tau')\ge c|\tau-\tau'|$ for $\tau'$ before $\tau$. Since $|\tau|/|\tau'|$ and its inverse are at most $1+|\tau-\tau'|$, it follows that $|\varpi(\tau)/\varpi(\tau')|\le C\rme^{-c'|\tau-\tau'|}$ and $|k|\le C|\tau|^{-2}$. As in Lemma \ref{lem:ck}, the $j$-th iterate is at most $(Cj)^j\,|t|^{-j}\sup|F|/j!$, and the series converges for $|t|>T$. By Cauchy's theorem the iterates do not depend on the choice of admissible paths, so they are holomorphic in $t$. Differentiation shows that $V$ solves \eqref{eq:model}.
+For $|\arg t|\le\frac{3\pi}4$ let $\Gamma_t$ be the horizontal half-line from $t$ to $+\infty$. For $\frac{3\pi}4<\arg t<\frac{3\pi}2-\delta$ we go from $t$ in the direction $\rme^{\rmi(\pi-\delta)/2}$ until $\arg\tau=\frac{3\pi}4$, and then horizontally; for negative $\arg t$ we take the mirror image. The first part passes the origin at a distance at least $|t|\sin\frac\delta2$. So $|\tau|\ge c|t|$ on $\Gamma_t$, $\Gamma_\tau\subset\Gamma_t$ for $\tau\in\Gamma_t$, $\int_{\Gamma_t}|\tau|^{-2}|\dd\tau|\le C/|t|$, and $\Re(\tau-\tau')\ge c|\tau-\tau'|$ for $\tau'$ before $\tau$. Since $|\tau|/|\tau'|$ and its inverse are at most $1+|\tau-\tau'|$, it follows that $|\varpi(\tau)/\varpi(\tau')|\le C\rme^{-c'|\tau-\tau'|}$ and $|k|\le C|\tau|^{-2}$. As in Lemma~\ref{lem:ck}, the $j$-th iterate is at most $(Cj)^j\,|t|^{-j}\sup|F|/j!$, and the series converges for $|t|>T$. By Cauchy's theorem the iterates do not depend on the choice of admissible paths, so they are holomorphic in $t$. Differentiation shows that $V$ solves~\eqref{eq:model}.
 
-(b) By Cauchy's formula $q=(n\,\partial V+bV)/(t^2+\lambda^2)$ satisfies $\int_T^\infty|q|^2t^2\dd t\le C\mu^2$ on a smaller disc. By \eqref{eq:model} $\varpi V_t=c(\lambda)-\int_t^\infty\varpi q$. If $c(\lambda)\ne0$, then $|V_t|$ grows like $\rme^tt^{-2c}$, contrary to the assumption. Hence $V_t=-\varpi^{-1}\int_t^\infty\varpi q$ and $|V_t|\le C\mu/t$. As $|V|\le C\mu$ at some point of $[T,T+1]$, $|V|\le C\mu(1+\ln t)$. Repeating the argument with this bound we get $q=\calO(\mu t^{-2}(1+\ln t))$ and the same for $V_t$, so $V$ is bounded by $C\mu$ and has a limit $F$, and $V$ satisfies \eqref{eq:volterra}. The difference $V-\cB[F]$ is a bounded solution of \eqref{eq:volterra} with $F=0$, and iteration shows that it vanishes for $t>T$.
+(b) By Cauchy's formula $q=(n\,\partial V+bV)/(t^2+\lambda^2)$ satisfies $\int_T^\infty|q|^2t^2\dd t\le C\mu^2$ on a smaller disc. By~\eqref{eq:model} $\varpi V_t=c(\lambda)-\int_t^\infty\varpi q$. If $c(\lambda)\ne0$, then $|V_t|$ grows like $\rme^tt^{-2c}$, contrary to the assumption. Hence $V_t=-\varpi^{-1}\int_t^\infty\varpi q$ and $|V_t|\le C\mu/t$. As $|V|\le C\mu$ at some point of $[T,T+1]$, $|V|\le C\mu(1+\ln t)$. Repeating the argument with this bound we get $q=\calO(\mu t^{-2}(1+\ln t))$ and the same for $V_t$, so $V$ is bounded by $C\mu$ and has a limit $F$, and $V$ satisfies~\eqref{eq:volterra}. The difference $V-\cB[F]$ is a bounded solution of~\eqref{eq:volterra} with $F=0$, and iteration shows that it vanishes for $t>T$.
 
 (c) Here
 \begin{equation}
@@ -507,10 +508,10 @@ Neither (a) nor (b) shows that a solution whose dominant part vanishes is recess
 \end{remark}
 
 \subsection{The dominant part vanishes}
-For $\lambda=r\rme^g$ with fixed $g$ and real $t$, the left side of \eqref{eq:V} is $nr\partial_rV$. Thus \eqref{eq:V} is a parabolic equation on the real $t$ axis, and $\lambda^2$ is a small perturbation for $|t|\ge T$.
+For $\lambda=r\rme^g$ with fixed $g$ and real $t$, the left side of~\eqref{eq:V} is $nr\partial_rV$. Thus~\eqref{eq:V} is a parabolic equation on the real $t$ axis, and $\lambda^2$ is a small perturbation for $|t|\ge T$.
 
 \begin{lemma}\label{lem:weights}
-Let $V$ be a solution of \eqref{eq:V}, holomorphic in $\lambda$ in a neighbourhood of $\{r\rme^g:r_1\le r\le2r_1\}$, $2r_1\le\Lambda$, $|g|<\gamma_0$.
+Let $V$ be a solution of~\eqref{eq:V}, holomorphic in $\lambda$ in a neighbourhood of $\{r\rme^g:r_1\le r\le2r_1\}$, $2r_1\le\Lambda$, $|g|<\gamma_0$.
 \begin{enumerate}
 \item[\textup{(a)}] If $V\to0$ as $t\to-\infty$ uniformly in $\lambda$, then at $r=2r_1$
 \begin{equation}
@@ -527,14 +528,14 @@ Let $\vartheta(r,t)\in[0,1]$ be Lipschitz,
 \begin{equation}
 \psi(r,t)=\exp\int_{\mp T}^ta_1\dd t',\qquad a_1=\vartheta\,\Bigl(1+\frac\nu t\Bigr),
 \end{equation}
-with the sign $-$ in (a) and $+$ in (b), and let $V=\psi Y$. Let $\chi_1(t)$ be a smooth function with $\chi_1=0$ for $|t|\le T$ and $\chi_1=1$ for $|t|\ge2T$. We multiply \eqref{eq:V} by $\chi_1^2t^{-2}\psi^{-1}\overline Y$, integrate over $t<0$ or $t>0$ and take the real part. In the term with $V_{tt}$ we integrate by parts once; since $V_t=\psi(Y_t+a_1Y)$, no derivative of $a_1$ appears, and the terms $a_1(\overline{Y_t}Y-\overline YY_t)$ are imaginary. Without the terms containing $\lambda^2$ or $\chi_1'$ the right side is
+with the sign $-$ in (a) and $+$ in (b), and let $V=\psi Y$. Let $\chi_1(t)$ be a smooth function with $\chi_1=0$ for $|t|\le T$ and $\chi_1=1$ for $|t|\ge2T$. We multiply~\eqref{eq:V} by $\chi_1^2t^{-2}\psi^{-1}\overline Y$, integrate over $t<0$ or $t>0$ and take the real part. In the term with $V_{tt}$ we integrate by parts once; since $V_t=\psi(Y_t+a_1Y)$, no derivative of $a_1$ appears, and the terms $a_1(\overline{Y_t}Y-\overline YY_t)$ are imaginary. Without the terms containing $\lambda^2$ or $\chi_1'$ the right side is
 \begin{equation}\label{eq:bracket}
 -\int\chi_1^2|Y_t|^2+\int\chi_1^2\Bigl(a_1^2-a_1-\frac{\nu a_1}t-\frac\nu{2t^2}\Bigr)|Y|^2,\qquad
 a_1^2-a_1-\frac{\nu a_1}t=-\vartheta(1-\vartheta)\Bigl(1+\frac\nu t\Bigr)^2 .
 \end{equation}
-The terms with $\lambda^2$ are bounded by $C\Lambda^2\int\chi_1^2t^{-2}(|Y_t|^2+|Y|^2)$ and terms with $\chi_1'$. For large $T$ we obtain, with $\calE=\int\chi_1^2t^{-2}|Y|^2\dd t$,
+The terms with $\lambda^2$ are bounded by $C\Lambda^2\int\chi_1^2t^{-2}(|Y_t|^2+|Y|^2)$ and terms with $\chi_1'$. For large $T$ we obtain, with $e_\psi=\int\chi_1^2t^{-2}|Y|^2\dd t$,
 \begin{equation}\label{eq:Eweight}
-\frac{nr}2\calE'\le-\frac18\int\chi_1^2\vartheta(1-\vartheta)|Y|^2+nr\int\chi_1^2t^{-2}|\partial_r\ln\psi|\,|Y|^2+C\calE+C\sup_{T\le|t|\le2T}|Y|^2 ,
+\frac{nr}2e_\psi'\le-\frac18\int\chi_1^2\vartheta(1-\vartheta)|Y|^2+nr\int\chi_1^2t^{-2}|\partial_r\ln\psi|\,|Y|^2+Ce_\psi+C\sup_{T\le|t|\le2T}|Y|^2 ,
 \end{equation}
 provided that the boundary terms at infinity, which are $\overline YY_t$ and $|Y|^2$ with bounded coefficients, vanish.
 
@@ -546,40 +547,40 @@ Then
 \begin{equation}
 r|\partial_r\ln\psi|\le C\sqrt{a(1-a)}\min(|t|,N),\qquad t^2\vartheta(1-\vartheta)\ge a(1-a)\min(|t|,N)^2 .
 \end{equation}
-By the inequality $CX\le\frac1{16n}X^2+C'$ with $X=\sqrt{a(1-a)}\min(|t|,N)$ the second term in \eqref{eq:Eweight} is absorbed by the first and by $C\calE$. Hence $\calE(2r_1)\le C(\calE(r_1)+\sup_{T\le|t|\le2T}|Y|^2)$, with $C$ independent of $N$ and $r_1$.
+By the inequality $CX\le\frac1{16n}X^2+C'$ with $X=\sqrt{a(1-a)}\min(|t|,N)$ the second term in~\eqref{eq:Eweight} is absorbed by the first and by $Ce_\psi$. Hence $e_\psi(2r_1)\le C(e_\psi(r_1)+\sup_{T\le|t|\le2T}|Y|^2)$, with $C$ independent of $N$ and $r_1$.
 
-In (a), $\ln\psi$ is bounded for each $N$, so $Y\to0$ at $-\infty$. By \eqref{eq:cauchy} and \eqref{eq:V}, $V_{tt}-V_t(1+\calO(1/t))\to0$, hence $V_t\to0$ and $Y_t\to0$, and the boundary terms vanish. We have $\psi=1$ at $r=r_1$. At $r=2r_1$ and $-N\le t\le-T$, $\psi$ is equal to $\rme^t|t|^\nu$ up to a constant factor depending on $T$, i.e.\ comparable with $|p|^{-1}$. We let $N\to\infty$.
-In (b), $\psi$ is comparable with $|p|^{-1}$ at $r=r_1$, and for each $N$ also as $t\to\infty$ for all $r$. So $Y\to0$, and $Y_t\to0$ by the second equation in \eqref{eq:two}. At $r=2r_1$ we have $\psi=1$ for $T\le t\le N$, and we let $N\to\infty$.
+In (a), $\ln\psi$ is bounded for each $N$, so $Y\to0$ at $-\infty$. By~\eqref{eq:cauchy} and~\eqref{eq:V}, $V_{tt}-V_t(1+\calO(1/t))\to0$, hence $V_t\to0$ and $Y_t\to0$, and the boundary terms vanish. We have $\psi=1$ at $r=r_1$. At $r=2r_1$ and $-N\le t\le-T$, $\psi$ is equal to $\rme^t|t|^\nu$ up to a constant factor depending on $T$, i.e.\ comparable with $|p|^{-1}$. We let $N\to\infty$.
+In (b), $\psi$ is comparable with $|p|^{-1}$ at $r=r_1$, and for each $N$ also as $t\to\infty$ for all $r$. So $Y\to0$, and $Y_t\to0$ by the second equation in~\eqref{eq:two}. At $r=2r_1$ we have $\psi=1$ for $T\le t\le N$, and we let $N\to\infty$.
 \end{proof}
 
 \subsection{Combinations of continuations}
 \begin{lemma}\label{lem:arcs}
-Let $V$ be a solution of \eqref{eq:pde} near a real point $t_0$, $2r\le|t_0|\le T$, with $|V|\le\mu$ for real $t$ with $\rme^{-1}|t_0|\le|t|\le\rme|t_0|$ and $\lambda\in\calD_\gamma(r)$. The continuation of $V$ along an arc $|t|=|t_0|$ of angle at most $4\pi$ is bounded by $C\mu$ on $\calD_{\gamma'}(r)$, and $C$ does not depend on $r\le\Lambda$ and $t_0$. The same holds with data for real $z=t/\lambda$ instead of real $t$.
+Let $V$ be a solution of~\eqref{eq:pde} near a real point $t_0$, $2r\le|t_0|\le T$, with $|V|\le\mu$ for real $t$ with $\rme^{-1}|t_0|\le|t|\le\rme|t_0|$ and $\lambda\in\Sigma_\gamma(r)$. The continuation of $V$ along an arc $|t|=|t_0|$ of angle at most $4\pi$ is bounded by $C\mu$ on $\Sigma_{\gamma'}(r)$, and $C$ does not depend on $r\le\Lambda$ and $t_0$. The same holds with data for real $z=t/\lambda$ instead of real $t$.
 \end{lemma}
 \begin{proof}
-In the variable $y=\ln t$ \eqref{eq:V} is
+In the variable $y=\ln t$~\eqref{eq:V} is
 \begin{equation}
 V_{yy}-(1+t)V_y+(2-n)\frac{t^2}{t^2+\lambda^2}V_y=\frac{t^2}{t^2+\lambda^2}\,n\,\partial V .
 \end{equation}
-The coefficients are bounded for $2r\le|t|\le T$. On an interval of length one the equation and the bounds for $V$, $\partial V$ give a bound for $V_y$. Now apply Lemma \ref{lem:ck}.
+The coefficients are bounded for $2r\le|t|\le T$. On an interval of length one the equation and the bounds for $V$, $\partial V$ give a bound for $V_y$. Now apply Lemma~\ref{lem:ck}.
 \end{proof}
 
 \begin{lemma}\label{lem:words}
-Every combination of continuations $f$ is holomorphic on $\Sigma_{\gamma_0}\times\calU$, and for $r\le\Lambda$ it is bounded on $\{\lambda\in\calD_{\gamma'}(r)\}\times\{x\in\bbR:r|x|\le T\}$, on the contour \eqref{eq:contour}, uniformly in $r$.
+Every combination of continuations $f$ is holomorphic on $\Sigma_{\gamma_0}\times\calU$, and for $r\le\Lambda$ it is bounded on $\{\lambda\in\Sigma_{\gamma'}(r)\}\times\{x\in\bbR:r|x|\le T\}$, on the contour~\eqref{eq:contour}, uniformly in $r$.
 \end{lemma}
 \begin{proof}
-For $f=u$ this is Proposition \ref{prop:sector}. Let the claim hold for $f$. In the region $|z|\le2$, away from $\pm\rmi$, continuation is bounded by Lemma \ref{lem:ck}. For $2\le|x|$, $r|x|\le T$, the function $f^\up$ on $x<0$ is the continuation of $f|_{x>0}$ along an arc and is bounded by Lemma \ref{lem:arcs}; for $1\le r|x|\le2$, where neither $z$ nor $t$ is real on the contour, we first continue the bounds from $r|x|=2$ by Lemma \ref{lem:ck} in the variable $\ln t$, along a path of bounded length. On $x>0$ we use $M_\up f=2f-M_\up^{-1}f$, where $M_\up^{-1}f$ on $x>0$ is the continuation of $f|_{x<0}$ along an arc. The same applies to $M_\up^{-1}=2-M_\up$ and to $M_\dn^{\pm1}$.
+For $f=u$ this is Proposition~\ref{prop:sector}. Let the claim hold for $f$. In the region $|z|\le2$, away from $\pm\rmi$, continuation is bounded by Lemma~\ref{lem:ck}. For $2\le|x|$, $r|x|\le T$, the function $f^\up$ on $x<0$ is the continuation of $f|_{x>0}$ along an arc and is bounded by Lemma~\ref{lem:arcs}; for $1\le r|x|\le2$, where neither $z$ nor $t$ is real on the contour, we first continue the bounds from $r|x|=2$ by Lemma~\ref{lem:ck} in the variable $\ln t$, along a path of bounded length. On $x>0$ we use $M_\up f=2f-M_\up^{-1}f$, where $M_\up^{-1}f$ on $x>0$ is the continuation of $f|_{x<0}$ along an arc. The same applies to $M_\up^{-1}=2-M_\up$ and to $M_\dn^{\pm1}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:H2}]
-(i) The function $h=pf$ satisfies \eqref{eq:dual} for $t\ge T$. By Lemmas \ref{lem:words} and \ref{lem:slow}(c) it is bounded by a constant independent of $r\le\Lambda$, and tends to a holomorphic function $G_+$ on $\Sigma_{\gamma_0}$, locally uniformly. By assumption $G_+=0$ on an interval, so $G_+=0$. Lemma \ref{lem:weights}(b), applied with all $g$, $|g|<\gamma$, gives the assumption of Lemma \ref{lem:slow}(b), and $f=\cB[L]$ with $|L|\le C$. The first claim is Lemma \ref{lem:slow}(a), and the bound for $0<\lambda\le\Lambda$ follows with Lemma \ref{lem:words} for $\lambda z\le T$.
+\begin{proof}[Proof of Theorem~\ref{thm:H2}]
+(i) The function $h=pf$ satisfies~\eqref{eq:dual} for $t\ge T$. By Lemmas~\ref{lem:words} and~\ref{lem:slow}(c) it is bounded by a constant independent of $r\le\Lambda$, and tends to a holomorphic function $G_+$ on $\Sigma_{\gamma_0}$, locally uniformly. By assumption $G_+=0$ on an interval, so $G_+=0$. Lemma~\ref{lem:weights}(b), applied with all $g$, $|g|<\gamma$, gives the assumption of Lemma~\ref{lem:slow}(b), and $f=\cB[L]$ with $|L|\le C$. The first claim is Lemma~\ref{lem:slow}(a), and the bound for $0<\lambda\le\Lambda$ follows with Lemma~\ref{lem:words} for $\lambda z\le T$.
 
-(ii) By Lemma \ref{lem:slow}(c), applied to $V=f$ with $-t$ in place of $t$, $f$ is bounded and tends to a holomorphic function as $t\to-\infty$, locally uniformly. This function vanishes on an interval, hence everywhere. By Lemma \ref{lem:weights}(a) and Lemma \ref{lem:slow}(b), applied to $h=pf$ with $-t$ in place of $t$, $pf=\cB[\tilde G]$ with $|\tilde G|\le C$. Since $p^{-1}=\lambda^\nu\rme^{\lambda z}(-z)^\nu(1+z^{-2})^{\nu/2}$, the claim follows with $G=\lambda^{n-2}\tilde G$.
+(ii) By Lemma~\ref{lem:slow}(c), applied to $V=f$ with $-t$ in place of $t$, $f$ is bounded and tends to a holomorphic function as $t\to-\infty$, locally uniformly. This function vanishes on an interval, hence everywhere. By Lemma~\ref{lem:weights}(a) and Lemma~\ref{lem:slow}(b), applied to $h=pf$ with $-t$ in place of $t$, $pf=\cB[\tilde G]$ with $|\tilde G|\le C$. Since $p^{-1}=\lambda^\nu\rme^{\lambda z}(-z)^\nu(1+z^{-2})^{\nu/2}$, the claim follows with $G=\lambda^{n-2}\tilde G$.
 \end{proof}
 \section{Verification scripts}\label{app:scripts}
 \begin{itemize}
-\item \texttt{scripts/shift\_relation.py} checks Theorem~\ref{thm:shift} independently of its proof. For irrational $n$ equation \eqref{eq:pde} has formal solutions in powers of $\lambda$, built from Legendre functions of $\rmi z$ (\texttt{scripts/blocks.py}), on which the continuations act by explicit $2\times2$ matrices. The relation \eqref{eq:shift} is verified term by term.
-\item \texttt{scripts/local\_solutions.py} checks the determinant, the connection formulas and the coefficient $K_1$ of the matrix \eqref{eq:kummer}, and the holomorphy of $M^0(\mathsf P^0)^{-1}$.
+\item \texttt{scripts/shift\_relation.py} checks Theorem~\ref{thm:shift} independently of its proof. For irrational $n$ equation~\eqref{eq:pde} has formal solutions in powers of $\lambda$, built from Legendre functions of $\rmi z$ (\texttt{scripts/blocks.py}), on which the continuations act by explicit $2\times2$ matrices. The relation~\eqref{eq:shift} is verified term by term.
+\item \texttt{scripts/local\_solutions.py} checks the determinant, the connection formulas and the coefficient $K_1$ of the matrix~\eqref{eq:kummer}, and the holomorphy of $M^0(\mathsf P^0)^{-1}$.
 \end{itemize}
 
 \printbibliography

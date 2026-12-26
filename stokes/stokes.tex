@@ -40,7 +40,7 @@
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
 
 \title{Stokes phenomenon for counting statistics of the \texorpdfstring{$\Sine_\beta$}{Sine-beta} process and Faddeev's quantum dilogarithm}
-\author{Alexander Bogatskiy}\date{December 25, 2026}
+\author{Alexander Bogatskiy}\date{December 26, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
@@ -49,25 +49,25 @@ Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of l
 
 \section{Introduction}\label{sec:intro}
 \subsection{Setting}
-Let $\beta>0$, $n=\beta/2$, $\kappa=4/\beta$. Let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$ \cite{KS,VV}, $F_\beta(x;s)=\bbE[s^X]$ and $\sigma=2\pi x$. With $\lambda=\pi nx$ and $w=1+z^2$ the backward equation of the process is
+Let $\beta>0$, $n=\beta/2$, $\kappa=4/\beta$. Let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$~\cite{KS,VV}, $F_\beta(x;s)=\bbE[s^X]$ and $\sigma=2\pi x$. With $\lambda=\pi nx$ and $w=1+z^2$ the backward equation of the process is
 \begin{equation}\label{eq:pde}
 \calL u=0,\qquad\calL=n\lambda\,\partial_\lambda-\partial_z(w\,\partial_z\,\cdot\,)+\lambda w\,\partial_z .
 \end{equation}
 Let
 \[C_\beta(c)=\lim_{N\to\infty}N^{2c^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma(1+nj)^2}{\Gamma(1+nj+c)\,\Gamma(1+nj-c)} .\]
-The \emph{mode} $m_c(\lambda,z)$, $c\in\bbC$, is the solution of \eqref{eq:pde} on $\lambda>0$, $z\in\bbR$, with $m_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}m_c(\lambda,+\infty)$, whose large-$\lambda$ asymptotics contains the single exponential $\rme^{-\rmi c\sigma}$, with
+The \emph{mode} $m_c(\lambda,z)$, $c\in\bbC$, is the solution of~\eqref{eq:pde} on $\lambda>0$, $z\in\bbR$, with $m_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}m_c(\lambda,+\infty)$, whose large-$\lambda$ asymptotics contains the single exponential $\rme^{-\rmi c\sigma}$, with
 \begin{equation}\label{eq:mode}
 M_\beta(c;x)=m_c(\lambda,+\infty)\sim C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\sum_{i\ge0}\frac{c_i(\kappa,c)}{\sigma^i},\qquad c_0=1 .
 \end{equation}
-The coefficients $c_i$ are polynomials in $\kappa$ and $c$. For every $\beta>0$ the modes exist, are unique and entire in $c$, and \cite[Theorem 1]{Exact}
+The coefficients $c_i$ are polynomials in $\kappa$ and $c$. For every $\beta>0$ the modes exist, are unique and entire in $c$, and~\cite[Theorem 1]{Exact}
 \begin{equation}\label{eq:exact}
 F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x),\qquad s=\rme^{-2\pi\rmi b}.
 \end{equation}
 
 \subsection{The question, and earlier work}
-The series in \eqref{eq:mode} diverges in general. Its Stokes phenomenon is the relation between the functions which it represents in different sectors of the $x$-plane. Since $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, the expansions of $M_\beta(c;\cdot)$ at $\rme^{\rmi\pi}x$ and of $M_\beta(-c;\cdot)$ at $x$ are proportional. The question is how the function $M_\beta(c;\rme^{\rmi\pi}x)$ is expressed by the modes at $x$. For the sum \eqref{eq:exact} the answer is a $q$-difference operator in $s$, $q=\rme^{\rmi\pi\beta}$ \cite{Connection}.
+The series in~\eqref{eq:mode} diverges in general. Its Stokes phenomenon is the relation between the functions which it represents in different sectors of the $x$-plane. Since $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, the expansions of $M_\beta(c;\cdot)$ at $\rme^{\rmi\pi}x$ and of $M_\beta(-c;\cdot)$ at $x$ are proportional. The question is how the function $M_\beta(c;\rme^{\rmi\pi}x)$ is expressed by the modes at $x$. For the sum~\eqref{eq:exact} the answer is a difference operator in $s$ with the step $s\to\rme^{\rmi\pi\beta}s$~\cite{Connection}.
 
-For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function \cite{JMMS}, and connection formulae for such functions were derived in \cite{LNR}. For all $\beta>0$ the backward equation is equivalent to a Riemann--Hilbert (RH) problem in $z$, whose jumps contain the operators $s$ and $T$ with $Ts=\rme^{2\pi\rmi n}sT$ \cite{AllBeta}. Faddeev's function $\Phi_\fb$ was introduced in connection with such pairs of operators \cite{Faddeev,FKV}.
+For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function~\cite{JMMS}, and connection formulae for such functions were derived in~\cite{LNR}. For all $\beta>0$ the backward equation is equivalent to a Riemann--Hilbert (RH) problem in $z$, whose jumps contain the operators $s$ and $T$ with $Ts=\rme^{2\pi\rmi n}sT$~\cite{AllBeta}. Faddeev's function $\Phi_\fb$ was introduced in connection with such pairs of operators~\cite{Faddeev,FKV}.
 
 \subsection{Main results}
 Let $\fb=\sqrt n$. For $|\Im y|<\frac12(\fb+\fb^{-1})$ let
@@ -78,11 +78,11 @@ It extends to a meromorphic function, $\Phi_\fb\to1$ as $\Re y\to-\infty$, $\Phi
 \begin{equation}\label{eq:Phidiff}
 \Phi_\fb\bigl(y-\tfrac{\rmi\fb}2\bigr)=(1+\rme^{2\pi\fb y})\,\Phi_\fb\bigl(y+\tfrac{\rmi\fb}2\bigr).
 \end{equation}
-Let $g(c)=\rme^{\rmi\pi(n-1)c/2n}\,\Phi_\fb\bigl(-\frac\rmi\fb(c-\frac{1-n}2)\bigr)$ and $(Pf)(c)=\rme^{-2\pi\rmi c^2/n}f(-c)$. For a function $f$ of $c$ such that $\phi=g^{-2}Pf$ is entire and decays in horizontal strips faster than any exponential, and for $a>0$, let
+Let $g(c)=\rme^{\rmi\pi(n-1)c/2n}\,\Phi_\fb\bigl(-\frac\rmi\fb(c-\frac{1-n}2)\bigr)$ and $(Pf)(c)=\rme^{-2\pi\rmi c^2/n}f(-c)$. For a function $f$ of $c$ such that $\phi=g^{-2}Pf$ is entire and decays in horizontal strips faster than any exponential, and for $y_0>0$, let
 \begin{equation}\label{eq:I}
-(\calS_\beta f)(c)=g(c)^2\int_{\bbR-\rmi a}\Phi_\fb(-\rmi\fb u)\,\hat\phi(u)\,\rme^{2\pi\rmi cu}\,\rmd u,\qquad\hat\phi(u)=\int_\bbR\phi(c)\,\rme^{-2\pi\rmi cu}\,\rmd c .
+(\calS_\beta f)(c)=g(c)^2\int_{\bbR-\rmi y_0}\Phi_\fb(-\rmi\fb u)\,\hat\phi(u)\,\rme^{2\pi\rmi cu}\,\rmd u,\qquad\hat\phi(u)=\int_\bbR\phi(c)\,\rme^{-2\pi\rmi cu}\,\rmd c .
 \end{equation}
-The integral \eqref{eq:I} converges absolutely and does not depend on $a$. The modes $f=M_\beta(\cdot\,;x)$, $x>0$, satisfy the condition (Appendix~\ref{app:I}). We write $\calS_\beta M_\beta(c;x)$ for the value of $\calS_\beta M_\beta(\cdot\,;x)$ at $c$; the operator acts on the index and does not depend on $x$.
+The integral~\eqref{eq:I} converges absolutely and does not depend on $y_0$. The modes $f=M_\beta(\cdot\,;x)$, $x>0$, satisfy the condition (Appendix~\ref{app:I}). We write $\calS_\beta M_\beta(c;x)$ for the value of $\calS_\beta M_\beta(\cdot\,;x)$ at $c$; the operator acts on the index and does not depend on $x$.
 \begin{theorem}[Half-turn]\label{thm:H}
 Let $\beta>0$.
 \begin{enumerate}
@@ -93,12 +93,12 @@ M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x).
 \end{equation}
 \end{enumerate}
 \end{theorem}
-The function $g^2$ has poles on the negative axis. By \eqref{eq:H} the poles of $\calS_\beta M_\beta(\cdot\,;x)$ are removable.
-\paragraph{Remark.} Since $\rme^{-2\pi\rmi\mu u}$ in \eqref{eq:I} corresponds to the shift $c\to c-\mu$, we have
+The function $g^2$ has poles on the negative axis. By~\eqref{eq:H} the poles of $\calS_\beta M_\beta(\cdot\,;x)$ are removable.
+\paragraph{Remark.} Since $\rme^{-2\pi\rmi\mu u}$ in~\eqref{eq:I} corresponds to the shift $c\to c-\mu$, we have
 \[\calS_\beta=g^2\,\Phi_\fb\Bigl(-\frac\fb{2\pi}\,\partial_c\Bigr)\,g^{-2}\,P .\]
 For $\beta=2$ this operator contains only the classical dilogarithm, since $\log\Phi_1(y)=\frac\rmi{2\pi}\bigl[\mathrm{Li}_2(\rme^{2\pi y})+2\pi y\ln(1-\rme^{2\pi y})\bigr]$ for $\Re y<0$.
 
-The proof is based on the RH problem of \cite{AllBeta}. Let $\calU$ be the universal cover of $\bbC\setminus\{\pm\rmi\}$, and let $M_\up$ and $M_\dn$ be the continuations of functions from $z>0$ to $z<0$ above $\rmi$ and below $-\rmi$, followed by the return through $z=0$. We write $f^\up=M_\up f$, $f^\dn=M_\dn f$.
+The proof is based on the RH problem of~\cite{AllBeta}. Let $\calU$ be the universal cover of $\bbC\setminus\{\pm\rmi\}$, and let $M_\up$ and $M_\dn$ be the continuations of functions from $z>0$ to $z<0$ above $\rmi$ and below $-\rmi$, followed by the return through $z=0$. We write $f^\up=M_\up f$, $f^\dn=M_\dn f$.
 \begin{definition}\label{def:col}
 A \emph{Weyl pair} consists of bounded invertible operators $s,T$ on a Hilbert space $\calH$ with $Ts=\omega sT$, $\omega=\rme^{2\pi\rmi n}$. An \emph{admissible column} for $(s,T)$ at $\lambda>0$ is a pair $(v,R)$ of holomorphic functions $\calU\to\calH$, at most logarithmic at $\pm\rmi$, with
 \begin{equation}\label{eq:mono}
@@ -122,12 +122,12 @@ S'=\frac{1-Z^q}S,\qquad F'=\frac{(1-Z^q-S)^2}{Z^q S^2},\qquad Z^q=(1-S)^2F
 (Section~\ref{sec:alg}). So in the variables $(s^q,F)$ the half-turn acts by one birational map for all rational $\beta$.
 
 \begin{theorem}[Borel summability]\label{thm:borel}
-Let $\beta$ be rational. For every $\delta>0$ the expansion \eqref{eq:mode} holds in $|\arg x|\le\pi-\delta$ and is Gevrey of order $1$, uniformly for $c$ in compact sets. The series $V_c(t)=\sum_{i\ge1}c_i(\kappa,c)\,t^{i-1}/(i-1)!$ converges near $0$ and extends to a holomorphic function on $\bbC\setminus\rmi\bbR$, of at most exponential growth in closed subsectors, and for large $x>0$
+Let $\beta$ be rational. For every $\delta>0$ the expansion~\eqref{eq:mode} holds in $|\arg x|\le\pi-\delta$ and is Gevrey of order $1$, uniformly for $c$ in compact sets. The series $V_c(t)=\sum_{i\ge1}c_i(\kappa,c)\,t^{i-1}/(i-1)!$ converges near $0$ and extends to a holomorphic function on $\bbC\setminus\rmi\bbR$, of at most exponential growth in closed subsectors, and for large $x>0$
 \begin{equation}\label{eq:borel}
 M_\beta(c;x)=C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\Bigl(1+\int_0^\infty\rme^{-\sigma t}\,V_c(t)\,\rmd t\Bigr).
 \end{equation}
 \end{theorem}
-\paragraph{Remark.} For $0<\arg x<\pi$ the functions $M_\beta(c;x)$ and $\rme^{-2\pi\rmi c^2/n}M_\beta(-c;\rme^{-\rmi\pi}x)$ are the Borel sums of one expansion, with $t$ on the right and on the left of the imaginary axis. Theorem~\ref{thm:H} expresses the first by the second, so for rational $\beta$ it gives the Stokes operator of the expansions \eqref{eq:mode}.
+\paragraph{Remark.} For $0<\arg x<\pi$ the functions $M_\beta(c;x)$ and $\rme^{-2\pi\rmi c^2/n}M_\beta(-c;\rme^{-\rmi\pi}x)$ are the Borel sums of one expansion, with $t$ on the right and on the left of the imaginary axis. Theorem~\ref{thm:H} expresses the first by the second, so for rational $\beta$ it gives the Stokes operator of the expansions~\eqref{eq:mode}.
 
 \begin{theorem}[Duality]\label{thm:dual}
 Let $\beta>0$, $x'=\beta x/2$ and $b'=2b/\beta$. For $|\arg x|<2\pi$ and all $b$
@@ -135,13 +135,13 @@ Let $\beta>0$, $x'=\beta x/2$ and $b'=2b/\beta$. For $|\arg x|<2\pi$ and all $b$
 \Bigl(\frac\beta2\Bigr)^2\frac{M_\beta(b;x)}{\sin^2\pi b}=\frac{M_{4/\beta}(b';x')}{\sin^2\pi b'} .
 \end{equation}
 \end{theorem}
-For the expansions this is \cite[Theorem 1]{Duality}. In \eqref{eq:H} the duality corresponds to the symmetry $\Phi_\fb=\Phi_{1/\fb}$.
+For the expansions this is~\cite[Theorem 1]{Duality}. In~\eqref{eq:H} the duality corresponds to the symmetry $\Phi_\fb=\Phi_{1/\fb}$.
 
-\paragraph{Organization.} Section~\ref{sec:half} proves Theorems \ref{thm:H}(a) and \ref{thm:half}, Section~\ref{sec:borel} Theorems \ref{thm:borel} and \ref{thm:dual}. Section~\ref{sec:proof} proves Theorem~\ref{thm:H}(b) for quadratic irrational $\beta$, where the integral \eqref{eq:I} is a convergent series in two shifts; the general case follows by continuity in $\beta$. Appendix~\ref{app:I} contains estimates for \eqref{eq:I}, Appendix~\ref{app:scripts} lists verification scripts.
+\paragraph{Organization.} Section~\ref{sec:half} proves Theorems~\ref{thm:H}(a) and~\ref{thm:half}, Section~\ref{sec:borel} Theorems~\ref{thm:borel} and~\ref{thm:dual}. Section~\ref{sec:proof} proves Theorem~\ref{thm:H}(b) for quadratic irrational $\beta$, where the integral~\eqref{eq:I} is a convergent series in two shifts; the general case follows by continuity in $\beta$. Appendix~\ref{app:I} contains estimates for~\eqref{eq:I}, Appendix~\ref{app:scripts} lists verification scripts.
 
 \section{The half-turn of the Riemann--Hilbert problem}\label{sec:half}
 \subsection{Algebra}\label{sec:alg}
-By \eqref{eq:mono} the operators $M=M_{\up,\dn}$ satisfy $(M-1)^2=0$ on columns, so $M^{-1}=2-M$ and
+By~\eqref{eq:mono} the operators $M=M_{\up,\dn}$ satisfy $(M-1)^2=0$ on columns, so $M^{-1}=2-M$ and
 \begin{equation}\label{eq:inv}
 M_\up^{-1}R=s^{-1}(R-v),\qquad M_\up^{-1}v=(2-s^{-1})v+aR .
 \end{equation}
@@ -153,23 +153,23 @@ v'+r=s'R,\qquad v=R-sr .
 So if $s'$ is invertible, $(v,R)\mapsto(v',r)$ is an invertible transformation with constant coefficients. With $M_\up'=M_\dn^{-1}$, $M_\dn'=M_\up^{-1}$ and $a'=(1-s')^2s'^{-1}$,
 \begin{align}
 M_\up'v'&=s'^{-1}v'+(s'^{-1}-s)r,&M_\dn'v'&=s'^{-1}v'+a'r,\label{eq:vp}\\
-M_\dn'^{-1}r&=s'^{-1}(v'+r),&M_\up'^{-1}r&=\omega^{-1}s'^{-1}r+Xv',\label{eq:E}
+M_\dn'^{-1}r&=s'^{-1}(v'+r),&M_\up'^{-1}r&=\omega^{-1}s'^{-1}r+(\dots)\,v',\label{eq:E}
 \end{align}
-with a bounded operator $X$. If $1-s'$ is invertible, then $T's'=\omega s'T'$, and $(v',R')$, $R'=-T'^{-1}r$, satisfies \eqref{eq:mono} with $(s',T')$, $M'_{\up,\dn}$ in place of $(s,T)$, $M_{\up,\dn}$.
+where the dots are a bounded operator. If $1-s'$ is invertible, then $T's'=\omega s'T'$, and $(v',R')$, $R'=-T'^{-1}r$, satisfies~\eqref{eq:mono} with $(s',T')$, $M'_{\up,\dn}$ in place of $(s,T)$, $M_{\up,\dn}$.
 \end{lemma}
 \begin{proof}
-By \eqref{eq:mono} and \eqref{eq:inv}, $v'+r=s^{-1}v-aTR+s^{-1}(R-v)=(s^{-1}-aT)R=s'R$. Next, $M_\up'v'=v=s'^{-1}(v'+r)-sr$. By \eqref{eq:inv} and $a+2-s^{-1}=s$,
+By~\eqref{eq:mono} and~\eqref{eq:inv}, $v'+r=s^{-1}v-aTR+s^{-1}(R-v)=(s^{-1}-aT)R=s'R$. Next, $M_\up'v'=v=s'^{-1}(v'+r)-sr$. By~\eqref{eq:inv} and $a+2-s^{-1}=s$,
 \[M_\dn'v'=M_\up^{-1}(s^{-1}v-aTR)=s^{-1}\bigl((2-s^{-1})v+aR\bigr)-aTr=v+a(1-T)r .\]
-Since $aT=s^{-1}-s'$, the coefficient of $r$ is $s'^{-1}-s+a-s^{-1}+s'=s'^{-1}+s'-2=a'$. The first relation \eqref{eq:E} is $M_\up r=R$. For the second, $M_\up'^{-1}r=M_\dn r=s^{-1}(M_\dn R-v')$ and $M_\dn R=T^{-1}(s^{-1}v+(2-s^{-1})TR)$ with $R=s'^{-1}(v'+r)$, $v=R-sr$. The coefficient of $r$, multiplied by $s'$ from the right, is, by $ss'=1-Z$ and $T^{-1}sT=\omega^{-1}s$,
+Since $aT=s^{-1}-s'$, the coefficient of $r$ is $s'^{-1}-s+a-s^{-1}+s'=s'^{-1}+s'-2=a'$. The first relation~\eqref{eq:E} is $M_\up r=R$. For the second, $M_\up'^{-1}r=M_\dn r=s^{-1}(M_\dn R-v')$ and $M_\dn R=T^{-1}(s^{-1}v+(2-s^{-1})TR)$ with $R=s'^{-1}(v'+r)$, $v=R-sr$. The coefficient of $r$, multiplied by $s'$ from the right, is, by $ss'=1-Z$ and $T^{-1}sT=\omega^{-1}s$,
 \[s^{-1}\bigl(T^{-1}s^{-1}Z+2-\omega s^{-1}\bigr)=s^{-1}\bigl(\omega s^{-1}(1-\omega^{-1}s)^2+2-\omega s^{-1}\bigr)=\omega^{-1}.\]
 
 From $Zs=\omega sZ$ we get $Zs'=\omega^{-1}s'Z$, hence $T's'=\omega s'T'$, and $s's=s^{-1}(1-Z)s=1-\omega Z$. So
 \[a'T'^{-1}=s'^{-1}\omega Z=s'^{-1}(1-s's)=s'^{-1}-s,\]
-and \eqref{eq:vp} reads $M'v'=s'^{-1}v'-a'\varrho$ with $\varrho=R'$ for $\up$ and $\varrho=T'R'=-r$ for $\dn$. Finally $(M'-1)^2v'=0$ gives
+and~\eqref{eq:vp} reads $M'v'=s'^{-1}v'-a'\varrho$ with $\varrho=R'$ for $\up$ and $\varrho=T'R'=-r$ for $\dn$. Finally $(M'-1)^2v'=0$ gives
 \[a'M'\varrho=s'^{-1}M'v'-(2M'-1)v'=(s'^{-1}-1)^2v'+(2-s'^{-1})a'\varrho=a'\bigl(s'^{-1}v'+(2-s'^{-1})\varrho\bigr).\qedhere\]
 \end{proof}
-\begin{proof}[Proof of \eqref{eq:rat}]
-The operators $A=s^{-1}$ and $B=-s^{-1}Z$ satisfy $BA=\omega^{-1}AB$, and $\omega$ is a primitive $q$-th root of unity, so $s'^q=A^q+B^q$ by the $q$-binomial formula. Here $Z^q=\prod_j(1-\omega^js)^2F=(1-S)^2F$ and $B^q=(-1)^{q+p(q-1)}Z^q/S=-Z^q/S$, since $p$ and $q$ are not both even. In the same way $T'^q=Z^{-q}\prod_j(1-\omega^js')^2=Z^{-q}(1-S')^2$. A Weyl pair on $\bbC^q$ at a primitive $q$-th root of unity is irreducible.
+\begin{proof}[Proof of~\eqref{eq:rat}]
+We have $Zs^{-1}=\omega^{-1}s^{-1}Z$, and $\omega$ is a primitive $q$-th root of unity, so $s'^q=(s^{-1}-s^{-1}Z)^q=s^{-q}+(-s^{-1}Z)^q$ by the $q$-binomial formula. Here $Z^q=\prod_j(1-\omega^js)^2F=(1-S)^2F$ and $(-s^{-1}Z)^q=(-1)^{q+p(q-1)}Z^q/S=-Z^q/S$, since $p$ and $q$ are not both even. In the same way $T'^q=Z^{-q}\prod_j(1-\omega^js')^2=Z^{-q}(1-S')^2$. A Weyl pair on $\bbC^q$ at a primitive $q$-th root of unity is irreducible.
 \end{proof}
 
 \subsection{Columns for complex \texorpdfstring{$\lambda$}{lambda}}\label{sec:complex}
@@ -186,13 +186,13 @@ where $v$ and $R$ are continued from $z=0$ along the rays $\rme^{\rmi\psi}\bbR_+
 Let $(s,T)$ be a Weyl pair. Every admissible column at $\lambda_0$, $|\arg\lambda_0|<\pi$, is the value of a unique horizontal family on $\{|\arg\lambda|<\pi\}$. The same holds for $(v',r)$, $M'_{\up,\dn}$, $\lambda'=\rme^{-\rmi\pi}\lambda$, $z'=-z$ in place of $(v,R)$, $M_{\up,\dn}$, $\lambda$, $z$, if $s'$ is invertible.
 \end{proposition}
 \begin{proof}
-For unitary $T$ and $\lambda>0$ this is \cite[Theorem 12]{AllBeta}. Its proof works near a given $\lambda_0$ and uses the following, which we check in the present case.
+For unitary $T$ and $\lambda>0$ this is~\cite[Theorem 12]{AllBeta}. Its proof works near a given $\lambda_0$ and uses the following, which we check in the present case.
 
-(i) \emph{A frame $\Phi$ over a disc, independent of $\lambda$} \cite[Lemma 8]{AllBeta}. Its construction needs only $(M_{\up,\dn}-1)^2=0$ and Cartan's lemma in the Banach algebra of bounded operators on $\calH^2$. For $(v',r)$ the frame is obtained from $\Phi$ by the constant transformation \eqref{eq:NR}.
+(i) \emph{A frame $\Phi$ over a disc, independent of $\lambda$}~\cite[Lemma 8]{AllBeta}. Its construction needs only $(M_{\up,\dn}-1)^2=0$ and Cartan's lemma in the Banach algebra of bounded operators on $\calH^2$. For $(v',r)$ the frame is obtained from $\Phi$ by the constant transformation~\eqref{eq:NR}.
 
-(ii) \emph{A frame $\Phi_\infty$ near $z=\infty$} \cite[Lemma 9]{AllBeta}. Take the rays $\pm\lambda z>0$ in place of $\pm z>0$ and shift the sectors by $-\theta$. Let $E_\up,E_\dn$ be the continuations of $TR$ from the ray $\lambda z<0$ to the ray $\lambda z>0$ on the two sides. Then $E_\up=\omega^{-1}E_\dn+(\text{bounded operator})\,v$, the transformations $(v,R)\mapsto(v,E_{\up,\dn})$ are invertible, and the two continuations of $v$ to $\lambda z<0$ differ by a bounded operator times $R$. Since $\omega^{-1}$ is the ratio of the two branches of $z^{n-2}$, the growth conditions become a RH problem with jumps exponentially close to $1$ on the rays. For $(v',r)$ take $E'_\dn=s'M_\dn'^{-1}r=v'+r$ and $E'_\up=s'M_\up'^{-1}r$. By \eqref{eq:E}, $E'_\up=\omega^{-1}E'_\dn+(\dots)v'$, and by \eqref{eq:vp} $M'_\up v'-M_\dn'v'$ is a multiple of $r$.
+(ii) \emph{A frame $\Phi_\infty$ near $z=\infty$}~\cite[Lemma 9]{AllBeta}. Take the rays $\pm\lambda z>0$ in place of $\pm z>0$ and shift the sectors by $-\theta$. Let $E_\up,E_\dn$ be the continuations of $TR$ from the ray $\lambda z<0$ to the ray $\lambda z>0$ on the two sides. Then $E_\up=\omega^{-1}E_\dn+(\text{bounded operator})\,v$, the transformations $(v,R)\mapsto(v,E_{\up,\dn})$ are invertible, and the two continuations of $v$ to $\lambda z<0$ differ by a bounded operator times $R$. Since $\omega^{-1}$ is the ratio of the two branches of $z^{n-2}$, the growth conditions become a RH problem with jumps exponentially close to $1$ on the rays. For $(v',r)$ take $E'_\dn=s'M_\dn'^{-1}r=v'+r$ and $E'_\up=s'M_\up'^{-1}r$. By~\eqref{eq:E}, $E'_\up=\omega^{-1}E'_\dn+(\dots)v'$, and by~\eqref{eq:vp} $M'_\up v'-M_\dn'v'$ is a multiple of $r$.
 
-(iii) \emph{$\calL$ maps holomorphic families of admissible columns to admissible columns} \cite[Lemma 11]{AllBeta}. The calculation is algebraic in $\lambda$.
+(iii) \emph{$\calL$ maps holomorphic families of admissible columns to admissible columns}~\cite[Lemma 11]{AllBeta}. The calculation is algebraic in $\lambda$.
 
 (iv) \emph{Exponential decay of the Laurent coefficients of $\Phi^{-1}\Phi_\infty$ on a circle}. It holds because this function is holomorphic in an annulus.
 
@@ -205,9 +205,9 @@ By Proposition~\ref{prop:flat} the family exists for $|\arg\lambda|<\pi$. Let $0
 
 \emph{Monodromy.} The point $z'=\rmi$ is $z=-\rmi$. The path from $z'>0$ to $z'<0$ above $z'=\rmi$ is the path from $z<0$ to $z>0$ below $-\rmi$. So the continuations in $z'$ are $M'_\up=M_\dn^{-1}$ and $M'_\dn=M_\up^{-1}$.
 
-\emph{Growth.} The function $v'=v^\dn$, continued from $0$ along a ray to $z'\to\infty$, $\Re\lambda'z'\to+\infty$, i.e.\ to $\arg z\in(-\frac{3\pi}2,-\frac\pi2)$, is by definition of $M_\dn$ the continuation of $v$ from its ray $\arg z=\psi$ below $-\rmi$. This continuation stays in the sector \eqref{eq:growth}, since both directions satisfy $|\arg z+\theta|<\frac\pi2$. The sector \eqref{eq:growth} for $v'$ and $\lambda'$ is therefore that of $v$. In the same way $r=M_\up^{-1}R$, continued from $0$ to $\Re\lambda'z'\to-\infty$, is the continuation of $R$ from its ray above $\rmi$, and its sector is that of $R$. This proves the claim, because $(v,R)\mapsto(v',r)$ is invertible.
+\emph{Growth.} The function $v'=v^\dn$, continued from $0$ along a ray to $z'\to\infty$, $\Re\lambda'z'\to+\infty$, i.e.\ to $\arg z\in(-\frac{3\pi}2,-\frac\pi2)$, is by definition of $M_\dn$ the continuation of $v$ from its ray $\arg z=\psi$ below $-\rmi$. This continuation stays in the sector~\eqref{eq:growth}, since both directions satisfy $|\arg z+\theta|<\frac\pi2$. The sector~\eqref{eq:growth} for $v'$ and $\lambda'$ is therefore that of $v$. In the same way $r=M_\up^{-1}R$, continued from $0$ to $\Re\lambda'z'\to-\infty$, is the continuation of $R$ from its ray above $\rmi$, and its sector is that of $R$. This proves the claim, because $(v,R)\mapsto(v',r)$ is invertible.
 
-By Proposition~\ref{prop:flat} for $(v',r)$ the family continues to $|\theta-\pi|<\pi$, so $(v,R)$ continues to $-\pi<\theta<2\pi$. By Lemma~\ref{lem:alg} $(v',R')$ is a column for the Weyl pair $(s',T')$; at $\theta=\pi$ this is the second statement. In the sector \eqref{eq:growth} $v$ has one limit, which is holomorphic in $\lambda$ by the frame $\Phi_\infty$. For $0<\theta<\pi$ it is also the limit of $v'$, hence so for $0<\theta<2\pi$.
+By Proposition~\ref{prop:flat} for $(v',r)$ the family continues to $|\theta-\pi|<\pi$, so $(v,R)$ continues to $-\pi<\theta<2\pi$. By Lemma~\ref{lem:alg} $(v',R')$ is a column for the Weyl pair $(s',T')$; at $\theta=\pi$ this is the second statement. In the sector~\eqref{eq:growth} $v$ has one limit, which is holomorphic in $\lambda$ by the frame $\Phi_\infty$. For $0<\theta<\pi$ it is also the limit of $v'$, hence so for $0<\theta<2\pi$.
 \end{proof}
 The continuation to $0\le\arg\lambda<2\pi$ needs only that $s'$ is invertible.
 
@@ -216,18 +216,18 @@ For $Y>0$ and $\rho\in\bbR$ let $\calH_\rho$ be the space of holomorphic functio
 \[\|f\|^2=\sup_{|y|<Y}\int_\bbR|f(t+\rmi y)|^2\,\rme^{2\rho t}\,\rmd t<\infty .\]
 It is a Hilbert space with an equivalent norm given by the boundary values. On it let $(sf)(c)=\rme^{-2\pi\rmi c}f(c)$ and $(Tf)(c)=f(c-n)$. These operators are bounded and invertible, $Ts=\omega sT$, and $\|T\|=\rme^{\rho n}$.
 \begin{lemma}\label{lem:col}
-Let $\lambda>0$ and $R_c=(m_c-s\,m_c^\up)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, $c\notin\bbZ$. The functions $c\mapsto m_c$, $c\mapsto R_c$ extend to elements of $\calH_\rho$ for every $\rho$ and form a horizontal family of admissible columns for $(s,T)$. Its norms are bounded uniformly for $n$ and $\lambda$ in compact subsets of $(0,\infty)$.
+Let $\lambda>0$ and $R_c(\lambda,z)=\bigl(m_c(\lambda,z)-s\,m_c^\up(\lambda,z)\bigr)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, $c\notin\bbZ$. The functions $c\mapsto m_c(\lambda,z)$, $c\mapsto R_c(\lambda,z)$ extend to elements of $\calH_\rho$ for every $\rho$ and form a horizontal family of admissible columns for $(s,T)$. Its norms are bounded uniformly for $n$ and $\lambda$ in compact subsets of $(0,\infty)$.
 \end{lemma}
 \begin{proof}
-The definition of $R$ and $(M_\up-1)^2=0$ give the relations \eqref{eq:mono} for $\up$. The relations for $\dn$ are the shift identity \cite[(1.4)]{Exact}, which says that $(TR)_c=R_{c-n}$ is $(m_c-s\,m_c^\dn)/(1-s)^2$.
+The definition of $R$ and $(M_\up-1)^2=0$ give the relations~\eqref{eq:mono} for $\up$. The relations for $\dn$ are the shift identity~\cite[(1.4)]{Exact}, which says that $(TR)_c=R_{c-n}$ is $(m_c-s\,m_c^\dn)/(1-s)^2$. We omit the arguments $(\lambda,z)$.
 
-\emph{Bounds.} Let $J\subset(0,\infty)$ be compact, let $n\in J$ be rational. By \cite[Proposition 12]{Exact} the function $\sum_k\rme^{2\pi\rmi(c+k)\eta}m_{c+k}$ and the corresponding sum of the $R_{c+k}$, divided by $\rme^{\lambda z}(1+|z|)^{n-2}$, are bounded for $|\Im c|=Y$, $|\eta|\le\eta_1$, on the strip $|\Im z|\le1$ and on the half-planes above and below it, uniformly in $n$. The terms are the Fourier coefficients in $\eta$. Shifting $\eta$ by $\pm\rmi\rho/2\pi$ we get
+\emph{Bounds.} Let $J\subset(0,\infty)$ be compact, let $n\in J$ be rational. By~\cite[Proposition 12]{Exact} the function $\sum_k\rme^{2\pi\rmi(c+k)\eta}m_{c+k}$ and the corresponding sum of the $R_{c+k}$, divided by $\rme^{\lambda z}(1+|z|)^{n-2}$, are bounded for $|\Im c|=Y$, $|\eta|\le\eta_1$, on the strip $|\Im z|\le1$ and on the half-planes above and below it, uniformly in $n$. The terms are the Fourier coefficients in $\eta$. Shifting $\eta$ by $\pm\rmi\rho/2\pi$ we get
 \begin{equation}\label{eq:bd}
-|m_c|+(1+|z|)^{2-n}|\rme^{-\lambda z}R_c|\le C_\rho\,\rme^{-\rho|\Re c|},\qquad|\Im c|=Y,
+|m_c(\lambda,z)|+(1+|z|)^{2-n}|\rme^{-\lambda z}R_c(\lambda,z)|\le C_\rho\,\rme^{-\rho|\Re c|},\qquad|\Im c|=Y,
 \end{equation}
-on these pieces. The function $m_c$ is entire in $c$. For $n\notin\bbZ$ so is $R_c$: its definition is regular for $c\notin\bbZ$, and the shift identity $R_c=(m_{c+n}-s_1m_{c+n}^\dn)/(1-s_1)^2$, $s_1=\rme^{-2\pi\rmi(c+n)}$, is regular for $c\in\bbZ$. For fixed $n$ both decay as $|\Re c|\to\infty$ in the strip, so \eqref{eq:bd} holds for $|\Im c|\le Y$ by the maximum principle. The modes are continuous in $n$ on all pieces \cite[Section 3]{Exact}, so \eqref{eq:bd} holds for all $n\in J$, and for integer $n$ it shows that $R_c$ extends to $c\in\bbZ$. The decay for all $\rho$ gives elements of all $\calH_\rho$.
+on these pieces. The function $m_c$ is entire in $c$. For $n\notin\bbZ$ so is $R_c$: its definition is regular for $c\notin\bbZ$, and the shift identity $R_c=(m_{c+n}-s_1m_{c+n}^\dn)/(1-s_1)^2$, $s_1=\rme^{-2\pi\rmi(c+n)}$, is regular for $c\in\bbZ$. For fixed $n$ both decay as $|\Re c|\to\infty$ in the strip, so~\eqref{eq:bd} holds for $|\Im c|\le Y$ by the maximum principle. The modes are continuous in $n$ on all pieces~\cite[Section 3]{Exact}, so~\eqref{eq:bd} holds for all $n\in J$, and for integer $n$ it shows that $R_c$ extends to $c\in\bbZ$. The decay for all $\rho$ gives elements of all $\calH_\rho$.
 
-\emph{Growth in the full sectors.} The pieces cover the sector $|\arg z|\le\pi$ for $v$ and $|\arg(-z)|\le\pi$ for $R$. Beyond the negative axis $v$ is by \eqref{eq:mono} the function given there on the other side plus bounded operators applied to $R$, $TR$, which are $\calO(\rme^{\Re\lambda z}|z|^{n-2})$ for $\Re z<0$. For $R$ the added terms are multiples of $v$, and $\rme^{-\lambda z}v$ is exponentially small for $\Re z>0$. The logarithmic bound at $\pm\rmi$ is \cite[Lemma 9]{Exact}.
+\emph{Growth in the full sectors.} The pieces cover the sector $|\arg z|\le\pi$ for $v$ and $|\arg(-z)|\le\pi$ for $R$. Beyond the negative axis $v$ is by~\eqref{eq:mono} the function given there on the other side plus bounded operators applied to $R$, $TR$, which are $\calO(\rme^{\Re\lambda z}|z|^{n-2})$ for $\Re z<0$. For $R$ the added terms are multiples of $v$, and $\rme^{-\lambda z}v$ is exponentially small for $\Re z>0$. The logarithmic bound at $\pm\rmi$ is~\cite[Lemma 9]{Exact}.
 \end{proof}
 \begin{proposition}\label{prop:cont}
 The modes $m_c(\lambda,z)$ extend to holomorphic functions of $c\in\bbC$, $|\arg\lambda|<2\pi$, $z\in\calU$, and $M_\beta(c;x)$ to $\bbC\times\{|\arg x|<2\pi\}$. Let $\beta$ be in a compact subset of $(0,\infty)$ and $|\Im c|\le Y$. For compact $K\subset\{|\arg x|<\pi\}$ and every $\rho>0$
@@ -241,28 +241,28 @@ For compact $K\subset\{0\le\arg x<2\pi\}$ this holds if $\Re c\le0$, and
 The extension is continuous in $\beta$, locally uniformly in $(c,x)$.
 \end{proposition}
 \begin{proof}
-Apply Proposition~\ref{prop:flat} on $\calH_\rho$ to the column of Lemma~\ref{lem:col}. By uniqueness the horizontal family agrees with it for $\lambda>0$. It does not depend on $\rho$, since the proposition can be applied on $\calH_\rho\cap\calH_{\rho'}$ as well. This gives the continuation of $m_c$ to $|\arg\lambda|<\pi$. Evaluation at a point $c$ is continuous on $\calH_\rho$, with norm at most $C\rme^{-\rho\Re c}$ in a smaller strip, and a holomorphic function with values in $\calH_\rho$ gives a function holomorphic in $(c,\lambda,z)$. The limit $M_\beta(c;x)=\lim v$ is a continuous linear functional of $\Phi_\infty^{-1}y$, so it is holomorphic too. Taking $\pm\rho$ we get \eqref{eq:b1}, uniformly in $\beta$.
+Apply Proposition~\ref{prop:flat} on $\calH_\rho$ to the column of Lemma~\ref{lem:col}. By uniqueness the horizontal family agrees with it for $\lambda>0$. It does not depend on $\rho$, since the proposition can be applied on $\calH_\rho\cap\calH_{\rho'}$ as well. This gives the continuation of $m_c$ to $|\arg\lambda|<\pi$. Evaluation at a point $c$ is continuous on $\calH_\rho$, with norm at most $C\rme^{-\rho\Re c}$ in a smaller strip, and a holomorphic function with values in $\calH_\rho$ gives a function holomorphic in $(c,\lambda,z)$. The limit $M_\beta(c;x)=\lim v$ is a continuous linear functional of $\Phi_\infty^{-1}y$, so it is holomorphic too. Taking $\pm\rho$ we get~\eqref{eq:b1}, uniformly in $\beta$.
 
-Let $\rho<0$ be so negative that $\|(1-s)^2T\|\le\frac12$ on $\calH_\rho$ for all $n$ in question. Then $s'$ is invertible, with uniform bounds, and Theorem~\ref{thm:half} continues the column to $0\le\arg\lambda<2\pi$. This gives \eqref{eq:b2}, and since every smaller $\rho$ is allowed, also the bound for $\Re c\le0$. For $\arg\lambda<0$ use $\overline{m_c(\bar\lambda,\bar z)}=m_{-\bar c}(\lambda,z)$, which holds by uniqueness of modes. For $x>0$ the modes are continuous in $\beta$ \cite{Exact}, so by the uniform bounds and Vitali's theorem their continuations are.
+Let $\rho<0$ be so negative that $\|(1-s)^2T\|\le\frac12$ on $\calH_\rho$ for all $n$ in question. Then $s'$ is invertible, with uniform bounds, and Theorem~\ref{thm:half} continues the column to $0\le\arg\lambda<2\pi$. This gives~\eqref{eq:b2}, and since every smaller $\rho$ is allowed, also the bound for $\Re c\le0$. For $\arg\lambda<0$ use $\overline{m_c(\bar\lambda,\bar z)}=m_{-\bar c}(\lambda,z)$, which holds by uniqueness of modes. For $x>0$ the modes are continuous in $\beta$~\cite{Exact}, so by the uniform bounds and Vitali's theorem their continuations are.
 \end{proof}
 This proves Theorem~\ref{thm:H}(a).
 
 \section{Borel summability and duality}\label{sec:borel}
-Let $h_c(x)=\rme^{\rmi c\sigma}\sigma^{\kappa c^2}M_\beta(c;x)$ and let $\hat h_c(x)=C_\beta(c)^2\sum_ic_i(\kappa,c)\sigma^{-i}$ be its expansion. In this section $n=p/q$ in lowest terms, unless stated otherwise. For $|\arg\lambda|<\pi$ let $\calW_\lambda(b,F)$ be the space of admissible columns for the pair $s=\diag(s_j)$, $s_j=\rme^{-2\pi\rmi(b-jn)}$, $T(v_j)=(v_{j+1})$, on sequences with $v_{j+q}=Fv_j$. Its dimension is $p$ \cite{AllBeta}. Let $Q=F\rme^{-2\rmi q\lambda}\lambda^{-4\Sigma}$, $\Sigma=\sum_{j<q}(b-jn)$.
+Let $h_c(x)=\rme^{\rmi c\sigma}\sigma^{\kappa c^2}M_\beta(c;x)$ and let $\hat h_c(x)=C_\beta(c)^2\sum_ic_i(\kappa,c)\sigma^{-i}$ be its expansion. In this section $n=p/q$ in lowest terms, unless stated otherwise. For $|\arg\lambda|<\pi$ let $\calW_\lambda(b,F)$ be the space of admissible columns for the pair $s=\diag(s_j)$, $s_j=\rme^{-2\pi\rmi(b-jn)}$, $T(v_j)=(v_{j+1})$, on sequences with $v_{j+q}=Fv_j$. Its dimension is $p$~\cite{AllBeta}. Let $Q=F\rme^{-2\rmi q\lambda}\lambda^{-4\Sigma}$, $\Sigma=\sum_{j<q}(b-jn)$.
 \subsection{Expansion in the sector \texorpdfstring{$|\arg x|<\pi$}{|arg x|<pi}}
 \begin{proposition}\label{prop:sector}
-The horizontal families $y^{(k)}(\lambda,F,b)$, $0\le k<p$, of \cite[Lemma 7]{Exact} have the expansions given there, uniformly for $|\arg\lambda|\le\pi-\delta$, $|\lambda|\ge\lambda_1(\delta)$ and $Q$ in a compact annulus. Hence for $c$ in a compact set $h_c\sim\hat h_c$ in $|\arg x|\le\pi-\delta$.
+The horizontal families $y^{(k)}(\lambda,F,b)$, $0\le k<p$, of~\cite[Lemma 7]{Exact} have the expansions given there, uniformly for $|\arg\lambda|\le\pi-\delta$, $|\lambda|\ge\lambda_1(\delta)$ and $Q$ in a compact annulus. Hence for $c$ in a compact set $h_c(x)\sim\hat h_c(x)$ in $|\arg x|\le\pi-\delta$.
 \end{proposition}
 \begin{proof}
-We go through \cite[Section 2.3]{Exact} with the half-lines of $\pm\rmi+\bbR$ and their cuts replaced by those of $\pm\rmi+\rme^{\rmi\psi}\bbR$, $\psi=-\frac12\arg\lambda$. On them $\zeta=\lambda(z\mp\rmi)$ has argument $\frac12\arg\lambda$ or $\frac12\arg\lambda+\pi$, so $|\rme^{\mp\zeta}|\le\rme^{-c|\zeta|}$ on the right and the left half-lines, $c=\sin\frac\delta2$. The Kummer matrices have the same jumps on rotated rays and the same expansion. So \cite[Lemma 4]{Exact} holds, with the same terms of the expansion, and \cite[Lemmas 5, 6]{Exact} are algebraic consequences.
+We go through~\cite[Section 2.3]{Exact} with the half-lines of $\pm\rmi+\bbR$ and their cuts replaced by those of $\pm\rmi+\rme^{\rmi\psi}\bbR$, $\psi=-\frac12\arg\lambda$. On them $\zeta=\lambda(z\mp\rmi)$ has argument $\frac12\arg\lambda$ or $\frac12\arg\lambda+\pi$, so $|\rme^{\mp\zeta}|\le\rme^{-c|\zeta|}$ on the right and the left half-lines, $c=\sin\frac\delta2$. The Kummer matrices have the same jumps on rotated rays and the same expansion. So~\cite[Lemma 4]{Exact} holds, with the same terms of the expansion, and~\cite[Lemmas 5, 6]{Exact} are algebraic consequences.
 
-In \cite[Lemma 7]{Exact} the path $\Gamma$ on which $F$ and $|Q|$ are constant is given by $2q\Im\lambda'-4\Re\Sigma\ln|\lambda'|+4\Im\Sigma\arg\lambda'=\mathrm{const}$. Let $\frac\pi8\le\arg\lambda\le\pi-\delta$. Then $\Im\lambda\ge c|\lambda|$, and for large $|\lambda|$ the curve $\Gamma$ is a graph over $[\Re\lambda,\infty)$ on which $\Im\lambda'=\Im\lambda+\calO(1+|\ln|\lambda'/\lambda||)$. So $|\lambda'|\ge c'|\lambda|$ on $\Gamma$ and $\int_\Gamma|\lambda'|^{-1-m}|\rmd\lambda'|\le C_m|\lambda|^{-m}$. The quotients of exponentials in the integral equation are bounded by $C|\lambda'/\lambda|^A+C$ as before, and the contraction argument applies. The path ends in the sector $|\arg\lambda'|<\frac\pi8$, so by uniqueness this is the same solution. For $\arg\lambda<0$ the argument is the same.
+In~\cite[Lemma 7]{Exact} the path $\Gamma$ on which $F$ and $|Q|$ are constant is given by $2q\Im\lambda'-4\Re\Sigma\ln|\lambda'|+4\Im\Sigma\arg\lambda'=\mathrm{const}$. Let $\frac\pi8\le\arg\lambda\le\pi-\delta$. Then $\Im\lambda\ge c|\lambda|$, and for large $|\lambda|$ the curve $\Gamma$ is a graph over $[\Re\lambda,\infty)$ on which $\Im\lambda'=\Im\lambda+\calO(1+|\ln|\lambda'/\lambda||)$. So $|\lambda'|\ge c'|\lambda|$ on $\Gamma$ and $\int_\Gamma|\lambda'|^{-1-m}|\rmd\lambda'|\le C_m|\lambda|^{-m}$. The quotients of exponentials in the integral equation are bounded by $C|\lambda'/\lambda|^A+C$ as before, and the contraction argument applies. The path ends in the sector $|\arg\lambda'|<\frac\pi8$, so by uniqueness this is the same solution. For $\arg\lambda<0$ the argument is the same.
 
-By \cite{Exact} $m_{b-k+lp}$ is, up to a factor depending on $b$ only, the coefficient of $F^l$ in $v_0^{(k)}$, i.e.\ an integral over $|Q|=1$ at fixed $\lambda$. This gives the expansion for $c=b-k+lp$, $qc\notin\bbZ$, with the coefficients known for $x>0$. Since $h_c$ is entire in $c$, Cauchy's formula on small circles gives it for all $c$.
+By~\cite{Exact} $m_{b-k+lp}$ is, up to a factor depending on $b$ only, the coefficient of $F^l$ in $v_0^{(k)}$, i.e.\ an integral over $|Q|=1$ at fixed $\lambda$. This gives the expansion for $c=b-k+lp$, $qc\notin\bbZ$, with the coefficients known for $x>0$. Since $h_c$ is entire in $c$, Cauchy's formula on small circles gives it for all $c$.
 \end{proof}
 
 \subsection{A mode and its reflection}
-Let $x_-=\rme^{-\rmi\pi}x$. The symmetry $(\sigma,z)\to(-\sigma,-z)$ of \eqref{eq:pde} gives $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, so for $0<\arg x<2\pi$ the function $h_{-c}(x_-)$ has the expansion $\hat h_c(x)$.
+Let $x_-=\rme^{-\rmi\pi}x$. The symmetry $(\sigma,z)\to(-\sigma,-z)$ of~\eqref{eq:pde} gives $c_i(\kappa,-c)=(-1)^ic_i(\kappa,c)$, so for $0<\arg x<2\pi$ the function $h_{-c}(x_-)$ has the expansion $\hat h_c(x)$.
 \begin{proposition}\label{prop:small}
 Let $c$ be in a compact set and $\delta>0$.
 \begin{enumerate}
@@ -277,32 +277,32 @@ where $\partial_c$ acts on the index.
 \begin{proof}
 Let $0<\arg\lambda<\pi$, $\lambda'=\rme^{-\rmi\pi}\lambda$, $S=\rme^{-2\pi\rmi qb}$, $Z^q=(1-S)^2F$, and let $b$ be generic.
 
-\emph{Step 1: a finite system.} By Theorem~\ref{thm:half} and \eqref{eq:rat} the map $(v,R)\mapsto(v',R')$ takes $\calW_\lambda(b,F)$ to the columns at $\lambda'$ for a pair equivalent to that with the parameters $S'$, $F'$. For small $F$ we take $b'$ with $\rme^{-2\pi\rmi qb'}=S'$, holomorphic at $F=0$ and equal there to $-b+(q-1)n$. An intertwiner $X(b,F)$ is constructed from an eigenvector of $s'$ and its images under powers of $T'$. The matrix $s'$ is holomorphic at $F=0$ with the distinct eigenvalues $s_j^{-1}$, and $T'^{\pm1}$ are meromorphic there. So $X^{\pm1}$ are meromorphic at $F=0$. Hence
+\emph{Step 1: a finite system.} By Theorem~\ref{thm:half} and~\eqref{eq:rat} the map $(v,R)\mapsto(v',R')$ takes $\calW_\lambda(b,F)$ to the columns at $\lambda'$ for a pair equivalent to that with the parameters $S'$, $F'$. For small $F$ we take $b'$ with $\rme^{-2\pi\rmi qb'}=S'$, holomorphic at $F=0$ and equal there to $-b+(q-1)n$. An intertwiner $G(b,F)$ is constructed from an eigenvector of $s'$ and its images under powers of $T'$. The matrix $s'$ is holomorphic at $F=0$ with the distinct eigenvalues $s_j^{-1}$, and $T'^{\pm1}$ are meromorphic there. So $G^{\pm1}$ are meromorphic at $F=0$. Hence
 \begin{equation}\label{eq:fin}
 v'^{(k)}_j(\lambda;b,F)=\sum_{j'=0}^{q-1}\sum_{k'=0}^{p-1}B^{kk'}_{jj'}(b,F)\,v_{j'}^{(k')}(\lambda';b',F'),
 \end{equation}
 and the limits as $z'\to+\infty$ satisfy the same relation, with $v_j^{(k)}(\lambda,+\infty)$ on the left. Both sides are horizontal, so the $B$ do not depend on $\lambda$. They are holomorphic in $0<|F|<\epsilon_0$.
 
-\emph{Step 2: $B$ is meromorphic at $F=0$.} Take $\lambda=\rmi t$, $|Q|=1$. Then $|F|=\rme^{-2qt}t^{4\Re\Sigma}\cdot\mathrm{const}$ tends to $0$. At $F=0$ we have $\sum_{j'}(b'-j'n)=-\Sigma$, hence $Q'=F'\rme^{-2\rmi q\lambda'}\lambda'^{-4\Sigma'}$ stays in a compact annulus. So Proposition~\ref{prop:sector} applies to both sides. The columns $y^{(k)}$, their coordinates of \cite[Lemma 5]{Exact}, and the inverse of the matrix of the coordinates of the $y^{(k')}(\lambda';b',F')$ are $\calO(\rme^{At})$, and $X^{\pm1}=\calO(|F|^{-A})$. Hence $B=\calO(\rme^{A't})=\calO(|F|^{-A''})$.
+\emph{Step 2: $B$ is meromorphic at $F=0$.} Take $\lambda=\rmi t$, $|Q|=1$. Then $|F|=\rme^{-2qt}t^{4\Re\Sigma}\cdot\mathrm{const}$ tends to $0$. At $F=0$ we have $\sum_{j'}(b'-j'n)=-\Sigma$, hence $Q'=F'\rme^{-2\rmi q\lambda'}\lambda'^{-4\Sigma'}$ stays in a compact annulus. So Proposition~\ref{prop:sector} applies to both sides. The columns $y^{(k)}$, their coordinates of~\cite[Lemma 5]{Exact}, and the inverse of the matrix of the coordinates of the $y^{(k')}(\lambda';b',F')$ are $\calO(\rme^{At})$, and $G^{\pm1}=\calO(|F|^{-A})$. Hence $B=\calO(\rme^{A't})=\calO(|F|^{-A''})$.
 
-\emph{Step 3: separation of modes.} Take $j=0$ and the coefficient of $F^l$ in \eqref{eq:fin}. On the right we have $v_{j'}^{(k')}=\sum_{l'}F'^{l'}\gamma\,m_{b'-j'n-k'+l'p}$ with factors $\gamma$ depending on $b',k'$, and $F'=F^{-1}S^{-2}(1+\calO(F))$. Terms with $l'<-l-A''$ do not contribute. In the others $b'$ and $F'$ are functions of $F$, and the residue at $F=0$ gives derivatives in the index. So we get \eqref{eq:exp} for $c=b-k+lp$, with $\mu\ge-\mu_1$.
+\emph{Step 3: separation of modes.} Take $j=0$ and the coefficient of $F^l$ in~\eqref{eq:fin}. On the right we have $v_{j'}^{(k')}=\sum_{l'}F'^{l'}\gamma\,m_{b'-j'n-k'+l'p}$ with factors $\gamma$ depending on $b',k'$, and $F'=F^{-1}S^{-2}(1+\calO(F))$. Terms with $l'<-l-A''$ do not contribute. In the others $b'$ and $F'$ are functions of $F$, and the residue at $F=0$ gives derivatives in the index. So we get~\eqref{eq:exp} for $c=b-k+lp$, with $\mu\ge-\mu_1$.
 
 \emph{Tail.} Proposition~\ref{prop:sector} on the circle $|Q'|=1$ gives for $l'\ge0$
 \[|M_\beta(b'-j'n-k'+l'p;x_-)|\le C|x|^A\rme^{A|x|}\bigl(C|x|^A\rme^{-2\pi p|x|\sin\arg x}\bigr)^{l'} .\]
-On $|F|=\epsilon_1$ we have $|BF'^{l'}|\le C^{l'+1}$. So the terms with $l'\ge l_0$ contribute $\calO(\rme^{-|x|K})$ in $\delta\le\arg x\le\pi-\delta$, with $K\to\infty$ as $l_0\to\infty$. Hence \eqref{eq:exp} converges, and all but finitely many terms are smaller than $|M_\beta(c;x)|\rme^{-|x|}$.
+On $|F|=\epsilon_1$ we have $|BF'^{l'}|\le C^{l'+1}$. So the terms with $l'\ge l_0$ contribute $\calO(\rme^{-|x|K})$ in $\delta\le\arg x\le\pi-\delta$, with $K\to\infty$ as $l_0\to\infty$. Hence~\eqref{eq:exp} converges, and all but finitely many terms are smaller than $|M_\beta(c;x)|\rme^{-|x|}$.
 
-\emph{The finite part.} By Proposition~\ref{prop:sector}, differentiated in the index, $D_\mu M_\beta(-c+\mu;x_-)$ is $\rme^{-\rmi c\sigma}\rme^{\rmi\mu\sigma}$ times a power of $\sigma$ and a polynomial in $\sigma,\ln\sigma$ with coefficients in $\bbC[[\sigma^{-1}]]$. If $D_\mu=\sum_{r\le r_0}d_r\partial_c^r$ with $d_{r_0}\ne0$, the leading term contains $d_{r_0}(\pm\rmi\sigma)^{r_0}$ with a non-zero factor, since $C_\beta(-c+\mu)\ne0$ for generic $c$. The factors $\rme^{\rmi\mu\sigma}$ grow for $\mu<0$ and decay for $\mu>0$. The left side of \eqref{eq:exp} is $\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}(C_\beta(c)^2+o(1))$. So $D_\mu=0$ for $\mu<0$, $D_0$ has order $0$, and comparison of the leading terms gives $D_0=\rme^{-\rmi\pi\kappa c^2}$, i.e.\ $D_0M_\beta(-c;x_-)=\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}h_{-c}(x_-)$. This is (a). The remaining terms have $\mu\ge\frac1q$ and are $\calO(|x|^A\rme^{-2\pi|x|\sin(\delta)/q})$ relative to $\rme^{-\rmi c\sigma}$. The estimates are uniform for $c$ on small circles that avoid the exceptional values, and $h_c(x)-h_{-c}(x_-)$ is entire in $c$, so (b) follows for all $c$ by the maximum principle.
+\emph{The finite part.} By Proposition~\ref{prop:sector}, differentiated in the index, $D_\mu M_\beta(-c+\mu;x_-)$ is $\rme^{-\rmi c\sigma}\rme^{\rmi\mu\sigma}$ times a power of $\sigma$ and a polynomial in $\sigma,\ln\sigma$ with coefficients in $\bbC[[\sigma^{-1}]]$. If $D_\mu=\sum_{r\le r_0}d_r\partial_c^r$ with $d_{r_0}\ne0$, the leading term contains $d_{r_0}(\pm\rmi\sigma)^{r_0}$ with a non-zero factor, since $C_\beta(-c+\mu)\ne0$ for generic $c$. The factors $\rme^{\rmi\mu\sigma}$ grow for $\mu<0$ and decay for $\mu>0$. The left side of~\eqref{eq:exp} is $\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}(C_\beta(c)^2+o(1))$. So $D_\mu=0$ for $\mu<0$, $D_0$ has order $0$, and comparison of the leading terms gives $D_0=\rme^{-\rmi\pi\kappa c^2}$, i.e.\ $D_0M_\beta(-c;x_-)=\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}h_{-c}(x_-)$. This is (a). The remaining terms have $\mu\ge\frac1q$ and are $\calO(|x|^A\rme^{-2\pi|x|\sin(\delta)/q})$ relative to $\rme^{-\rmi c\sigma}$. The estimates are uniform for $c$ on small circles that avoid the exceptional values, and $h_c(x)-h_{-c}(x_-)$ is entire in $c$, so (b) follows for all $c$ by the maximum principle.
 \end{proof}
 
-\subsection{Proofs of Theorems \ref{thm:borel} and \ref{thm:dual}}
+\subsection{Proofs of Theorems~\ref{thm:borel} and~\ref{thm:dual}}
 \begin{proof}[Proof of Theorem~\ref{thm:borel}]
-Let $f_1(x)=h_c(x)$ on $|\arg x|<\pi-\delta$ and $f_2(x)=h_{-c}(\rme^{-\rmi\pi}x)$ on $\delta<\arg x<2\pi-\delta$, considered on sectors of a punctured neighbourhood of $x=\infty$ in $\bbC$. The sectors cover it, and $f_1,f_2$ are bounded with the common expansion $\hat h_c$. On $\delta<\arg x<\pi-\delta$ the difference $f_1-f_2$ is exponentially small by Proposition~\ref{prop:small}. On the other component of the intersection, $-\pi+\delta<\arg x<-\delta$, it is $h_c(x)-h_{-c}(\rme^{\rmi\pi}x)$, which is exponentially small by Proposition~\ref{prop:small} and the symmetry $\overline{M_\beta(c;\bar x)}=M_\beta(-\bar c;x)$. By the theorem of Ramis and Sibuya \cite{RS} the expansions are Gevrey of order $1$ on closed subsectors, uniformly in $c$. The opening $2\pi-2\delta$ is larger than $\pi$, so Watson's theorem, applied in the directions $|\arg t|<\frac\pi2-\delta$, gives the statements on $V_c(t)$ for $\Re t>0$ and \eqref{eq:borel}. For $\Re t<0$ apply this to $h_{-c}$.
+Let $f_1(x)=h_c(x)$ on $|\arg x|<\pi-\delta$ and $f_2(x)=h_{-c}(\rme^{-\rmi\pi}x)$ on $\delta<\arg x<2\pi-\delta$, considered on sectors of a punctured neighbourhood of $x=\infty$ in $\bbC$. The sectors cover it, and $f_1,f_2$ are bounded with the common expansion $\hat h_c$. On $\delta<\arg x<\pi-\delta$ the difference $f_1-f_2$ is exponentially small by Proposition~\ref{prop:small}. On the other component of the intersection, $-\pi+\delta<\arg x<-\delta$, it is $h_c(x)-h_{-c}(\rme^{\rmi\pi}x)$, which is exponentially small by Proposition~\ref{prop:small} and the symmetry $\overline{M_\beta(c;\bar x)}=M_\beta(-\bar c;x)$. By the theorem of Ramis and Sibuya~\cite{RS} the expansions are Gevrey of order $1$ on closed subsectors, uniformly in $c$. The opening $2\pi-2\delta$ is larger than $\pi$, so Watson's theorem, applied in the directions $|\arg t|<\frac\pi2-\delta$, gives the statements on $V_c(t)$ for $\Re t>0$ and~\eqref{eq:borel}. For $\Re t<0$ apply this to $h_{-c}$.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:dual}]
-Let $\beta$ be rational and $b,b'\notin\bbZ$. Both sides of \eqref{eq:dual} have the same expansion \cite[Theorem 1]{Duality}, with the same exponential and power of $x$. By Theorem~\ref{thm:borel} for $\beta$ and $4/\beta$ the difference, divided by $\rme^{-2\pi\rmi bx}x^{-\kappa b^2}$, is Gevrey of order $1$ with zero expansion in a sector of opening larger than $\pi$. By Watson's lemma it is zero. Both sides are holomorphic in $|\arg x|<2\pi$, so \eqref{eq:dual} holds there. For arbitrary $\beta$ take rational $\beta_j\to\beta$ and use the continuity in $\beta$. Multiplying by the sines we get all $b$.
+Let $\beta$ be rational and $b,b'\notin\bbZ$. Both sides of~\eqref{eq:dual} have the same expansion~\cite[Theorem 1]{Duality}, with the same exponential and power of $x$. By Theorem~\ref{thm:borel} for $\beta$ and $4/\beta$ the difference, divided by $\rme^{-2\pi\rmi bx}x^{-\kappa b^2}$, is Gevrey of order $1$ with zero expansion in a sector of opening larger than $\pi$. By Watson's lemma it is zero. Both sides are holomorphic in $|\arg x|<2\pi$, so~\eqref{eq:dual} holds there. For arbitrary $\beta$ take rational $\beta_j\to\beta$ and use the continuity in $\beta$. Multiplying by the sines we get all $b$.
 \end{proof}
 
-\section{Proof of Theorem \ref{thm:H}\textup{(b)}}\label{sec:proof}
+\section{Proof of Theorem~\ref{thm:H}\textup{(b)}}\label{sec:proof}
 Let $(\Lambda f)(c)=f(c/n)$ and $\Theta(c)=n^{-2}\sin^2(\pi c)/\sin^2(\pi c/n)$. We denote the objects for $4/\beta$, i.e.\ for $1/n$, by a tilde.
 
 \subsection{The transform as a series}
@@ -310,12 +310,12 @@ Let $n$ be a quadratic irrational. Then $|kn-l|\ge\epsilon/k$ for all integers $
 \begin{equation}\label{eq:fact}
 \prod_{k=1}^l|1-\omega^{-k}|\ge\prod_{j=1}^l\frac{\epsilon j}l\ge C^{-l} .
 \end{equation}
-For irrational $n$, closing the contour in \eqref{eq:Phi}, we get for $\Im u<0$, first formally in $\rme^{-2\pi\rmi nu}$ and $\rme^{-2\pi\rmi u}$,
+For irrational $n$, closing the contour in~\eqref{eq:Phi}, we get for $\Im u<0$, first formally in $\rme^{-2\pi\rmi nu}$ and $\rme^{-2\pi\rmi u}$,
 \begin{align*}
 \log\Phi_\fb(-\rmi\fb u)&=\sum_{m\ge1}\frac{(-1)^m}{2\rmi m}\Bigl(\frac{\rme^{-2\pi\rmi mnu}}{\sin\pi mn}+\frac{\rme^{-2\pi\rmi mu}}{\sin(\pi m/n)}\Bigr),\\
 \Phi_\fb(-\rmi\fb u)&=\sum_{l\ge0}\frac{(-\rme^{-\rmi\pi n})^l\,\rme^{-2\pi\rmi lnu}}{(\omega^{-1};\omega^{-1})_l}\,\sum_{j\ge0}\frac{(-\rme^{-\rmi\pi/n})^j\,\rme^{-2\pi\rmi ju}}{(\tilde\omega^{-1};\tilde\omega^{-1})_j},\qquad\tilde\omega=\rme^{2\pi\rmi/n}.
 \end{align*}
-Here $(a;\omega)_l=\prod_{j=0}^{l-1}(1-a\omega^j)$ is the $q$-Pochhammer symbol. By \eqref{eq:fact} the last series converge if $-\Im u$ is large. In \eqref{eq:I} $\rme^{-2\pi\rmi\mu u}$ acts as the shift $c\to c-\mu$, and $g(c)^2/g(c-n)^2=-\rme^{\rmi\pi n}(1-s)^2$ by \eqref{eq:Phidiff}, with the same relation for $1/n$. So on the modes
+Here $(a;\omega)_l=\prod_{j=0}^{l-1}(1-a\omega^j)$ is the $q$-Pochhammer symbol. By~\eqref{eq:fact} the last series converge if $-\Im u$ is large. In~\eqref{eq:I} $\rme^{-2\pi\rmi\mu u}$ acts as the shift $c\to c-\mu$, and $g(c)^2/g(c-n)^2=-\rme^{\rmi\pi n}(1-s)^2$ by~\eqref{eq:Phidiff}, with the same relation for $1/n$. So on the modes
 \begin{equation}\label{eq:K}
 \calS_\beta=KP,\qquad K=\sum_{l\ge0}\frac{Z^l}{(\omega^{-1};\omega^{-1})_l}\;\sum_{j\ge0}\frac{Z_1^j}{(\tilde\omega^{-1};\tilde\omega^{-1})_j},\qquad (Z_1f)(c)=(1-\rme^{-2\pi\rmi c/n})^2f(c-1).
 \end{equation}
@@ -330,55 +330,56 @@ Ks^{-1}=s'K,\qquad K\,T^P=T'K,\label{eq:rel}\\
 \begin{proof}
 The second factor $K_1$ of $K$ commutes with $s$ and $T$. Let $K_n$ be the first. Since $Zs^{-1}=\omega^{-1}s^{-1}Z$ and $\sum_l\omega^{-l}Z^l/(\omega^{-1};\omega^{-1})_l=(1-Z)K_n$, we have $K_ns^{-1}=s^{-1}(1-Z)K_n=s'K_n$. Moreover $T^P=\omega s^{-2}Z^{-1}(1-s)^2=(\omega Z)^{-1}(1-s^{-1})^2$, and $K_n$ commutes with $Z$, so $K_nT^P=(\omega Z)^{-1}(1-s')^2K_n=T'K_n$.
 
-For \eqref{eq:cov} we have $P\Theta\Lambda=\Theta\Lambda\tilde P$, since $(c/n)^2n=c^2/n$ and $\Theta$ is even. The function $\Phi_\fb(-\rmi\fb u)$ is invariant under $n\to1/n$, $u\to nu$, and by \eqref{eq:Phidiff} for $\fb$ and $\fb^{-1}$
+For~\eqref{eq:cov} we have $P\Theta\Lambda=\Theta\Lambda\tilde P$, since $(c/n)^2n=c^2/n$ and $\Theta$ is even. The function $\Phi_\fb(-\rmi\fb u)$ is invariant under $n\to1/n$, $u\to nu$, and by~\eqref{eq:Phidiff} for $\fb$ and $\fb^{-1}$
 \[\frac{g(c)}{\tilde g(c/n)}=\rme^{\rmi\pi(c-c/n)}\,\frac{1-\rme^{-2\pi\rmi c}}{1-\rme^{-2\pi\rmi c/n}}=\frac{\sin\pi c}{\sin(\pi c/n)} .\qedhere\]
 \end{proof}
 
 \subsection{A second family of columns}
 \begin{proof}[Proof of Theorem~\ref{thm:H}\textup{(b)}]
-Both sides of \eqref{eq:H} are continuous in $n$ for $\Im c\ne0$ (Proposition~\ref{prop:cont}, Lemma~\ref{lem:Ibound}). The left side is entire in $c$ and the right side meromorphic. So it suffices to consider quadratic irrationals $n$, which are dense.
+Both sides of~\eqref{eq:H} are continuous in $n$ for $\Im c\ne0$ (Proposition~\ref{prop:cont}, Lemma~\ref{lem:Ibound}). The left side is entire in $c$ and the right side meromorphic. So it suffices to consider quadratic irrationals $n$, which are dense.
 
-\emph{Step 1: a column.} We work over the strip $|\Im c-y|<\frac{|y|}2$. There $1-s$ is invertible, and since $Z$ is small, so are $s'$ and $1-s'$. Let $(m,R)$ be the column of the modes at $\lambda'>0$. Since $PsP^{-1}=s^{-1}$, the column $(Pm,PR)$ is admissible for the pair $(s^{-1},T^P)$. By \eqref{eq:rel} $(KPm,KPR)$ is an admissible column for $(s',T')$. It is horizontal, because $KP$ does not depend on $\lambda'$ and $z$. The transformation in Theorem~\ref{thm:half} is invertible: with $r=-T'KPR$ the pair $(KPm,r)$ belongs to a horizontal family on $|\arg\lambda'|<\pi$ (Proposition~\ref{prop:flat}), and for $-\pi<\arg\lambda'<0$ it comes by \eqref{eq:NR} from a horizontal family $(V,R_V)$ of columns for $(s,T)$ at $\lambda=\rme^{\rmi\pi}\lambda'$, which continues to $\lambda>0$. For $\lambda>0$ and every $c$ the function $V_c$ is therefore a circle solution of index $c$ \cite{Exact}, i.e.\ it solves \eqref{eq:pde} and $V_c(\lambda,-\infty)=sV_c(\lambda,+\infty)$. Let $V_c(x)=V_c(\lambda,+\infty)$. By Theorem~\ref{thm:half} its continuation satisfies
+\emph{Step 1: a column.} We work over the strip $|\Im c-y|<\frac{|y|}2$. There $1-s$ is invertible, and since $Z$ is small, so are $s'$ and $1-s'$. Let $(m,R)$ be the column of the modes at $\lambda'>0$. Since $PsP^{-1}=s^{-1}$, the column $(Pm,PR)$ is admissible for the pair $(s^{-1},T^P)$. By~\eqref{eq:rel} $(KPm,KPR)$ is an admissible column for $(s',T')$. It is horizontal, because $KP$ does not depend on $\lambda'$ and $z$. The transformation in Theorem~\ref{thm:half} is invertible: with $r=-T'KPR$ the pair $(KPm,r)$ belongs to a horizontal family on $|\arg\lambda'|<\pi$ (Proposition~\ref{prop:flat}), and for $-\pi<\arg\lambda'<0$ it comes by~\eqref{eq:NR} from a horizontal family $(W,R_W)$ of columns for $(s,T)$ at $\lambda=\rme^{\rmi\pi}\lambda'$, which continues to $\lambda>0$. For $\lambda>0$ and every $c$ the function $W_c$ is therefore a circle solution of index $c$~\cite{Exact}, i.e.\ it solves~\eqref{eq:pde} and $W_c(\lambda,-\infty)=sV_c(\lambda,+\infty)$. Let $W_c(x)=W_c(\lambda,+\infty)$. By Theorem~\ref{thm:half} its continuation satisfies
 \begin{equation}\label{eq:V}
-V_c(\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x),\qquad x>0 .
+W_c(\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x),\qquad x>0 .
 \end{equation}
 
-\emph{Step 2: $V_c$ is a multiple of $m_c$.} As $x\to+\infty$ the function $V_c(x)$ has an expansion in the exponentials $\rme^{-2\pi\rmi c'x}$ with $c'\in c+\bbZ$ and powers $x^{-\kappa c'^2}$ \cite[(1.2)]{Exact}. By Theorem~\ref{thm:dual} $M_\beta(\cdot\,;x)=\Theta\Lambda M_{4/\beta}(\cdot\,;nx)$, so \eqref{eq:V} and \eqref{eq:cov} give $V_c(x)=\Theta(c)\tilde V_{c/n}(nx)$. The expansion of the right side contains the exponentials with $c'\in c+n\bbZ$ and the same powers. As in \cite[Lemma 8]{Exact} an amplitude is obtained from the function by averaging, and exponentials with other frequencies do not contribute. Since $n$ is irrational, all amplitudes with $c'\neq c$ vanish. Circle solutions are determined by their amplitudes \cite[Appendix A]{Exact}, so $V_c=\alpha(c)\,m_c$.
+\emph{Step 2: $W_c$ is a multiple of $m_c$.} As $x\to+\infty$ the function $W_c(x)$ has an expansion in the exponentials $\rme^{-2\pi\rmi c'x}$ with $c'\in c+\bbZ$ and powers $x^{-\kappa c'^2}$~\cite[(1.2)]{Exact}. By Theorem~\ref{thm:dual} $M_\beta(\cdot\,;x)=\Theta\Lambda M_{4/\beta}(\cdot\,;nx)$, so~\eqref{eq:V} and~\eqref{eq:cov} give $W_c(x)=\Theta(c)\tilde W_{c/n}(nx)$. The expansion of the right side contains the exponentials with $c'\in c+n\bbZ$ and the same powers. As in~\cite[Lemma 8]{Exact} an amplitude is obtained from the function by averaging, and exponentials with other frequencies do not contribute. Since $n$ is irrational, all amplitudes with $c'\neq c$ vanish. Circle solutions are determined by their amplitudes~\cite[Appendix A]{Exact}, so $W_c=\alpha(c)\,m_c$.
 
-\emph{Step 3: $\alpha$ is constant.} By \eqref{eq:mono} the component $V_{c-n}$ of a column is obtained from $V_c$ by the same linear operations as $m_{c-n}$ from $m_c$ \cite[Introduction]{Exact}, so $\alpha(c-n)=\alpha(c)$. By duality $\alpha(c)=\tilde\alpha(c/n)$, hence also $\alpha(c-1)=\alpha(c)$. Since $\alpha$ is continuous, it is constant on the line $\Im c=y$, and
+\emph{Step 3: $\alpha$ is constant.} By~\eqref{eq:mono} the component $W_{c-n}$ of a column is obtained from $W_c$ by the same linear operations as $m_{c-n}$ from $m_c$~\cite[Introduction]{Exact}, so $\alpha(c-n)=\alpha(c)$. By duality $\alpha(c)=\tilde\alpha(c/n)$, hence also $\alpha(c-1)=\alpha(c)$. Since $\alpha$ is continuous, it is constant on the line $\Im c=y$, and
 \begin{equation}\label{eq:alpha}
 \calS_\beta M_\beta(c;x)=\alpha\,M_\beta(c;\rme^{\rmi\pi}x).
 \end{equation}
 
-\emph{Step 4: $\alpha=1$.} Over the strip $|\Im c|<Y$, $Y>|y|$, the series $KPM_\beta$ is holomorphic in $c$, so \eqref{eq:alpha} holds at $c=0$. There all terms of $K$ except the first vanish, since they contain the factor $(1-s)^2$ or $(1-\rme^{-2\pi\rmi c/n})^2$. So the left side is $M_\beta(0;x)$. For integers $k\ne0$ we have $C_\beta(k)=0$, hence $m_k=0$, and \eqref{eq:exact} at $s=1$ gives $M_\beta(0;x)=F_\beta(x;1)=1$. By continuation $M_\beta(0;\rme^{\rmi\pi}x)=1$, and $\alpha=1$.
+\emph{Step 4: $\alpha=1$.} Over the strip $|\Im c|<Y$, $Y>|y|$, the series $KPM_\beta$ is holomorphic in $c$, so~\eqref{eq:alpha} holds at $c=0$. There all terms of $K$ except the first vanish, since they contain the factor $(1-s)^2$ or $(1-\rme^{-2\pi\rmi c/n})^2$. So the left side is $M_\beta(0;x)$. For integers $k\ne0$ we have $C_\beta(k)=0$, hence $m_k=0$, and~\eqref{eq:exact} at $s=1$ gives $M_\beta(0;x)=F_\beta(x;1)=1$. By continuation $M_\beta(0;\rme^{\rmi\pi}x)=1$, and $\alpha=1$.
 \end{proof}
 
 \appendix
 \section{The transform \texorpdfstring{$\calS_\beta$}{S}}\label{app:I}
-Let $D(c)=\Phi_\fb\bigl(-\frac\rmi\fb(c-\frac{1-n}2)\bigr)$. By \eqref{eq:Phidiff}, $D(c)/D(c-n)=1-\rme^{-2\pi\rmi c}$, and $D$ has zeros at $1+k+jn$ and poles at $-(n+k+jn)$, $j,k\ge0$, whose multiplicity is the number of such representations.
+By~\eqref{eq:Phidiff}, $g(c)/g(c-n)=\rme^{\rmi\pi(n-1)/2}(1-\rme^{-2\pi\rmi c})$, and $g$ has zeros at $1+k+jn$ and poles at $-(n+k+jn)$, $j,k\ge0$, whose multiplicity is the number of such representations.
 \begin{lemma}\label{lem:phi}
 Let $x>0$. The function $\phi_x=g^{-2}PM_\beta(\cdot\,;x)$ is entire. For all $Y,\rho>0$ we have $|\phi_x(c)|\le C\rme^{-\rho|\Re c|}$ on $|\Im c|\le Y$, uniformly for $n$ and $x$ in compact subsets of $(0,\infty)$.
 \end{lemma}
 \begin{proof}
-The function $C_\beta$ vanishes at $\pm(1+nj+k)$, $j,k\ge0$, with the same multiplicities. The quotient $m_c/C_\beta(c)^2$ is entire. Indeed, if $C_\beta^2$ has a zero of order $2r$ at $c_*$ and $m_c=(c-c_*)^ku_0+\dots$ with $u_0\ne0$ and $k<2r$, then $u_0$ would be a solution of \eqref{eq:pde} with the multiplier $\rme^{-2\pi\rmi c_*}$ and vanishing amplitudes, hence zero \cite[Appendix A]{Exact}. So $M_\beta(-c;x)$ cancels the poles of $D(c)^{-2}$, and $\phi_x$ is entire.
+The function $C_\beta$ vanishes at $\pm(1+nj+k)$, $j,k\ge0$, with the same multiplicities. The quotient $m_c/C_\beta(c)^2$ is entire. Indeed, if $C_\beta^2$ has a zero of order $2r$ at $c_*$ and $m_c=(c-c_*)^ku_0+\dots$ with $u_0\ne0$ and $k<2r$, then $u_0$ would be a solution of~\eqref{eq:pde} with the multiplier $\rme^{-2\pi\rmi c_*}$ and vanishing amplitudes, hence zero~\cite[Appendix A]{Exact}. So $M_\beta(-c;x)$ cancels the poles of $g(c)^{-2}$, and $\phi_x$ is entire.
 
-By \eqref{eq:b1} $|M_\beta(-c;x)|\le C\rme^{-\rho|\Re c|}$ in strips, and the exponential factors in $\phi_x$ are $\rme^{\calO(|\Re c|)}$. Since $\ln|\phi_x|$ is subharmonic, it suffices to show that the mean of $\ln|D|$ over the unit disc about $c$ is at least $-C(1+|\Re c|)$. Let $r=\Re c>0$ and $L=\lfloor r/n\rfloor$. Then $\ln|D(c)|=\ln|D(c-Ln)|+\sum_{j<L}\ln|1-\rme^{-2\pi\rmi(c-jn)}|$. The means of the periodic function $\ln|1-\rme^{-2\pi\rmi c}|$ over discs in a strip are bounded from below, and so are those of $\ln|D|$ with centre in a compact set. For $r<0$ we have $D(c)=D(c+Ln)\prod_{j=1}^L(1-\rme^{-2\pi\rmi(c+jn)})^{-1}$, $L=\lfloor|r|/n\rfloor$, and the factors $|1-\rme^{-2\pi\rmi(c+jn)}|$ are bounded from above.
+By~\eqref{eq:b1} $|M_\beta(-c;x)|\le C\rme^{-\rho|\Re c|}$ in strips, and the exponential factors in $\phi_x$ are $\rme^{\calO(|\Re c|)}$. Since $\ln|\phi_x|$ is subharmonic, it suffices to show that the mean of $\ln|g|$ over the unit disc about $c$ is at least $-C(1+|\Re c|)$. Let $r=\Re c>0$ and $L=\lfloor r/n\rfloor$. Then $\ln|g(c)|=\ln|g(c-Ln)|+\sum_{j<L}\ln|1-\rme^{-2\pi\rmi(c-jn)}|$. The means of the periodic function $\ln|1-\rme^{-2\pi\rmi c}|$ over discs in a strip are bounded from below, and so are those of $\ln|g|$ with centre in a compact set. For $r<0$ we have $|g(c)|=|g(c+Ln)|\prod_{j=1}^L|1-\rme^{-2\pi\rmi(c+jn)}|^{-1}$, $L=\lfloor|r|/n\rfloor$, and the factors $|1-\rme^{-2\pi\rmi(c+jn)}|$ are bounded from above.
 \end{proof}
 \begin{lemma}\label{lem:Ibound}
-For $f=M_\beta(\cdot\,;x)$ the integral \eqref{eq:I} converges absolutely and does not depend on $a$. The function $\calS_\beta M_\beta(c;x)$ is meromorphic in $c$, with poles at most at those of $g^2$, and continuous in $(n,x,c)$ for $\Im c\ne0$.
+For $f=M_\beta(\cdot\,;x)$ the integral~\eqref{eq:I} converges absolutely and does not depend on $y_0$. The function $\calS_\beta M_\beta(c;x)$ is meromorphic in $c$, with poles at most at those of $g^2$, and continuous in $(n,x,c)$ for $\Im c\ne0$.
 \end{lemma}
 \begin{proof}
-By Lemma~\ref{lem:phi} and a shift of the contour $\hat\phi_x$ is entire and decays in horizontal strips faster than any exponential, locally uniformly in $n$ and $x$. For $u=t-\rmi a$, $a>0$, we have $|\Phi_\fb(-\rmi\fb u)|\le C_a\rme^{C_a|t|}$: for $y=-\rmi\fb u=-a\fb-\rmi\fb t$ with $|\Im y|\le\fb/2$ the function is bounded, and by \eqref{eq:Phidiff} each shift of $y$ by $\pm\rmi\fb$ multiplies it by $(1+\rme^{2\pi\fb y'})^{\pm1}$ with $|\rme^{2\pi\fb y'}|=\rme^{-2\pi an}<1$. So the integral converges, locally uniformly in $(n,x,c)$, and the contour can be moved. For $\Im c\ne0$ the factor $g(c)^2$ is continuous in $(n,c)$.
+By Lemma~\ref{lem:phi} and a shift of the contour $\hat\phi_x$ is entire and decays in horizontal strips faster than any exponential, locally uniformly in $n$ and $x$. For $u=t-\rmi y_0$ we have $|\Phi_\fb(-\rmi\fb u)|\le C\rme^{C|t|}$ with $C=C(y_0)$: for $y=-\rmi\fb u=-y_0\fb-\rmi\fb t$ with $|\Im y|\le\fb/2$ the function is bounded, and by~\eqref{eq:Phidiff} each shift of $y$ by $\pm\rmi\fb$ multiplies it by $(1+\rme^{2\pi\fb y'})^{\pm1}$ with $|\rme^{2\pi\fb y'}|=\rme^{-2\pi y_0n}<1$. So the integral converges, locally uniformly in $(n,x,c)$, and the contour can be moved. For $\Im c\ne0$ the factor $g(c)^2$ is continuous in $(n,c)$.
 \end{proof}
 
 \section{Verification scripts}\label{app:scripts}
 The following scripts, distributed with this paper, confirm the results numerically. None of the proofs relies on them.
 \begin{description}
-\item[\texttt{operator\_braid.py}] Lemma~\ref{lem:alg} and \eqref{eq:rat} in $q$-dimensional representations.
+\item[\texttt{operator\_braid.py}] Lemma~\ref{lem:alg} and~\eqref{eq:rat} in $q$-dimensional representations.
 \item[\texttt{duality\_modes.py}] The reflection and the duality of the coefficients $c_i$, in exact arithmetic.
-\item[\texttt{h\_inputs.py}] The relations \eqref{eq:rel} at an irrational $n$, the quotient $g/\tilde g$ in Lemma~\ref{lem:rel}, and the formulae \eqref{eq:Phi} and \eqref{eq:Phidiff}.
-\item[\texttt{h\_scalar2.py}] The formula \eqref{eq:H} for single modes at $\beta=4$ and $\beta=\frac43$, with the modes computed by Borel--Pad\'e summation.
+\item[\texttt{h\_inputs.py}] The relations~\eqref{eq:rel} at an irrational $n$, the quotient $g/\tilde g$ in Lemma~\ref{lem:rel}, and the formulae~\eqref{eq:Phi} and~\eqref{eq:Phidiff}.
+\item[\texttt{h\_scalar2.py}] The formula~\eqref{eq:H} for single modes at $\beta=4$ and $\beta=\frac43$, with the modes computed by Borel--Pad\'e summation.
 \end{description}
+They use the modules \texttt{common.py} (amplitude and Stokes operator), \texttt{faddeev.py} (quantum dilogarithm), \texttt{lateral.py} (Borel--Pad\'e sums) and \texttt{h\_scalar.py} (both sides of~\eqref{eq:H}).
 
 \setlength\bibhang{0pt}
 \setlength\bibitemsep{2pt}

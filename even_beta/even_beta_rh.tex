@@ -40,7 +40,7 @@
 
 
 \title{A Riemann--Hilbert problem for the $\Sine_\beta$ process at even $\beta$,\\ and analytic continuation in $\beta$}
-\author{Alexander Bogatskiy}\date{December 25, 2026}
+\author{Alexander Bogatskiy}\date{December 26, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
@@ -53,101 +53,101 @@ For $\beta>0$ consider the circular $\beta$-ensemble of $N$ points $\rme^{\rmi\t
 \begin{equation}\label{eq:cbe}
 \prod_{1\le i<j\le N}\left|\rme^{\rmi\theta_i}-\rme^{\rmi\theta_j}\right|^\beta .
 \end{equation}
-As $N\to\infty$, the rescaled points $N\theta_j/2\pi$ converge to a translation invariant point process on the real line with one point per unit length on average \cite{KS,VV,Nakano}. This is the $\Sine_\beta$ process. It is the universal bulk scaling limit of $\beta$-ensembles, and for $\beta=1,2,4$ it describes eigenvalues of large random matrices with real, complex and quaternion entries.
+As $N\to\infty$, the rescaled points $N\theta_j/2\pi$ converge to a translation invariant point process on the real line with one point per unit length on average~\cite{KS,VV,Nakano}. This is the $\Sine_\beta$ process. It is the universal bulk scaling limit of $\beta$-ensembles, and for $\beta=1,2,4$ it describes eigenvalues of large random matrices with real, complex and quaternion entries.
 
 Let $X$ be the number of points of the $\Sine_\beta$ process in the interval $[0,x]$. In this paper we study the generating function
 \begin{equation}\label{eq:F}
 F_\beta(x;s)=\bbE_\beta\left[s^X\right]=\sum_{j\ge0}s^j\,\bbP_\beta(X=j),\qquad x>0,\quad |s|\le1 .
 \end{equation}
-For $s=0$ this is the gap probability, i.e.\ the probability that $[0,x]$ contains no points. For $0<s<1$ it is the gap probability of the thinned process, obtained by removing each point independently with probability $s$ \cite{BP,BCI,CC}.
+For $s=0$ this is the gap probability, i.e.\ the probability that $[0,x]$ contains no points. For $0<s<1$ it is the gap probability of the thinned process, obtained by removing each point independently with probability $s$~\cite{BP,BCI,CC}.
 
 \medskip\noindent\textbf{The case $\beta=2$.} The process $\Sine_2$ is determinantal, and
 \begin{equation}\label{eq:det}
 \Ltwo(x;s)=\det\left(1-(1-s)K\big|_{[0,x]}\right),\qquad K(\xi,\eta)=\frac{\sin\pi(\xi-\eta)}{\pi(\xi-\eta)} .
 \end{equation}
-Jimbo, Miwa, M\^ori and Sato \cite{JMMS} expressed this determinant in terms of a solution of the Painlev\'e~V equation. The kernel is integrable in the sense of Its, Izergin, Korepin and Slavnov \cite{IIKS}, so that the determinant is also characterized by a $2\times2$ Riemann--Hilbert (RH) problem. We use it in the following form. Let $\Sigma=[-\rmi,\rmi]$ be the vertical segment, oriented from $\rmi$ to $-\rmi$. As usual $\Psi_+$ and $\Psi_-$ denote the boundary values from the left and from the right of the oriented contour, so that here the $+$ side is the side $\Re z>0$. Let $\sigma_1=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, $\sigma_3=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ and $E=\frac12(I-\sigma_3)$.
+Jimbo, Miwa, M\^ori and Sato~\cite{JMMS} expressed this determinant in terms of a solution of the Painlev\'e~V equation. The kernel is integrable in the sense of Its, Izergin, Korepin and Slavnov~\cite{IIKS}, so that the determinant is also characterized by a $2\times2$ Riemann--Hilbert (RH) problem. We use it in the following form. Let $\Sigma=[-\rmi,\rmi]$ be the vertical segment, oriented from $\rmi$ to $-\rmi$. As usual $\Psi_+$ and $\Psi_-$ denote the boundary values from the left and from the right of the oriented contour, so that here the $+$ side is the side $\Re z>0$. Let $\sigma_1=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, $\sigma_3=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ and $E=\frac12(I-\sigma_3)$.
 
 \medskip\noindent\textbf{RH problem for $\Psi$.}
 \begin{enumerate}\itemsep0pt
-\item[(a)] $\Psi(z)=\Psi(z;\lambda,s)$ is a $2\times2$ matrix-valued function, analytic for $z\in\bbC\setminus\Sigma$.
-\item[(b)] On the open segment, $\Psi_+(z)=\Psi_-(z)J$ with
+\item[(a)] $\Psi(z;\lambda,s)$ is a $2\times2$ matrix-valued function, analytic for $z\in\bbC\setminus\Sigma$.
+\item[(b)] On the open segment, $\Psi_+(z;\lambda,s)=\Psi_-(z;\lambda,s)\,J(s)$ with
 \begin{equation}\label{eq:J}
-J=I-(1-s)\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
+J(s)=I-(1-s)\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
 \end{equation}
-\item[(c)] As $z\to\infty$, $\Psi(z)=\left(I+\calO(z^{-1})\right)\rme^{\lambda zE}$.
-\item[(d)] As $z\to\pm\rmi$, $\Psi(z)=\calO(\ln|z\mp\rmi|)$.
+\item[(c)] As $z\to\infty$, $\Psi(z;\lambda,s)=\left(I+\calO(z^{-1})\right)\rme^{\lambda zE}$.
+\item[(d)] As $z\to\pm\rmi$, $\Psi(z;\lambda,s)=\calO(\ln|z\mp\rmi|)$.
 \end{enumerate}
 \begin{figure}[t]\centering
 \input{figures/contour_psi}
-\caption{The RH problem for $\Psi$: the contour $\Sigma$ and the jump matrix $J$.}\label{fig:psi}
+\caption{The RH problem for $\Psi$: the contour $\Sigma$ and the jump matrix $J(s)$.}\label{fig:psi}
 \end{figure}
-The contour and the jump matrix are shown in Fig.~\ref{fig:psi}. The function $\rme^{-\lambda z/2}\Psi$ has the same jump and the symmetric normalization $\left(I+\calO(z^{-1})\right)\rme^{-\lambda z\sigma_3/2}$. For $0\le s\le1$ and $\lambda\ge0$ this problem has a unique solution (Proposition \ref{prop:rh}), and it corresponds to the interval of length $x=\lambda/\pi$ in \eqref{eq:det}. All quantities below are expressed in terms of the function
+The contour and the jump matrix are shown in Fig.~\ref{fig:psi}. The function $\rme^{-\lambda z/2}\Psi(z;\lambda,s)$ has the same jump and the symmetric normalization $\left(I+\calO(z^{-1})\right)\rme^{-\lambda z\sigma_3/2}$. For $0\le s\le1$ and $\lambda\ge0$ this problem has a unique solution (Proposition~\ref{prop:rh}), and it corresponds to the interval of length $x=\lambda/\pi$ in~\eqref{eq:det}. All quantities below are expressed in terms of the function
 \begin{equation}\label{eq:h}
-h(\lambda)=\frac{\dd}{\dd\lambda}\ln\Ltwo\!\left(\frac\lambda\pi;s\right).
+h(\lambda;s)=\frac{\dd}{\dd\lambda}\ln\Ltwo\!\left(\frac\lambda\pi;s\right).
 \end{equation}
-It satisfies $h'\le0$, and we define $U=U(\lambda;s)$ by $U^2=-h'$ and $U(0)=-(1-s)/\pi$. It satisfies
+A prime denotes the derivative in $\lambda$. We have $h'(\lambda;s)\le0$, and define $U(\lambda;s)$ by $U(\lambda;s)^2=-h'(\lambda;s)$ and $U(0;s)=-(1-s)/\pi$. As functions of $\lambda$ they satisfy
 \begin{equation}\label{eq:U}
-(\lambda U)''=2\lambda U^3-2hU-\lambda U,\qquad h'=-U^2,\qquad U(0)=h(0)=-\frac{1-s}\pi .
+(\lambda U)''=2\lambda U^3-2hU-\lambda U,\qquad h'=-U^2,\qquad U(0;s)=h(0;s)=-\frac{1-s}\pi .
 \end{equation}
-The function $v=\lambda h$ solves the $\sigma$-form of the Painlev\'e~V equation \cite{JMMS},
+The function $v(\lambda;s)=\lambda h(\lambda;s)$ solves the $\sigma$-form of the Painlev\'e~V equation~\cite{JMMS},
 \begin{equation}\label{eq:PV}
 (\lambda v'')^2+4(\lambda v'-v)\left(\lambda v'-v+(v')^2\right)=0 .
 \end{equation}
 
 \subsection{The question, and earlier work}
-For $\beta\ne2$ the process is not determinantal. For $\beta=1$ and $4$ its correlation functions are Pfaffians, and gap probabilities are expressed through even and odd parts of the sine kernel. For other $\beta$ we are not aware of a RH problem or a Painlev\'e equation for $F_\beta$ in the literature. What is known for all $\beta>0$ is a characterization by a linear partial differential equation. Killip and Stoiciu \cite{KS} and Valk\'o and Vir\'ag \cite{VV} described $X$ in terms of the solution of a stochastic differential equation, see \eqref{eq:sde}. Its backward equation is
+For $\beta\ne2$ the process is not determinantal. For $\beta=1$ and $4$ its correlation functions are Pfaffians, and gap probabilities are expressed through even and odd parts of the sine kernel. For other $\beta$ we are not aware of a RH problem or a Painlev\'e equation for $F_\beta$ in the literature. What is known for all $\beta>0$ is a characterization by a linear partial differential equation. Killip and Stoiciu~\cite{KS} and Valk\'o and Vir\'ag~\cite{VV} described $X$ in terms of the solution of a stochastic differential equation, see~\eqref{eq:sde}. Its backward equation is
 \begin{equation}\label{eq:pde}
 \partial_\sigma u=\partial_\alpha u+\frac{8}{\beta\sigma}\sin^2\!\frac\alpha2\;\partial_\alpha^2u,
 \end{equation}
-and $F_\beta(x;s)=u(2\pi x,0)$, where $u(\sigma,\alpha)$ is the bounded solution with
+and $F_\beta(x;s)=u(2\pi x,0;s)$, where $u(\sigma,\alpha;s)$ is the bounded solution with
 \begin{equation}\label{eq:bc}
-u(\sigma,2\pi)=s\,u(\sigma,0),\qquad u(0,\alpha)=1-(1-s)\frac{\alpha}{2\pi},\qquad 0\le\alpha\le2\pi .
+u(\sigma,2\pi;s)=s\,u(\sigma,0;s),\qquad u(0,\alpha;s)=1-(1-s)\frac{\alpha}{2\pi},\qquad 0\le\alpha\le2\pi .
 \end{equation}
-Vir\'ag \cite[\S15, Question 9]{Virag} asked whether the Painlev\'e equation for the gap probability can be deduced from this linear equation. This leads to two questions. Does \eqref{eq:pde}--\eqref{eq:bc} admit a RH problem for some $\beta\ne2$? If so, what do these values of $\beta$ imply for the others?
+Vir\'ag~\cite[\S15, Question 9]{Virag} asked whether the Painlev\'e equation for the gap probability can be deduced from this linear equation. This leads to two questions. Does~\eqref{eq:pde}--\eqref{eq:bc} admit a RH problem for some $\beta\ne2$? If so, what do these values of $\beta$ imply for the others?
 
-For $\beta=2$ Shmalo \cite{Shmalo} recently proved that the solution of the RH problem yields the solution of \eqref{eq:pde}--\eqref{eq:bc}, and posed the case $\beta=4$ as an open problem.
+For $\beta=2$ Shmalo~\cite{Shmalo} recently proved that the solution of the RH problem yields the solution of~\eqref{eq:pde}--\eqref{eq:bc}, and posed the case $\beta=4$ as an open problem.
 
-At the soft edge of $\beta$-ensembles, where the analogue of \eqref{eq:pde} is the equation of Bloemendal and Vir\'ag \cite{BV}, more is known for even $\beta$. Rumanov \cite{RumanovEven} constructed a $2\times2$ Lax pair such that the first component of an eigenvector solves this equation; one entry of his Lax matrix has $\beta/2$ zeros in the spectral variable. For $\beta=6$ he expressed the Tracy--Widom distribution through the Hastings--McLeod solution of the Painlev\'e~II equation and a system of three linear equations \cite{RumanovSix}, and Grava, Its, Kapaev and Mezzadri \cite{GIKM} found a gauge transformation from his Lax pair to one for Painlev\'e~II. Recently Wang and Xu \cite{WX} treated $\beta=2n$, $n\ge3$, by means of a RH problem for the matrix Painlev\'e~II equation. Another approach uses the second Calogero--Painlev\'e system, for which Bertola, Cafasso and Rubtsov \cite{BCR} found a Lax pair and Its and Prokhorov \cite{IP} studied the $6\times6$ RH problem at $\beta=6$. These results concern the soft edge.
+At the soft edge of $\beta$-ensembles, where the analogue of~\eqref{eq:pde} is the equation of Bloemendal and Vir\'ag~\cite{BV}, more is known for even $\beta$. Rumanov~\cite{RumanovEven} constructed a $2\times2$ Lax pair such that the first component of an eigenvector solves this equation; one entry of his Lax matrix has $\beta/2$ zeros in the spectral variable. For $\beta=6$ he expressed the Tracy--Widom distribution through the Hastings--McLeod solution of the Painlev\'e~II equation and a system of three linear equations~\cite{RumanovSix}, and Grava, Its, Kapaev and Mezzadri~\cite{GIKM} found a gauge transformation from his Lax pair to one for Painlev\'e~II. Recently Wang and Xu~\cite{WX} treated $\beta=2n$, $n\ge3$, by means of a RH problem for the matrix Painlev\'e~II equation. Another approach uses the second Calogero--Painlev\'e system, for which Bertola, Cafasso and Rubtsov~\cite{BCR} found a Lax pair and Its and Prokhorov~\cite{IP} studied the $6\times6$ RH problem at $\beta=6$. These results concern the soft edge.
 
-In the bulk, for even $\beta$, the pair correlation function of $\Sine_\beta$ is described by a system of $\beta/2$ linear ordinary differential equations \cite{QV}, solved in terms of Bessel functions for $\beta=6$ in \cite{QQYVV}. Its analyticity in the half-plane $\Re\beta>0$ was proved by Li, Qu, Valk\'o and Vir\'ag \cite{LQVV}, and Assiotis \cite{Assiotis} used continuation from even $\beta$ in the study of its asymptotics. Assiotis and Najnudel \cite{AN} recently gave an expression for all correlation functions of $\Sine_\beta$, for all $\beta>0$, in terms of a random analytic function. Carlson's theorem was used to extend identities for moments of the circular Jacobi $\beta$-ensemble from even to general $\beta$ in \cite{AGS}.
+In the bulk, for even $\beta$, the pair correlation function of $\Sine_\beta$ is described by a system of $\beta/2$ linear ordinary differential equations~\cite{QV}, solved in terms of Bessel functions for $\beta=6$ in~\cite{QQYVV}. Its analyticity in the half-plane $\Re\beta>0$ was proved by Li, Qu, Valk\'o and Vir\'ag~\cite{LQVV}, and Assiotis~\cite{Assiotis} used continuation from even $\beta$ in the study of its asymptotics. Assiotis and Najnudel~\cite{AN} recently gave an expression for all correlation functions of $\Sine_\beta$, for all $\beta>0$, in terms of a random analytic function. Carlson's theorem was used to extend identities for moments of the circular Jacobi $\beta$-ensemble from even to general $\beta$ in~\cite{AGS}.
 
 \subsection{Main results}
 \paragraph{Even $\beta$.} Throughout this paragraph $\beta=2n$ with $n$ a positive integer, $0\le s<1$, and
 \begin{equation}\label{eq:lambda}
 \lambda=\pi nx .
 \end{equation}
-Thus $\Psi(z;\lambda,s)$ is the solution of the RH problem for $\beta=2$ on an interval of length $nx$. A prime applied to a function of $\lambda$ is the derivative in $\lambda$.
+Thus $\Psi(z;\lambda,s)$ is the solution of the RH problem for $\beta=2$ on an interval of length $nx$. With $U=U(\lambda;s)$ and $h=h(\lambda;s)$ let
 \begin{equation}\label{eq:C}
-C=\begin{pmatrix}a&-q\\q&-a\end{pmatrix},\qquad a=\lambda U^2-h,\qquad q=(\lambda U)' .
+C(\lambda;s)=\begin{pmatrix}a&-q\\q&-a\end{pmatrix},\qquad a(\lambda;s)=\lambda U^2-h,\qquad q(\lambda;s)=(\lambda U)' .
 \end{equation}
 
 \begin{definition}\label{def:regular}
-A \emph{regular solution} is a row vector $p(z,\lambda)=(p_1,p_2)$, defined for $\lambda\ge0$, of polynomials in $z$ of degrees
+A \emph{regular solution} is a row vector $p(z;\lambda,s)=(p_1,p_2)$, defined for $\lambda\ge0$, of polynomials in $z$ of degrees
 \begin{equation}\label{eq:deg}
 \deg p_1\le\max(n-3,0),\qquad\deg p_2\le n-2\qquad(p_2=0\text{ if }n=1),
 \end{equation}
-in which the coefficient of $z^m$ is $\lambda^m$ times a function analytic near $[0,\infty)$, such that $p(z,0)=(1,0)$ and, for $\lambda>0$,
+in which the coefficient of $z^m$ is $\lambda^m$ times a function analytic near $[0,\infty)$, such that $p(z;0,s)=(1,0)$ and, for $\lambda>0$, with $U=U(\lambda;s)$ and $C=C(\lambda;s)$,
 \begin{equation}\label{eq:p}
 n\,\partial_\lambda p=\frac1\lambda\,\partial_z\!\left((1+z^2)\partial_zp\right)+\partial_zp\left[2zU\sigma_1+\frac2\lambda C-(1+z^2)\sigma_3\right]+p\left[(2-n)zE+(1-n)U\sigma_1\right].
 \end{equation}
 \end{definition}
 
 \begin{theorem}\label{thm:even}
-Let $\beta=2n$ and $0\le s<1$. There is exactly one regular solution $p$, and with $\lambda=\pi nx$
+Let $\beta=2n$ and $0\le s<1$. There is exactly one regular solution $p(z;\lambda,s)$, and with $\lambda=\pi nx$
 \begin{equation}\label{eq:main}
-F_\beta(x;s)=\Ltwo(nx;s)^{1/n}\lim_{z\to+\infty}\left(p_1\Psi_{11}+p_2\Psi_{21}\right).
+F_\beta(x;s)=\Ltwo(nx;s)^{1/n}\lim_{z\to+\infty}\bigl(p_1(z;\lambda,s)\Psi_{11}(z;\lambda,s)+p_2(z;\lambda,s)\Psi_{21}(z;\lambda,s)\bigr).
 \end{equation}
 \end{theorem}
-The parameter $\beta$ thus enters in two ways only: through the length $nx=\beta x/2$, and through the coefficients of the linear equation \eqref{eq:p}. The latter is a system of ordinary differential equations for the coefficients of $p$, and it is of order $n$ (Lemma \ref{lem:inv}). In \eqref{eq:main} one needs only finitely many coefficients of the expansion of $\Psi$ at infinity, and these are polynomials in $U$, $a$, $q$, $\lambda$ and $\lambda^{-1}$.
+The parameter $\beta$ thus enters in two ways only: through the length $nx=\beta x/2$, and through the coefficients of the linear equation~\eqref{eq:p}. The latter is a system of ordinary differential equations for the coefficients of $p$, and it is of order $n$ (Lemma~\ref{lem:inv}). In~\eqref{eq:main} one needs only finitely many coefficients of the expansion of $\Psi$ at infinity, and these are polynomials in $U$, $a$, $q$, $\lambda$ and $\lambda^{-1}$.
 
-For $n=1$ the solution is $p=(1,0)$, and \eqref{eq:main} is a tautology. For $n=2$ the polynomials $p_1,p_2$ are constant in $z$, and \eqref{eq:p} becomes $2p_1'=-Up_2$, $2p_2'=-Up_1$. Its solution gives
+For $n=1$ the solution is $p=(1,0)$, and~\eqref{eq:main} is a tautology. For $n=2$ the polynomials $p_1,p_2$ are constant in $z$, and~\eqref{eq:p} becomes $2p_1'=-Up_2$, $2p_2'=-Up_1$. Its solution gives
 \begin{equation}\label{eq:four}
 F_4(x;s)=\Ltwo(2x;s)^{1/2}\cosh\left(\frac12\int_0^{2\pi x}U(\lambda;s)\dd\lambda\right).
 \end{equation}
-For $s=0$ formula \eqref{eq:four} is a classical formula for the symplectic ensemble, see \cite[(2.31b)]{Bornemann}. The first case that is not classical is $\beta=6$.
+For $s=0$ formula~\eqref{eq:four} is a classical formula for the symplectic ensemble, see~\cite[(2.31b)]{Bornemann}. The first case that is not classical is $\beta=6$.
 
 \begin{theorem}\label{thm:six}
-Let $0\le s<1$. The system
+Let $0\le s<1$. The system, in which $U=U(\lambda;s)$ and $h=h(\lambda;s)$,
 \begin{equation}\label{eq:six}
 \begin{aligned}
 3f'&=-2Ug_0+\frac{2(\lambda U)'}{\lambda}\,g_1,\\
@@ -155,13 +155,13 @@ Let $0\le s<1$. The system
 3g_1'&=\frac2\lambda\,g_1-g_0
 \end{aligned}
 \end{equation}
-has a unique solution with $f(0)=1$, $g_0(0)=0$ and $g_1(\lambda)=\calO(\lambda)$ as $\lambda\to0$, and
+has a unique solution $f(\lambda;s)$, $g_0(\lambda;s)$, $g_1(\lambda;s)$ with $f(0;s)=1$, $g_0(0;s)=0$ and $g_1(\lambda;s)=\calO(\lambda)$ as $\lambda\to0$, and
 \begin{equation}
-F_6(x;s)=\Ltwo(3x;s)^{1/3}\left(f-Ug_1\right)\Big|_{\lambda=3\pi x} .
+F_6(x;s)=\Ltwo(3x;s)^{1/3}\bigl(f(\lambda;s)-U(\lambda;s)\,g_1(\lambda;s)\bigr),\qquad\lambda=3\pi x .
 \end{equation}
 \end{theorem}
 
-\paragraph{Continuation in $\beta$.} Theorem \ref{thm:even} uses that $\beta/2$ is an integer. Other values of $\beta$ are reached by analytic continuation, for which one needs control of $F_\beta$ at complex $\beta$.
+\paragraph{Continuation in $\beta$.} Theorem~\ref{thm:even} uses that $\beta/2$ is an integer. Other values of $\beta$ are reached by analytic continuation, for which one needs control of $F_\beta$ at complex $\beta$.
 
 \begin{theorem}\label{thm:bound}
 Let $x>0$ and $|s|\le1$. The function $\beta\mapsto F_\beta(x;s)$ extends from $(0,\infty)$ to an analytic function in the half-plane $\Re\beta>0$, and
@@ -170,7 +170,7 @@ Let $x>0$ and $|s|\le1$. The function $\beta\mapsto F_\beta(x;s)$ extends from $
 \end{equation}
 \end{theorem}
 
-For real $\beta$ the bound is trivial. For complex $\beta$ the numbers $\bbP_\beta(X=j)$ are no longer probabilities, and \eqref{eq:bound} follows from an energy estimate for \eqref{eq:pde}. A bounded analytic function in a half-plane is determined by its values at $2,4,6,\dots$, by Carlson's theorem. Classical interpolation formulas make this explicit. Let
+For real $\beta$ the bound is trivial. For complex $\beta$ the numbers $\bbP_\beta(X=j)$ are no longer probabilities, and~\eqref{eq:bound} follows from an energy estimate for~\eqref{eq:pde}. A bounded analytic function in a half-plane is determined by its values at $2,4,6,\dots$, by Carlson's theorem. Classical interpolation formulas make this explicit. Let
 \begin{equation}
 \Delta_m(x;s)=\sum_{j=0}^m(-1)^{m-j}\binom mjF_{2j+2}(x;s)
 \end{equation}
@@ -187,23 +187,23 @@ where the series converges uniformly for $\beta$ in compact sets. In particular
 \end{equation}
 For $0<\Re\beta<2$,
 \begin{equation}\label{eq:ramanujan}
-F_\beta(x;s)=\frac{\sin(\pi\beta/2)}\pi\int_0^\infty t^{-\beta/2}\,g(t)\dd t,\qquad g(t)=\sum_{m=0}^\infty(-t)^mF_{2m+2}(x;s),
+F_\beta(x;s)=\frac{\sin(\pi\beta/2)}\pi\int_0^\infty t^{-\beta/2}\,g(t;x,s)\dd t,\qquad g(t;x,s)=\sum_{m=0}^\infty(-t)^mF_{2m+2}(x;s),
 \end{equation}
-where $g$ is continued analytically from $|t|<1$ to a neighbourhood of $[0,\infty)$.
+where $g(\cdot\,;x,s)$ is continued analytically from $|t|<1$ to a neighbourhood of $[0,\infty)$.
 \end{theorem}
 
-For $0\le s<1$, Theorems \ref{thm:even} and \ref{thm:newton} together express $F_\beta$ for every $\beta>0$, including the orthogonal case $\beta=1$, through the RH problem for $\beta=2$ at lengths $x,2x,3x,\dots$ and through linear differential equations.
+For $0\le s<1$, Theorems~\ref{thm:even} and~\ref{thm:newton} together express $F_\beta$ for every $\beta>0$, including the orthogonal case $\beta=1$, through the RH problem for $\beta=2$ at lengths $x,2x,3x,\dots$ and through linear differential equations.
 
 \begin{remark}
-For $\beta\notin2\bbN$ formula \eqref{eq:newton} is an infinite series, whose terms require systems of increasing order. It is not a RH problem at the given value of $\beta$.
+For $\beta\notin2\bbN$ formula~\eqref{eq:newton} is an infinite series, whose terms require systems of increasing order. It is not a RH problem at the given value of $\beta$.
 \end{remark}
 
 \subsection{Method and organization}
-In the variable $z=\cot\frac\alpha2$ the generator in \eqref{eq:pde} becomes the Legendre operator $\partial_z(1+z^2)\partial_z$ with a drift. We start from the Lax pair for $\beta=2$, instead of one that depends on $\beta$, and multiply its solution by a polynomial row vector. This treats all even $\beta$ simultaneously. In Section \ref{sec:rh} we derive the Lax pair. In Section \ref{sec:algebra} we show that $r\Psi$, with a polynomial row vector $r$, solves \eqref{eq:pde} if $r$ solves a linear equation, and that this equation preserves a space of dimension $n$. In Section \ref{sec:stochastic} we find the solution regular at $\lambda=0$ and identify its value at $\alpha=0$ with $F_\beta$ by means of the stochastic equation. The main difficulty is uniformity as $\lambda\to0$ in the region $z\sim-1/\lambda$, where a polynomial of degree $n-2$ in $z$ is large. In the variable $\lambda z$ the equation has a regular singular point at $\lambda=0$ with exponents that are not positive, and the required solution is analytic there. Section \ref{sec:continuation} contains the proofs of Theorems \ref{thm:bound} and \ref{thm:newton}. Algebraic computations are collected in Appendix \ref{app:algebra}, analytic estimates in Appendix \ref{app:estimates}, and scripts for numerical verification are listed in Appendix \ref{app:scripts}.
+In the variable $z=\cot\frac\alpha2$ the generator in~\eqref{eq:pde} becomes the Legendre operator $\partial_z(1+z^2)\partial_z$ with a drift. We start from the Lax pair for $\beta=2$, instead of one that depends on $\beta$, and multiply its solution by a polynomial row vector. This treats all even $\beta$ simultaneously. In Section~\ref{sec:rh} we derive the Lax pair. In Section~\ref{sec:algebra} we show that $r\Psi$, with a polynomial row vector $r$, solves~\eqref{eq:pde} if $r$ solves a linear equation, and that this equation preserves a space of dimension $n$. In Section~\ref{sec:stochastic} we find the solution regular at $\lambda=0$ and identify its value at $\alpha=0$ with $F_\beta$ by means of the stochastic equation. The main difficulty is uniformity as $\lambda\to0$ in the region $z\sim-1/\lambda$, where a polynomial of degree $n-2$ in $z$ is large. In the variable $\lambda z$ the equation has a regular singular point at $\lambda=0$ with exponents that are not positive, and the required solution is analytic there. Section~\ref{sec:continuation} contains the proofs of Theorems~\ref{thm:bound} and~\ref{thm:newton}. Algebraic computations are collected in Appendix~\ref{app:algebra}, analytic estimates in Appendix~\ref{app:estimates}, and scripts for numerical verification are listed in Appendix~\ref{app:scripts}.
 
 \section{The Riemann--Hilbert problem for \texorpdfstring{\boldmath{$\beta=2$}}{beta = 2}}\label{sec:rh}
 
-In Sections \ref{sec:rh}--\ref{sec:stochastic} we assume $0\le s<1$ and put $k=(1-s)/\pi$ and $w=1+z^2$. Let
+In Sections~\ref{sec:rh}--\ref{sec:stochastic} we fix $s\in[0,1)$ and omit it from the arguments, so that $J$, $U(\lambda)$, $h(\lambda)$, $\Psi(z;\lambda)$ stand for $J(s)$, $U(\lambda;s)$, $h(\lambda;s)$, $\Psi(z;\lambda,s)$. In computations at fixed $\lambda$ we also omit $\lambda$. Put $k=(1-s)/\pi$ and $w=1+z^2$. Let
 \begin{equation}\label{eq:theta}
 \vartheta(z)=\int_\infty^z\frac{\dd\zeta}{1+\zeta^2},\qquad z\in\bbC\setminus\Sigma .
 \end{equation}
@@ -217,7 +217,7 @@ It is analytic at infinity, $\vartheta(z)=-z^{-1}+\calO(z^{-3})$, and $\vartheta
 \begin{proposition}\label{prop:rh}
 The RH problem for $\Psi$ has a unique solution for every $\lambda\ge0$. The matrix $Y=\Psi\rme^{-\lambda zE}$ is analytic in $(z,\lambda)$ for $z\in(\bbC\cup\{\infty\})\setminus\Sigma$ and $\lambda$ in a neighbourhood of $[0,\infty)$, and extends continuously to the open segment from each side. For $\lambda=0$,
 \begin{equation}\label{eq:zero}
-\Psi(z)=I+k\,\vartheta(z)\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
+\Psi(z;0)=I+k\,\vartheta(z)\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -225,25 +225,25 @@ The matrix $Y$ has the jump $Y_+=Y_-G$ with
 \begin{equation}
 G=\rme^{\lambda zE}J\rme^{-\lambda zE}=I-(1-s)f(z)g(z)^T,\qquad f=\begin{pmatrix}1\\-\rme^{\lambda z}\end{pmatrix},\quad g=\begin{pmatrix}1\\\rme^{-\lambda z}\end{pmatrix},\quad g^Tf=0 ,
 \end{equation}
-see Fig.~\ref{fig:contour}. By \cite{IIKS} the problem for $Y$ is uniquely solvable if and only if $1-(1-s)K_\lambda$ is invertible, where up to conjugation by $\rme^{\rmi\lambda\tau/2}$ the operator $K_\lambda$ has the kernel
+see Fig.~\ref{fig:contour}. By~\cite{IIKS} the problem for $Y$ is uniquely solvable if and only if $1-(1-s)K_\lambda$ is invertible, where up to conjugation by $\rme^{\rmi\lambda\tau/2}$ the operator $K_\lambda$ has the kernel
 \begin{equation}\label{eq:Klambda}
 K_\lambda(\tau,\tau')=\frac{\sin\frac\lambda2(\tau-\tau')}{\pi(\tau-\tau')}\qquad\text{on }L^2(-1,1),\quad z=\rmi\tau .
 \end{equation}
-This is the sine kernel on an interval of length $\lambda/\pi$, in the normalization of \eqref{eq:det}. It is a compact operator, and a compression of an orthogonal projection, so $0\le K_\lambda\le1$. The eigenvalue $1$ does not occur, since a non-zero function and its Fourier transform cannot both have compact support. Hence $1-(1-s)K_\lambda$ is invertible for $\lambda\ge0$, and for $\lambda$ in a complex neighbourhood of $[0,\infty)$, since $K_\lambda$ is analytic in $\lambda$. The solution $Y$ is given by an integral over $\Sigma$ with density analytic in $(z,\lambda)$, which gives the remaining claims. For $\lambda=0$ let $C_0=k\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$. Since $C_0^2=0$, we have $I+C_0\vartheta_+=(I+C_0\vartheta_-)(I-\pi C_0)$, and $I-\pi C_0=J$.
+This is the sine kernel on an interval of length $\lambda/\pi$, in the normalization of~\eqref{eq:det}. It is a compact operator, and a compression of an orthogonal projection, so $0\le K_\lambda\le1$. The eigenvalue $1$ does not occur, since a non-zero function and its Fourier transform cannot both have compact support. Hence $1-(1-s)K_\lambda$ is invertible for $\lambda\ge0$, and for $\lambda$ in a complex neighbourhood of $[0,\infty)$, since $K_\lambda$ is analytic in $\lambda$. The solution $Y$ is given by an integral over $\Sigma$ with density analytic in $(z,\lambda)$, which gives the remaining claims. For $\lambda=0$ let $C_0=k\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$. Since $C_0^2=0$, we have $I+C_0\vartheta_+=(I+C_0\vartheta_-)(I-\pi C_0)$, and $I-\pi C_0=J$.
 \end{proof}
 
 \begin{proposition}\label{prop:lax}
-There are functions $U,h$ of $\lambda$, analytic in a neighbourhood of $[0,\infty)$ and real for $\lambda\ge0$, such that with $C$, $a$, $q$ as in \eqref{eq:C}
+There are functions $U,h$ of $\lambda$, analytic in a neighbourhood of $[0,\infty)$ and real for $\lambda\ge0$, such that with $C(\lambda)$, $a(\lambda)$, $q(\lambda)$ as in~\eqref{eq:C}
 \begin{equation}\label{eq:lax}
 (1+z^2)\,\partial_z\Psi=M\Psi,\quad M=\lambda(1+z^2)E+\lambda zU\sigma_1+C;\qquad\partial_\lambda\Psi=(zE+U\sigma_1)\Psi .
 \end{equation}
-They satisfy \eqref{eq:U}, and
+They satisfy~\eqref{eq:U}, and
 \begin{equation}\label{eq:nilpotent}
 (\lambda zU\sigma_1+C)^2=\lambda^2U^2(1+z^2)\,I .
 \end{equation}
 \end{proposition}
 \begin{proof}
-The matrix $\Phi_0=I+C_0\vartheta$ in \eqref{eq:zero} has the same jump $J$ as $\Psi$. Therefore $H=\Psi\Phi_0^{-1}$ has no jump on $\Sigma$. Its singularities at $\pm\rmi$ are at most logarithmic, hence removable, so $H$ is entire in $z$. By (b), (c) and Liouville's theorem $\det\Psi=\rme^{\lambda z}$, and $\det H=\rme^{\lambda z}$. We have $(1+z^2)\Phi_0'\Phi_0^{-1}=C_0$, hence
+The matrix $\Phi_0=I+C_0\vartheta$ in~\eqref{eq:zero} has the same jump $J$ as $\Psi$. Therefore $H=\Psi\Phi_0^{-1}$ has no jump on $\Sigma$. Its singularities at $\pm\rmi$ are at most logarithmic, hence removable, so $H$ is entire in $z$. By (b), (c) and Liouville's theorem $\det\Psi=\rme^{\lambda z}$, and $\det H=\rme^{\lambda z}$. We have $(1+z^2)\Phi_0'\Phi_0^{-1}=C_0$, hence
 \begin{equation}\label{eq:M}
 M:=w\,\partial_z\Psi\,\Psi^{-1}=w\,\partial_zH\,H^{-1}+HC_0H^{-1},\qquad\partial_\lambda\Psi\,\Psi^{-1}=\partial_\lambda H\,H^{-1}
 \end{equation}
@@ -267,145 +267,147 @@ The first equation shows that $C_{21}=-C_{12}=(\lambda U)'=q$. Denote $a=C_{11}$
 \begin{equation}\label{eq:aq}
 a'=2qU,\qquad q'=2aU-\lambda U .
 \end{equation}
-Put $h=\lambda U^2-a$. Then $h'=U^2+2\lambda UU'-2U(U+\lambda U')=-U^2$, and the second equation in \eqref{eq:aq} is the first equation in \eqref{eq:U}. For $\lambda=0$ we have $C=C_0$ and $Y_1=-C_0$ by \eqref{eq:zero}, so $a(0)=k$, $U(0)=h(0)=-k$. The equations \eqref{eq:U} are real, so $U$ and $h$ are real.
+Put $h=\lambda U^2-a$. Then $h'=U^2+2\lambda UU'-2U(U+\lambda U')=-U^2$, and the second equation in~\eqref{eq:aq} is the first equation in~\eqref{eq:U}. For $\lambda=0$ we have $C=C_0$ and $Y_1=-C_0$ by~\eqref{eq:zero}, so $a(0)=k$, $U(0)=h(0)=-k$. The equations~\eqref{eq:U} are real, so $U$ and $h$ are real.
 
-For \eqref{eq:nilpotent}, note that $\sigma_1C+C\sigma_1=0$ and $C^2=(a^2-q^2)I$, so the left-hand side is $\left(\lambda^2U^2z^2+a^2-q^2\right)I$. At $z=\rmi$ the matrix $M=\lambda zU\sigma_1+C$ equals $HC_0H^{-1}$ by \eqref{eq:M}, and its square vanishes. Hence $a^2-q^2=\lambda^2U^2$. Finally, $v=\lambda h$ has $v'=-a$ and $v''=-2qU$, so $\lambda v'-v=-\lambda^2U^2$, and \eqref{eq:PV} is the same identity.
+For~\eqref{eq:nilpotent}, note that $\sigma_1C+C\sigma_1=0$ and $C^2=(a^2-q^2)I$, so the left-hand side is $\left(\lambda^2U^2z^2+a^2-q^2\right)I$. At $z=\rmi$ the matrix $M=\lambda zU\sigma_1+C$ equals $HC_0H^{-1}$ by~\eqref{eq:M}, and its square vanishes. Hence $a^2-q^2=\lambda^2U^2$. Finally, $v=\lambda h$ has $v'=-a$ and $v''=-2qU$, so $\lambda v'-v=-\lambda^2U^2$, and~\eqref{eq:PV} is the same identity.
 \end{proof}
 
-The identity \eqref{eq:h} is proved in Section \ref{sec:stochastic}. Until then $h$ denotes the function in Proposition \ref{prop:lax}.
+The identity~\eqref{eq:h} is proved in Section~\ref{sec:stochastic}. Until then $h$ denotes the function in Proposition~\ref{prop:lax}.
 \section{The equation for the polynomials}\label{sec:algebra}
 
-Let $\beta=2n$, $z=\cot\frac\alpha2$ and $\lambda=\frac{\beta\sigma}4=\frac{n\sigma}2$. Since $\partial_\alpha=-\frac w2\partial_z$ and $\sin^2\frac\alpha2=\frac1w$, equation \eqref{eq:pde} is equivalent to
+Let $\beta=2n$, $z=\cot\frac\alpha2$ and $\lambda=\frac{\beta\sigma}4=\frac{n\sigma}2$. Since $\partial_\alpha=-\frac w2\partial_z$ and $\sin^2\frac\alpha2=\frac1w$, equation~\eqref{eq:pde} is equivalent to
 \begin{equation}\label{eq:pdey}
 n\,\partial_\lambda u=-w\,\partial_zu+\frac1\lambda\,\partial_z\left(w\,\partial_zu\right).
 \end{equation}
 For a row vector $r(z)$ of polynomials define
 \begin{equation}\label{eq:calL}
-\calL(\lambda)r=\frac1\lambda(wr')'+r'\left[2zU\sigma_1+\frac2\lambda C-w\sigma_3\right]+r\left[h+(2-n)zE+(1-n)U\sigma_1\right],
+\calL_\Psi(\lambda)r=\frac1\lambda(wr')'+r'\left[2zU\sigma_1+\frac2\lambda C-w\sigma_3\right]+r\left[h+(2-n)zE+(1-n)U\sigma_1\right],
 \end{equation}
 where in this definition the prime is $\partial_z$.
 
 \begin{lemma}\label{lem:identity}
 For every polynomial row vector $r(z)$ and $\lambda>0$
 \begin{equation}\label{eq:identity}
--w\,\partial_z(r\Psi)+\frac1\lambda\,\partial_z\left(w\,\partial_z(r\Psi)\right)-n\,r\,\partial_\lambda\Psi=(\calL(\lambda)r)\,\Psi .
+-w\,\partial_z(r\Psi)+\frac1\lambda\,\partial_z\left(w\,\partial_z(r\Psi)\right)-n\,r\,\partial_\lambda\Psi=(\calL_\Psi(\lambda)r)\,\Psi .
 \end{equation}
-Consequently, if $r=r(z,\lambda)$ satisfies $n\,\partial_\lambda r=\calL r$, then both entries of $r\Psi$ solve \eqref{eq:pdey}.
+Consequently, if $r=r(z;\lambda)$ satisfies $n\,\partial_\lambda r=\calL_\Psi r$, then both entries of $r\Psi$ solve~\eqref{eq:pdey}.
 \end{lemma}
-The proof is a direct computation, given in Appendix \ref{app:algebra}.
+The proof is a direct computation, given in Appendix~\ref{app:algebra}.
 
-The operator $\calL$ raises degrees of polynomials. The following spaces are invariant. Let $\psi$ be the first column of $\Psi$, which by Proposition \ref{prop:rh} is analytic at $z=\infty$, with $\psi=\binom10+\calO(z^{-1})$. Let $W_\lambda$ be the space of polynomial row vectors $r=(r_1,r_2)$ such that
+The operator $\calL_\Psi$ raises degrees of polynomials. The following spaces are invariant. Let $\psi$ be the first column of $\Psi$, which by Proposition~\ref{prop:rh} is analytic at $z=\infty$, with $\psi=\binom10+\calO(z^{-1})$. Let $\calP_\lambda$ be the space of polynomial row vectors $r=(r_1,r_2)$ such that
 \begin{equation}\label{eq:W}
 \deg r_2\le n-2\ (r_2=0\text{ if }n=1),\qquad r\psi=r_1\Psi_{11}+r_2\Psi_{21}\text{ is bounded as }z\to\infty .
 \end{equation}
 
 \begin{lemma}\label{lem:inv}
-The space $W_\lambda$ has dimension $n$, with linear coordinates given by $r_1(0)$ and the coefficients of $r_2$. Every $r\in W_\lambda$ satisfies $\deg r_1\le\max(n-3,0)$. If $n\,\partial_\lambda r=\calL r$ is regarded as a system of ordinary differential equations in these coordinates, it is a linear system of order $n$ with coefficients analytic for $\lambda>0$, and all its solutions $r(\cdot,\lambda)\in W_\lambda$ solve $n\,\partial_\lambda r=\calL r$.
+The space $\calP_\lambda$ has dimension $n$, with linear coordinates given by $r_1(0)$ and the coefficients of $r_2$. Every $r\in \calP_\lambda$ satisfies $\deg r_1\le\max(n-3,0)$. If $n\,\partial_\lambda r=\calL_\Psi r$ is regarded as a system of ordinary differential equations in these coordinates, it is a linear system of order $n$ with coefficients analytic for $\lambda>0$, and all its solutions $r(\cdot,\lambda)\in \calP_\lambda$ solve $n\,\partial_\lambda r=\calL_\Psi r$.
 \end{lemma}
 \begin{proof}
-Let $\Psi_{21}/\Psi_{11}=\sum_{i\ge1}\gamma_i(\lambda)z^{-i}$ near $z=\infty$, with $\gamma_i$ analytic in $\lambda$. The second condition in \eqref{eq:W} means that $r_1+r_2\Psi_{21}/\Psi_{11}$ is bounded, i.e.\ that the coefficient of $z^m$ in $r_1$ is
+Let $\Psi_{21}/\Psi_{11}=\sum_{i\ge1}\gamma_i(\lambda)z^{-i}$ near $z=\infty$, with $\gamma_i$ analytic in $\lambda$. The second condition in~\eqref{eq:W} means that $r_1+r_2\Psi_{21}/\Psi_{11}$ is bounded, i.e.\ that the coefficient of $z^m$ in $r_1$ is
 \begin{equation}\label{eq:r1}
 r_{1,m}=-\sum_{i\ge1}\gamma_i\,r_{2,m+i},\qquad m\ge1 .
 \end{equation}
-This proves the first two claims. For the last one we must show that $\calL r$ is tangent to the family $W_\lambda$, i.e.\ that $\deg(\calL r)_2\le n-2$ and
+This proves the first two claims. For the last one we must show that $\calL_\Psi r$ is tangent to the family $\calP_\lambda$, i.e.\ that $\deg(\calL_\Psi r)_2\le n-2$ and
 \begin{equation}
-(\calL r)\psi+n\,r\,\partial_\lambda\psi=\calO(1),\qquad z\to\infty,
+(\calL_\Psi r)\psi+n\,r\,\partial_\lambda\psi=\calO(1),\qquad z\to\infty,
 \end{equation}
-for $r\in W_\lambda$; the left-hand side is $n$ times the derivative of $r\psi$ along the flow. Let $v=r\psi$. By \eqref{eq:identity} the left-hand side is $-w\,\partial_zv+\frac1\lambda\partial_z(w\,\partial_zv)$. Since $v$ is analytic at infinity, $\partial_zv=\calO(z^{-2})$, and the expression is bounded. In the second component of $\calL r$ the only terms which can have degree $n-1$ are $z^2r_2'+(2-n)zr_2$, and their coefficients at $z^{n-1}$ cancel. The remaining terms have degree at most $n-2$, because $\deg r_1\le\max(n-3,0)$. For $n=1$ we have $r=(r_1,0)$ with $r_1$ constant, and $(\calL r)_2=0$.
+for $r\in \calP_\lambda$; the left-hand side is $n$ times the derivative of $r\psi$ along the flow. Let $v=r\psi$. By~\eqref{eq:identity} the left-hand side is $-w\,\partial_zv+\frac1\lambda\partial_z(w\,\partial_zv)$. Since $v$ is analytic at infinity, $\partial_zv=\calO(z^{-2})$, and the expression is bounded. In the second component of $\calL_\Psi r$ the only terms which can have degree $n-1$ are $z^2r_2'+(2-n)zr_2$, and their coefficients at $z^{n-1}$ cancel. The remaining terms have degree at most $n-2$, because $\deg r_1\le\max(n-3,0)$. For $n=1$ we have $r=(r_1,0)$ with $r_1$ constant, and $(\calL_\Psi r)_2=0$.
 \end{proof}
 
-\section{Proof of Theorems \ref{thm:even} and \ref{thm:six}}\label{sec:stochastic}
+\section{Proof of Theorems~\ref{thm:even} and~\ref{thm:six}}\label{sec:stochastic}
 
 \subsection{The solution regular at \texorpdfstring{\boldmath{$\lambda=0$}}{lambda = 0}}
 
 \begin{lemma}\label{lem:regular}
-There is a unique solution $r$ of $n\,\partial_\lambda r=\calL r$ with degrees as in \eqref{eq:deg}, of the form
+There is a unique solution $r$ of $n\,\partial_\lambda r=\calL_\Psi r$ with degrees as in~\eqref{eq:deg}, of the form
 \begin{equation}\label{eq:rho}
-r(z,\lambda)=\rho(\lambda z,\lambda),\qquad\rho(t,\lambda)=\sum_m\rho_m(\lambda)t^m,\qquad\rho(t,0)=(1,0),
+r(z;\lambda)=\rho(\lambda z,\lambda),\qquad\rho(t,\lambda)=\sum_m\rho_m(\lambda)t^m,\qquad\rho(t,0)=(1,0),
 \end{equation}
-with $\rho_m$ analytic at $\lambda=0$. It exists for all $\lambda\ge0$, and $r(\cdot,\lambda)\in W_\lambda$ for $\lambda>0$.
+with $\rho_m$ analytic at $\lambda=0$. It exists for all $\lambda\ge0$, and $r(\cdot,\lambda)\in \calP_\lambda$ for $\lambda>0$.
 \end{lemma}
 \begin{proof}
-In terms of $\rho$ the equation $n\,\partial_\lambda r=\calL r$ reads, with $\rho'=\partial_t\rho$,
+In terms of $\rho$ the equation $n\,\partial_\lambda r=\calL_\Psi r$ reads, with $\rho'=\partial_t\rho$,
 \begin{multline}\label{eq:rhoeq}
 n\lambda\,\partial_\lambda\rho=\left((\lambda^2+t^2)\rho'\right)'-nt\rho'+2\lambda\rho'(tU\sigma_1+C)-(\lambda^2+t^2)\rho'\sigma_3\\+\rho\left[\lambda h+(2-n)tE+(1-n)\lambda U\sigma_1\right].
 \end{multline}
-The coefficients are analytic at $\lambda=0$. By \eqref{eq:r1} the coefficients of $\rho_1$ and $\rho_2$ are related by
+The coefficients are analytic at $\lambda=0$. By~\eqref{eq:r1} the coefficients of $\rho_1$ and $\rho_2$ are related by
 \begin{equation}
 \rho_{1,m}=-\sum_{i\ge1}\lambda^i\gamma_i(\lambda)\,\rho_{2,m+i},\qquad m\ge1 .
 \end{equation}
-Hence $\rho_1(0)$ and the coefficients of $\rho_2$ are coordinates also at $\lambda=0$, and in these coordinates \eqref{eq:rhoeq} is a system $n\lambda c'=A(\lambda)c$ with $A$ analytic in a neighbourhood of $[0,\infty)$. At $\lambda=0$ the polynomial $\rho_1$ is constant and $A(0)$ annihilates it. On $\rho_2$
+Hence $\rho_1(0)$ and the coefficients of $\rho_2$ are coordinates also at $\lambda=0$, and in these coordinates~\eqref{eq:rhoeq} is a system $n\lambda c'=A(\lambda)c$ with $A$ analytic in a neighbourhood of $[0,\infty)$. At $\lambda=0$ the polynomial $\rho_1$ is constant and $A(0)$ annihilates it. On $\rho_2$
 \begin{equation}
 A(0):\ t^m\longmapsto m(m+1-n)\,t^m+(m+2-n)\,t^{m+1},\qquad0\le m\le n-2 .
 \end{equation}
 This matrix is triangular with eigenvalues $m(m+1-n)\le0$. Therefore $nj-A(0)$ is invertible for all $j\ge1$, and every vector in the kernel of $A(0)$ is the initial value of a unique analytic solution at the regular singular point $\lambda=0$. The vector $\rho=(1,0)$ lies in the kernel. For $\lambda>0$ the system is regular, so the solution extends to $[0,\infty)$.
 
-It remains to prove uniqueness without assuming $r\in W_\lambda$. Polynomial vectors with degrees \eqref{eq:deg} are a larger space. For $n\ge3$, \eqref{eq:rhoeq} projected to this space has at $\lambda=0$ the additional map $t^m\mapsto m(m+1-n)t^m-mt^{m+1}$ on $\rho_1$, $0\le m\le n-3$, again with non-positive eigenvalues. The same argument shows that an analytic solution is determined by $\rho(t,0)$.
+It remains to prove uniqueness without assuming $r\in \calP_\lambda$. Polynomial vectors with degrees~\eqref{eq:deg} are a larger space. For $n\ge3$,~\eqref{eq:rhoeq} projected to this space has at $\lambda=0$ the additional map $t^m\mapsto m(m+1-n)t^m-mt^{m+1}$ on $\rho_1$, $0\le m\le n-3$, again with non-positive eigenvalues. The same argument shows that an analytic solution is determined by $\rho(t,0)$.
 \end{proof}
 
 \subsection{The solution of the backward equation}
 
-Let $r$ be the solution in Lemma \ref{lem:regular} and let $\psi,\widehat\psi$ be the first and second columns of $\Psi$. We define for $\lambda>0$
+Let $r$ be the solution in Lemma~\ref{lem:regular} and let $\psi,\widehat\psi$ be the first and second columns of $\Psi$. We define for $\lambda>0$
 \begin{equation}\label{eq:u}
 u=\begin{cases}r\psi,&0\le\alpha<\pi,\\ s\,r\psi+(1-s)\,r\widehat\psi,&\pi<\alpha<2\pi,\end{cases}\qquad z=\cot\frac\alpha2,\ \lambda=\frac{n\sigma}2 .
 \end{equation}
 
 \begin{proposition}\label{prop:u}
-The function $u$ extends to a continuous function on $[0,\infty)\times[0,2\pi]$ which satisfies \eqref{eq:bc}. The extension to $\alpha\in\bbR$ by $u(\sigma,\alpha+2\pi)=s\,u(\sigma,\alpha)$ (for $s=0$, to $\alpha\ge0$ by zero for $\alpha\ge2\pi$) is infinitely differentiable for $\sigma>0$ and satisfies \eqref{eq:pde}.
+The function $u$ extends to a continuous function on $[0,\infty)\times[0,2\pi]$ which satisfies~\eqref{eq:bc}. The extension to $\alpha\in\bbR$ by $u(\sigma,\alpha+2\pi)=s\,u(\sigma,\alpha)$ (for $s=0$, to $\alpha\ge0$ by zero for $\alpha\ge2\pi$) is infinitely differentiable for $\sigma>0$ and satisfies~\eqref{eq:pde}.
 \end{proposition}
 \begin{proof}
-Let $\sigma>0$. The first column of $J$ is $(s,1-s)^T$, so by the jump condition $\psi_+=s\psi_-+(1-s)\widehat\psi_-$. Hence the second line of \eqref{eq:u} is the analytic continuation of the first through $\Sigma$, and $u$ is smooth at $\alpha=\pi$. Both lines satisfy \eqref{eq:pdey} by Lemma \ref{lem:identity}.
+Let $\sigma>0$. The first column of $J$ is $(s,1-s)^T$, so by the jump condition $\psi_+=s\psi_-+(1-s)\widehat\psi_-$. Hence the second line of~\eqref{eq:u} is the analytic continuation of the first through $\Sigma$, and $u$ is smooth at $\alpha=\pi$. Both lines satisfy~\eqref{eq:pdey} by Lemma~\ref{lem:identity}.
 
-Consider $\alpha$ near a multiple of $2\pi$. The function $v=r\psi$ is analytic at $z=\infty$, because $r\in W_\lambda$, so it is a smooth function of $\alpha$ near $\alpha=0$, on both sides. As $\alpha\to2\pi^-$, i.e.\ $z\to-\infty$, we have $u=s\,v+(1-s)\rme^{\lambda z}\,r\chi$, where
+Consider $\alpha$ near a multiple of $2\pi$. The function $v=r\psi$ is analytic at $z=\infty$, because $r\in \calP_\lambda$, so it is a smooth function of $\alpha$ near $\alpha=0$, on both sides. As $\alpha\to2\pi^-$, i.e.\ $z\to-\infty$, we have $u=s\,v+(1-s)\rme^{\lambda z}\,r\chi$, where
 \begin{equation}
 \chi=\rme^{-\lambda z}\widehat\psi
 \end{equation}
-is analytic at infinity and $r$ is a polynomial. The second term vanishes at $\alpha=2\pi$ with all its derivatives. For $\alpha\to2\pi^+$ the extended function is $s\,v$, with the same function $v$. Hence the extension is smooth at $\alpha=2\pi$, it satisfies \eqref{eq:pde} there by continuity, and $u(\sigma,2\pi)=s\,u(\sigma,0)$.
+is analytic at infinity and $r$ is a polynomial. The second term vanishes at $\alpha=2\pi$ with all its derivatives. For $\alpha\to2\pi^+$ the extended function is $s\,v$, with the same function $v$. Hence the extension is smooth at $\alpha=2\pi$, it satisfies~\eqref{eq:pde} there by continuity, and $u(\sigma,2\pi)=s\,u(\sigma,0)$.
 
-It remains to let $\lambda\to0$. By Lemma \ref{lem:small}, $u$ converges to $1-(1-s)\frac\alpha{2\pi}$ uniformly on $[0,2\pi]$.
+It remains to let $\lambda\to0$. By Lemma~\ref{lem:small}, $u$ converges to $1-(1-s)\frac\alpha{2\pi}$ uniformly on $[0,2\pi]$.
 \end{proof}
 
 \subsection{Identification with \texorpdfstring{\boldmath{$F_\beta$}}{F}}
 
-Fix $\sigma>0$ and let $\sigma_t=\sigma\rme^{-\beta t/4}$. By \cite[Theorem 1, Proposition 4, Proposition 9]{VV} the equation
+Fix $\sigma>0$ and let $\sigma_t=\sigma\rme^{-\beta t/4}$. By~\cite[Theorem 1, Proposition 4, Proposition 9]{VV} the equation
 \begin{equation}\label{eq:sde}
 \dd\alpha_t=\frac\beta4\sigma_t\dd t+2\sin\frac{\alpha_t}2\,\dd W_t,\qquad\alpha_0=0,
 \end{equation}
 where $W$ is a standard Brownian motion, has the following properties for every $\beta>0$: the limit $\alpha_\infty=\lim_{t\to\infty}\alpha_t$ exists almost surely and belongs to $2\pi\bbZ$, and $\alpha_\infty/2\pi$ has the law of the number of points of the $\Sine_\beta$ process in an interval that contains $\sigma/2\pi$ points on average. Thus $\alpha_\infty/2\pi$ has the same law as $X$ if $\sigma=2\pi x$. Moreover $\alpha_t\ge0$, by comparison with the solution $\alpha=0$ of the equation without drift.
 
 \begin{proposition}\label{prop:martingale}
-For the function $u$ in Proposition \ref{prop:u}, $u(2\pi x,0)=F_\beta(x;s)$.
+For the function $u$ in Proposition~\ref{prop:u}, $u(2\pi x,0)=F_\beta(x;s)$.
 \end{proposition}
 \begin{proof}
-The generator of $(\sigma_t,\alpha_t)$ is $\frac\beta4\sigma\left(-\partial_\sigma+\partial_\alpha\right)+2\sin^2\frac\alpha2\,\partial_\alpha^2$, and by \eqref{eq:pde} it annihilates $u$. By It\^o's formula $u(\sigma_t,\alpha_t)$ is a local martingale. On $[0,\sigma]\times[0,\infty)$ the function $u$ is bounded, because it is continuous on $[0,\sigma]\times[0,2\pi]$ and $0\le s<1$. Hence $u(\sigma_t,\alpha_t)$ is a bounded martingale, and
+The generator of $(\sigma_t,\alpha_t)$ is $\frac\beta4\sigma\left(-\partial_\sigma+\partial_\alpha\right)+2\sin^2\frac\alpha2\,\partial_\alpha^2$, and by~\eqref{eq:pde} it annihilates $u$. By It\^o's formula $u(\sigma_t,\alpha_t)$ is a local martingale. On $[0,\sigma]\times[0,\infty)$ the function $u$ is bounded, because it is continuous on $[0,\sigma]\times[0,2\pi]$ and $0\le s<1$. Hence $u(\sigma_t,\alpha_t)$ is a bounded martingale, and
 \begin{equation}
 u(\sigma,0)=\bbE\,u(\sigma_t,\alpha_t),\qquad t\ge0 .
 \end{equation}
 As $t\to\infty$ we have $\sigma_t\to0$ and $\alpha_t\to2\pi X$. Since $u$ is continuous on $[0,\sigma]\times[0,\infty)$, $u(\sigma_t,\alpha_t)\to u(0,2\pi X)=s^X$. By bounded convergence $u(\sigma,0)=\bbE[s^X]$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:even}]
-By \eqref{eq:u} and Proposition \ref{prop:martingale}, $F_\beta(x;s)=\lim_{z\to+\infty}r\psi$ at $\lambda=\pi nx$. For $n=1$ we have $r=(f,0)$ with $f'=hf$, $f(0)=1$, so $\Ltwo(\lambda/\pi;s)=\exp\int_0^\lambda h$. This proves \eqref{eq:h}. For arbitrary $n$ put $p=\Ltwo(\lambda/\pi;s)^{-1/n}\,r$. Then $n\,\partial_\lambda r=\calL r$ is equivalent to \eqref{eq:p}, and since $\Ltwo(\lambda/\pi;s)$ is analytic and positive for $\lambda\ge0$, the existence and uniqueness of $p$ follow from Lemma \ref{lem:regular}. Formula \eqref{eq:main} follows because $\lambda/\pi=nx$.
+\begin{proof}[Proof of Theorem~\ref{thm:even}]
+By~\eqref{eq:u} and Proposition~\ref{prop:martingale}, $F_\beta(x;s)=\lim_{z\to+\infty}r\psi$ at $\lambda=\pi nx$. For $n=1$ we have $r=(f,0)$ with $f'=hf$, $f(0)=1$, so $\Ltwo(\lambda/\pi;s)=\exp\int_0^\lambda h$. This proves~\eqref{eq:h}. For arbitrary $n$ put $p=\Ltwo(\lambda/\pi;s)^{-1/n}\,r$. Then $n\,\partial_\lambda r=\calL_\Psi r$ is equivalent to~\eqref{eq:p}, and since $\Ltwo(\lambda/\pi;s)$ is analytic and positive for $\lambda\ge0$, the existence and uniqueness of $p$ follow from Lemma~\ref{lem:regular}. Formula~\eqref{eq:main} follows because $\lambda/\pi=nx$.
 \end{proof}
 
-For $n=2$ the vector $p$ does not depend on $z$, and $\Psi_{21}\to0$ as $z\to+\infty$, so the limit in \eqref{eq:main} is $p_1=\cosh\left(\frac12\int_0^\lambda U\right)$. This is \eqref{eq:four}.
+For $n=2$ the vector $p$ does not depend on $z$, and $\Psi_{21}\to0$ as $z\to+\infty$, so the limit in~\eqref{eq:main} is $p_1=\cosh\left(\frac12\int_0^\lambda U\right)$. This is~\eqref{eq:four}.
 
-The proof of Theorem \ref{thm:six} is the case $n=3$ of this construction; the computation is given in Appendix \ref{app:algebra}.
+The proof of Theorem~\ref{thm:six} is the case $n=3$ of this construction; the computation is given in Appendix~\ref{app:algebra}.
 
-\section{Proof of Theorems \ref{thm:bound} and \ref{thm:newton}}\label{sec:continuation}
+\section{Proof of Theorems~\ref{thm:bound} and~\ref{thm:newton}}\label{sec:continuation}
 
-\begin{proof}[Proof of Theorem \ref{thm:bound}]
-Let first $s=\rme^{\rmi\varphi}\ne1$. Let $\ell$ be the continuous function on $\bbR$ with $\ell(\alpha+2\pi)=s\,\ell(\alpha)$ and $\ell(\alpha)=1-(1-s)\frac\alpha{2\pi}$ on $[0,2\pi]$. For $\varepsilon>0$ and $0<\sigma_0<\sigma=2\pi x$ consider the uniformly parabolic problem
+Let $s=\rme^{\rmi\varphi}\ne1$. Let $\ell_s$ be the continuous function on $\bbR$ with $\ell_s(\alpha+2\pi)=s\,\ell_s(\alpha)$ and $\ell_s(\alpha)=1-(1-s)\frac\alpha{2\pi}$ on $[0,2\pi]$. For $\varepsilon>0$ and $0<\sigma_0<\sigma=2\pi x$ consider the uniformly parabolic problem
 \begin{equation}\label{eq:reg}
-\sigma\,\partial_\sigma u=\sigma\,\partial_\alpha u+\frac8\beta\left(\sin^2\frac\alpha2+\varepsilon\right)\partial_\alpha^2u,\qquad u(\sigma_0,\cdot)=\ell,\qquad u(\sigma,\alpha+2\pi)=s\,u(\sigma,\alpha),
+\sigma\,\partial_\sigma u=\sigma\,\partial_\alpha u+\frac8\beta\left(\sin^2\frac\alpha2+\varepsilon\right)\partial_\alpha^2u,\qquad u(\sigma_0,\cdot)=\ell_s,\qquad u(\sigma,\alpha+2\pi)=s\,u(\sigma,\alpha),
 \end{equation}
-and put $G_{\varepsilon,\sigma_0}(\beta)=u(\sigma,0)$.
+and put $G_{\varepsilon,\sigma_0}(\beta)=u(\sigma,0)$, where $x$ and $s$ are fixed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Let first $s=\rme^{\rmi\varphi}\ne1$.
 
 \emph{Analyticity and bound.} The function $\omega=\partial_\alpha u$ satisfies
 \begin{equation}\label{eq:omega}
 \sigma\,\partial_\sigma\omega=\sigma\,\partial_\alpha\omega+\frac8\beta\,\partial_\alpha\left(\left(\sin^2\frac\alpha2+\varepsilon\right)\partial_\alpha\omega\right),\qquad\omega(\sigma_0,\cdot)=-\frac{1-s}{2\pi}\ \text{on }(0,2\pi),
 \end{equation}
-and the same twisted periodicity. For $\Re\beta>0$ the forms $\frac8\beta\int(\sin^2\frac\alpha2+\varepsilon)|\partial_\alpha\omega|^2$ on twisted periodic functions in $H^1$ are sectorial with a domain that does not depend on $\beta$, and analytic in $\beta$. Hence \eqref{eq:omega} has a unique solution in $L^2(0,2\pi)$, it depends analytically on $\beta$ \cite{Kato}, and it is the limit of Galerkin approximations in the basis $\rme^{\rmi(m+\varphi/2\pi)\alpha}$, $m\in\bbZ$. Since $|s|=1$, $|\omega|^2$ is periodic, and integration by parts has no boundary terms:
+and the same twisted periodicity. For $\Re\beta>0$ the forms $\frac8\beta\int(\sin^2\frac\alpha2+\varepsilon)|\partial_\alpha\omega|^2$ on twisted periodic functions in $H^1$ are sectorial with a domain that does not depend on $\beta$, and analytic in $\beta$. Hence~\eqref{eq:omega} has a unique solution in $L^2(0,2\pi)$, it depends analytically on $\beta$~\cite{Kato}, and it is the limit of Galerkin approximations in the basis $\rme^{\rmi(m+\varphi/2\pi)\alpha}$, $m\in\bbZ$. Since $|s|=1$, $|\omega|^2$ is periodic, and integration by parts has no boundary terms:
 \begin{equation}\label{eq:energy}
 \frac\sigma2\frac{\dd}{\dd\sigma}\int_0^{2\pi}|\omega|^2\dd\alpha=\frac\sigma2\int_0^{2\pi}\partial_\alpha|\omega|^2\dd\alpha-\Re\frac8\beta\int_0^{2\pi}\left(\sin^2\frac\alpha2+\varepsilon\right)|\partial_\alpha\omega|^2\dd\alpha\le0 .
 \end{equation}
@@ -415,7 +417,7 @@ Therefore $\|\omega(\sigma)\|^2\le\|\omega(\sigma_0)\|^2=\frac{|1-s|^2}{2\pi}$. 
 \end{equation}
 Thus $G_{\varepsilon,\sigma_0}$ is analytic and $|G_{\varepsilon,\sigma_0}|\le1$ for $\Re\beta>0$.
 
-\emph{Conclusion.} For real $\beta>0$, Lemma \ref{lem:reg} gives
+\emph{Conclusion.} For real $\beta>0$, Lemma~\ref{lem:reg} gives
 \begin{equation}
 \lim_{\sigma_0\to0}\lim_{\varepsilon\to0}G_{\varepsilon,\sigma_0}(\beta)=F_\beta(x;s).
 \end{equation}
@@ -424,41 +426,41 @@ By Vitali's theorem, applied to each of the two limits, $F_\beta(x;s)$ extends t
 \emph{The case $|s|<1$.} For $\beta>0$ the function $F_\beta(x;\cdot)$ is analytic in $|s|<1$ and continuous in $|s|\le1$, so it is the Poisson integral of its values on $|s|=1$. For these values we have proved analyticity in $\beta$ and the bound. The Poisson kernel is positive with integral one, so both properties hold for $|s|<1$. For $s=1$ the function is identically $1$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:newton}]
-Put $\phi(\nu)=F_{2\nu}(x;s)$. By Theorem \ref{thm:bound} $\phi$ is analytic with $|\phi|\le1$ for $\Re \nu>0$. The partial sum
+\begin{proof}[Proof of Theorem~\ref{thm:newton}]
+Fix $x$ and $s$, and put $\phi(\nu)=F_{2\nu}(x;s)$. By Theorem~\ref{thm:bound} $\phi$ is analytic with $|\phi|\le1$ for $\Re \nu>0$. The partial sum
 \begin{equation}
-S_\mu(\nu)=\sum_{m=0}^\mu\binom{\nu-1}m\Delta_m
+S_\mu(\nu)=\sum_{m=0}^\mu\binom{\nu-1}m\Delta_m(x;s)
 \end{equation}
 is the polynomial of degree at most $\mu$ that interpolates $\phi$ at $\nu=1,\dots,\mu+1$. Let $0<\delta<\min(1,\Re \nu)$. By the residue theorem
 \begin{equation}\label{eq:remainder}
 \phi(\nu)-S_\mu(\nu)=-\frac1{2\pi\rmi}\int_{\delta-\rmi\infty}^{\delta+\rmi\infty}\frac{\phi(\zeta)}{\zeta-\nu}\prod_{j=1}^{\mu+1}\frac{\nu-j}{\zeta-j}\dd\zeta,
 \end{equation}
-where the integral over a large semicircle to the right vanishes in the limit, since the integrand is $\calO(|\zeta|^{-2})$. By Lemma \ref{lem:rem}, $S_\mu\to\phi$ uniformly on compact sets, which is \eqref{eq:newton} with $\nu=\beta/2$. A locally uniformly convergent series of analytic functions can be differentiated term by term, and $\frac{\dd}{\dd\nu}\binom{\nu-1}m=\frac{(-1)^{m-1}}m$ at $\nu=1$ for $m\ge1$. This gives \eqref{eq:derivative}.
+where the integral over a large semicircle to the right vanishes in the limit, since the integrand is $\calO(|\zeta|^{-2})$. By Lemma~\ref{lem:rem}, $S_\mu\to\phi$ uniformly on compact sets, which is~\eqref{eq:newton} with $\nu=\beta/2$. A locally uniformly convergent series of analytic functions can be differentiated term by term, and $\frac{\dd}{\dd\nu}\binom{\nu-1}m=\frac{(-1)^{m-1}}m$ at $\nu=1$ for $m\ge1$. This gives~\eqref{eq:derivative}.
 
-Formula \eqref{eq:ramanujan} is Ramanujan's master theorem, in the form proved by Hardy \cite[Ch.~XI]{Hardy}: it applies to $\zeta\mapsto\phi(1+\zeta)$, which is analytic and bounded by $1$ in $\Re\zeta>-1$, and whose values at $\zeta=m$ are the coefficients of $g$.
+Formula~\eqref{eq:ramanujan} is Ramanujan's master theorem, in the form proved by Hardy~\cite[Ch.~XI]{Hardy}: it applies to $\zeta\mapsto\phi(1+\zeta)$, which is analytic and bounded by $1$ in $\Re\zeta>-1$, and whose values at $\zeta=m$ are the coefficients of $g(-t;x,s)$.
 \end{proof}
 \appendix
 \section{Algebraic computations}\label{app:algebra}
-In this appendix $0\le s<1$, $\beta=2n$, $\lambda>0$ and $w=1+z^2$.
+In this appendix $\beta=2n$, $\lambda>0$ and $w=1+z^2$, and $s\in[0,1)$ is fixed and omitted from the arguments.
 
-\begin{proof}[Proof of Lemma \ref{lem:identity}]
-By \eqref{eq:lax}, $w\,\partial_z(r\Psi)=(wr'+rM)\Psi$, and differentiating once more,
+\begin{proof}[Proof of Lemma~\ref{lem:identity}]
+By~\eqref{eq:lax}, $w\,\partial_z(r\Psi)=(wr'+rM)\Psi$, and differentiating once more,
 \begin{equation}
 \partial_z\left(w\,\partial_z(r\Psi)\right)=\left[(wr')'+2r'M+r\,\partial_zM+\tfrac1w\,rM^2\right]\Psi .
 \end{equation}
-Write $M=\lambda wE+M_0$ with $M_0=\lambda zU\sigma_1+C$. We have $E\sigma_1+\sigma_1E=\sigma_1$ and $EC+CE=C-aI$, and by \eqref{eq:nilpotent} $M_0^2=\lambda^2U^2w$. Therefore
+Write $M=\lambda wE+M_0$ with $M_0=\lambda zU\sigma_1+C$. We have $E\sigma_1+\sigma_1E=\sigma_1$ and $EC+CE=C-aI$, and by~\eqref{eq:nilpotent} $M_0^2=\lambda^2U^2w$. Therefore
 \begin{equation}
 \tfrac1wM^2=\lambda^2wE+\lambda(EM_0+M_0E)+\lambda^2U^2=\lambda^2wE+\lambda M_0-\lambda a+\lambda^2U^2 .
 \end{equation}
-Also $\partial_zM=2\lambda zE+\lambda U\sigma_1$. The coefficient of $r$ on the left-hand side of \eqref{eq:identity} is
+Also $\partial_zM=2\lambda zE+\lambda U\sigma_1$. The coefficient of $r$ on the left-hand side of~\eqref{eq:identity} is
 \begin{equation}
 -M+\tfrac1\lambda\left(\partial_zM+\tfrac1wM^2\right)-n(zE+U\sigma_1)=(2-n)zE+(1-n)U\sigma_1+\lambda U^2-a,
 \end{equation}
 and $\lambda U^2-a=h$. The coefficient of $r'$ is $-w+\frac2\lambda M=w(2E-I)+\frac2\lambda M_0=-w\sigma_3+2zU\sigma_1+\frac2\lambda C$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:six}]
-Let $n=3$, $p_1=f$ and $p_2=g_0+g_1z$. The first component of \eqref{eq:p} is
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+Let $n=3$, $p_1=f$ and $p_2=g_0+g_1z$. The first component of~\eqref{eq:p} is
 \begin{equation}
 3f'=g_1\left(2zU+\tfrac{2q}\lambda\right)-2U(g_0+g_1z)=\tfrac{2q}\lambda g_1-2Ug_0 .
 \end{equation}
@@ -466,33 +468,33 @@ The second component is
 \begin{equation}
 3(g_0'+g_1'z)=\tfrac{2z}\lambda g_1+g_1\left(-\tfrac{2a}\lambda+1+z^2\right)-z(g_0+g_1z)-2Uf .
 \end{equation}
-Comparison of coefficients gives \eqref{eq:six}, since $\frac a\lambda=U^2-\frac h\lambda$. From \eqref{eq:lax} at order $z$ one gets $\Psi_{21}=-Uz^{-1}+\calO(z^{-2})$, so the limit in \eqref{eq:main} is $f-Ug_1$. At the regular singular point $\lambda=0$ the system \eqref{eq:six} has the exponents $0,0,\frac23$. The solution in Theorem \ref{thm:even} satisfies $g_1=\calO(\lambda)$. A difference of two solutions with the stated conditions has $f(0)=g_0(0)=0$ and is therefore a multiple of the solution with exponent $\frac23$, for which $g_1\sim\lambda^{2/3}$, so it vanishes.
+Comparison of coefficients gives~\eqref{eq:six}, since $\frac a\lambda=U^2-\frac h\lambda$. From~\eqref{eq:lax} at order $z$ one gets $\Psi_{21}=-Uz^{-1}+\calO(z^{-2})$, so the limit in~\eqref{eq:main} is $f-Ug_1$. At the regular singular point $\lambda=0$ the system~\eqref{eq:six} has the exponents $0,0,\frac23$. The solution in Theorem~\ref{thm:even} satisfies $g_1=\calO(\lambda)$. A difference of two solutions with the stated conditions has $f(0)=g_0(0)=0$ and is therefore a multiple of the solution with exponent $\frac23$, for which $g_1\sim\lambda^{2/3}$, so it vanishes.
 \end{proof}
 
 \section{Analytic estimates}\label{app:estimates}
 \begin{lemma}\label{lem:small}
-Let $0\le s<1$ and let $u$ be given by \eqref{eq:u}. As $\lambda\to0$, $u$ converges to $1-(1-s)\frac\alpha{2\pi}$ uniformly on $[0,2\pi]$.
+Let $0\le s<1$ and let $u$ be given by~\eqref{eq:u}. As $\lambda\to0$, $u$ converges to $1-(1-s)\frac\alpha{2\pi}$ uniformly on $[0,2\pi]$.
 \end{lemma}
 \begin{proof}
-Here $k=(1-s)/\pi$, and $r$, $\psi$, $\widehat\psi$, $\chi$ are as in Section \ref{sec:stochastic}.
-By \eqref{eq:zero} the limits of $\psi$ and $\widehat\psi$ are $(1+k\vartheta,-k\vartheta)^T$ and $(k\vartheta,1-k\vartheta)^T$. For $\pm z>0$ we have $\vartheta=\arctan z\mp\frac\pi2$, that is, $\vartheta=-\frac\alpha2$ for $\alpha<\pi$ and $\vartheta=\pi-\frac\alpha2$ for $\alpha>\pi$. Hence for bounded $z$, where $r\to(1,0)$ uniformly, $u$ converges uniformly to $1-\frac{k\alpha}2$ if $\alpha<\pi$, and to $s(1+k\vartheta)+(1-s)k\vartheta=s+k\pi-\frac{k\alpha}2=1-\frac{k\alpha}2$ if $\alpha>\pi$, as required. It remains to consider $|z|\ge2$.
+Here $k=(1-s)/\pi$, and $r$, $\psi$, $\widehat\psi$, $\chi$ are as in Section~\ref{sec:stochastic}.
+By~\eqref{eq:zero} the limits of $\psi$ and $\widehat\psi$ are $(1+k\vartheta,-k\vartheta)^T$ and $(k\vartheta,1-k\vartheta)^T$. For $\pm z>0$ we have $\vartheta=\arctan z\mp\frac\pi2$, that is, $\vartheta=-\frac\alpha2$ for $\alpha<\pi$ and $\vartheta=\pi-\frac\alpha2$ for $\alpha>\pi$. Hence for bounded $z$, where $r\to(1,0)$ uniformly, $u$ converges uniformly to $1-\frac{k\alpha}2$ if $\alpha<\pi$, and to $s(1+k\vartheta)+(1-s)k\vartheta=s+k\pi-\frac{k\alpha}2=1-\frac{k\alpha}2$ if $\alpha>\pi$, as required. It remains to consider $|z|\ge2$.
 
 The function $v-(1+k\vartheta)$ is analytic in $|z|\ge2$ including $z=\infty$, and tends to zero uniformly on $|z|=2$. By the maximum principle it tends to zero uniformly in $|z|\ge2$. This proves the claim for $\alpha<\pi$, and shows that $s\,v\to s(1+k\vartheta)$ uniformly for $z\le-2$.
 
-For the other term with $z\le-2$ let $t=\lambda z\le0$. By \eqref{eq:rho} and the analyticity of $\rho_m$, $|\rho(t,\lambda)-(1,0)|\le c\lambda(1+|t|)^{n}$ for small $\lambda$, and $\rme^{t}(1+|t|)^{n}$ is bounded for $t\le0$. Since $\chi$ is bounded uniformly in $\lambda$, $r\widehat\psi=\rme^{\lambda z}\chi_1+\calO(\lambda)$ uniformly. Finally $\chi_1=\calO(z^{-1})$ uniformly in $\lambda$, and $\chi_1\to k\vartheta$. Given $\varepsilon>0$ choose $z_0$ with $|\chi_1|,|k\vartheta|\le\varepsilon$ for $z\le-z_0$. On $[-z_0,-2]$ the convergence $\rme^{\lambda z}\chi_1\to k\vartheta$ is uniform. Hence it is uniform on $(-\infty,-2]$.
+For the other term with $z\le-2$ let $t=\lambda z\le0$. By~\eqref{eq:rho} and the analyticity of $\rho_m$, $|\rho(t,\lambda)-(1,0)|\le c\lambda(1+|t|)^{n}$ for small $\lambda$, and $\rme^{t}(1+|t|)^{n}$ is bounded for $t\le0$. Since $\chi$ is bounded uniformly in $\lambda$, $r\widehat\psi=\rme^{\lambda z}\chi_1+\calO(\lambda)$ uniformly. Finally $\chi_1=\calO(z^{-1})$ uniformly in $\lambda$, and $\chi_1\to k\vartheta$. Given $\varepsilon>0$ choose $z_0$ with $|\chi_1|,|k\vartheta|\le\varepsilon$ for $z\le-z_0$. On $[-z_0,-2]$ the convergence $\rme^{\lambda z}\chi_1\to k\vartheta$ is uniform. Hence it is uniform on $(-\infty,-2]$.
 \end{proof}
 
 \begin{lemma}\label{lem:reg}
-Let $\beta>0$, $|s|=1$, $s\ne1$, and let $G_{\varepsilon,\sigma_0}(\beta)$ be defined by \eqref{eq:reg}. Then $\lim_{\sigma_0\to0}\lim_{\varepsilon\to0}G_{\varepsilon,\sigma_0}(\beta)=F_\beta(x;s)$.
+Let $\beta>0$, $|s|=1$, $s\ne1$, and let $G_{\varepsilon,\sigma_0}(\beta)$ be defined by~\eqref{eq:reg}. Then $\lim_{\sigma_0\to0}\lim_{\varepsilon\to0}G_{\varepsilon,\sigma_0}(\beta)=F_\beta(x;s)$.
 \end{lemma}
 \begin{proof}
-Let $T$ be defined by $\sigma\rme^{-\beta T/4}=\sigma_0$. By It\^o's formula $G_{\varepsilon,\sigma_0}(\beta)=\bbE\,\ell(\alpha^\varepsilon_T)$, where
+Let $T$ be defined by $\sigma\rme^{-\beta T/4}=\sigma_0$. By It\^o's formula $G_{\varepsilon,\sigma_0}(\beta)=\bbE\,\ell_s(\alpha^\varepsilon_T)$, where
 \begin{equation}
 \dd\alpha^\varepsilon_t=\frac\beta4\sigma_t\dd t+2\sqrt{\sin^2\tfrac{\alpha^\varepsilon_t}2+\varepsilon}\;\dd W_t,\qquad\alpha^\varepsilon_0=0 .
 \end{equation}
-The coefficient $\sqrt{\sin^2\frac\alpha2+\varepsilon}$ differs from $\left|\sin\frac\alpha2\right|$ by at most $\sqrt\varepsilon$, and $\left|\sin\frac\alpha2\right|$ is Lipschitz. By the standard estimate with Gronwall's lemma, $\alpha^\varepsilon_T$ converges in mean square, as $\varepsilon\to0$, to the solution at time $T$ of the equation with $2\left|\sin\frac\alpha2\right|$, which has the same law as the solution of \eqref{eq:sde}. Hence
+The coefficient $\sqrt{\sin^2\frac\alpha2+\varepsilon}$ differs from $\left|\sin\frac\alpha2\right|$ by at most $\sqrt\varepsilon$, and $\left|\sin\frac\alpha2\right|$ is Lipschitz. By the standard estimate with Gronwall's lemma, $\alpha^\varepsilon_T$ converges in mean square, as $\varepsilon\to0$, to the solution at time $T$ of the equation with $2\left|\sin\frac\alpha2\right|$, which has the same law as the solution of~\eqref{eq:sde}. Hence
 \begin{equation}
-\lim_{\sigma_0\to0}\lim_{\varepsilon\to0}G_{\varepsilon,\sigma_0}(\beta)=\lim_{T\to\infty}\bbE\,\ell(\alpha_T)=\bbE\,\ell(2\pi X)=F_\beta(x;s).\qedhere
+\lim_{\sigma_0\to0}\lim_{\varepsilon\to0}G_{\varepsilon,\sigma_0}(\beta)=\lim_{T\to\infty}\bbE\,\ell_s(\alpha_T)=\bbE\,\ell_s(2\pi X)=F_\beta(x;s).\qedhere
 \end{equation}
 \end{proof}
 
@@ -500,16 +502,16 @@ The coefficient $\sqrt{\sin^2\frac\alpha2+\varepsilon}$ differs from $\left|\sin
 Let $\phi$ be analytic with $|\phi|\le1$ in $\Re\nu>0$, and let $S_\mu$ be the polynomial of degree at most $\mu$ that interpolates $\phi$ at $\nu=1,\dots,\mu+1$. For every $\delta\in(0,1)$, $\phi(\nu)-S_\mu(\nu)=\calO(\mu^{\delta-\Re\nu})$ uniformly on compact subsets of $\Re\nu>\delta$.
 \end{lemma}
 \begin{proof}
-For $\nu$ in a compact set, $\left|\prod_{j=1}^{\mu+1}(\nu-j)\right|=\calO\left(\mu!\,\mu^{1-\Re \nu}\right)$. On the line $\Re\zeta=\delta$ we have $\prod_{j=1}^{\mu+1}|\zeta-j|\ge c\,\left(1+|\Im\zeta|\right)\mu!\,\mu^{1-\delta}$, as one sees by estimating the factor $j=1$ separately and using $|\zeta-j|\ge j-\delta$ for $j\ge2$. Since $|\phi|\le1$, formula \eqref{eq:remainder} gives the claim.
+For $\nu$ in a compact set, $\left|\prod_{j=1}^{\mu+1}(\nu-j)\right|=\calO\left(\mu!\,\mu^{1-\Re \nu}\right)$. On the line $\Re\zeta=\delta$ we have $\prod_{j=1}^{\mu+1}|\zeta-j|\ge c\,\left(1+|\Im\zeta|\right)\mu!\,\mu^{1-\delta}$, as one sees by estimating the factor $j=1$ separately and using $|\zeta-j|\ge j-\delta$ for $j\ge2$. Since $|\phi|\le1$, formula~\eqref{eq:remainder} gives the claim.
 \end{proof}
 
 \section{Verification scripts}\label{app:scripts}
 The following scripts, distributed with this paper, confirm the results numerically. None of the proofs relies on them.
 \begin{description}
-\item[\texttt{even\_beta.py}] Theorem \ref{thm:even}: the formula \eqref{eq:main}, compared with the small-$x$ expansion of $F_\beta$ in exact rational arithmetic and with a direct solution of \eqref{eq:pde}--\eqref{eq:bc}.
-\item[\texttt{check\_four\_six.py}] Formula \eqref{eq:four} and Theorem \ref{thm:six}.
-\item[\texttt{continuation.py}] Theorems \ref{thm:bound} and \ref{thm:newton}: partial sums of \eqref{eq:newton} and \eqref{eq:derivative} at real and complex $\beta$.
-\item[\texttt{direct\_solver.py}] The direct solver of \eqref{eq:pde}--\eqref{eq:bc} used by the other scripts.
+\item[\texttt{even\_beta.py}] Theorem~\ref{thm:even}: the formula~\eqref{eq:main}, compared with the small-$x$ expansion of $F_\beta$ in exact rational arithmetic and with a direct solution of~\eqref{eq:pde}--\eqref{eq:bc}.
+\item[\texttt{check\_four\_six.py}] Formula~\eqref{eq:four} and Theorem~\ref{thm:six}.
+\item[\texttt{continuation.py}] Theorems~\ref{thm:bound} and~\ref{thm:newton}: partial sums of~\eqref{eq:newton} and~\eqref{eq:derivative} at real and complex $\beta$.
+\item[\texttt{direct\_solver.py}] The direct solver of~\eqref{eq:pde}--\eqref{eq:bc} used by the other scripts.
 \end{description}
 
 \setlength\bibhang{0pt}

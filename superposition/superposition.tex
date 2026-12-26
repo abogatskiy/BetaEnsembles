@@ -38,7 +38,7 @@
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
 
 \title{Superposition of circular and sine $\beta$-ensembles with $\beta_1+\beta_2=2$}
-\author{Alexander Bogatskiy}\date{December 25, 2026}
+\author{Alexander Bogatskiy}\date{December 26, 2026}
 
 \begin{document}
 \maketitle
@@ -54,14 +54,14 @@ For $\beta>0$ let $\CE{\beta}{n}$ be the random set of $n$ points $\rme^{\rmi\th
 \end{equation}
 Let $P$ be a random set of $mN$ points of the circle. Label its points cyclically by $\bbZ/mN$, choose $r\in\bbZ/m$ uniformly and independently of $P$, and keep the points whose labels are congruent to $r$ modulo $m$. We denote the resulting set of $N$ points by $D_mP$ and call it the \emph{$m$-th decimation} of $P$. For a simple point process $P$ on the line, $D_mP$ is defined in the same way, the points being labelled by $\bbZ$ in increasing order.
 
-The bulk scaling limit of $\CE\beta n$, with one point per unit length on average, is the $\Sine_\beta$ process \cite{KS,VV,Nakano}.
+The bulk scaling limit of $\CE\beta n$, with one point per unit length on average, is the $\Sine_\beta$ process~\cite{KS,VV,Nakano}.
 
 \subsection{The question, and earlier work}
-Some operations on independent random matrix spectra produce another random matrix spectrum. Dyson conjectured that every second point of the union of two independent copies of $\CE1N$ is distributed as $\CE2N$ \cite{Dyson}, and Gunson proved it \cite{Gunson}. Forrester and Rains \cite{FR} found analogous relations for classical weights on the line. In all of these relations both superimposed ensembles have $\beta=1$. A relation between different values of $\beta$ involving a single ensemble was proved by Forrester \cite{Forrester09}: for every integer $m\ge2$,
+Some operations on independent random matrix spectra produce another random matrix spectrum. Dyson conjectured that every second point of the union of two independent copies of $\CE1N$ is distributed as $\CE2N$~\cite{Dyson}, and Gunson proved it~\cite{Gunson}. Forrester and Rains~\cite{FR} found analogous relations for classical weights on the line. In all of these relations both superimposed ensembles have $\beta=1$. A relation between different values of $\beta$ involving a single ensemble was proved by Forrester~\cite{Forrester09}: for every integer $m\ge2$,
 \begin{equation}\label{eq:forrester}
 D_m\,\CE{\frac2m}{mN}\ \text{ is distributed as }\ \CE{2m}{N}.
 \end{equation}
-See \cite{Survey} for a survey. We are not aware of an earlier relation that superimposes ensembles with two different values of $\beta$.
+See~\cite{Survey} for a survey. We are not aware of an earlier relation that superimposes ensembles with two different values of $\beta$.
 
 \subsection{Main results}
 \begin{theorem}\label{thm:main}
@@ -87,13 +87,13 @@ F_{2(m-1)}(x;S)=\sum_{t^m=S}c_t\,F_{2/m}\bigl((m-1)x;t\bigr)\,F_{2(m-1)/m}(x;t).
 \end{corollary}
 For $m=2$ this reads $F_2(x;S)=\sum_{t^2=S}c_t\,F_1(x;t)^2$ with $c_t=(1+t)^2/(4t)$.
 
-Theorem~\ref{thm:main} and \eqref{eq:forrester} give the same law in two ways.
+Theorem~\ref{thm:main} and~\eqref{eq:forrester} give the same law in two ways.
 \begin{corollary}\label{cor:two}
 Let $m\ge3$, let $A$, $B$ be as in Theorem~\ref{thm:main} with $M=N$, and let $P$ be distributed as $\CE{\frac2{m-1}}{(m-1)N}$. Then $D_m(A\cup B)$ and $D_{m-1}P$ have the same law.
 \end{corollary}
 
 \subsection{Method and organization}
-The proofs use no determinantal structure and no integration formula of Dixon--Anderson species \cite{Anderson}. The density of the remaining points is an integral over the other ones, which are integrated out (Section~\ref{sec:setup}). We continue it analytically in one remaining point. When this point passes another one, the integral decomposes into many terms, and the relation $\beta_1+\beta_2=2$ makes all but one of their coefficients vanish (Section~\ref{sec:cross}). Hence the density is single-valued, vanishes to order $2(m-1)$ where two remaining points meet, and has controlled growth at $0$ and $\infty$ (Section~\ref{sec:end}), which determines it. Theorem~\ref{thm:bulk} and Corollary~\ref{cor:F} are proved in Section~\ref{sec:bulk}. Appendix~\ref{app:phase} contains the analytic continuation, Appendix~\ref{app:mellin} the estimates, and Appendix~\ref{app:scripts} lists verification scripts.
+The proofs use no determinantal structure and no integration formula of Dixon--Anderson type~\cite{Anderson}. The density of the remaining points is an integral over the other ones, which are integrated out (Section~\ref{sec:setup}). We continue it analytically in one remaining point. When this point passes another one, the integral decomposes into many terms, and the relation $\beta_1+\beta_2=2$ makes all but one of their coefficients vanish (Section~\ref{sec:cross}). Hence the density is single-valued, vanishes to order $2(m-1)$ where two remaining points meet, and has controlled growth at $0$ and $\infty$ (Section~\ref{sec:end}), which determines it. Theorem~\ref{thm:bulk} and Corollary~\ref{cor:F} are proved in Section~\ref{sec:bulk}. Appendix~\ref{app:phase} contains the analytic continuation, Appendix~\ref{app:mellin} the estimates, and Appendix~\ref{app:scripts} lists verification scripts.
 
 \section{The density of the remaining points}\label{sec:setup}
 In Sections~\ref{sec:setup}--\ref{sec:end} the integers $m,N,M$ satisfy $m\ge2$, $N\ge2$, $0\le M\le mN$; the condition $|M-N|\le1$ is imposed where it is stated. For $N=1$, Theorem~\ref{thm:main} follows from rotation invariance.
@@ -106,40 +106,42 @@ w_\mu=\prod_{j<k,\ \tau_j=\tau_k}\left|2\sin\frac{\theta_j-\theta_k}2\right|^{g_
 \end{equation}
 Points of different species do not interact. For $\theta_1<\dots<\theta_N<\theta_1+2\pi$ let
 \begin{equation}\label{eq:D}
-D_\mu(\theta_1,\dots,\theta_N)=\sum\int w_\mu .
+\rho_\mu(\theta_1,\dots,\theta_N)=\sum\int w_\mu .
 \end{equation}
 The integration is over $m-1$ ordered points in each of the intervals $(\theta_N-2\pi,\theta_1)$, $(\theta_1,\theta_2)$, \dots, $(\theta_{N-1},\theta_N)$, the product $w_\mu$ runs over these $(m-1)N$ points and over $\theta_1,\dots,\theta_N$, and the sum is over all assignments of species to the $mN$ points with $n_a$ of species $a$ and $n_b$ of species $b$. We call the $m-1$ points of one interval a \emph{string}.
 
-The joint density of $A$ and $B$, as a function of their union with species, is proportional to $w_0$, and each residue class of labels is chosen with probability $1/m$. Hence the density of $D_m(A\cup B)$ is proportional to $D_0$, and Theorem~\ref{thm:main} is equivalent to
+The joint density of $A$ and $B$, as a function of their union with species, is proportional to $w_0$, and each residue class of labels is chosen with probability $1/m$. Hence the density of $D_m(A\cup B)$ is proportional to $\rho_0$, and Theorem~\ref{thm:main} is equivalent to
 \begin{equation}\label{eq:goal}
-D_0(\theta_1,\dots,\theta_N)=\const\cdot\prod_{j<k}\left|\rme^{\rmi\theta_j}-\rme^{\rmi\theta_k}\right|^{2(m-1)} .
+\rho_0(\theta_1,\dots,\theta_N)=\const\cdot\prod_{j<k}\left|\rme^{\rmi\theta_j}-\rme^{\rmi\theta_k}\right|^{2(m-1)} .
 \end{equation}
 
-Parametrizing each string affinely by the end points of its interval, one sees that $D_\mu$ is real-analytic, and that it continues analytically along paths on which the numbers $y_j=\rme^{\rmi\theta_j}$ remain non-zero and distinct, the paths of integration being deformed accordingly. We continue in $\theta_1$ with $\theta_2,\dots,\theta_N$ fixed.
+Parametrizing each string affinely by the end points of its interval, one sees that $\rho_\mu$ is real-analytic, and that it continues analytically along paths on which the numbers $y_j=\rme^{\rmi\theta_j}$ remain non-zero and distinct, the paths of integration being deformed accordingly. We continue in $\theta_1$ with $\theta_2,\dots,\theta_N$ fixed.
 
 \section{Crossing}\label{sec:cross}
-\begin{proposition}\label{prop:cross}
-Let $\theta_1$ pass from the left to the right of $\theta_2$, through the upper or the lower half-plane, with no other $\theta_j$ in between. Then the continuation of $D_\mu$ is $D_\mu(\theta_2,\theta_1,\theta_3,\dots,\theta_N)$.
-\end{proposition}
-
-\begin{proof}
-Since $\overline{D_\mu}=D_{-\mu}$ for real angles, passage below for $\mu$ is the complex conjugate of passage above for $-\mu$. So consider passage above. Put $p_\tau=\rme^{-\rmi\pi g_\tau}$ for $\tau=a,b$, and $p=\rme^{-2\pi\rmi/m}$. Then
+Put $p_\tau=\rme^{-\rmi\pi g_\tau}$ for $\tau=a,b$, and $p=\rme^{-2\pi\rmi/m}$. Then
 \begin{equation}\label{eq:pp}
 p_a=p,\qquad p_b=p^{-1}.
 \end{equation}
 This is where the relation $g_a+g_b=2$ is used.
 
-After the passage $\theta_2<\theta_1$; let $I=(\theta_2,\theta_1)$. The string that ended at $\theta_1$ now passes above $\theta_2$, and its last $i$ points may lie in $I$. The string from $\theta_1$ to $\theta_2$ runs through $I$ from right to left. The string that started at $\theta_2$ passes below $\theta_1$, and its first $i'$ points may lie in $I$. Here $0\le i,i'\le m-1$. We call these three groups of points of $I$ \emph{upper}, \emph{middle} and \emph{lower}. By Theorem~\ref{thm:phase}, the continuation of $D_\mu$ is a sum, over $(i,i')$ and over the species, of integrals of $w_\mu$ with $m-1+i+i'$ ordered points in $I$. Its coefficient $C$ depends on the species $\tau_1,\tau_2$ of $\theta_1,\theta_2$ and on the numbers $k_a$, $k_b$ of points of each species in $I$, where $k_a+k_b=m-1+i+i'$, and it equals
+For species $\tau_1,\tau_2\in\{a,b\}$ of $\theta_1,\theta_2$ and integers $0\le i,i'\le m-1$, $k_a,k_b\ge0$ with $k_a+k_b=m-1+i+i'$ put
 \begin{equation}\label{eq:C}
 C=\varepsilon\,(-1)^{m-1}\sum\prod_{\tau=a,b}\binom{k_\tau}{u_\tau,v_\tau,w_\tau}_{p_\tau}p_\tau^{v_\tau(v_\tau-1)/2}\,\zeta_\tau^{u_\tau+v_\tau}\,\eta_\tau^{v_\tau+w_\tau}.
 \end{equation}
-Here $u_\tau,v_\tau,w_\tau$ are the numbers of upper, middle and lower points of species $\tau$, the sum is over $u_\tau+v_\tau+w_\tau=k_\tau$ with $u_a+u_b=i$, $v_a+v_b=m-1$, $w_a+w_b=i'$, and
+Here $u_\tau,v_\tau,w_\tau$ are non-negative integers, the sum is over $u_\tau+v_\tau+w_\tau=k_\tau$ with $u_a+u_b=i$, $v_a+v_b=m-1$, $w_a+w_b=i'$, and
 \[\binom{u+v+w}{u,v,w}_q\]
-is the Gaussian multinomial coefficient; $\eta_\tau=p_\tau$ if $\tau=\tau_1$ and $\eta_\tau=1$ otherwise, $\zeta_\tau=p_\tau$ if $\tau=\tau_2$ and $\zeta_\tau=1$ otherwise, and $\varepsilon=p_{\tau_1}$ if $\tau_1=\tau_2$ and $\varepsilon=1$ otherwise. For $N=2$ the terms have $i+i'\le m-1$ and carry in addition the factor $\rme^{-2\pi\rmi\mu i'}$ (Appendix~\ref{app:phase}). We show that $C=0$ unless $i=i'=0$, and that $C=1$ if $i=i'=0$.
+is the Gaussian multinomial coefficient; $\eta_\tau=p_\tau$ if $\tau=\tau_1$ and $\eta_\tau=1$ otherwise, $\zeta_\tau=p_\tau$ if $\tau=\tau_2$ and $\zeta_\tau=1$ otherwise, and $\varepsilon=p_{\tau_1}$ if $\tau_1=\tau_2$ and $\varepsilon=1$ otherwise.
 
-\emph{The case $i\ge1$.} Factor the multinomial coefficient as $\binom{k_\tau}{w_\tau}_{p_\tau}\binom{l_\tau}{v_\tau}_{p_\tau}$ with $l_\tau=k_\tau-w_\tau$, and fix $w_a,w_b$; then $l_a+l_b=m-1+i$. By the $q$-binomial theorem \cite{Andrews},
+\begin{proposition}\label{prop:cross}
+Let $\theta_1$ pass from the left to the right of $\theta_2$, through the upper or the lower half-plane, with no other $\theta_j$ in between. Then the continuation of $\rho_\mu$ is $\rho_\mu(\theta_2,\theta_1,\theta_3,\dots,\theta_N)$.
+\end{proposition}
+
+\begin{proof}
+Since $\overline{\rho_\mu}=\rho_{-\mu}$ for real angles, passage below for $\mu$ is the complex conjugate of passage above for $-\mu$. So consider passage above. After the passage $\theta_2<\theta_1$; let $I=(\theta_2,\theta_1)$. The string that ended at $\theta_1$ now passes above $\theta_2$, and its last $i$ points may lie in $I$. The string from $\theta_1$ to $\theta_2$ runs through $I$ from right to left. The string that started at $\theta_2$ passes below $\theta_1$, and its first $i'$ points may lie in $I$. Here $0\le i,i'\le m-1$. We call these three groups of points of $I$ \emph{upper}, \emph{middle} and \emph{lower}. By Theorem~\ref{thm:phase}, the continuation of $\rho_\mu$ is a sum, over $(i,i')$ and over the species, of integrals of $w_\mu$ with $m-1+i+i'$ ordered points in $I$. Its coefficient is $C$ in~\eqref{eq:C}, where $\tau_1,\tau_2$ are the species of $\theta_1,\theta_2$, $k_a,k_b$ are the numbers of points of each species in $I$, and $u_\tau,v_\tau,w_\tau$ are the numbers of upper, middle and lower points of species $\tau$. For $N=2$ the terms have $i+i'\le m-1$ and carry in addition the factor $\rme^{-2\pi\rmi\mu i'}$ (Appendix~\ref{app:phase}). We show that $C=0$ unless $i=i'=0$, and that $C=1$ if $i=i'=0$.
+
+\emph{The case $i\ge1$.} Factor the multinomial coefficient as $\binom{k_\tau}{w_\tau}_{p_\tau}\binom{l_\tau}{v_\tau}_{p_\tau}$ with $l_\tau=k_\tau-w_\tau$, and fix $w_a,w_b$; then $l_a+l_b=m-1+i$. By the $q$-binomial theorem~\cite{Andrews},
 \[\sum_{v}\binom lv_qq^{v(v-1)/2}(-Y)^vX^{l-v}=\prod_{\nu=0}^{l-1}\left(X-q^\nu Y\right),\]
-so the sum over $u_\tau,v_\tau$ in \eqref{eq:C} is, up to a constant factor, the coefficient of $X^iY^{m-1}$ in
+so the sum over $u_\tau,v_\tau$ in~\eqref{eq:C} is, up to a constant factor, the coefficient of $X^iY^{m-1}$ in
 \[\Pi=\prod_{\nu=0}^{l_a-1}\left(X-\eta_ap^{\nu}Y\right)\prod_{\nu=0}^{l_b-1}\left(X-\eta_bp^{-\nu}Y\right).\]
 If $\tau_1=a$, then $\eta_a=p$, $\eta_b=1$, and the numbers $\eta_ap^\nu$, $\eta_bp^{-\nu}$ are $p^1,\dots,p^{l_a}$ and $p^0,\dots,p^{-l_b+1}$. If $\tau_1=b$, then $\eta_a=1$, $\eta_b=p^{-1}$, and they are $p^0,\dots,p^{l_a-1}$ and $p^{-1},\dots,p^{-l_b}$. In both cases they are the powers of $p$ with $l_a+l_b\ge m$ consecutive exponents. Since $p$ is a primitive $m$-th root of unity, $\Pi=(X^m-Y^m)Q$, where $Q$ is homogeneous of degree $i-1$. A monomial of $X^mQ$ has degree at least $m>i$ in $X$, and a monomial of $Y^mQ$ has degree at least $m>m-1$ in $Y$. Hence the coefficient of $X^iY^{m-1}$ in $\Pi$ vanishes.
 
@@ -149,55 +151,60 @@ If $\tau_1=a$, then $\eta_a=p$, $\eta_b=1$, and the numbers $\eta_ap^\nu$, $\eta
 \[\tfrac12k_a(k_a-1)-\tfrac12k_b(k_b-1)=\tfrac12(k_a-k_b)(m-2)\equiv\tfrac12(m-1)(m-2)+2k_b .\]
 Moreover $h'=2k_a+1$ if $\tau_1=\tau_2=a$, $h'=-2k_b-1$ if $\tau_1=\tau_2=b$, and $h'=k_a-k_b$ if $\tau_1\ne\tau_2$. As $k_a\equiv-1-k_b$, in all cases $h'\equiv-2k_b-1$. Hence $h\equiv\frac12(m-1)(m-2)-1=\frac12m(m-3)$, so $p^h=\rme^{-\rmi\pi(m-3)}$ and $C=1$.
 
-So only the term with $i=i'=0$ remains, with coefficient $1$, and it is $D_\mu(\theta_2,\theta_1,\theta_3,\dots,\theta_N)$.
+So only the term with $i=i'=0$ remains, with coefficient $1$, and it is $\rho_\mu(\theta_2,\theta_1,\theta_3,\dots,\theta_N)$.
 \end{proof}
 
 \section{Zeros, growth, and proof of Theorem~\ref{thm:main}}\label{sec:end}
 \begin{proposition}\label{prop:zeros}
-Let $y_2,\dots,y_N$ be distinct points of the unit circle. There is a holomorphic function $L_\mu$ on $\bbC\setminus\{0\}$ such that $D_\mu=y_1^{m\mu}L_\mu(y_1)$ for $y_1$ on the arcs of the circle. It vanishes to order at least $2(m-1)$ at each of $y_2,\dots,y_N$.
+Let $y_2,\dots,y_N$ be distinct points of the unit circle. There is a holomorphic function $L_\mu$ on $\bbC\setminus\{0\}$ such that $\rho_\mu=y_1^{m\mu}L_\mu(y_1)$ for $y_1$ on the arcs of the circle. It vanishes to order at least $2(m-1)$ at each of $y_2,\dots,y_N$.
 \end{proposition}
 \begin{proof}
-Continue $D_\mu$ in $\theta_1$ along the real axis, passing the points $\theta_2,\dots,\theta_N$ above or below. By Proposition~\ref{prop:cross} the values on the successive arcs are those of $D_\mu$ with the angles in their new order, whichever sides are chosen. After a full turn the angles in increasing order are $\theta_2,\dots,\theta_N,\theta_1+2\pi$, and compared with \eqref{eq:D} the point $\theta_1$ and the string that ended at it have been translated by $2\pi$. So the continuation equals $\rme^{2\pi\rmi\mu m}D_\mu$. Continuation into $0<|y_1|<1$ and into $|y_1|>1$ meets no singularity. Hence $L_\mu=y_1^{-m\mu}D_\mu$ is single-valued and holomorphic on $\bbC\setminus\{0,y_2,\dots,y_N\}$. Near $y_k$ the paths of integration have bounded length and the integrand is bounded, all exponents being positive. So the singularity at $y_k$ is removable.
+Continue $\rho_\mu$ in $\theta_1$ along the real axis, passing the points $\theta_2,\dots,\theta_N$ above or below. By Proposition~\ref{prop:cross} the values on the successive arcs are those of $\rho_\mu$ with the angles in their new order, whichever sides are chosen. After a full turn the angles in increasing order are $\theta_2,\dots,\theta_N,\theta_1+2\pi$, and compared with~\eqref{eq:D} the point $\theta_1$ and the string that ended at it have been translated by $2\pi$. So the continuation equals $\rme^{2\pi\rmi\mu m}\rho_\mu$. Continuation into $0<|y_1|<1$ and into $|y_1|>1$ meets no singularity. Hence $L_\mu=y_1^{-m\mu}\rho_\mu$ is single-valued and holomorphic on $\bbC\setminus\{0,y_2,\dots,y_N\}$. Near $y_k$ the paths of integration have bounded length and the integrand is bounded, all exponents being positive. So the singularity at $y_k$ is removable.
 
 Let $\delta=|\theta_1-\theta_k|\to0$, where $\theta_1,\theta_k$ are neighbors on the circle. The $m-1$ points between them contribute a volume $\calO(\delta^{m-1})$. The $m+1$ points of the closed interval, $j$ of species $a$ and $l=m+1-j$ of species $b$, contribute a factor $\calO(\delta^e)$ with $e=\frac1m\left(j(j-1)+(m-1)l(l-1)\right)$, and the other factors are bounded. Since
 \[m-1+e=2(m-1)+(l-1)(l-2)\ge2(m-1),\]
-we get $D_\mu=\calO(\delta^{2(m-1)})$.
+we get $\rho_\mu=\calO(\delta^{2(m-1)})$.
 \end{proof}
+
+If $1$ is different from $y_2,\dots,y_N$, we continue $\rho_\mu$ from $y_1=1$ along the radius to $y_1=r\in(0,1)$, and for $0<r_0<1$ and large $\Re z$ consider the Mellin transform
+\begin{equation}\label{eq:mellin}
+\calM(z)=\int_0^{r_0}r^{z-1}\rho_\mu(r)\dd r .
+\end{equation}
+For numbers $j$ and $l$ of points of species $a$ and $b$ let
+\begin{equation}\label{eq:fjl}
+f(j,l)=\frac{j(n_a-j)+(m-1)\,l(n_b-l)}m .
+\end{equation}
 
 \begin{proposition}\label{prop:growth}
 Let $|M-N|\le1$. Then $L_0$ is a Laurent polynomial whose exponents lie in $[-(m-1)(N-1),(m-1)(N-1)]$.
 \end{proposition}
 \begin{proof}
-Let $c_\nu(\mu)$ be the Laurent coefficients of $L_\mu$, and let first $\mu$ be irrational. After a rotation we may assume that $1$ is different from $y_2,\dots,y_N$ and that $D_\mu$ is continued from $y_1=1$ along the radius to $y_1=r\in(0,1)$. By Lemma~\ref{lem:uniform} only finitely many $c_\nu(\mu)$ with $\nu<0$ are non-zero. Therefore, for $0<\rho<1$, the Mellin transform
-\[\calM(z)=\int_0^\rho r^{z-1}D_\mu(r)\dd r=\sum_\nu c_\nu(\mu)\frac{\rho^{z+m\mu+\nu}}{z+m\mu+\nu},\]
-defined by the integral for large $\Re z$, is meromorphic, with a pole at $z=-(m\mu+\nu)$ exactly if $c_\nu(\mu)\ne0$. By Lemma~\ref{lem:mellin}, every pole of $\calM$ has the form $z=f(j,l)-(j+l)\mu-q$, where $q\ge0$ is an integer, $j$ and $l$ are numbers of points of species $a$ and $b$, and
-\begin{equation}\label{eq:fjl}
-f(j,l)=\frac{j(n_a-j)+(m-1)\,l(n_b-l)}m .
-\end{equation}
-Hence, if $c_\nu(\mu)\ne0$, then $m\mu+\nu=(j+l)\mu-f(j,l)+q$ for some $j,l,q$. Since $\mu$ is irrational and $f(j,l)$ is rational, $j+l=m$ and $\nu\ge-\max_{j+l=m}f(j,l)$. A direct computation gives
+Let $c_\nu(\mu)$ be the Laurent coefficients of $L_\mu$, and let first $\mu$ be irrational. After a rotation we may assume that $1$ is different from $y_2,\dots,y_N$. By Lemma~\ref{lem:uniform} only finitely many $c_\nu(\mu)$ with $\nu<0$ are non-zero. Therefore
+\[\calM(z)=\sum_\nu c_\nu(\mu)\frac{r_0^{z+m\mu+\nu}}{z+m\mu+\nu}\]
+is meromorphic, with a pole at $z=-(m\mu+\nu)$ exactly if $c_\nu(\mu)\ne0$. By Lemma~\ref{lem:mellin}, every pole of $\calM$ has the form $z=f(j,l)-(j+l)\mu-q$ with an integer $q\ge0$. Hence, if $c_\nu(\mu)\ne0$, then $m\mu+\nu=(j+l)\mu-f(j,l)+q$ for some $j,l,q$. Since $\mu$ is irrational and $f(j,l)$ is rational, $j+l=m$ and $\nu\ge-\max_{j+l=m}f(j,l)$. A direct computation gives
 \begin{equation}\label{eq:f}
 f(m-l,l)=(m-1)(N-1)+(l-1)(M-N+1-l).
 \end{equation}
-For $M=N-1,N,N+1$ the last product equals $-l(l-1)$, $-(l-1)^2$, $-(l-1)(l-2)$ respectively, and is therefore non-positive for every integer $l$. Hence $c_\nu(\mu)=0$ for $\nu<-(m-1)(N-1)$ and irrational $\mu$. The coefficient $c_\nu(\mu)$, an integral of $y_1^{-\nu-1-m\mu}D_\mu$ over the circle $|y_1|=\frac12$, depends continuously on $\mu$, so the same holds for $\mu=0$. Finally, $D_0$ is real on the unit circle, so that $L_0(y)=\overline{L_0(1/\bar y)}$ and $c_\nu(0)=\overline{c_{-\nu}(0)}$.
+For $M=N-1,N,N+1$ the last product equals $-l(l-1)$, $-(l-1)^2$, $-(l-1)(l-2)$ respectively, and is therefore non-positive for every integer $l$. Hence $c_\nu(\mu)=0$ for $\nu<-(m-1)(N-1)$ and irrational $\mu$. The coefficient $c_\nu(\mu)$, an integral of $y_1^{-\nu-1-m\mu}\rho_\mu$ over the circle $|y_1|=\frac12$, depends continuously on $\mu$, so the same holds for $\mu=0$. Finally, $\rho_0$ is real on the unit circle, so that $L_0(y)=\overline{L_0(1/\bar y)}$ and $c_\nu(0)=\overline{c_{-\nu}(0)}$.
 \end{proof}
 
 The parameter $\mu$ serves to exclude clusters with $j+l\ne m$, some of which have $f(j,l)>(m-1)(N-1)$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Proposition~\ref{prop:growth}, $y_1^{(m-1)(N-1)}L_0(y_1)$ is a polynomial of degree at most $2(m-1)(N-1)$. By Proposition~\ref{prop:zeros} it is divisible by $\prod_{k\ge2}(y_1-y_k)^{2(m-1)}$, which has this degree. Hence $D_0=c(y_2,\dots,y_N)\prod_{k\ge2}|y_1-y_k|^{2(m-1)}$. So the ratio of $D_0$ to the product in \eqref{eq:goal}, a symmetric function of $y_1,\dots,y_N$, does not depend on $y_1$, and therefore on none of the variables.
+By Proposition~\ref{prop:growth}, $y_1^{(m-1)(N-1)}L_0(y_1)$ is a polynomial of degree at most $2(m-1)(N-1)$. By Proposition~\ref{prop:zeros} it is divisible by $\prod_{k\ge2}(y_1-y_k)^{2(m-1)}$, which has this degree. Hence $\rho_0=c(y_2,\dots,y_N)\prod_{k\ge2}|y_1-y_k|^{2(m-1)}$. So the ratio of $\rho_0$ to the product in~\eqref{eq:goal}, a symmetric function of $y_1,\dots,y_N$, does not depend on $y_1$, and therefore on none of the variables.
 \end{proof}
 
 \begin{remark}
-For $M=0$ only $l=0$ occurs in the proofs of Propositions~\ref{prop:zeros} and~\ref{prop:growth}, the order of vanishing is $2m$, and $f(m,0)=m(N-1)$. The same argument gives \eqref{eq:forrester}. For $|M-N|\ge2$ the bound on the degree that follows from \eqref{eq:f} exceeds the number of zeros, and the argument does not determine $D_0$.
+For $M=0$ only $l=0$ occurs in the proofs of Propositions~\ref{prop:zeros} and~\ref{prop:growth}, the order of vanishing is $2m$, and $f(m,0)=m(N-1)$. The same argument gives~\eqref{eq:forrester}. For $|M-N|\ge2$ the bound on the degree that follows from~\eqref{eq:f} exceeds the number of zeros, and the argument does not determine $\rho_0$.
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:two}]
-Both sets are distributed as $\CE{2(m-1)}N$, by Theorem~\ref{thm:main} and by \eqref{eq:forrester} with $m-1$ in place of $m$.
+Both sets are distributed as $\CE{2(m-1)}N$, by Theorem~\ref{thm:main} and by~\eqref{eq:forrester} with $m-1$ in place of $m$.
 \end{proof}
 
 \section{The bulk limit}\label{sec:bulk}
 \begin{proof}[Proof of Theorem~\ref{thm:bulk}]
-Take $M=N$ and multiply the angles by $N/2\pi$. As $N\to\infty$, the ensembles $A$, $B$ of Theorem~\ref{thm:main} and $\CE{2(m-1)}N$ converge in law to $\Sine_{2/m}$ of density $m-1$, to $\Sine_{2(m-1)/m}$ of density $1$, and to $\Sine_{2(m-1)}$: circular ensembles have scaling limits \cite{KS}, which coincide with those of Gaussian ensembles \cite[Cor.~1.7]{Nakano}, that is with the processes of \cite{VV}. By independence, $A\cup B$ converges to the independent superposition. Let $W$ be a bounded interval. Since $r$ is uniform, the set $D_m(A\cup B)\cap W$ is obtained from $(A\cup B)\cap W$ by labelling its points from the left, beginning with a label which is uniform on $\bbZ/m$ and independent of the configuration. This operation is continuous at configurations without multiple points and without points on $\partial W$, which have probability one in the limit.
+Take $M=N$ and multiply the angles by $N/2\pi$. As $N\to\infty$, the ensembles $A$, $B$ of Theorem~\ref{thm:main} and $\CE{2(m-1)}N$ converge in law to $\Sine_{2/m}$ of density $m-1$, to $\Sine_{2(m-1)/m}$ of density $1$, and to $\Sine_{2(m-1)}$: circular ensembles have scaling limits~\cite{KS}, which coincide with those of Gaussian ensembles~\cite[Cor.~1.7]{Nakano}, that is with the processes of~\cite{VV}. By independence, $A\cup B$ converges to the independent superposition. Let $W$ be a bounded interval. Since $r$ is uniform, the set $D_m(A\cup B)\cap W$ is obtained from $(A\cup B)\cap W$ by labelling its points from the left, beginning with a label which is uniform on $\bbZ/m$ and independent of the configuration. This operation is continuous at configurations without multiple points and without points on $\partial W$, which have probability one in the limit.
 \end{proof}
 
 \begin{lemma}\label{lem:dec}
@@ -221,12 +228,12 @@ Apply Lemma~\ref{lem:dec} to $P=A\cup B$ of Theorem~\ref{thm:bulk} and use the i
 In this appendix $g_a,g_b>0$ are arbitrary, $p_\tau=\rme^{-\rmi\pi g_\tau}$, and the strings may have any numbers of points. For two points of species $\tau$ at real angles $u<v<u+2\pi$ the \emph{pair factor} is $\left(2\sin\frac{v-u}2\right)^{g_\tau}>0$; points of different species have pair factor $1$. Under a motion of the points it is continued analytically.
 
 \subsection{Three strings}
-Fix real numbers $\theta_2$, $d>0$, $x_-<\theta_2-d$ and $x_+>\theta_2+d$ with $x_+-x_-\le2\pi$, and finitely many \emph{fixed} points and fixed intervals of integration in $[x_+,x_-+2\pi]$. Let $\theta_1(t)=\theta_2+d\,\rme^{\rmi\pi(1-t)}$, $0\le t\le1$, which passes from $\theta_2-d$ to $\theta_2+d$ above $\theta_2$. The strings $S_1,S_2,S_3$ consist of $k_1,k_2,k_3$ ordered points on paths from $x_-$ to $\theta_1$, from $\theta_1$ to $\theta_2$ and from $\theta_2$ to $x_+$. For an assignment $\sigma$ of species to the points of the strings, let $J_\sigma(\theta_1)$ be the integral over straight segments of the product of all pair factors and exponentials, for $\theta_1$ near $\theta_2-d$. For $N\ge3$ the sum \eqref{eq:D} is a sum of integrals $J_\sigma$, with $x_-=\theta_N-2\pi$, $x_+=\theta_3$ and $k_1=k_2=k_3=m-1$. Fixed points do not move and are omitted from the notation.
+Fix real numbers $\theta_2$, $d>0$, $x_-<\theta_2-d$ and $x_+>\theta_2+d$ with $x_+-x_-\le2\pi$, and finitely many \emph{fixed} points and fixed intervals of integration in $[x_+,x_-+2\pi]$. Let $\theta_1(t)=\theta_2+d\,\rme^{\rmi\pi(1-t)}$, $0\le t\le1$, which passes from $\theta_2-d$ to $\theta_2+d$ above $\theta_2$. The strings $S_1,S_2,S_3$ consist of $k_1,k_2,k_3$ ordered points on paths from $x_-$ to $\theta_1$, from $\theta_1$ to $\theta_2$ and from $\theta_2$ to $x_+$. For an assignment $\sigma$ of species to the points of the strings, let $J_\sigma(\theta_1)$ be the integral over straight segments of the product of all pair factors and exponentials, for $\theta_1$ near $\theta_2-d$. For $N\ge3$ the sum~\eqref{eq:D} is a sum of integrals $J_\sigma$, with $x_-=\theta_N-2\pi$, $x_+=\theta_3$ and $k_1=k_2=k_3=m-1$. Fixed points do not move and are omitted from the notation.
 
 \begin{theorem}\label{thm:phase}
 Let $\sigma$ run over the assignments with given numbers of points of each species. The continuation of $\sum_\sigma J_\sigma$ to $\theta_1=\theta_2+d$ through the upper half-plane equals
 \[\sum_{i=0}^{k_1}\sum_{i'=0}^{k_3}\ \sum_{\text{species}}\ C\int w_\mu,\]
-where the integral is over $k_1-i$ ordered points in $(x_-,\theta_2)$, $k_2+i+i'$ ordered points in $I=(\theta_2,\theta_2+d)$, $k_3-i'$ ordered points in $(\theta_2+d,x_+)$ and the fixed intervals, the sum over species is over all species of these points with the given numbers, and $C$ is given by \eqref{eq:C} with $(-1)^{m-1}$ replaced by $(-1)^{k_2}$ and with $v_a+v_b=k_2$. Continuation through the lower half-plane is given by the same formula with every $p_\tau$ replaced by $p_\tau^{-1}$.
+where the integral is over $k_1-i$ ordered points in $(x_-,\theta_2)$, $k_2+i+i'$ ordered points in $I=(\theta_2,\theta_2+d)$, $k_3-i'$ ordered points in $(\theta_2+d,x_+)$ and the fixed intervals, the sum over species is over all species of these points with the given numbers, and $C$ is given by~\eqref{eq:C} with $(-1)^{m-1}$ replaced by $(-1)^{k_2}$ and with $v_a+v_b=k_2$. Continuation through the lower half-plane is given by the same formula with every $p_\tau$ replaced by $p_\tau^{-1}$.
 \end{theorem}
 
 The proof moves all points of the three strings together on one path (Figure~\ref{fig:paths}). At the start the three strings and the two remaining points fill the segment $[x_-,x_+]$, and we label each point by its initial position $u$, the remaining points being $u=\theta_2-d$ and $u=\theta_2$. Let $X$ be the continuous function on $[x_-,x_+]$ which is affine on each of the intervals cut out by these two values and satisfies
@@ -259,14 +266,14 @@ At $t=1$ the integral runs over the real segments from $x_-$ to $\theta_2+d$, fr
 
 \emph{Phases.} The phase is the product of $p_\tau$ over reversed pairs of species $\tau$. A pair involving a fixed point or a point outside $I$ is not reversed. The pair $\theta_1,\theta_2$ is reversed, which gives $\varepsilon$. Initially the upper points precede $\theta_1$, which precedes the middle and lower points, and finally all are to the left of $\theta_1$; so middle and lower points are reversed with $\theta_1$, which gives $\eta_\tau$. Initially the upper and middle points precede $\theta_2$, which precedes the lower points, and finally all are to the right of $\theta_2$; so upper and middle points are reversed with $\theta_2$, which gives $\zeta_\tau$. For two points of $I$: initially all of $U$ precede all of $V$, which precede all of $W$; within $U$ and within $W$ this initial order agrees with the order of positions, and within $V$ it is opposite. So the reversed pairs are all pairs $VV$ and the inversions of the word.
 
-\emph{Summation.} The modulus of the weight depends on positions and species, not on the word. Fix positions and species. The phase factorizes over the two species, and the word is given by two independent words, one on the positions of each species, with $u_\tau,v_\tau,w_\tau$ letters. By MacMahon's theorem \cite{Andrews} the sum of $q^{\mathrm{inv}}$, where $\mathrm{inv}$ is the number of inversions, over all words with $u,v,w$ letters is $\binom{u+v+w}{u,v,w}_q$. This gives \eqref{eq:C}. Finally, passage from (assignment $\sigma$, positions) to (species of positions, word) is a bijection preserving the number of points of each species, which accounts for the two sums over species.
+\emph{Summation.} The modulus of the weight depends on positions and species, not on the word. Fix positions and species. The phase factorizes over the two species, and the word is given by two independent words, one on the positions of each species, with $u_\tau,v_\tau,w_\tau$ letters. By MacMahon's theorem~\cite{Andrews} the sum of $q^{\mathrm{inv}}$, where $\mathrm{inv}$ is the number of inversions, over all words with $u,v,w$ letters is $\binom{u+v+w}{u,v,w}_q$. This gives~\eqref{eq:C}. Finally, passage from (assignment $\sigma$, positions) to (species of positions, word) is a bijection preserving the number of points of each species, which accounts for the two sums over species.
 
 For real angles $\overline{J_\sigma}$ is $J_\sigma$ with $\mu$ replaced by $-\mu$. By the reflection principle, continuation below of $J_\sigma$ with $\mu$ is the complex conjugate of continuation above with $-\mu$.
 \end{proof}
 
 \subsection{The case $N=2$}
 For $N=2$ there are two strings, $S_1$ from $\theta_2-2\pi$ to $\theta_1$ with $k_1$ points and $S_2$ with $k_2$ points. Choose $d$ small and a real $x_-\in(\theta_2-2\pi+d,\theta_2-d)$, and cut $S_1$ at $x_-$: if $j$ of its points are smaller than $x_-$, translate these by $2\pi$. For $u<v<u+2\pi$ one has $\sin\frac{v-u}2=\sin\frac{u+2\pi-v}2$, so the translated configuration has the same pair factors, continued in the same way, in the initial order of three strings with $x_+=x_-+2\pi$, numbers of points $k_1-j,k_2,j$ and no fixed data; and $\rme^{\rmi\mu\sum\theta}$ acquires the constant $\rme^{-2\pi\rmi\mu j}$. Thus
-\[D_\mu=\sum_{j=0}^{k_1}\rme^{-2\pi\rmi\mu j}\sum_\sigma J^{(k_1-j,\,k_2,\,j)}_\sigma ,\]
+\[\rho_\mu=\sum_{j=0}^{k_1}\rme^{-2\pi\rmi\mu j}\sum_\sigma J^{(k_1-j,\,k_2,\,j)}_\sigma ,\]
 and Theorem~\ref{thm:phase} applies to each term. In the result, translate the $j-i'$ points of the third string outside $I$ back by $-2\pi$. Together with the $k_1-j-i$ points in $(x_-,\theta_2)$ they give, after summation over $j$, $k_1-i-i'$ ordered points in $(\theta_1-2\pi,\theta_2)$, and the constant that remains is $\rme^{-2\pi\rmi\mu i'}$. Hence the continuation is the sum over $i+i'\le k_1$ of $\rme^{-2\pi\rmi\mu i'}C$ times the integrals with $k_1-i-i'$ points in the outer interval and $k_2+i+i'$ points in $I$.
 
 \section{Estimates at zero}\label{app:mellin}
@@ -276,24 +283,24 @@ We keep the notation of Section~\ref{sec:end}, with $y=r\rme^{\rmi\phi}$ the var
 There are $C_0,K_0$, independent of $\phi$, with $|L_\mu(r\rme^{\rmi\phi})|\le C_0r^{-K_0}$. Consequently only finitely many $c_\nu(\mu)$ with $\nu<0$ are non-zero.
 \end{lemma}
 \begin{proof}
-Continue $D_\mu$ radially from $\rme^{\rmi\phi}$ (if $\rme^{\rmi\phi}$ is some $y_k$, take the limit in $\phi$). The two strings adjacent to $y$ run along the circle to $\rme^{\rmi\phi}$ and then along the radius. For points $y',y''$ with $r\le|y'|,|y''|\le1$ a pair factor has modulus $\left(|y'-y''|/|y'y''|^{1/2}\right)^{g}\le(2/r)^g$, and the total length of the paths, measured by $|\dd y/y|$, is $\calO(1+\ln\frac1r)$. So $|D_\mu|\le Cr^{-K}$ with $C,K$ independent of $\phi$, and the same holds for $L_\mu$ with another exponent. The second statement follows from Cauchy's estimate on the circles $|y|=r\to0$.
+Continue $\rho_\mu$ radially from $\rme^{\rmi\phi}$ (if $\rme^{\rmi\phi}$ is some $y_k$, take the limit in $\phi$). The two strings adjacent to $y$ run along the circle to $\rme^{\rmi\phi}$ and then along the radius. For points $y',y''$ with $r\le|y'|,|y''|\le1$ a pair factor has modulus $\left(|y'-y''|/|y'y''|^{1/2}\right)^{g}\le(2/r)^g$, and the total length of the paths, measured by $|\dd y/y|$, is $\calO(1+\ln\frac1r)$. So $|\rho_\mu|\le Cr^{-K}$ with $C,K$ independent of $\phi$, and the same holds for $L_\mu$ with another exponent. The second statement follows from Cauchy's estimate on the circles $|y|=r\to0$.
 \end{proof}
 
 \begin{lemma}\label{lem:mellin}
-Let $\phi=0$. Every pole of $\calM$ has the form $z=f(j,l)-(j+l)\mu-q$ with $f$ as in \eqref{eq:fjl} and an integer $q\ge0$.
+Let $\phi=0$. Every pole of the function $\calM$ of~\eqref{eq:mellin} has the form $z=f(j,l)-(j+l)\mu-q$ with $f$ as in~\eqref{eq:fjl} and an integer $q\ge0$.
 \end{lemma}
 \begin{proof}
-For $r<\rho$ call the points of the two adjacent strings on the segment $(r,\rho)$ \emph{inner} and all others, including $y_2,\dots,y_N$, \emph{outer}. Outer points lie on the unit circle or on $[\rho,1]$, and their ranges do not depend on $r$. The integral is a finite sum over the numbers and species of inner points and the interleaving of the two strings. In each such term the inner points are $r=t_0<t_1<\dots<t_n<t_{n+1}=\rho$ with $n\le2(m-1)$. Put $t_k=x_kt_{k+1}$, $0<x_k<1$; then $\frac{\dd r}{r}\prod_{k=1}^n\frac{\dd t_k}{t_k}=\prod_{k=0}^n\frac{\dd x_k}{x_k}$. A pair of inner points $k<l$ of species $\tau$ contributes $(t_k/t_l)^{-g_\tau/2}(1-t_k/t_l)^{g_\tau}$, where $t_k/t_l=x_k\cdots x_{l-1}$; an inner point $t_k$ and an outer point $y'$ contribute $t_k^{-g_\tau/2}(1-t_k/y')^{g_\tau}$ times a factor that depends only on $y'$. Collecting powers, the term is a constant times
+For $r<r_0$ call the points of the two adjacent strings on the segment $(r,r_0)$ \emph{inner} and all others, including $y_2,\dots,y_N$, \emph{outer}. Outer points lie on the unit circle or on $[r_0,1]$, and their ranges do not depend on $r$. The integral is a finite sum over the numbers and species of inner points and the interleaving of the two strings. In each such term the inner points are $r=t_0<t_1<\dots<t_n<t_{n+1}=r_0$ with $n\le2(m-1)$. Put $t_k=x_kt_{k+1}$, $0<x_k<1$; then $\frac{\dd r}{r}\prod_{k=1}^n\frac{\dd t_k}{t_k}=\prod_{k=0}^n\frac{\dd x_k}{x_k}$. A pair of inner points $k<l$ of species $\tau$ contributes $(t_k/t_l)^{-g_\tau/2}(1-t_k/t_l)^{g_\tau}$, where $t_k/t_l=x_k\cdots x_{l-1}$; an inner point $t_k$ and an outer point $y'$ contribute $t_k^{-g_\tau/2}(1-t_k/y')^{g_\tau}$ times a factor that depends only on $y'$. Collecting powers, the term is a constant times
 \[\int\dd\lambda(\text{outer})\int_{(0,1)^{n+1}}\prod_{k=0}^nx_k^{z+e_k}\,\Psi(x,\text{outer})\prod_{k=0}^n\frac{\dd x_k}{x_k},\]
 where $\dd\lambda$ is a finite measure, $\Psi$ is the product of all factors $(1-x_k\cdots x_{l-1})^{g_\tau}$ and $(1-t_k/y')^{g_\tau}$ and of bounded factors independent of $x$, and $e_k$ collects the pairs having exactly one point in the \emph{cluster} $\{t_0,\dots,t_k\}$ and the factors $t^\mu$ of the cluster: if it has $j$ points of species $a$ and $l$ of species $b$, $j+l=k+1$, then $e_k=(j+l)\mu-f(j,l)$.
 
-For $\Lambda\subset\{0,\dots,n\}$ consider the part of the domain with $x_k<\frac12$ for $k\in\Lambda$ and $x_k>\frac12$ for $k\notin\Lambda$. There $\Psi$ is holomorphic and uniformly bounded for $x_k$, $k\in\Lambda$, in the discs $|x_k|\le\frac34$, since every factor $(1-u)^g$ that involves one of these variables has $|u|\le\frac34$ (for an outer point because $|y'|\ge\rho$). So the Taylor series of $\Psi$ in these variables can be integrated term by term. This produces poles only at $z=-e_k-q$, $q\in\bbZ_{\ge0}$, the integrals over the other variables being entire in $z$.
+For $\Lambda\subset\{0,\dots,n\}$ consider the part of the domain with $x_k<\frac12$ for $k\in\Lambda$ and $x_k>\frac12$ for $k\notin\Lambda$. There $\Psi$ is holomorphic and uniformly bounded for $x_k$, $k\in\Lambda$, in the discs $|x_k|\le\frac34$, since every factor $(1-u)^g$ that involves one of these variables has $|u|\le\frac34$ (for an outer point because $|y'|\ge r_0$). So the Taylor series of $\Psi$ in these variables can be integrated term by term. This produces poles only at $z=-e_k-q$, $q\in\bbZ_{\ge0}$, the integrals over the other variables being entire in $z$.
 \end{proof}
 
 \section{Verification scripts}\label{app:scripts}
 The following scripts, distributed with this paper, confirm the results numerically. None of the proofs relies on them.
 \begin{description}
-\item[\texttt{crossing\_lemma.py}] The values of the coefficients \eqref{eq:C}, in exact finite-field arithmetic.
+\item[\texttt{crossing\_lemma.py}] The values of the coefficients~\eqref{eq:C}, in exact finite-field arithmetic.
 \item[\texttt{exact\_small\_cases.py}] Theorem~\ref{thm:main}, through the distribution of the number of points in an arc for small $m$ and $N$, with sizes and exponents outside its hypotheses as controls.
 \item[\texttt{three\_point\_density.py}] The joint density of the remaining points for $m=N=3$.
 \item[\texttt{continuation.py}, \texttt{run\_tests.py}] Theorem~\ref{thm:phase} and the case $N=2$, against direct numerical continuation.

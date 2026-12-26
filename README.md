@@ -1,6 +1,6 @@
 # Beta ensembles
 
-Papers on circular and $\mathrm{Sine}_\beta$ ensembles by Alexander Bogatskiy. Each folder holds one paper with its LaTeX source, PDF and verification scripts.
+AI slop on beta ensembles. Not peer reviewed, but numerically verified. Each folder holds one paper with its LaTeX source, PDF and verification scripts.
 
 | Paper | Main result |
 |---|---|
@@ -13,3 +13,4 @@ Papers on circular and $\mathrm{Sine}_\beta$ ensembles by Alexander Bogatskiy. E
 | Duality between β and 4/β, and a shift identity for the counting statistics of the Sine_β process ([PDF](duality/duality.pdf)) | The modes of the large-interval expansion at $\beta$ and $4/\beta$ agree up to an elementary factor, and those at $\beta$ are sums of products of modes at $\beta+2$ and $2\beta/(\beta+2)$, both as asymptotic series; every $q$-th point of $\mathrm{Sine}_{2p/q}$ and every $p$-th point of $\mathrm{Sine}_{2q/p}$ have the same law up to scale. |
 | Stokes phenomenon for counting statistics of the $\mathrm{Sine}_\beta$ process and Faddeev's quantum dilogarithm ([PDF](stokes/stokes.pdf)) | The modes continue analytically in $x$ for every $\beta>0$, and the modes at $e^{i\pi}x$ are an integral transform of the modes at $x$ whose kernel is Faddeev's function $\Phi_{\mathsf b}$, $\mathsf b^2=\beta/2$. For rational $\beta$ the modes are Borel sums of their expansions. |
 | The small-interval expansion of the counting statistics of the $\mathrm{Sine}_\beta$ process ([PDF](small_x/small_x.pdf)) | For almost every $\beta$ the Fourier transform of the modes, which extends the probabilities $P(X=M)$ to complex $M$, is a convergent series in powers of $x$ with explicit coefficients. |
+| A Riemann–Hilbert problem in the interval length for the $\mathrm{Sine}_\beta$ process ([PDF](x_problem/x_problem.pdf)) | For almost every $\beta$ the modes are the unique solution of a Riemann–Hilbert problem in $x^2$ with a constant operator-valued jump, the quantum dilogarithm transform. For every $\beta>0$ the modes are Borel sums of their large-interval expansions. |

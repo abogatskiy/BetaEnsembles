@@ -70,15 +70,11 @@ For finite $N$ the probabilities $P_{N,m}$ are integrals of Selberg type over pr
 \subsection{Main results}
 Put $[n]_q=1+q+\dots+q^{n-1}$, $[n]_q!=[1]_q\cdots[n]_q$, and for $a+b+c=m$ let
 \[\left[\begin{matrix}m\\a,b,c\end{matrix}\right]_q=\frac{[m]_q!}{[a]_q!\,[b]_q!\,[c]_q!}\]
-be the $q$-multinomial coefficient, a polynomial in $q$ with non-negative integer coefficients.
-\begin{definition}\label{def:U}
-Let
+be the $q$-multinomial coefficient, a polynomial in $q$ with non-negative integer coefficients. Let
 \begin{equation}\label{eq:W}
-W_m(s)=\sum_{a+k+b=m}\left[\begin{matrix}m\\a,k,b\end{matrix}\right]_qq^{k(k-1)/2}(-s)^k .
+W_m(s)\coloneqq\sum_{a+k+b=m}\left[\begin{matrix}m\\a,k,b\end{matrix}\right]_qq^{k(k-1)/2}(-s)^k .
 \end{equation}
-For an entire function $f(s)=\sum_mf_ms^m$ put $(U_qf)(s)=\sum_mf_mW_m(s)$.
-\end{definition}
-We take $|q|=1$. Then $|W_m(s)|\le(2+|s|)^m$, since $W_m$ is majorized by the sum at $q=1$, so the series converges locally uniformly and $U_qf$ is entire.
+For an entire function $f(s)=\sum_mf_ms^m$ let $(U_qf)(s)\coloneqq\sum_mf_mW_m(s)$. We take $|q|=1$. Then $|W_m(s)|\le(2+|s|)^m$, since $W_m$ is majorized by the sum at $q=1$, so the series converges locally uniformly and $U_qf$ is entire.
 
 \begin{theorem}\label{thm:finite}
 Let $\beta>0$, $q=\rme^{\rmi\pi\beta}$, $N\ge1$. The probabilities $P_{N,m}$ continue analytically from $(0,\pi)$ through the upper half disc to $(-\pi,0)$, and for $0<\theta<\pi$

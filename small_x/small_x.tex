@@ -57,9 +57,8 @@ The \emph{mode} $m_c(\lambda,z)$, $c\in\bbC$, is the solution on $\lambda>0$, $z
 \begin{equation}\label{eq:exact}
 F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x),\qquad s=\rme^{-2\pi\rmi b}.
 \end{equation}
-\begin{definition}
-Let $P_\beta(u;x)=\int_{\bbR+\rmi Y}M_\beta(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c$, $u\in\bbC$.
-\end{definition}
+Let
+\[P_\beta(u;x)\coloneqq\int_{\bbR+\rmi Y}M_\beta(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c,\qquad u\in\bbC .\]
 This is an entire function of $u$ which does not depend on $Y\in\bbR$. By \eqref{eq:exact} $P_\beta(M;x)=\bbP(X=M)$ for integers $M$, with the value $0$ for $M<0$.
 
 \subsection{The question, and earlier work}
@@ -70,30 +69,28 @@ because of the factor $|\Delta|^\beta$ in the correlation functions. For $\beta=
 \subsection{Main results}
 Let $\omega=\rme^{2\pi\rmi n}$, $\tilde\omega=\rme^{2\pi\rmi/n}$. The coefficients of the expansion are products of three kinds of functions.
 
-\begin{definition}\label{def:X}
 For irrational $n$ let $\alpha_j$, $\tilde\alpha_l$ be the rational functions with $\alpha_0=\tilde\alpha_0=1$, $\alpha_{-1}=\tilde\alpha_{-1}=0$ and
 \begin{equation}\label{eq:rec}
 \begin{aligned}
-(\omega^j-1)\Bigl(T-\frac{\omega^{1-j}}T\Bigr)\alpha_j(T)&=2\Bigl(1-\frac1T\Bigr)(1-\omega T)\,\alpha_{j-1}(\omega T)+\frac{(1-\omega T)(1-\omega^2T)}{\omega T}\,\alpha_{j-2}(\omega^2T),\\
-(\tilde\omega^l-1)\Bigl(T-\frac{\tilde\omega^{1-l}}T\Bigr)\tilde\alpha_l(T)&=2\Bigl(1-\frac1T\Bigr)(\tilde\omega-T)\,\tilde\alpha_{l-1}(\tilde\omega T)+\frac{(\tilde\omega-T)(1-T)}T\,\tilde\alpha_{l-2}(\tilde\omega^2T).
+(\omega^j-1)\Bigl(\varOmega-\frac{\omega^{1-j}}\varOmega\Bigr)\alpha_j(\varOmega)&=2\Bigl(1-\frac1\varOmega\Bigr)(1-\omega \varOmega)\,\alpha_{j-1}(\omega \varOmega)+\frac{(1-\omega \varOmega)(1-\omega^2\varOmega)}{\omega \varOmega}\,\alpha_{j-2}(\omega^2\varOmega),\\
+(\tilde\omega^l-1)\Bigl(\varOmega-\frac{\tilde\omega^{1-l}}\varOmega\Bigr)\tilde\alpha_l(\varOmega)&=2\Bigl(1-\frac1\varOmega\Bigr)(\tilde\omega-\varOmega)\,\tilde\alpha_{l-1}(\tilde\omega \varOmega)+\frac{(\tilde\omega-\varOmega)(1-\varOmega)}\varOmega\,\tilde\alpha_{l-2}(\tilde\omega^2\varOmega).
 \end{aligned}
 \end{equation}
 Let $a_j(u)=\alpha_j(\omega^u)$ and $b_l(u)=\tilde\alpha_l(\tilde\omega\rme^{2\pi\rmi u})$.
-\end{definition}
-\begin{definition}\label{def:gamma}
+
 Let $\Gamma_2(\cdot)=\Gamma_2(\cdot\,|\,1,n)$ be Barnes' double gamma function, and
 \[\gamma_v=\frac{(2\pi n)^{nv(v-1)}(2\pi)^v}{\Gamma(v+1)}\,\frac{Q(nv)}{Q(0)},\qquad Q(y)=\frac{\Gamma_2(1+2y)\,\Gamma_2(2-n+2y)}{\Gamma_2(1+y)^4\,\Gamma_2(1+n+y)\,\Gamma_2(2-n+y)} .\]
-\end{definition}
-\begin{definition}\label{def:g}
+
 Let $c^{(0)}_k=\delta_{k0}$ and, for $m\ge1$,
-\[\bigl(2nm-k(k+2nv+1-n)\bigr)\,c_k^{(m)}=\sum_{|j|\le2}r_j(nv+k-j)\,c^{(m-1)}_{k-j},\]
+\begin{equation}\label{eq:ck}
+\bigl(2nm-k(k+2nv+1-n)\bigr)\,c_k^{(m)}=\sum_{|j|\le2}r_j(nv+k-j)\,c^{(m-1)}_{k-j},
+\end{equation}
 where, with $d_i=2\sigma-n+i$ and $e=\sigma(\sigma+1-n)$,
 \begin{gather*}
 r_{-2}=\frac{e(\sigma-n)(\sigma-1)}{d_{-2}d_{-1}d_0d_1},\qquad r_{-1}=\frac{n(n-2)e}{d_{-2}d_0d_1d_2},\qquad r_0=-\frac{2e(e+n^2-2n)}{d_{-1}d_0d_2d_3},\\
 r_1=\frac{n(n-2)e}{d_0d_1d_2d_4},\qquad r_2=\frac{e(\sigma+1)(\sigma+2-n)}{d_1d_2d_3d_4}\qquad\text{at the point }\sigma .
 \end{gather*}
 Let $g_v(\lambda)=\sum_{m\ge0}\lambda^{2m}\sum_{|k|\le2m}c_k^{(m)}$.
-\end{definition}
 \begin{theorem}\label{thm:main}
 Let $n=\beta/2$ satisfy, with some $C$,
 \begin{equation}\label{eq:D}
@@ -116,16 +113,16 @@ Condition \eqref{eq:D} holds for all irrational algebraic $\beta$ and for almost
 \gamma_v=n^{E_v-1}\tilde\gamma_{1+n(v-1)},\qquad g_v(\lambda)=\tilde g_{1+n(v-1)}(\lambda/n).
 \end{equation}
 
-The function $P_\beta(u;x)$ continues analytically to all $\arg x$ (Section~\ref{sec:rule}). The proof of Theorem~\ref{thm:main} begins with its values at $\rme^{\rmi\pi}x$. Let $s$ be the shift $u\to u-1$, $s_1$ the shift $u\to u-\frac1n$, and
+The function $P_\beta(u;x)$ continues analytically to all $\arg x$ (Section~\ref{sec:rule}). The proof of Theorem~\ref{thm:main} begins with its values at $\rme^{\rmi\pi}x$. Let $T$ be the shift $u\to u-1$, $T_1$ the shift $u\to u-\frac1n$, and
 \begin{equation}\label{eq:L}
-T=\omega^u,\quad L=(1-\omega T)s^{-1},\qquad T_1=\tilde\omega\rme^{2\pi\rmi u},\quad L_1=(\tilde\omega-T_1)s_1^{-1},\qquad e_\omega(L)=\sum_{k\ge0}\frac{L^k}{(\omega;\omega)_k}.
+\varOmega=\omega^u,\quad L=(1-\omega \varOmega)T^{-1},\qquad \varOmega_1=\tilde\omega\rme^{2\pi\rmi u},\quad L_1=(\tilde\omega-\varOmega_1)T_1^{-1},\qquad e_\omega(L)=\sum_{k\ge0}\frac{L^k}{(\omega;\omega)_k}.
 \end{equation}
 \begin{theorem}\label{thm:rule}
 Let \eqref{eq:D} hold and $D=\rme^{\rmi\pi E_u}$. Then
 \begin{equation}\label{eq:rule}
 P_\beta(\cdot\,;\rme^{\rmi\pi}x)=A\,P_\beta(\cdot\,;x),\qquad A=D\,e_\omega(L)^2e_{\tilde\omega}(L_1)^2 .
 \end{equation}
-The operator $\Xi=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,s^{-j}s_1^{-l}$ diagonalizes $A$, i.e.\ $A=\Xi D\Xi^{-1}$.
+The operator $\Xi=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,T^{-j}T_1^{-l}$ diagonalizes $A$, i.e.\ $A=\Xi D\Xi^{-1}$.
 \end{theorem}
 So $\Xi^{-1}P_\beta$ is multiplied by $\rme^{\rmi\pi E_u}$ under the half-turn, as $x^{E_u}$ times an even function of $x$. In terms of the variable $c$ the half-turn is the transform of \cite{Stokes} with the kernel $\Phi_{\mathsf b}$, $\mathsf b^2=n$.
 
@@ -133,72 +130,72 @@ So $\Xi^{-1}P_\beta$ is multiplied by $\rme^{\rmi\pi E_u}$ under the half-turn, 
 
 \section{Algebra}\label{sec:alg}
 \subsection{Relations}
-We have $sT=\omega^{-1}Ts$, $LT=\omega TL$, and since $E_{u+1}-E_u=1+2nu$,
+We have $T\varOmega=\omega^{-1}\varOmega T$, $L\varOmega=\omega \varOmega L$, and since $E_{u+1}-E_u=1+2nu$,
 \begin{equation}\label{eq:D1}
-D^{-1}s^{-1}D=-Ts^{-1},\qquad D^{-1}LD=-TL.
+D^{-1}T^{-1}D=-\varOmega T^{-1},\qquad D^{-1}LD=-\varOmega L.
 \end{equation}
-The same relations hold for $s_1,T_1,L_1,\tilde\omega$, since $E_{u+1/n}-E_u=2u+\frac2n-1$. The operators $s,T,L$ commute with $s_1,T_1,L_1$. Let $e=e_\omega(L)$. From $e_\omega(\omega L)=(1-L)e_\omega(L)$ and $L^ks=sL^k+(1-\omega^k)TL^{k-1}$, which follows from $Ls=1-\omega T$, $sL=1-T$, we get $eTe^{-1}=T(1-L)$, $ese^{-1}=s+T$. Hence
+The same relations hold for $T_1,\varOmega_1,L_1,\tilde\omega$, since $E_{u+1/n}-E_u=2u+\frac2n-1$. The operators $T,\varOmega,L$ commute with $T_1,\varOmega_1,L_1$. Let $e=e_\omega(L)$. From $e_\omega(\omega L)=(1-L)e_\omega(L)$ and $L^kT=TL^k+(1-\omega^k)\varOmega L^{k-1}$, which follows from $LT=1-\omega \varOmega$, $TL=1-\varOmega$, we get $e\varOmega e^{-1}=\varOmega(1-L)$, $eTe^{-1}=T+\varOmega$. Hence
 \begin{equation}\label{eq:hat}
-e^2Te^{-2}=T(1-L)^2=:\hat T,\qquad e^2se^{-2}=s+2T-TL=:\hat s .
+e^2\varOmega e^{-2}=\varOmega(1-L)^2=:\hat \varOmega,\qquad e^2Te^{-2}=T+2\varOmega-\varOmega L=:\hat T .
 \end{equation}
-Let $Z=(1-s)^2T$ and, as in \cite{Stokes},
-\[s'=s^{-1}(1-Z),\qquad T'=(\omega Z)^{-1}(1-s')^2 .\]
-Let $a=(1-s)^2s^{-1}=s^{-1}-2+s$, and let $a_1$ be the same expression in $s_1$.
+Let $Z=(1-T)^2\varOmega$ and, as in \cite{Stokes},
+\[T'=T^{-1}(1-Z),\qquad \varOmega'=(\omega Z)^{-1}(1-T')^2 .\]
+Let $a=(1-T)^2T^{-1}=T^{-1}-2+T$, and let $a_1$ be the same expression in $T_1$.
 \begin{lemma}\label{lem:rel}
 \begin{enumerate}
-\item[\textup{(a)}] $As=s'A$ and $AT=T'A$.
-\item[\textup{(b)}] Let $f=T^{-1}-\omega$. Then $-AT=(fs^{-1})\,A\,(fs^{-1})^{-1}$, and $(1-s)^2fs^{-1}=\omega a(T^{-1}-1)$.
+\item[\textup{(a)}] $AT=T'A$ and $A\varOmega=\varOmega'A$.
+\item[\textup{(b)}] Let $f=\varOmega^{-1}-\omega$. Then $-A\varOmega=(fT^{-1})\,A\,(fT^{-1})^{-1}$, and $(1-T)^2fT^{-1}=\omega a(\varOmega^{-1}-1)$.
 \item[\textup{(c)}] Let $(\Lambda h)(u)=h(nu)$ and let $\tilde A$ be the operator $A$ for $1/n$. Then $\Lambda\tilde A\Lambda^{-1}=a^{-1}a_1\,A\,a\,a_1^{-1}$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) By \eqref{eq:D1} and \eqref{eq:hat} this means $D^{-1}s'D=\hat s$ and $\omega D^{-1}ZD\,\hat T=(1-\hat s)^2$. With $S=s^{-1}$ the first reads $-TS+TST+2T+s=s+2T-T(1-\omega T)S$, which is true. In the second both sides are Laurent polynomials in $s$ with coefficients in $T$, and the coefficients agree.
+(a) By \eqref{eq:D1} and \eqref{eq:hat} this means $D^{-1}T'D=\hat T$ and $\omega D^{-1}ZD\,\hat \varOmega=(1-\hat T)^2$. With $S=T^{-1}$ the first reads $-\varOmega S+\varOmega S\varOmega+2\varOmega+T=T+2\varOmega-\varOmega(1-\omega \varOmega)S$, which is true. In the second both sides are Laurent polynomials in $T$ with coefficients in $\varOmega$, and the coefficients agree.
 
-(b) Since $E_{u+1}-E_u=1+2nu$ we have $DT=-s^{-1}Ds$. Next, $e^2T=Te_\omega(\omega L)^2$, and $f(T)s^{-1}Lsf(T)^{-1}=\frac{f(T)}{f(\omega T)}(1-\omega^2T)s^{-1}=\omega L$. The factor $e_{\tilde\omega}(L_1)$ commutes with $s,T$. The last formula follows from $T^{-1}s^{-1}=\omega s^{-1}T^{-1}$.
+(b) Since $E_{u+1}-E_u=1+2nu$ we have $D\varOmega=-T^{-1}DT$. Next, $e^2\varOmega=\varOmega e_\omega(\omega L)^2$, and $f(\varOmega)T^{-1}LTf(\varOmega)^{-1}=\frac{f(\varOmega)}{f(\omega \varOmega)}(1-\omega^2\varOmega)T^{-1}=\omega L$. The factor $e_{\tilde\omega}(L_1)$ commutes with $T,\varOmega$. The last formula follows from $\varOmega^{-1}T^{-1}=\omega T^{-1}\varOmega^{-1}$.
 
-(c) We have $\Lambda\tilde D\Lambda^{-1}=D\,T\rme^{-2\pi\rmi u}$. The operator $\tilde L$ becomes $(1-T_1)s_1^{-1}=q_1^{-1}L_1q_1$, $q_1=\rme^{-2\pi\rmi u}-1$, and $\tilde L_1$ becomes $\omega(1-T)s^{-1}=qLq^{-1}$, $q=T^{-1}-1$. Since $Tq=1-T$, the left side is
-\[D\,\frac{1-T}{1-\rme^{2\pi\rmi u}}\;e_\omega(L)^2e_{\tilde\omega}(L_1)^2\;\frac{q_1}q .\]
-We claim that $e^2\,a\,q=-D^{-1}aD(1-T)\,e^2$. For $1/n$ this relation, conjugated by $q_1$, reads $e_{\tilde\omega}(L_1)^2q_1a_1=-(1-\rme^{2\pi\rmi u})D^{-1}a_1D\,e_{\tilde\omega}(L_1)^2$, and the two relations give (c), since the signs cancel. By \eqref{eq:hat}, and since $s^{-1}q=LT^{-1}$, this is
-\[L-2+2\hat T+\hat s(1-\hat T)=(Ts^{-1}+2+sT^{-1})(1-T)\hat T .\]
-Both sides are again Laurent polynomials in $s$ with equal coefficients.
+(c) We have $\Lambda\tilde D\Lambda^{-1}=D\,\varOmega\rme^{-2\pi\rmi u}$. The operator $\tilde L$ becomes $(1-\varOmega_1)T_1^{-1}=q_1^{-1}L_1q_1$, $q_1=\rme^{-2\pi\rmi u}-1$, and $\tilde L_1$ becomes $\omega(1-\varOmega)T^{-1}=qLq^{-1}$, $q=\varOmega^{-1}-1$. Since $\varOmega q=1-\varOmega$, the left side is
+\[D\,\frac{1-\varOmega}{1-\rme^{2\pi\rmi u}}\;e_\omega(L)^2e_{\tilde\omega}(L_1)^2\;\frac{q_1}q .\]
+We claim that $e^2\,a\,q=-D^{-1}aD(1-\varOmega)\,e^2$. For $1/n$ this relation, conjugated by $q_1$, reads $e_{\tilde\omega}(L_1)^2q_1a_1=-(1-\rme^{2\pi\rmi u})D^{-1}a_1D\,e_{\tilde\omega}(L_1)^2$, and the two relations give (c), since the signs cancel. By \eqref{eq:hat}, and since $T^{-1}q=L\varOmega^{-1}$, this is
+\[L-2+2\hat \varOmega+\hat T(1-\hat \varOmega)=(\varOmega T^{-1}+2+T\varOmega^{-1})(1-\varOmega)\hat \varOmega .\]
+Both sides are again Laurent polynomials in $T$ with equal coefficients.
 \end{proof}
 
 \subsection{A commuting operator}
 Let
 \begin{equation}\label{eq:t}
-H=T+\omega T^{-1}+2(1-T^{-1})L+\omega^{-1}T^{-1}L^2,\qquad\tau(u)=\omega^u+\omega^{1-u}.
+H=\varOmega+\omega \varOmega^{-1}+2(1-\varOmega^{-1})L+\omega^{-1}\varOmega^{-1}L^2,\qquad\tau(u)=\omega^u+\omega^{1-u}.
 \end{equation}
 \begin{lemma}\label{lem:t}
 \begin{enumerate}
 \item[\textup{(a)}] $H$ commutes with $De^2$.
-\item[\textup{(b)}] Let $\Xi_n=\sum_ja_j(u)s^{-j}$. Then $H\,\Xi_n=\Xi_n\tau$ and $De^2=\Xi_nD\Xi_n^{-1}$.
-\item[\textup{(c)}] In the matrix $\Xi_n^{-1}s\,\Xi_n=(s_{uv})$ only $v\in\{u-1,u,u+1\}$ occur, and $s_{u,u-1}=1$.
+\item[\textup{(b)}] Let $\Xi_n=\sum_ja_j(u)T^{-j}$. Then $H\,\Xi_n=\Xi_n\tau$ and $De^2=\Xi_nD\Xi_n^{-1}$.
+\item[\textup{(c)}] In the matrix $\Xi_n^{-1}T\,\Xi_n=(T_{uv})$ only $v\in\{u-1,u,u+1\}$ occur, and $T_{u,u-1}=1$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) By \eqref{eq:D1} $D^{-1}HD=T+\omega T^{-1}+2(1-T)L+TL^2$. On the other hand $T^{-1}L=\omega LT^{-1}$ gives
-\[\omega T^{-1}-2T^{-1}L+\omega^{-1}T^{-1}L^2=\omega(1-L)^2T^{-1},\]
-and $e^2T^{-1}e^{-2}=\hat T^{-1}=(1-L)^{-2}T^{-1}$. So $e^2He^{-2}=T(1-L)^2+\omega T^{-1}+2L$, which is the same.
+(a) By \eqref{eq:D1} $D^{-1}HD=\varOmega+\omega \varOmega^{-1}+2(1-\varOmega)L+\varOmega L^2$. On the other hand $\varOmega^{-1}L=\omega L\varOmega^{-1}$ gives
+\[\omega \varOmega^{-1}-2\varOmega^{-1}L+\omega^{-1}\varOmega^{-1}L^2=\omega(1-L)^2\varOmega^{-1},\]
+and $e^2\varOmega^{-1}e^{-2}=\hat \varOmega^{-1}=(1-L)^{-2}\varOmega^{-1}$. So $e^2He^{-2}=\varOmega(1-L)^2+\omega \varOmega^{-1}+2L$, which is the same.
 
-(b) The entry $(u,u+j)$ of $H\Xi_n=\Xi_n\tau$ is the first recursion \eqref{eq:rec}, since $\tau(u+j)-\tau(u)=(\omega^j-1)(T-\omega^{1-j}T^{-1})$. The numbers $\tau(u+j)$, $j\in\bbZ$, are distinct for $\Im u\ne0$. The operator $\Xi_n^{-1}De^2\Xi_n$ commutes with $\tau$, so it is diagonal, and its diagonal is that of $De^2$, i.e.\ $D$.
+(b) The entry $(u,u+j)$ of $H\Xi_n=\Xi_n\tau$ is the first recursion \eqref{eq:rec}, since $\tau(u+j)-\tau(u)=(\omega^j-1)(\varOmega-\omega^{1-j}\varOmega^{-1})$. The numbers $\tau(u+j)$, $j\in\bbZ$, are distinct for $\Im u\ne0$. The operator $\Xi_n^{-1}De^2\Xi_n$ commutes with $\tau$, so it is diagonal, and its diagonal is that of $De^2$, i.e.\ $D$.
 
 (c) A direct computation with \eqref{eq:t} gives
 \begin{equation}\label{eq:quad}
-H^2s-(\omega+\omega^{-1})\,HsH+sH^2+\omega(\omega-\omega^{-1})^2s=c_1H+c_0,\qquad c_1,c_0\in\bbC .
+H^2T-(\omega+\omega^{-1})\,HTH+TH^2+\omega(\omega-\omega^{-1})^2T=c_1H+c_0,\qquad c_1,c_0\in\bbC .
 \end{equation}
-So for $u\neq v$ the entry $s_{uv}$ vanishes unless $\tau(v)^2-(\omega+\omega^{-1})\tau(u)\tau(v)+\tau(u)^2+\omega(\omega-\omega^{-1})^2=0$, i.e.\ $\tau(v)=\omega^{\pm1}T+\omega^{1\mp1}T^{-1}$, $v=u\pm1$. The lowest term of $\Xi_n^{-1}s\Xi_n$ is $s$.
+So for $u\neq v$ the entry $T_{uv}$ vanishes unless $\tau(v)^2-(\omega+\omega^{-1})\tau(u)\tau(v)+\tau(u)^2+\omega(\omega-\omega^{-1})^2=0$, i.e.\ $\tau(v)=\omega^{\pm1}\varOmega+\omega^{1\mp1}\varOmega^{-1}$, $v=u\pm1$. The lowest term of $\Xi_n^{-1}T\Xi_n$ is $T$.
 \end{proof}
-The construction uses only the commutation relations, so it applies to $T_1,L_1,\tilde\omega$ and gives $\Xi_1=\sum_lb_l(u)s_1^{-l}$. The operators $\Xi_1$, $\Xi_n$ commute, $\Xi=\Xi_n\Xi_1$, and
+The construction uses only the commutation relations, so it applies to $\varOmega_1,L_1,\tilde\omega$ and gives $\Xi_1=\sum_lb_l(u)T_1^{-l}$. The operators $\Xi_1$, $\Xi_n$ commute, $\Xi=\Xi_n\Xi_1$, and
 \[\Xi D\Xi^{-1}=\Xi_1De^2\,\Xi_1^{-1}=(\Xi_1D\Xi_1^{-1})\,e^2=A,\]
-because $\Xi_1$ commutes with $s,T,L$. This proves the second statement of Theorem~\ref{thm:rule}. Also $\Xi^{-1}s\Xi=\Xi_n^{-1}s\Xi_n$. We shall need one more matrix. Comparing \eqref{eq:t} with $sL=1-T$, $Ls=1-\omega T$ we get
-\[a(T^{-1}-1)=\frac{\omega sH-Hs}{\omega^2-1}-s .\]
+because $\Xi_1$ commutes with $T,\varOmega,L$. This proves the second statement of Theorem~\ref{thm:rule}. Also $\Xi^{-1}T\Xi=\Xi_n^{-1}T\Xi_n$. We shall need one more matrix. Comparing \eqref{eq:t} with $TL=1-\varOmega$, $LT=1-\omega \varOmega$ we get
+\[a(\varOmega^{-1}-1)=\frac{\omega TH-HT}{\omega^2-1}-T .\]
 In the same way
 \begin{equation}\label{eq:trace}
-a(1-T)\,fs^{-1}=H-1-\omega,\qquad f=T^{-1}-\omega .
+a(1-\varOmega)\,fT^{-1}=H-1-\omega,\qquad f=\varOmega^{-1}-\omega .
 \end{equation}
-So the matrix $\Xi^{-1}\omega a(T^{-1}-1)\Xi$ has the entries
+So the matrix $\Xi^{-1}\omega a(\varOmega^{-1}-1)\Xi$ has the entries
 \begin{equation}\label{eq:eps}
-s_{uv}\,\varepsilon_{uv},\qquad\varepsilon_{uv}=\omega\Bigl(\frac{\omega\tau(v)-\tau(u)}{\omega^2-1}-1\Bigr),\qquad\varepsilon_{u,u-1}=\omega(\omega^{1-u}-1).
+T_{uv}\,\varepsilon_{uv},\qquad\varepsilon_{uv}=\omega\Bigl(\frac{\omega\tau(v)-\tau(u)}{\omega^2-1}-1\Bigr),\qquad\varepsilon_{u,u-1}=\omega(\omega^{1-u}-1).
 \end{equation}
 
 \subsection{Estimates}
@@ -210,26 +207,26 @@ If $p\neq0$ is the integer nearest to $m/n$, then $\operatorname{dist}(pn,\bbZ)\
 \[\sum_{k\ge0}\frac{\zeta^k}{(\omega;\omega)_k}=\exp\sum_{m\ge1}\frac{\zeta^m}{m(1-\omega^m)}\]
 holds for $|\omega|<1$, hence coefficientwise for all $\omega$ which are not roots of unity. By \eqref{eq:D} $|1-\omega^m|^{-1}\le C^m$, so the right side is majorized by $(1-C\zeta)^{-1}$.
 
-In \eqref{eq:rec} $T=\omega^u$ has a fixed modulus $\ne1$, and $|T-\omega^{1-j}T^{-1}|$ is bounded from below. So $h_j=(\omega;\omega)_ja_j$ satisfies $|h_j|\le C\sup|h_{j-1}|+C\sup|h_{j-2}|$, and $|h_j|\le C^j$. The entries $\bar a_j(u)$ of $\Xi_n^{-1}$ satisfy the similar recursion which follows from $\Xi_n^{-1}H=\tau\,\Xi_n^{-1}$, with the same divisors. The second factor is estimated in the same way.
+In \eqref{eq:rec} $\varOmega=\omega^u$ has a fixed modulus $\ne1$, and $|\varOmega-\omega^{1-j}\varOmega^{-1}|$ is bounded from below. So $h_j=(\omega;\omega)_ja_j$ satisfies $|h_j|\le C\sup|h_{j-1}|+C\sup|h_{j-2}|$, and $|h_j|\le C^j$. The entries $\bar a_j(u)$ of $\Xi_n^{-1}$ satisfy the similar recursion which follows from $\Xi_n^{-1}H=\tau\,\Xi_n^{-1}$, with the same divisors. The second factor is estimated in the same way.
 \end{proof}
 
 \section{The half-turn}\label{sec:rule}
 Fix $y\neq0$. For $Y\in\bbR$ let $\calH_Y$ be the space of functions on the line $\Im u=y$ with
 \[\|f\|^2=\int|f(u)|^2\bigl(\rme^{4\pi Y\Re u}+\rme^{4\pi(Y+1)\Re u}\bigr)|\rmd u|<\infty .\]
-The Fourier transform identifies it with a space of functions of $c$ holomorphic in the strip $Y<\Im c<Y+1$, on which $s$ is the multiplication by $\rme^{-2\pi\rmi c}$ and $T$ the shift $c\to c-n$. These are the operators $s,T$ of \cite{Stokes}. On $\calH_Y$ we have $\|s^{-1}\|\le\rme^{-2\pi Y}$, $\|s_1^{-1}\|\le\rme^{-2\pi Y/n}$. So for large $Y$ the operators $1-s=-s(1-s^{-1})$, $a$, $a_1$ are invertible, and by Lemma~\ref{lem:est} $e_\omega(L)$, $e_{\tilde\omega}(L_1)$ and $\Xi$ converge in norm and are invertible. Since $|D|=\mathrm{const}\cdot\rme^{-2\pi ny\Re u}$ on the line, $D$ is an isomorphism $\calH_Y\to\calH_{Y+ny}$, and so is $A$.
+The Fourier transform identifies it with a space of functions of $c$ holomorphic in the strip $Y<\Im c<Y+1$, on which $T$ is the multiplication by $\rme^{-2\pi\rmi c}$ and $\varOmega$ the shift $c\to c-n$. So $(T,\varOmega)$ is the Weyl pair denoted by $(s,T)$ in \cite{Stokes}. On $\calH_Y$ we have $\|T^{-1}\|\le\rme^{-2\pi Y}$, $\|T_1^{-1}\|\le\rme^{-2\pi Y/n}$. So for large $Y$ the operators $1-T=-T(1-T^{-1})$, $a$, $a_1$ are invertible, and by Lemma~\ref{lem:est} $e_\omega(L)$, $e_{\tilde\omega}(L_1)$ and $\Xi$ converge in norm and are invertible. Since $|D|=\mathrm{conTt}\cdot\rme^{-2\pi ny\Re u}$ on the line, $D$ is an isomorphism $\calH_Y\to\calH_{Y+ny}$, and so is $A$.
 
-Let $R_c=(m_c-sm_c^\up)/(1-s)^2$, where $\up$ is the continuation from $z>0$ to $z<0$ above $\rmi$. By \cite[Lemma 7]{Stokes} the functions $m_c,R_c$ of $c$ belong to all these spaces and form a horizontal family of admissible columns for the pair $(s,T)$. We denote their Fourier transforms by
+Let $R_c=(m_c-sm_c^\up)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, where $\up$ is the continuation from $z>0$ to $z<0$ above $\rmi$. By \cite[Lemma 7]{Stokes} the functions $m_c,R_c$ of $c$ belong to all these spaces and form a horizontal family of admissible columns for the pair $(T,\varOmega)$. We denote their Fourier transforms by
 \[P(u;\lambda,z)=\int m_c(\lambda,z)\,\rme^{2\pi\rmi cu}\,\rmd c,\qquad R(u;\lambda,z)=\int R_c(\lambda,z)\,\rme^{2\pi\rmi cu}\,\rmd c,\]
 so $P_\beta(u;x)=P(u;\lambda,+\infty)$.
 \begin{proposition}\label{prop:rule}
 The family $(P,R)$ continues to all $\arg\lambda$, with values in $\calH_Y$ for large $Y$. For $t=\lambda z$ fixed, $\lambda\neq0$,
 \begin{equation}\label{eq:PR}
-P|_{\rme^{\rmi\pi}\lambda}=A\,P|_\lambda,\qquad R|_{\rme^{\rmi\pi}\lambda}=-AT\,R|_\lambda ,
+P|_{\rme^{\rmi\pi}\lambda}=A\,P|_\lambda,\qquad R|_{\rme^{\rmi\pi}\lambda}=-A\varOmega\,R|_\lambda ,
 \end{equation}
 where $P$ is continued in $z$ from $z>0$ to the sector $|\arg t|<\frac{3\pi}2$ near $z=\infty$, and $R$ from $z<0$ to $|\arg(-t)|<\frac{3\pi}2$.
 \end{proposition}
 \begin{proof}
-\emph{Step 1: a column.} We repeat the proof of \cite[Theorem 1(b)]{Stokes} with $A$ in place of the operator used there. Let $\lambda'>0$. By Lemma~\ref{lem:rel}(a) $(AP,AR)$ is an admissible column for $(s',T')$ with values in $\calH_Y$, $Y$ large. It is horizontal, because $A$ does not depend on $\lambda'$ and $z$. The operators $s'=AsA^{-1}$ and $1-s'$ are invertible. So the half-turn \cite[Theorem 2]{Stokes} can be inverted, and the column comes from a horizontal family $(V,R_V)$ of admissible columns for $(s,T)$, at $\rme^{\rmi\pi}\lambda'$ and then, by continuation, at positive $\lambda$. Let $V_c(\lambda,z)$ be the inverse Fourier transform of $V$. For $\lambda>0$ it solves \eqref{eq:pde} and $V_c(\lambda,-\infty)=sV_c(\lambda,+\infty)$.
+\emph{Step 1: a column.} We repeat the proof of \cite[Theorem 1(b)]{Stokes} with $A$ in place of the operator used there. Let $\lambda'>0$. By Lemma~\ref{lem:rel}(a) $(AP,AR)$ is an admissible column for $(T',\varOmega')$ with values in $\calH_Y$, $Y$ large. It is horizontal, because $A$ does not depend on $\lambda'$ and $z$. The operators $T'=ATA^{-1}$ and $1-T'$ are invertible. So the half-turn \cite[Theorem 2]{Stokes} can be inverted, and the column comes from a horizontal family $(V,R_V)$ of admissible columns for $(T,\varOmega)$, at $\rme^{\rmi\pi}\lambda'$ and then, by continuation, at positive $\lambda$. Let $V_c(\lambda,z)$ be the inverse Fourier transform of $V$. For $\lambda>0$ it solves \eqref{eq:pde} and $V_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}V_c(\lambda,+\infty)$.
 
 \emph{Step 2: $V_c$ is a multiple of $m_c$.} As $x\to\infty$ the function $V_c(\lambda,+\infty)$ has an expansion in the exponentials $\rme^{-2\pi\rmi c'x}$, $c'\in c+\bbZ$. The duality of modes \cite[Theorem 4]{Stokes}
 \[n^2\frac{M_\beta(c;x)}{\sin^2\pi c}=\frac{M_{4/\beta}(c/n;nx)}{\sin^2(\pi c/n)}\qquad\text{is}\qquad P_\beta(\cdot\,;x)=\tfrac1n\,a_1^{-1}a\,\Lambda P_{4/\beta}(\cdot\,;nx).\]
@@ -237,11 +234,11 @@ By Lemma~\ref{lem:rel}(c) $AP_\beta=\frac1na_1^{-1}a\Lambda\tilde AP_{4/\beta}$,
 
 \emph{Step 3: $\alpha$ is constant.} The component $c-n$ of a column is obtained from the component $c$ by fixed linear operations \cite[Introduction]{Exact}, so $\alpha(c-n)=\alpha(c)$. By duality $\alpha(c-1)=\alpha(c)$. Since $\alpha$ is holomorphic, it is constant. So $(V,R_V)=\alpha(P,R)$.
 
-\emph{Step 4: $\alpha=1$.} At $z=\infty$ we have $AP_\beta(\cdot\,;x)=\alpha P_\beta(\cdot\,;\rme^{\rmi\pi}x)$. The coefficients of $s^{-k}s_1^{-l}$ in $D^{-1}A$ are entire in $u$ and bounded by $C^{k+l}$ locally uniformly, so the left side is entire in $u$. Let $u=i$ be an integer. The coefficients with $l\ge1$ vanish, since $T_1=\tilde\omega$. So
+\emph{Step 4: $\alpha=1$.} At $z=\infty$ we have $AP_\beta(\cdot\,;x)=\alpha P_\beta(\cdot\,;\rme^{\rmi\pi}x)$. The coefficients of $T^{-k}T_1^{-l}$ in $D^{-1}A$ are entire in $u$ and bounded by $C^{k+l}$ locally uniformly, so the left side is entire in $u$. Let $u=i$ be an integer. The coefficients with $l\ge1$ vanish, since $\varOmega_1=\tilde\omega$. So
 \[(AP_\beta)(i;x)=\sum_{k\ge i}U_{ik}\,\bbP(X=k),\]
-where $U_{ik}$ is the matrix of $De^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $s$ is the multiplication by $s$, $(Tf)(s)=f(\omega s)$, $U1=1$ and $Us=s'U$. Since $(s'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. By Poisson's formula $\alpha F_\beta(\rme^{\rmi\pi}x;s)=\sum_{i\ge0}s^i(AP_\beta)(i;x)$, first for large $|s|$ and then for all $s$. At $s=1$ the right side is $\sum_{i,k}U_{ik}\bbP(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE|s|^X<\infty$. On the left $F_\beta(x;1)=1$ for all $x$. So $\alpha=1$.
+where $U_{ik}$ is the matrix of $De^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $T$ is the multiplication by $s$, $(\varOmega f)(s)=f(\omega s)$, $U1=1$ and $UT=T'U$. Since $(T'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. By Poisson's formula $\alpha F_\beta(\rme^{\rmi\pi}x;s)=\sum_{i\ge0}s^i(AP_\beta)(i;x)$, first for large $|s|$ and then for all $s$. At $s=1$ the right side is $\sum_{i,k}U_{ik}\bbP(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE|s|^X<\infty$. On the left $F_\beta(x;1)=1$ for all $x$. So $\alpha=1$.
 
-\emph{Step 5: finite $z$.} By \cite[Theorem 2]{Stokes} the column at $\lambda'$ is $(P^\dn,-T'^{-1}M_\up^{-1}R)$ at $(\rme^{\rmi\pi}\lambda',-z')$, where $M_\up$ is the continuation $\up$. So $AP|_{\lambda'}=P^\dn$ and $-T'AR|_{\lambda'}=-ATR|_{\lambda'}=M_\up^{-1}R$. In the proof of that theorem it is shown that $P^\dn$ and $M_\up^{-1}R$, as functions of $z'$ near the ends of the rays $\lambda'z'\to\pm\infty$, are the continuations of $P$ and $R$ at fixed $t=\lambda'z'$ in the sectors stated here. This is \eqref{eq:PR}. The operators in it are invertible, so \eqref{eq:PR} continues the family to all $\arg\lambda$.
+\emph{Step 5: finite $z$.} By \cite[Theorem 2]{Stokes} the column at $\lambda'$ is $(P^\dn,-\varOmega'^{-1}M_\up^{-1}R)$ at $(\rme^{\rmi\pi}\lambda',-z')$, where $M_\up$ is the continuation $\up$. So $AP|_{\lambda'}=P^\dn$ and $-\varOmega'AR|_{\lambda'}=-A\varOmega R|_{\lambda'}=M_\up^{-1}R$. In the proof of that theorem it is shown that $P^\dn$ and $M_\up^{-1}R$, as functions of $z'$ near the ends of the rays $\lambda'z'\to\pm\infty$, are the continuations of $P$ and $R$ at fixed $t=\lambda'z'$ in the sectors stated here. This is \eqref{eq:PR}. The operators in it are invertible, so \eqref{eq:PR} continues the family to all $\arg\lambda$.
 \end{proof}
 At $z=+\infty$ this gives \eqref{eq:rule} and completes the proof of Theorem~\ref{thm:rule}.
 
@@ -249,7 +246,7 @@ At $z=+\infty$ this gives \eqref{eq:rule} and completes the proof of Theorem~\re
 \subsection{The functions \texorpdfstring{$p$ and $\varrho$}{p and rho}}
 Let $\Im u\ne0$ and
 \begin{equation}\label{eq:p}
-p=\Xi^{-1}P,\qquad\varrho=\Xi^{-1}\,(fs^{-1})^{-1}R,\qquad f=T^{-1}-\omega .
+p=\Xi^{-1}P,\qquad\varrho=\Xi^{-1}\,(fT^{-1})^{-1}R,\qquad f=\varOmega^{-1}-\omega .
 \end{equation}
 By Proposition~\ref{prop:small} in the appendix, for every large $Y$ and $|\arg\lambda|\le\frac\pi2$, $0<|\lambda|\le1$,
 \begin{equation}\label{eq:small}
@@ -284,10 +281,10 @@ where the dots are entire functions of $t$ without constant term; $\psi_\sigma\t
 Let $\Im u\neq0$. Under the turn $t\to\rme^{2\pi\rmi}t$ at fixed $\lambda$, $|\lambda|<|t|$, the functions $p$ and $\varrho$ are linear combinations of two solutions which are multiplied by $\omega^u$ and by $\omega^{1-u}$.
 \end{lemma}
 \begin{proof}
-For $z<0$ the relations of an admissible column \cite[Definition 2]{Stokes} give $P^\up-P^\dn=-a(1-T)R$. By \eqref{eq:p}, \eqref{eq:trace} and Lemma~\ref{lem:t}(b) this is
+For $z<0$ the relations of an admissible column \cite[Definition 2]{Stokes} give $P^\up-P^\dn=-a(1-\varOmega)R$. By \eqref{eq:p}, \eqref{eq:trace} and Lemma~\ref{lem:t}(b) this is
 \[p^\up-p^\dn=-(\tau(u)-1-\omega)\,\varrho,\qquad t<0 .\]
-The continuations of $R$ from $z<0$ to $z>0$ above $\rmi$ and below $-\rmi$ are $R^+=s^{-1}(R-P)$ and $R^-$ with $TR^-=s^{-1}(TR-P)$ \cite[(2.1)]{Stokes}. Since $Ts^{-1}=\omega^{-1}s^{-1}T$,
-\[R^+=\omega^{-1}R^-+\omega^{-1}T^{-1}s^{-1}(1-T)P=\omega^{-1}\bigl(R^-+fs^{-1}P\bigr),\qquad\text{i.e.}\qquad\varrho^+=\omega^{-1}(\varrho^-+p),\quad t>0 .\]
+The continuations of $R$ from $z<0$ to $z>0$ above $\rmi$ and below $-\rmi$ are $R^+=T^{-1}(R-P)$ and $R^-$ with $\varOmega R^-=T^{-1}(\varOmega R-P)$ \cite[(2.1)]{Stokes}. Since $\varOmega T^{-1}=\omega^{-1}T^{-1}\varOmega$,
+\[R^+=\omega^{-1}R^-+\omega^{-1}\varOmega^{-1}T^{-1}(1-\varOmega)P=\omega^{-1}\bigl(R^-+fT^{-1}P\bigr),\qquad\text{i.e.}\qquad\varrho^+=\omega^{-1}(\varrho^-+p),\quad t>0 .\]
 Let $\varrho^\pm$ now denote the functions on all sheets which are equal to $\varrho$ at $\arg t=\pm\pi$. The turn takes $\varrho^+$ to $\varrho^-$ and $p$ to $p-(\tau-1-\omega)\varrho^-$. So it takes $\varrho^-=\omega\varrho^+-p$ to $-p+(\tau-1)\varrho^-$. This matrix on $(p,\varrho^-)$ has the trace $\tau(u)=\omega^u+\omega^{1-u}$ and the determinant $\omega$.
 \end{proof}
 \begin{lemma}\label{lem:blocks}
@@ -295,12 +292,12 @@ In \eqref{eq:ser} $m_0=m_1=0$. There is a function $\phi(u)$, holomorphic for $\
 \begin{equation}\label{eq:hm}
 h_m=\phi(u)\sum_{|k|\le2m}c^{(m)}_k\,\psi_{nu+k},
 \end{equation}
-where $c_k^{(m)}$ are the coefficients of Definition~\ref{def:g} for $v=u$, and $\varrho_0$ is a multiple of $\rho_{nu}$.
+where $c_k^{(m)}$ are the coefficients \eqref{eq:ck} for $v=u$, and $\varrho_0$ is a multiple of $\rho_{nu}$.
 \end{lemma}
 \begin{proof}
 By Lemma~\ref{lem:turn} the exponents of $h_m$ and $\varrho_m$ at $t=0$ are in $nu+\bbZ$ and $n-1-nu+\bbZ$. Let a multiple of $\psi_{nv}$ or $\rho_{nv}$, $E_v=E_u+2m$, be a term of $h_m$ or $\varrho_m$ with these exponents. With
 \begin{equation}\label{eq:eta}
-\eta_v=v-\frac{n-1}{2n},\qquad E_v=n\eta_v^2+\mathrm{const}
+\eta_v=v-\frac{n-1}{2n},\qquad E_v=n\eta_v^2+\mathrm{conTt}
 \end{equation}
 we get $\eta_v=\pm(\eta_u+\frac rn)$, $r\in\bbZ$, so $2r\eta_u+\frac{r^2}n=2m$. Since $\eta_u\notin\bbR$, $r=0$ and $m=0$. In particular the lowest terms in \eqref{eq:ser} have $m=0$, and for $m\ge1$ the solution of \eqref{eq:K} with these exponents, bounded at $+\infty$, is unique.
 
@@ -310,9 +307,9 @@ The operator on the left of \eqref{eq:K} multiplies $\psi_{nu+k}$ by $k(k+2nu+1-
 \end{proof}
 
 \subsection{Connection between \texorpdfstring{$z>0$ and $z<0$}{z>0 and z<0}}
-The definition of $R$ gives $m_c=sm_c^\up+(1-s)^2R_c$ for $z<0$. By Lemma~\ref{lem:rel}(b) $(1-s)^2R=\omega a(T^{-1}-1)\,\Xi\varrho$, so by \eqref{eq:eps} for $z<0$
+The definition of $R$ gives $P=TP^\up+(1-T)^2R$ for $z<0$. By Lemma~\ref{lem:rel}(b) $(1-T)^2R=\omega a(\varOmega^{-1}-1)\,\Xi\varrho$, so by \eqref{eq:eps} for $z<0$
 \begin{equation}\label{eq:conn}
-p(u)=\sum_{v\in\{u-1,u,u+1\}}s_{uv}L_v,\qquad L_v=p^\up(v)+\varepsilon_{uv}\,\varrho(v),
+p(u)=\sum_{v\in\{u-1,u,u+1\}}T_{uv}L_v,\qquad L_v=p^\up(v)+\varepsilon_{uv}\,\varrho(v),
 \end{equation}
 where $p^\up(v)$ is given by \eqref{eq:ser} with $\arg t=\pi$. We compare this with \eqref{eq:ser} for $z>1$ as $\lambda\to0$ at fixed $z$. Let $\Lambda_v=v+nv^2$. Then
 \begin{equation}\label{eq:Lam}
@@ -354,7 +351,7 @@ We eliminate $K$. By $\Gamma(\zeta)\Gamma(1-\zeta)=\pi/\sin\pi\zeta$ and $\rme^{
 \end{equation}
 From $\Gamma_2(\zeta+n)=\sqrt{2\pi}\,\Gamma_2(\zeta)/\Gamma(\zeta)$ and the duplication formula it follows that $(\pi n)^{-E_u}\gamma_u$ satisfies the same equation. So $\chi(u)=(\pi n)^{E_u}\phi(u)/\gamma_u$ has the period $1$.
 
-\emph{Duality.} Let $\delta=s^{-1}s_1$ be the shift $u\to u+1-\frac1n$. Then $\Lambda\tilde D\Lambda^{-1}=\delta D\delta^{-1}$. By Lemma~\ref{lem:rel}(c) the operator $a^{-1}a_1\Xi\delta^{-1}$ diagonalizes $\Lambda\tilde A\Lambda^{-1}$. It is of the form $1+\dots$, where the dots contain positive shifts, since $a^{-1}=s^{-1}(1+\dots)$ and $a_1=s_1(1+\dots)$. So it equals $\Lambda\tilde\Xi\Lambda^{-1}$, and the duality of modes $P_\beta(\cdot\,;x)=\frac1na_1^{-1}a\Lambda P_{4/\beta}(\cdot\,;nx)$ becomes
+\emph{Duality.} Let $\delta=T^{-1}T_1$ be the shift $u\to u+1-\frac1n$. Then $\Lambda\tilde D\Lambda^{-1}=\delta D\delta^{-1}$. By Lemma~\ref{lem:rel}(c) the operator $a^{-1}a_1\Xi\delta^{-1}$ diagonalizes $\Lambda\tilde A\Lambda^{-1}$. It is of the form $1+\dots$, where the dots contain positive shifts, since $a^{-1}=T^{-1}(1+\dots)$ and $a_1=T_1(1+\dots)$. So it equals $\Lambda\tilde\Xi\Lambda^{-1}$, and the duality of modes $P_\beta(\cdot\,;x)=\frac1na_1^{-1}a\Lambda P_{4/\beta}(\cdot\,;nx)$ becomes
 \[p=\tfrac1n\,\delta^{-1}\Lambda\tilde p,\qquad\text{i.e.}\qquad p(u;x)=\tfrac1n\,\tilde p\bigl(1+n(u-1);nx\bigr).\]
 At $4/\beta$ and $nx$ the variable $\lambda$ is replaced by $\lambda/n$. So \eqref{eq:block} gives the second formula \eqref{eq:gdual} and $\phi(u)=n^{-1-E_u}\tilde\phi(1+n(u-1))$. The first formula \eqref{eq:gdual} follows from the homogeneity of $\Gamma_2$, which relates $\Gamma_2(\zeta\,|\,1,\frac1n)$ to $\Gamma_2(n\zeta\,|\,1,n)$. Together they give $\chi(u)=\tilde\chi(1+n(u-1))$. Since $\tilde\chi$ has the period $1$, $\chi$ has the period $\frac1n$. A holomorphic function in a half-plane with the periods $1$ and $\frac1n$ is constant for irrational $n$.
 \end{proof}
@@ -374,7 +371,7 @@ where $|\arg\lambda'|\le\frac\pi2$ suffices because $g_u$ is even, and $P$ is es
 For $0<|y|\le1$ and $u=M+\rmi y$ the entries of $\Xi$ and $\Xi^{-1}$ at $(u,u+j+\frac ln)$ are bounded by $C\rme^{C(M+j+l)^2}$ and have limits as $y\to0$. The limits are zero for $l\ge1$.
 \end{lemma}
 \begin{proof}
-The divisors in \eqref{eq:rec} are $\omega^j-1$ and $1-\omega^{1-j-2u}$. By $|r\rme^{\rmi\mu}-1|\ge\frac12|\rme^{\rmi\mu}-1|$ and \eqref{eq:D} they are at least $\rme^{-C(M+j+1)}$ if $2M+j\neq1$. In the case $M=0$, $j=1$ the divisor cancels, $a_1(u)=2(1-\omega^{u+1})/\bigl((\omega-1)(1+\omega^u)\bigr)$. So a product of at most $j$ factors gives the bound for $\Xi_n$. For $\Xi_1$ the divisors at $u+\frac in$ are $\tilde\omega^l-1$ and $1-\tilde\omega^{-1-l-2i}\rme^{-4\pi\rmi u}$, which do not vanish for $l\ge1$, $i\ge0$, and the factor $\tilde\omega-T_1$ in \eqref{eq:rec} tends to zero as $y\to0$. The entries of $\Xi^{-1}$ satisfy recursions with the same divisors and factors.
+The divisors in \eqref{eq:rec} are $\omega^j-1$ and $1-\omega^{1-j-2u}$. By $|r\rme^{\rmi\mu}-1|\ge\frac12|\rme^{\rmi\mu}-1|$ and \eqref{eq:D} they are at least $\rme^{-C(M+j+1)}$ if $2M+j\neq1$. In the case $M=0$, $j=1$ the divisor cancels, $a_1(u)=2(1-\omega^{u+1})/\bigl((\omega-1)(1+\omega^u)\bigr)$. So a product of at most $j$ factors gives the bound for $\Xi_n$. For $\Xi_1$ the divisors at $u+\frac in$ are $\tilde\omega^l-1$ and $1-\tilde\omega^{-1-l-2i}\rme^{-4\pi\rmi u}$, which do not vanish for $l\ge1$, $i\ge0$, and the factor $\tilde\omega-\varOmega_1$ in \eqref{eq:rec} tends to zero as $y\to0$. The entries of $\Xi^{-1}$ satisfy recursions with the same divisors and factors.
 \end{proof}
 \begin{proof}[End of the proof of Theorem~\ref{thm:main}]
 By the two lemmas we can pass to the limit $y\to0$ in $p=\Xi^{-1}P$ at $z=+\infty$. The limit from $\pm y>0$ is
@@ -390,7 +387,7 @@ Finally, the entries of $\Xi$ and $\Xi^{-1}$ at integers are inverse matrices, a
 
 \appendix
 \section{Modes at small \texorpdfstring{$x$}{x}}\label{app:small}
-Let $Y\neq0$, $\rho\in\bbR$, $0<\delta<\pi$, and let $\|\cdot\|$ be the norm of $L^2(\bbR+\rmi Y,\rme^{2\rho\Re c}|\rmd c|)$. On this space $s^{\pm1}$, $(1-s)^{-1}$, $T^{\pm1}$ are bounded. Let $|\arg\lambda|\le\pi-\delta$ and $\psi=-\frac12\arg\lambda$. The lines $\pm\rmi+\rme^{\rmi\psi}\bbR$ cut the plane into a strip $S_0$ and half-planes $S_\pm$. On $S_\pm$ let $v=m_c$ be continued from $S_0$ through the right half-lines and $R=R_c$ through the left ones. On the right half-lines $\Re t\ge\epsilon|t|-C|\lambda|$ and on the left ones $\Re t\le-\epsilon|t|+C|\lambda|$, $t=\lambda z$, $\epsilon=\sin\frac\delta2$. Let $R^\circ=\rme^{-t}R$ and
+Let $Y\neq0$, $\rho\in\bbR$, $0<\delta<\pi$, and let $\|\cdot\|$ be the norm of $L^2(\bbR+\rmi Y,\rme^{2\rho\Re c}|\rmd c|)$. On this space the operators $T^{\pm1}$, $(1-T)^{-1}$, $\varOmega^{\pm1}$ are bounded. Let $|\arg\lambda|\le\pi-\delta$ and $\psi=-\frac12\arg\lambda$. The lines $\pm\rmi+\rme^{\rmi\psi}\bbR$ cut the plane into a strip $S_0$ and half-planes $S_\pm$. On $S_\pm$ let $v=m_c$ be continued from $S_0$ through the right half-lines and $R=R_c$ through the left ones. On the right half-lines $\Re t\ge\epsilon|t|-C|\lambda|$ and on the left ones $\Re t\le-\epsilon|t|+C|\lambda|$, $t=\lambda z$, $\epsilon=\sin\frac\delta2$. Let $R^\circ=\rme^{-t}R$ and
 \[G(\lambda)=\sup\bigl(\|v\|+(1+|t|)^{2-n}\|R^\circ\|\bigr)\]
 over the three pieces without the discs $|z\mp\rmi|<\frac12$. It is finite by the definition of admissible columns.
 \begin{proposition}\label{prop:small}
@@ -399,16 +396,16 @@ There is $C=C(n,Y,\rho,\delta)$ with $G(\lambda)\le C|\lambda|^{-C}$ for $0<|\la
 \begin{proof}
 Constants do not depend on $\lambda$.
 
-\emph{(i) Extension.} For $z_0$ in a piece, $v$ and $R^\circ$ extend from the piece to the disc of radius $c_1(1+|z_0|)$ about $z_0$, with $\|v\|\le CG$, $\|R^\circ\|\le CG(1+|\lambda z_0|)^{n-2}$. Beyond a left half-line $v$ is by the relations of an admissible column a bounded combination of $v$, $R$ and $TR$ there, and $\|R\|\le G\,|\rme^t|(1+|t|)^{n-2}\le CG$. Beyond a right half-line $R^\circ$ is a bounded combination of $R^\circ$ and $\rme^{-t}v$, and $|\rme^{-t}|\le C\rme^{-\epsilon|t|}\le C(1+|t|)^{n-2}$. By Cauchy's estimate
+\emph{(i) Extension.} For $z_0$ in a piece, $v$ and $R^\circ$ extend from the piece to the disc of radius $c_1(1+|z_0|)$ about $z_0$, with $\|v\|\le CG$, $\|R^\circ\|\le CG(1+|\lambda z_0|)^{n-2}$. Beyond a left half-line $v$ is by the relations of an admissible column a bounded combination of $v$, $R$ and $\varOmega R$ there, and $\|R\|\le G\,|\rme^t|(1+|t|)^{n-2}\le CG$. Beyond a right half-line $R^\circ$ is a bounded combination of $R^\circ$ and $\rme^{-t}v$, and $|\rme^{-t}|\le C\rme^{-\epsilon|t|}\le C(1+|t|)^{n-2}$. By Cauchy's estimate
 \[\|\partial_z^iv\|\le CG(1+|z|)^{-i},\qquad\|\partial_z^iR^\circ\|\le CG(1+|t|)^{n-2}(1+|z|)^{-i}.\]
 
-\emph{(ii) Large $t$.} For $|t|\ge3$ we have $\|\partial_zv\|\le CG|\lambda|^{-1}|z|^{-2}$. Indeed, let $\bar v$ be $v$, continued from the right ray, on $|z|>2/|\lambda|$ with a cut along the left ray. Its jump is a bounded operator applied to $R$, $TR$, so it is holomorphic and $\calO(G\rme^{-\epsilon|t|/2})$ near the cut, and the cut can be rotated away from $z$. Cauchy's formula gives
+\emph{(ii) Large $t$.} For $|t|\ge3$ we have $\|\partial_zv\|\le CG|\lambda|^{-1}|z|^{-2}$. Indeed, let $\bar v$ be $v$, continued from the right ray, on $|z|>2/|\lambda|$ with a cut along the left ray. Its jump is a bounded operator applied to $R$, $\varOmega R$, so it is holomorphic and $\calO(G\rme^{-\epsilon|t|/2})$ near the cut, and the cut can be rotated away from $z$. Cauchy's formula gives
 \[\|\bar v(z)-\bar v(\infty)\|\le CG\,\frac{|\lambda|^{-1}}{|z|}+\frac{CG}{|z|}\int\rme^{-\epsilon|\lambda\zeta|/2}|\rmd\zeta|\le\frac{CG}{|t|},\]
-and Cauchy's estimate in discs of radius $c|z|$ gives the derivative. In the left part of $S_0$ the function $v$ is $s\bar v$ plus a bounded operator applied to $R$. In the same way $h=(-t)^{2-n}\rme^{-t}TR$, continued from the left ray and cut along the right one, has the jump $\calO(G\rme^{-\epsilon|t|/2})$, since the two continuations of $TR$ differ by the factor $\omega^{-1}$ up to a bounded operator applied to $v$ \cite[proof of Proposition 6]{Stokes}, and $\omega^{-1}$ is the ratio of the branches of $z^{n-2}$. So $\|\partial_zh\|\le CG|\lambda|^{-1}|z|^{-2}$.
+and Cauchy's estimate in discs of radius $c|z|$ gives the derivative. In the left part of $S_0$ the function $v$ is $T\bar v$ plus a bounded operator applied to $R$. In the same way $h=(-t)^{2-n}\rme^{-t}\varOmega R$, continued from the left ray and cut along the right one, has the jump $\calO(G\rme^{-\epsilon|t|/2})$, since the two continuations of $\varOmega R$ differ by the factor $\omega^{-1}$ up to a bounded operator applied to $v$ \cite[proof of Proposition 6]{Stokes}, and $\omega^{-1}$ is the ratio of the branches of $z^{n-2}$. So $\|\partial_zh\|\le CG|\lambda|^{-1}|z|^{-2}$.
 
 \emph{(iii) Derivative in $\lambda$.} By \eqref{eq:pde} $n\lambda\partial_\lambda v=\partial_z(w\partial_zv)-\lambda w\partial_zv$. The first term is $\calO(G)$ by (i). The second is $\calO(G)$ by (i) for $|t|\le3$ and by (ii) for $|t|\ge3$. For $R^\circ$
 \[n\lambda\partial_\lambda R^\circ=\partial_z(w\partial_zR^\circ)+\lambda w\partial_zR^\circ+(2-n)tR^\circ .\]
-For $|t|\le3$ all terms are $\calO(G)$. For $|t|\ge3$ the first is $\calO(G|t|^{n-2})$. Since $TR^\circ=(-t)^{n-2}h$, the operator $T$ takes the sum of the other two to $(n-2)\lambda z^{-1}TR^\circ+\lambda w(-t)^{n-2}\partial_zh=\calO(G|t|^{n-2})$. The weight in $G$ has a bounded logarithmic derivative with respect to $\ln|\lambda|$. So along a ray $\lambda\partial_\lambda$ of both functions in $G$ is $\calO(G)$, and Gronwall's lemma gives $G(\lambda)\le|\lambda|^{-C}G(\lambda/|\lambda|)$. For $|\lambda|=1$ $G$ is bounded by \cite[Proposition 6]{Stokes}.
+For $|t|\le3$ all terms are $\calO(G)$. For $|t|\ge3$ the first is $\calO(G|t|^{n-2})$. Since $\varOmega R^\circ=(-t)^{n-2}h$, the operator $\varOmega$ takes the sum of the other two to $(n-2)\lambda z^{-1}\varOmega R^\circ+\lambda w(-t)^{n-2}\partial_zh=\calO(G|t|^{n-2})$. The weight in $G$ has a bounded logarithmic derivative with respect to $\ln|\lambda|$. So along a ray $\lambda\partial_\lambda$ of both functions in $G$ is $\calO(G)$, and Gronwall's lemma gives $G(\lambda)\le|\lambda|^{-C}G(\lambda/|\lambda|)$. For $|\lambda|=1$ $G$ is bounded by \cite[Proposition 6]{Stokes}.
 
 The bounds \eqref{eq:small} follow by integration over the line $\Im c=Y$ with the weights $\pm\rho$, $\rho>2\pi|\Im u|$, and Schwarz's inequality.
 \end{proof}
@@ -416,7 +413,7 @@ The bounds \eqref{eq:small} follow by integration over the line $\Im c=Y$ with t
 \section{Verification scripts}\label{app:scripts}
 The following scripts, distributed with this paper, check the results. None of the proofs relies on numerical values.
 \begin{description}
-\item[\texttt{algebra.py}] The identities between Laurent polynomials in Section~\ref{sec:alg}, in exact arithmetic with symbolic $\omega$ and $T$, and the relation for $\psi_\sigma''-\psi_\sigma'$ in the proof of Lemma~\ref{lem:blocks}, coefficient by coefficient at rational points.
+\item[\texttt{algebra.py}] The identities between Laurent polynomials in Section~\ref{sec:alg}, in exact arithmetic with symbolic $\omega$ and $\varOmega$, and the relation for $\psi_\sigma''-\psi_\sigma'$ in the proof of Lemma~\ref{lem:blocks}, coefficient by coefficient at rational points.
 \item[\texttt{small\_x.py}] The coefficients \eqref{eq:rec} as eigenvectors of $A$; the shift \eqref{eq:shift} and the duality \eqref{eq:gdual}; Lemma~\ref{lem:leg}; the sums $\sum_M\bbP(X=M)=1$ and $\sum_MM\,\bbP(X=M)=x$ from \eqref{eq:prob}; the duality of $P_\beta(u;x)$ at complex $u$ from \eqref{eq:main}. All for two irrational values of $n$.
 \end{description}
 

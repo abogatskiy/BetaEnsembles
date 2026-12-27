@@ -1,0 +1,298 @@
+\pdfoutput=1
+\documentclass[12pt,english]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[verbose,tmargin=2cm,bmargin=2cm,lmargin=1.6cm,rmargin=1.6cm]{geometry}
+\usepackage{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{txfonts}
+\usepackage{macros}
+\usepackage[activate={true,nocompatibility},final,verbose=silent,tracking=true,kerning=true,spacing=true,factor=1100,stretch=20,shrink=20]{microtype}
+\UseMicrotypeSet[protrusion]{basictext}
+\microtypecontext{spacing=nonfrench}
+\DisableLigatures[N]{encoding = *, family = *}
+\usepackage{tikz}
+\usepackage[footnotesize]{caption}
+\captionsetup{width=0.7\textwidth}
+\captionsetup[figure]{name=Fig.}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\nouppercase\rightmark}
+\rhead{\nouppercase\leftmark}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{\smallskipamount}
+\setlength{\parindent}{0pt}
+\usepackage[unicode=true,pdfusetitle,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,pdfborder={0 0 1},colorlinks=true]{hyperref}
+\input{bibstyle}
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\providecommand{\rmd}{\mathrm d}
+\newcommand{\Sine}{\mathrm{Sine}}
+\newcommand{\up}{{\uparrow}}\newcommand{\dn}{{\downarrow}}
+\renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
+
+
+\title{Steepest descent for the Riemann--Hilbert problem of the \texorpdfstring{$\Sine_\beta$}{Sine-beta} process at every \texorpdfstring{$\beta>0$}{beta>0}}
+\author{Alexander Bogatskiy}\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+The generating function $\bbE[s^X]$ of the number of points of the $\Sine_\beta$ process in an interval is described by a Riemann--Hilbert problem with operator-valued jumps. We carry out the formal steepest descent analysis of this problem for long intervals and every $\beta>0$. For a fixed $s$, on functions of the branch $c$ of $\ln s$, the outer model is a power, the local solutions at the two ends of the contour are Kummer functions, and the shift operator in the jump is the difference of their indices. The matching is a difference equation in $c$ for the leading coefficient, which is solved by the Fisher--Hartwig constant $C_\beta(c)^2$. We show that the formal solution exists to all orders and gives the complete known large-interval expansion. If $\ln s$ is proportional to the length, the outer model is an explicit product of powers of theta functions on an elliptic curve, and the shift operator is a translation by a period.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{Setting}
+Let $\beta>0$, $n=\beta/2$, $\kappa=4/\beta$. Let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$~\cite{KS,VV}, and $F_\beta(x;s)=\bbE[s^X]$. Let $\sigma=2\pi x$, $\lambda=\pi nx$ and $w=1+z^2$. For every $s\ne0$ and $x>0$ the function $F_\beta$ is a sum over the branches of $\ln s$~\cite[Theorem 1]{Exact},
+\begin{equation}\label{eq:sum}
+F_\beta(x;\rme^{-2\pi\rmi b})=\sum_{k\in\bbZ}M_\beta(b+k;x),\qquad M_\beta(c;x)\sim C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\sum_{i\ge0}\frac{c_i(\kappa,c)}{\sigma^i},\quad x\to\infty,
+\end{equation}
+where $c_i(\kappa,c)$ are polynomials in $c$, $c_0=1$, and
+\begin{equation}\label{eq:C}
+C_\beta(c)=\lim_{N\to\infty}N^{2c^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma(1+nj)^2}{\Gamma(1+nj+c)\,\Gamma(1+nj-c)} .
+\end{equation}
+Here $M_\beta(c;x)=m_c(\lambda,+\infty)$, and the \emph{mode} $m_c(\lambda,z)$ is the solution of the backward equation
+\begin{equation}\label{eq:pde}
+n\lambda\,\partial_\lambda f=\partial_z(w\,\partial_zf)-\lambda w\,\partial_zf,\qquad\lambda>0,\ z\in\bbR,
+\end{equation}
+with $m_c(\lambda,-\infty)=\rme^{-2\pi\rmi c}m_c(\lambda,+\infty)$ and with the single exponential $\rme^{-\rmi c\sigma}$ in its large-$\lambda$ asymptotics.
+
+\paragraph{The RH problem.} The modes solve a Riemann--Hilbert (RH) problem in $z$ at a fixed $\lambda$~\cite{AllBeta}. We write it on functions of $c$ on a line $\bbR+\rmi y$, $y\ne0$. Let
+\begin{equation}\label{eq:ST}
+(Sf)(c)=\rme^{-2\pi\rmi c}f(c),\qquad(Tf)(c)=f(c-n),\qquad A=\begin{pmatrix}S^{-1}&-S^{-1}(1-S)^2\\S^{-1}&2-S^{-1}\end{pmatrix}.
+\end{equation}
+The unknown is a column $(v_c(z),R_c(z))$, analytic in the plane cut along $\rmi[1,\infty)$ and $-\rmi[1,\infty)$, with at most logarithmic singularities at $\pm\rmi$. The values from the right and from the left satisfy
+\begin{equation}\label{eq:jumps}
+\binom vR_{\!\mathrm{right}}=A\binom vR_{\!\mathrm{left}}\ \text{on }\rmi(1,\infty),\qquad\binom v{TR}_{\!\mathrm{right}}=A\binom v{TR}_{\!\mathrm{left}}\ \text{on }-\rmi(1,\infty).
+\end{equation}
+So the column $(v,R)$ itself has different jumps on the two half-lines, $A$ and $\diag(1,T)^{-1}A\,\diag(1,T)$.
+At infinity $v=\calO(1)$ and $R=\calO(\rme^{\lambda z}z^{n-2})$, in the sectors given in~\cite[(1.5)]{AllBeta}. The modes are a solution with $v_c=m_c$.
+
+\subsection{The question, and earlier work}
+For $\beta=2$ the problem reduces to the $2\times2$ RH problem of the sine kernel~\cite{IIKS}. Its large-$x$ asymptotics is found by the steepest descent method of Deift and Zhou~\cite{DZ}, and the local solutions at jump singularities are confluent hypergeometric functions, see~\cite{DIK}. For rational $\beta/2=p/q$ the operators in~\eqref{eq:jumps} can be replaced by $q\times q$ matrices. For irrational $\beta/2$ no finite size is possible. We ask whether the method applies to the operator problem directly, so that all $\beta$ are treated at once. The steepest descent method was applied to operator-valued RH problems by Kamvissis~\cite{Kamvissis} and by Its and Kozlowski~\cite{ItsKoz}, for Fredholm determinants of quantum integrable models.
+
+The expansion~\eqref{eq:sum} itself is known: for $F_\beta$ from the backward equation and loop equations~\cite{LargeX}, and in a preprint of Matuzas~\cite{Matuzas}. The constant $C_\beta(c)^2$ is that of a conjecture of Forrester and Frankel~\cite{FF}. Here the expansion and the constant are derived from the jumps~\eqref{eq:jumps} alone.
+
+\subsection{Main results}
+At $z=\pm\rmi$ let $\zeta=\lambda(z\mp\rmi)$ and
+\begin{equation}\label{eq:F}
+F^\pm_c(\zeta)=\binom{U(\mp c,1,\zeta)}{\pm\frac{\rmi}{2\pi}\rme^{\rmi\pi c}\,\Gamma(1\pm c)^2\,\rme^\zeta\,U(1\pm c,1,-\zeta)},
+\end{equation}
+where $U$ is Kummer's function, $\zeta$ is in the plane cut along $\pm\rmi(0,\infty)$, $\arg\zeta=0$ for $\zeta>0$ and $\arg(-\zeta)=0$ for $\zeta<0$. By Lemma~\ref{lem:local} below these columns satisfy the jump conditions~\eqref{eq:jumps} exactly, $F^+_c$ that of $(v,R)$ at $\rmi$ and $F^-_c$ that of $(v,TR)$ at $-\rmi$.
+\begin{definition}\label{def:formal}
+A \emph{formal solution} of the RH problem is a pair
+\begin{equation}\label{eq:outer}
+\begin{aligned}
+v_c(z)&=B(c)\Bigl(\frac{z-\rmi}{z+\rmi}\Bigr)^c\sum_{k\ge0}\frac{V_k(c,z)}{\lambda^k},\\
+R_c(z)&=K(c)\,\rme^{\lambda z}(\rmi-z)^{-c-1}(-z-\rmi)^{c+n-1}\sum_{k\ge0}\frac{W_k(c,z)}{\lambda^k},
+\end{aligned}
+\end{equation}
+where $V_0=W_0=1$, $V_k$ and $W_k$ are polynomials in $\frac1{z-\rmi}$ and $\frac1{z+\rmi}$, and $B(c),K(c)\ne0$ may depend on $\lambda$, with the following property. Near $z=\rmi$ the column $(v_c,R_c)$, and near $z=-\rmi$ the column $(v_c,R_{c-n})$, is the expansion for $\zeta\to\infty$ of
+\begin{equation}\label{eq:local}
+g\cdot\Bigl(E_1\,F_c^\pm(\zeta)+\frac{E_2}\lambda\,\zeta\partial_\zeta F_c^\pm(\zeta)\Bigr),
+\end{equation}
+where $E_1$, $E_2$ are formal series in $\lambda^{-1}$ whose coefficients are functions of $z$ analytic at $\pm\rmi$, and $g$ does not depend on $z$.
+\end{definition}
+The powers in~\eqref{eq:outer} have the branches with $\arg(z\mp\rmi)\to0$ as $z\to+\infty$, and $\arg(\rmi-z),\arg(-z-\rmi)\to0$ as $z\to-\infty$. The factor of $R_c$ has the order $\rme^{\lambda z}z^{n-2}$ at infinity. By the same lemma~\eqref{eq:local} is the general form of a solution near $\pm\rmi$.
+
+In~\eqref{eq:outer} the exponent of $R_c$ at $\rmi$ belongs to the index $c$, and its exponent at $-\rmi$ to the index $c+n$. So at $-\rmi$ the function $v_c$ is matched with $R_{c-n}=(TR)_c$. This is the role of the operator $T$ in~\eqref{eq:jumps}.
+\begin{theorem}\label{thm:formal}
+Let $n>0$.
+\begin{enumerate}
+\item[\textup{(i)}] The leading terms of~\eqref{eq:outer} can be matched with~\eqref{eq:local} if and only if
+\begin{equation}\label{eq:N}
+\frac{B(c)}{B(c-n)}=\Bigl(\frac{\Gamma(1+c-n)}{\Gamma(1-c)}\Bigr)^2\rme^{-2\rmi\lambda}(2\lambda)^{2n-4c}
+\end{equation}
+and $K(c)=\frac\rmi{2\pi}\rme^{\rmi\pi(2c+n-1)/2}\,2^{2-n}\,\Gamma(1+c)^2\,\rme^{-\rmi\lambda}(2\lambda)^{-1-2c}B(c)$.
+\item[\textup{(ii)}] For every such $B$ there is a unique formal solution for which the $V_k$, $W_k$ are polynomials in $c$ and $V_k(0,\infty)=0$ for $k\ge1$. Every formal solution with the same $B$ is its product with a formal series in $\lambda^{-1}$ with $n$-periodic coefficients and leading term $1$.
+\end{enumerate}
+\end{theorem}
+The function
+\begin{equation}\label{eq:Nsol}
+B(c)=C_\beta(c)^2\,\rme^{-\rmi c\sigma}\,\sigma^{-\kappa c^2}
+\end{equation}
+satisfies~\eqref{eq:N}, and the general solution is its product with an $n$-periodic function. Indeed, with $\sigma=2\lambda/n$ the exponential and the powers of $\lambda$ agree, and the product in~\eqref{eq:C} telescopes:
+\[\frac{C_\beta(c)}{C_\beta(c-n)}=\lim_{N\to\infty}N^{2c-n}\,\frac{\Gamma(1+c-n)\,\Gamma(1+nN-c)}{\Gamma(1-c)\,\Gamma(1+n(N-1)+c)}=n^{n-2c}\,\frac{\Gamma(1+c-n)}{\Gamma(1-c)} .\]
+\begin{theorem}\label{thm:exp}
+Let $B$ be given by~\eqref{eq:Nsol}. The formal solution of Theorem~\ref{thm:formal}(ii) satisfies the backward equation~\eqref{eq:pde}, and
+\[V_k(c,\infty)=\bigl(\tfrac n2\bigr)^kc_k(\kappa,c),\qquad k\ge0 .\]
+\end{theorem}
+So the value of $v_c$ at $z=+\infty$ is the expansion~\eqref{eq:sum} of $M_\beta(c;x)$.
+
+\paragraph{Remark (periodic factors).} The factors in Theorem~\ref{thm:formal} are unavoidable, since the solutions of the RH problem at a fixed $\lambda$ form a space of dimension $n$ in the sense of the trace of the rotation algebra~\cite[Theorem 4]{AllBeta}. At a fixed $\lambda$ the modes are selected by their behavior as $\Re c\to\pm\infty$~\cite[Theorem 5]{XProblem}.
+
+\subsection{Small $s$}\label{sec:small}
+Let now $s=\rme^{-\tau\lambda}$ with a fixed $0<\tau<1$, i.e.\ $c=-\rmi\tau\lambda/2\pi$ and its shifts by bounded real numbers. Let $\mathrm K,\mathrm E$ and $\mathrm K',\mathrm E'$ be the complete elliptic integrals with the parameters $1-a^2$ and $a^2$, where $0<a<1$ is the solution of
+\begin{equation}\label{eq:a}
+\tau=\mathrm E-a^2\mathrm K=\int_a^1\sqrt{\frac{t^2-a^2}{1-t^2}}\,\rmd t .
+\end{equation}
+In the plane cut along the slits $\pm\rmi[a,1]$ let $\rho(z)=\sqrt{(z^2+a^2)/(z^2+1)}$, $\rho(\infty)=1$. For $\Re z>0$ we define
+\begin{equation}\label{eq:uh}
+u(z)=\mathrm K-\int_z^{+\infty}\!\frac{\rmd\zeta}{(\zeta^2+1)\,\rho(\zeta)},\qquad h(z)=-\int_z^{+\infty}\frac{1-\rho(\zeta)}2\,\rmd\zeta,\qquad G(\tau)=\frac1\pi\int_0^\tau\bigl((1-a^2)\mathrm K'-\mathrm E'\bigr)\rmd\tau,
+\end{equation}
+and continue $u$, $h$ to $\Re z\le0$ through the gap $\rmi(-a,a)$. The function $u$ maps the plane without $\pm\rmi[a,\infty)$ onto the strip $|\Re u|<\mathrm K$, $|\Im u|<\mathrm K'$, and $z$ is an elliptic function of $u$ with the periods $2\mathrm K$, $4\rmi\mathrm K'$. Let $\vartheta(x)=\sum_{j\in\bbZ}(-1)^j\rme^{-2\pi j^2\mathrm K'/\mathrm K}\rme^{2\rmi jx}$ and
+\begin{equation}\label{eq:model}
+v_c=B(c)\,\rme^{\lambda h}\,\frac{\varPsi(u)}{\varPsi(\mathrm K)},\qquad
+\varPsi(u)=\vartheta\Bigl(\frac{\pi(u-\mathrm K)}{2\mathrm K}\Bigr)^{2-n}\vartheta\Bigl(\frac{\pi u}{\mathrm K}\Bigr)^{-1/2},\qquad B(c)=\rme^{\lambda^2G(\tau)/n+\lambda(1-\frac1n)\tau/2} .
+\end{equation}
+\begin{theorem}\label{thm:small}
+Let $n>0$ and $0<\tau<1$. The function~\eqref{eq:model} is a solution of the outer model of the RH problem:
+\begin{enumerate}
+\item[\textup{(i)}] $v_c\to B(c)$ as $z\to+\infty$, $v_c\to s\,B(c)$ as $z\to-\infty$, and $v_c=\calO(|z-e|^{-1/4})$ at $e=\pm\rmi a,\pm\rmi$.
+\item[\textup{(ii)}] The continuation $R_c$ of $v_c$ from the right through the upper slit has no singularities outside of the slits, and $R_c=\calO(\rme^{\lambda z}z^{n-2})$ as $z\to\infty$.
+\item[\textup{(iii)}] The continuation of $R_{c-n}$ from the left through the lower slit is $v_c\,(1+\calO(\lambda^{-1}))$.
+\end{enumerate}
+\end{theorem}
+Property (iii) is the condition of the operator $T$ in~\eqref{eq:jumps}: a circuit of both slits translates $u$ by the period $4\rmi\mathrm K'$ and $c$ by $n$. The parameter $\beta$ occurs only as this shift, in the exponent $2-n$, and in $B(c)$. The formula for $B(c)$ is a consequence of (iii), up to a factor which changes by $1+\calO(\lambda^{-1})$ when $c$ is replaced by $c-n$.
+
+\paragraph{Remark (theta function in $x$).} At $z=+\infty$ the sum~\eqref{eq:sum} of the terms $B(c+k)$ is, up to a factor of order $\rme^{\calO(\ln\lambda)}$ which is asymptotically the same for all $k$,
+\[F_\beta(x;\rme^{-\tau\lambda})\approx\rme^{\lambda^2G/n+\lambda(1-\frac1n)\tau/2}\sum_{k\in\bbZ}\exp\Bigl(2\pi\rmi k\Bigl(\frac{\lambda G'}n+\frac{n-1}{2n}\Bigr)-\frac{2\pi^2k^2}n\,G''\Bigr),\qquad G''=\frac{\mathrm K'}{\pi\mathrm K} .\]
+This is a formal derivation of a known result. A complete expansion with proof is given by Matuzas~\cite[Theorem 6.3]{Matuzas}, with the leading terms of the modes at every angle found from transport equations (Section 4 there), and for $\beta=2$ the asymptotics is found by Bothner, Deift, Its and Krasovsky~\cite{BDIK}.
+
+\paragraph{Open problem.} The theorems concern formal solutions and the outer model. In the usual scheme one compares the exact solution with the formal one and solves a singular integral equation with a small kernel. Here this requires estimates uniform in $c$, although the coefficients $c_k(\kappa,c)$ grow with $c$, and a selection of the solution that is uniform in $\lambda$. For $z=+\infty$ and fixed $s$ the expansion is known to be asymptotic by~\cite{LargeX,Exact}.
+
+\paragraph{Organization.} Section~\ref{sec:local} treats the neighborhoods of $\pm\rmi$. Sections~\ref{sec:formal} and~\ref{sec:exp} prove Theorems~\ref{thm:formal} and~\ref{thm:exp}. Section~\ref{sec:ell} derives the outer model for small $s$ and proves Theorem~\ref{thm:small}. Appendix~\ref{app:scripts} lists verification scripts.
+
+\section{Local solutions}\label{sec:local}
+\begin{lemma}\label{lem:local}
+The columns $F_c^\pm$ and $\zeta\partial_\zeta F_c^\pm$ satisfy $y_{\mathrm{right}}=A\,y_{\mathrm{left}}$ on $\pm\rmi(0,\infty)$. Every solution of this condition near $\zeta=0$ with at most logarithmic singularity at $0$ is $E_1F_c^\pm+E_2\,\zeta\partial_\zeta F_c^\pm$ with $E_1$, $E_2$ analytic at $0$.
+\end{lemma}
+\begin{proof}
+We consider $F^+_c=(f,r)$; for $F^-_c$ one replaces $\rmi$ by $-\rmi$ and exchanges the directions of the continuation. Let $s=\rme^{-2\pi\rmi c}$. The solutions of Kummer's equation with $b=1$ have the form $h_1+h_2\ln\zeta$ with entire $h_1,h_2$. So the continuation $\mu$ around $0$ satisfies $(\mu-1)^2=0$, i.e.\ $\mu^2=2\mu-1$. Let $\mu$ have the direction for which $\mu f$ on $\zeta<0$ is the continuation of $f|_{\zeta>0}$ through the upper half-plane. We claim that
+\begin{equation}\label{eq:r}
+r=\frac{f-s\,\mu f}{(1-s)^2} .
+\end{equation}
+Then $\mu f=s^{-1}\bigl(f-(1-s)^2r\bigr)$ and
+\[\mu r=\frac{(1-2s)\,\mu f+s\,f}{(1-s)^2}=s^{-1}f+(2-s^{-1})\,r,\]
+and these two equations are the jump condition.
+
+To prove~\eqref{eq:r} let $\zeta<0$, so that $\arg\zeta=-\pi$ for $f$. For $b=1$ we have $\mu f=f-\frac{2\pi\rmi}{\Gamma(-c)}\,M(-c,1,\zeta)$ with Kummer's function $M$, and
+\[M(-c,1,\zeta)=\rme^{\rmi\pi c}\Bigl(\frac{f(\zeta)}{\Gamma(1+c)}-\frac{\rme^\zeta\,U(1+c,1,-\zeta)}{\Gamma(-c)}\Bigr) .\]
+Since $\Gamma(-c)\Gamma(1+c)=-\pi/\sin\pi c$ and $2\rmi\sin(\pi c)\,\rme^{\rmi\pi c}s=1-s$, the terms with $f$ in $f-s\mu f$ cancel. The rest is
+\[f-s\,\mu f=-\frac{2\pi\rmi\,s\,\rme^{\rmi\pi c}}{\Gamma(-c)^2}\,\rme^\zeta\,U(1+c,1,-\zeta),\]
+and $(1-s)^2=-4s\sin^2\pi c$ gives $r$ with the constant in~\eqref{eq:F}.
+
+The operator $\zeta\partial_\zeta$ commutes with the constant jump. The entries of $F^+_c$ are independent solutions of Kummer's equation, so the determinant of the matrix $(F_c^+,\zeta\partial_\zeta F_c^+)$ is a nonzero constant times $\rme^\zeta$. If $y$ satisfies the jump condition, the product of the inverse matrix with $y$ is single valued near $0$ and $\calO(|\ln\zeta|^2)$, hence analytic.
+\end{proof}
+
+In the sectors where the expansions are used, as $\zeta\to\infty$,
+\begin{equation}\label{eq:as}
+\begin{gathered}
+U(\mp c,1,\zeta)\sim\zeta^{\pm c}\sum_{j\ge0}f_j^\pm\zeta^{-j},\qquad\rme^\zeta U(1\pm c,1,-\zeta)\sim\rme^\zeta(-\zeta)^{-1\mp c}\sum_{j\ge0}r_j^\pm\zeta^{-j},\\
+f_j^\pm=\frac{(-1)^j}{j!}\prod_{i<j}(i\mp c)^2,\qquad r_j^\pm=\frac1{j!}\prod_{i<j}(1+i\pm c)^2 .
+\end{gathered}
+\end{equation}
+
+\section{The formal solution}\label{sec:formal}
+\begin{proof}[Proof of Theorem~\ref{thm:formal}]
+\emph{The leading terms.} Near $z=\rmi$ let $t=z-\rmi$, $\zeta=\lambda t$. We divide the rows of~\eqref{eq:local} by the leading terms of~\eqref{eq:as} and choose $g$ such that the first row of~\eqref{eq:outer} becomes $\rho_1\sum_kV_k\lambda^{-k}$ with $\rho_1(t)=(1+\frac t{2\rmi})^{-c}$. The second row becomes $\gamma\rho_2\sum_kW_k\lambda^{-k}$ with $\rho_2(t)=(1+\frac t{2\rmi})^{c+n-1}$ and a constant $\gamma$, where
+\begin{equation}\label{eq:K1}
+\gamma=1\iff K(c)=\frac\rmi{2\pi}\rme^{\rmi\pi(2c+n-1)/2}\,2^{2-n}\,\Gamma(1+c)^2\,\rme^{-\rmi\lambda}(2\lambda)^{-1-2c}B(c).
+\end{equation}
+Let $E_i=\sum_kE_{i,k}\lambda^{-k}$. By~\eqref{eq:as} the terms of order $\lambda^{-k}$ are, with $f_j=f_j^+$, $r_j=r_j^+$ and $E_{i,-1}=0$,
+\begin{equation}\label{eq:order}
+\begin{aligned}
+\rho_1V_k&=\sum_{j=0}^kt^{-j}f_j\bigl(E_{1,k-j}+(c-j)\,E_{2,k-1-j}\bigr),\\
+\gamma\rho_2W_k&=\sum_{j=0}^kt^{-j}r_j\bigl(E_{1,k-j}+t\,E_{2,k-j}-(1+c+j)\,E_{2,k-1-j}\bigr).
+\end{aligned}
+\end{equation}
+For $k=0$ this is $\rho_1=E_{1,0}$, $\gamma\rho_2=E_{1,0}+tE_{2,0}$. An analytic $E_{2,0}$ exists if and only if both sides agree at $t=0$, i.e.\ $\gamma=1$.
+
+Near $z=-\rmi$ the same holds for $(v_c,R_{c-n})$ with $c$, $\rmi$ replaced by $-c$, $-\rmi$ in $\rho_1$, $\rho_2$ and~\eqref{eq:order}, and the condition is
+\begin{equation}\label{eq:K2}
+K(c-n)=-\frac\rmi{2\pi}\rme^{\rmi\pi(2c+1-n)/2}\,2^{2-n}\,\Gamma(1-c)^2\,\rme^{\rmi\lambda}(2\lambda)^{2c-1}B(c).
+\end{equation}
+Eliminating $K$ from~\eqref{eq:K1} and~\eqref{eq:K2} we get~\eqref{eq:N}.
+
+\emph{Higher orders.} Let $k\ge1$, and suppose that the terms of lower orders are found, with $V_i$, $W_i$ polynomial in $c$. In~\eqref{eq:order} the only new functions on the right are $E_{1,k}$ and $E_{1,k}+tE_{2,k}$, which are analytic. So~\eqref{eq:order} determines the principal parts of $V_k$ and $W_k$ at $\rmi$, and with them analytic $E_{1,k}$, $E_{2,k}$ exist if and only if the two expressions for $E_{1,k}(0)$ agree. The same holds at $-\rmi$, where the second row determines the principal part of $W_k(c-n,z)$. Hence $V_k=V_k(c,\infty)+(\text{known})$, $W_k=W_k(c,\infty)+(\text{known})$, and the conditions at $\pm\rmi$ are
+\[W_k(c,\infty)=V_k(c,\infty)+P_k^+(c),\qquad W_k(c-n,\infty)=V_k(c,\infty)+P_k^-(c)\]
+with known polynomials $P_k^\pm$ in $c$. Therefore
+\begin{equation}\label{eq:nk}
+V_k(c,\infty)-V_k(c-n,\infty)=P_k^+(c-n)-P_k^-(c) .
+\end{equation}
+The map $f(c)\mapsto f(c)-f(c-n)$ takes polynomials with $f(0)=0$ bijectively to all polynomials, so there is exactly one polynomial solution with $V_k(0,\infty)=0$.
+
+\emph{Uniqueness.} The product of a formal solution with a series $1+\sum_{k\ge1}a_k(c)\lambda^{-k}$ with $n$-periodic $a_k$ is a formal solution, since $a_k(c-n)=a_k(c)$. Let two formal solutions with the same $B$ agree up to the order $\lambda^{1-k}$. Then the differences of their $V_k$ and $W_k$ have no poles, so they do not depend on $z$, and~\eqref{eq:nk} shows that they are equal to the same $n$-periodic function $a_k$. We multiply one solution by $1+a_k\lambda^{-k}$ and continue with $k+1$.
+\end{proof}
+
+\section{The expansion of the modes}\label{sec:exp}
+\begin{proof}[Proof of Theorem~\ref{thm:exp}]
+Let $\calL=n\lambda\partial_\lambda-\partial_zw\partial_z+\lambda w\partial_z$, so that~\eqref{eq:pde} is $\calL f=0$. The operator $\calL$ commutes with the jumps~\eqref{eq:jumps}. We show that it takes the formal solution to a pair of the same form, and that this pair is zero.
+
+\emph{Local form.} Let $F=F^\pm_c$, $H=\zeta\partial_\zeta F$ and $t=z\mp\rmi$. Kummer's equation is $\partial_\zeta H=H\mp cF$. Therefore
+\[\partial_zF=\frac Ht,\qquad\partial_zH=\lambda(H\mp cF),\qquad\lambda\partial_\lambda F=H,\qquad\lambda\partial_\lambda H=\lambda t(H\mp cF),\]
+where $\partial_\lambda$ is taken at fixed $z$. Since $w=t(t\pm2\rmi)$, we have for analytic $E_1,E_2$
+\[w\partial_z(E_1F+E_2H)=w\bigl(E_1'\mp c\lambda E_2\bigr)F+\bigl((t\pm2\rmi)E_1+wE_2'+\lambda wE_2\bigr)H .\]
+The coefficient of $F$ vanishes at $t=0$, so another derivative $\partial_z$ gives again a combination of $F$ and $H$ with analytic coefficients. Hence $\calL$ takes~\eqref{eq:local} to an expression of the same form, in which the series $E_1,E_2$ may start with positive powers of $\lambda$.
+
+\emph{Outer form.} Let $\Lambda=((z-\rmi)/(z+\rmi))^c$. We have $w\partial_z\Lambda=2\rmi c\Lambda$ and $n\lambda\partial_\lambda\ln B=-2\rmi c\lambda-2c^2$, so the terms of order $\lambda$ in $\calL v_c$ cancel. For $R_c$ let $\Theta=(\rmi-z)^{-c-1}(-z-\rmi)^{c+n-1}$. By~\eqref{eq:K1} $n\lambda\partial_\lambda\ln K=-\rmi(2c+n)\lambda+\calO(1)$, and the terms of order $\lambda$ in $\calL R_c$ are
+\[\lambda K\rme^{\lambda z}\bigl((nz-\rmi(2c+n))\,\Theta-(w\Theta)'\bigr)=0 .\]
+So $\calL v_c$ and $\calL R_c$ have the form~\eqref{eq:outer} with coefficients $\tilde V_k$, $\tilde W_k$, $k\ge0$, instead of $V_k$, $W_k$. They are polynomials in $\frac1{z-\rmi}$, $\frac1{z+\rmi}$ and in $c$.
+
+\emph{Vanishing.} Suppose that not all $\tilde V_k$, $\tilde W_k$ vanish, and let $k$ be the smallest index for which one of them does not. We consider~\eqref{eq:order} for $\calL(v,R)$. The highest power of $\lambda$ in $E_1,E_2$ appears there only in the terms $E_1$ and $E_1+tE_2$ with $j=0$. So this power is $\lambda^{-k}$, and the first terms are $\rho_1\tilde V_k=E_{1,k}$, $\rho_2\tilde W_k=E_{1,k}+tE_{2,k}$. Therefore $\tilde V_k$ and $\tilde W_k$ have no poles, i.e.\ they do not depend on $z$. The conditions at $t=0$ are $\tilde W_k(c)=\tilde V_k(c)$ and $\tilde W_k(c-n)=\tilde V_k(c)$. So $\tilde V_k$ is an $n$-periodic polynomial in $c$, hence a constant. For $c=0$ the numbers $f_j^\pm$, $j\ge1$, vanish, and by~\eqref{eq:order} the $V_k(0,z)$, $k\ge1$, have no poles. Since $V_k(0,\infty)=0$ and $B(0)=1$, we have $v_0=1$ and $\calL v_0=0$. So the constant is zero, a contradiction.
+
+\emph{The coefficients.} Thus $\calL v_c=0$. Let $z=\cot\frac\varphi2$. Then $\Lambda=\rme^{-\rmi c\varphi}$, $\frac1{z\mp\rmi}$ are trigonometric polynomials in $\varphi$, and
+\[v_c=C_\beta(c)^2\,\rme^{-\rmi c(\varphi+\sigma)}\sigma^{-\kappa c^2}\sum_{k\ge0}\Bigl(\frac2n\Bigr)^k\frac{V_k}{\sigma^k} .\]
+In these variables $\calL v_c=0$ is the equation~\cite[(1.5)]{LargeX} for the sum over $k$. Its formal solution with leading term $1$ and periodic coefficients is unique, and the values of its coefficients at $\varphi=0$ are the $c_k(\kappa,c)$~\cite[(1.6)]{LargeX}.
+\end{proof}
+
+\section{The outer model for small $s$}\label{sec:ell}
+For $s=\rme^{-\tau\lambda}$ the entries of the jump~\eqref{eq:jumps} have different exponential orders. We first find a pair whose jumps are asymptotically off-diagonal. The operator $S$ acts at the index $c$ as multiplication by $s$.
+
+\paragraph{The lens.} The column $(v,R)$ is analytic in the strip $|\Im z|<a$. For $\Im z>a$ let $v^+$ be the continuation of $v$ through the right half of the line $\Im z=a$, and $R^+$ the continuation of $R$ through its left half. By~\eqref{eq:jumps}
+\[v^+=s^{-1}v-s^{-1}(1-s)^2R\ \text{ for }\Re z<0,\qquad R^+=s^{-1}(R-v)\ \text{ for }\Re z>0 .\]
+The pair $(v^+,R^+)$ has no jump on $\rmi(1,\infty)$. On the slit $\rmi(a,1)$ the functions $v,R$ have no jump, so that
+\begin{equation}\label{eq:slit}
+\binom{v^+}{R^+}_{\!\mathrm{right}}=\begin{pmatrix}s&(1-s)^2\\-1&2-s\end{pmatrix}\binom{v^+}{R^+}_{\!\mathrm{left}} .
+\end{equation}
+In the lower half-plane the same holds with $R_{c-n}$ instead of $R_c$.
+
+Suppose that $v_c$ and $R_c$ have the exponential orders $\rme^{\lambda h}$ and $\rme^{\lambda(z-h)}$ up to constants, as for~\eqref{eq:model}. On the slit $h-\frac z2$ has the boundary values $\mathrm{const}\mp\frac12\eta(t)$ at $z=\rmi t$ with
+\[\eta(t)=\int_t^1\sqrt{\frac{y^2-a^2}{1-y^2}}\,\rmd y,\qquad\eta(1)=0,\quad\eta(a)=\tau .\]
+So the terms $s\,v^+$ and $(2-s)R^+$ in~\eqref{eq:slit} are smaller than the other two by the factors $\rme^{-\lambda(\tau-\eta)}$ and $\rme^{-\lambda\eta}$. The terms $s^{-1}(1-s)^2R$ and $s^{-1}v$ in $v^+$ and $R^+$ are relatively small too, by $\rme^{-\lambda\int_0^{|x|}\Re\rho}$ at $z=x+\rmi a$, and $\Re\rho>0$ for $x\neq0$, since $\rho^2\notin(-\infty,0]$. There remains the outer model
+\[v_{c,\mathrm{right}}=R_{c,\mathrm{left}},\quad R_{c,\mathrm{right}}=-v_{c,\mathrm{left}}\ \text{ on }\rmi(a,1),\]
+and the same with $R_{c-n}$ on $-\rmi(a,1)$. These equations say that $R_c$ is the continuation of $v_c$ through the upper slit, and $v_c$ that of $R_{c-n}$ through the lower one. The sign means that a circuit of an endpoint and back to the same sheet multiplies the solution by $-1$, i.e.\ it is a power $-\frac14$ of the distance.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+(i) The integral of $1-\rho$ over $\bbR$ is $2\tau$, by deformation to a slit, so $h=-\tau$ at $z=-\infty$, where $u=-\mathrm K$. Since $\vartheta$ has the period $\pi$, $\varPsi(-\mathrm K)=\varPsi(\mathrm K)$. The zeros of $\vartheta(x)$ are simple, at $x=\rmi\pi\mathrm K'/\mathrm K$ modulo the periods $\pi$, $2\pi\rmi\mathrm K'/\mathrm K$. So $\vartheta(\pi u/\mathrm K)$ vanishes at $u=\pm\rmi\mathrm K'$, $\mathrm K\pm\rmi\mathrm K'$, i.e.\ at the endpoints of the slits, where $u-u(e)$ is of order $(z-e)^{1/2}$.
+
+(ii) The first factor of $\varPsi$ vanishes only at $u=\mathrm K+2\rmi\mathrm K'$ modulo $2\mathrm K$, $4\rmi\mathrm K'$. This is $z=\infty$ on the sheet of $R_c$, where $u-\mathrm K-2\rmi\mathrm K'$ is of order $z^{-1}$. On this sheet $\rho$ has the opposite sign, so $h=z+\calO(1)$.
+
+(iii) The two continuations together take $v_{c-n}(u)$ to its value at $u+4\rmi\mathrm K'$. We compare it with $v_c(u)$. Replacing $c$ by $c-n$ changes $\tau$ by $-2\pi\rmi n/\lambda$. We need three derivatives with respect to $\tau$:
+\begin{equation}\label{eq:G}
+\partial_\tau h=\frac{u-\mathrm K}{2\mathrm K}\ \text{(at fixed $z$)},\qquad\oint\rmd h=-2\rmi\bigl(\mathrm E'-(1-a^2)\mathrm K'\bigr)=2\pi\rmi\,G',\qquad G''=\frac{\mathrm K'}{\pi\mathrm K} ,
+\end{equation}
+where $\oint$ is the increment along $u\to u+4\rmi\mathrm K'$. For the first one, equation~\eqref{eq:a} gives $\rmd\tau/\rmd a=-a\mathrm K$, while $\partial_a\rho=a/((z^2+1)\rho)$, so $\partial_ah=\frac a2(\mathrm K-u)$. The second is the integral of $-\rho/2$ around the segment $\rmi[-a,a]$, and the third is the increment of the first, divided by $2\pi\rmi$.
+
+The terms of order $\lambda$ in $\ln v_{c-n}(u+4\rmi\mathrm K')-\ln v_c(u)$ are $-2\pi\rmi G'+\oint\rmd h=0$. The terms of order $1$ are
+\[-2\pi^2nG''-\rmi\pi(n-1)-2\pi\rmi n\,\frac{u+4\rmi\mathrm K'-\mathrm K}{2\mathrm K}+\ln\frac{\varPsi(u+4\rmi\mathrm K')}{\varPsi(u)} .\]
+We have $\vartheta(x+2\pi\rmi\mathrm K'/\mathrm K)=-\rme^{2\pi\mathrm K'/\mathrm K-2\rmi x}\vartheta(x)$. The branches of the logarithms are found at $x=\mp\frac\pi2$, where $\vartheta$ is positive on the vertical line. For $0<u<\mathrm K$
+\[\ln\frac{\varPsi(u+4\rmi\mathrm K')}{\varPsi(u)}=(2-n)\Bigl(\frac{2\pi\mathrm K'}{\mathrm K}-\frac{\rmi\pi u}{\mathrm K}\Bigr)-\frac12\Bigl(\frac{8\pi\mathrm K'}{\mathrm K}-\frac{4\pi\rmi u}{\mathrm K}+2\pi\rmi\Bigr)=-\frac{2\pi n\mathrm K'}{\mathrm K}+\frac{\rmi\pi nu}{\mathrm K}-\rmi\pi ,\]
+and the sum is $0$. The remaining terms are $\calO(\lambda^{-1})$.
+\end{proof}
+
+\paragraph{Remark (the next order).} The next factor of the amplitude, of order $1$ up to a power of $\lambda$, is known from~\cite[(8.6)]{Matuzas}. In the RH problem it would follow from the terms of order $\lambda^{-1}$ in (iii), once the correction to~\eqref{eq:model} of this order is found by matching at the endpoints.
+
+\paragraph{The endpoints.} Near $\pm\rmi$ the term $2R^+$ in~\eqref{eq:slit} is not small and the model is a Bessel function, near $\pm\rmi a$ the term $s\,v^+$ is not small and the model is an Airy function, as for $\beta=2$. We have not carried out the matching with uniform estimates in $c$.
+
+\appendix
+\section{Verification scripts}\label{app:scripts}
+The following scripts, distributed with this paper, check the results. None of the proofs relies on numerical values.
+\begin{description}
+\item[\texttt{local.py}] The jump conditions for the columns~\eqref{eq:F}, and the constants in~\eqref{eq:K1} and~\eqref{eq:K2}.
+\item[\texttt{fixed\_s.py}] Equation~\eqref{eq:N} for~\eqref{eq:Nsol}. In exact arithmetic, identically in $n$ and $c$: the construction of Theorem~\ref{thm:formal} and the comparison of $V_k(c,\infty)$ with $c_k(\kappa,c)$ for $k\le5$ (the order is an argument of the script).
+\item[\texttt{small\_s.py}] The derivatives~\eqref{eq:G}, the backward equation for~\eqref{eq:model} at the orders $\lambda$ and $1$, and property (iii) of Theorem~\ref{thm:small}. With the correction of order $\lambda^{-1}$ taken from the backward equation, the next order of (iii) is compared with~\cite[(8.6)]{Matuzas}.
+\end{description}
+
+\setlength\bibhang{0pt}
+\setlength\bibitemsep{2pt}
+\setstretch{0.9}
+\setquotestyle{english}
+\printbibliography
+\setstretch{1}
+\end{document}

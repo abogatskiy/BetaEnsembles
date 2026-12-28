@@ -32,7 +32,6 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
-\providecommand{\rmd}{\mathrm d}
 \newtheorem{conjecture}{Conjecture}
 \newcommand{\Airy}{\mathrm{Airy}}
 \newcommand{\Sine}{\mathrm{Sine}}
@@ -52,7 +51,7 @@ We consider the Gaussian $\beta$-ensemble in a weight with a root singularity of
 \subsection{The ensemble}
 Let $\beta>0$ and $n=\beta/2$. We consider the integrals
 \begin{equation}\label{eq:ens}
-\frac1{Z_N}\int_{\bbR^N}\prod_{1\le i<j\le N}|x_i-x_j|^\beta\,\prod_{j=1}^N|x_j-E|^{2\alpha}\,s^{\mathbf 1(x_j>E)}\,\rme^{-\beta x_j^2/4}\,\rmd x_j,\qquad\alpha>-\tfrac12,
+\frac1{Z_N}\int_{\bbR^N}\prod_{1\le i<j\le N}|x_i-x_j|^\beta\,\prod_{j=1}^N|x_j-E|^{2\alpha}\,s^{\mathbf 1(x_j>E)}\,\rme^{-\beta x_j^2/4}\dd x_j,\qquad\alpha>-\tfrac12,
 \end{equation}
 where $\mathbf 1(x>E)$ is $1$ for $x>E$ and $0$ otherwise, and $Z_N$ is the integral with $\alpha=0$, $s=1$. For these values the integrand, divided by $Z_N$, is the probability density of the Gaussian $\beta$-ensemble of $N$ particles $x_j$. We denote the average over this ensemble by $\langle\,\cdot\,\rangle$. So~\eqref{eq:ens} is the average of $\prod_j|x_j-E|^{2\alpha}s^{\mathbf 1(x_j>E)}$, i.e.\ the partition function in a weight with a root singularity and a jump at the point $E$. We are interested in the soft edge, where $E=2\sqrt N+N^{-1/6}t$ is close to the largest particles. In this scale the particles converge to the $\Airy_\beta$ process~\cite{RRV}. Let $X_t$ be the number of its points in $(t,\infty)$. For $\alpha=0$ the limit of~\eqref{eq:ens} is
 \[F(t;s)=\bbE\bigl[s^{X_t}\bigr],\]
@@ -76,7 +75,7 @@ The exponent $-n$ is special, since then $\hat v_N$ satisfies a linear equation 
 \end{equation}
 After multiplication by $w-E$ the coefficients are polynomials of degree two in $w$, so the Laplace transform
 \begin{equation}\label{eq:laplace}
-v_N(\mu,E)=\mu^{1-nN}\,\rme^{-n\mu^2/2}\int\rme^{n\mu w}\,\hat v_N(w,E)\,\rmd w,\qquad\mu>0,
+v_N(\mu,E)=\mu^{1-nN}\,\rme^{-n\mu^2/2}\int\rme^{n\mu w}\,\hat v_N(w,E)\dd w,\qquad\mu>0,
 \end{equation}
 satisfies an equation of the second order in $\mu$. The contour comes from $-\infty$, goes around all $x_j$ and returns to $-\infty$. The factors before the integral make $v_N$ constant for $\alpha=0$, $s=1$. The equation is
 \begin{equation}\label{eq:vN}
@@ -142,7 +141,7 @@ Let $v$ be a solution of~\eqref{eq:pde}, entire in $z$ and $t$, which satisfies~
 is algebraic in $\varOmega_0$ and has boundary values of the form~\eqref{eq:bc} with $\omega s$ in place of $s$.
 \end{enumerate}
 \end{proposition}
-It remains to identify $\tilde v$ with the function $v$ for $\omega s$. For this we need uniqueness under a condition as $t\to+\infty$. For large $t$ the characteristics $\frac{\rmd z}{\rmd t}=t-z^2$ of~\eqref{eq:pde} approach $z=\sqrt t$. Let $v_1$ be a solution which is positive for real $z$, $t$. We use the condition that for every small $\delta>0$ and $t\ge t_0(\delta)$
+It remains to identify $\tilde v$ with the function $v$ for $\omega s$. For this we need uniqueness under a condition as $t\to+\infty$. For large $t$ the characteristics $\frac{\dd z}{\dd t}=t-z^2$ of~\eqref{eq:pde} approach $z=\sqrt t$. Let $v_1$ be a solution which is positive for real $z$, $t$. We use the condition that for every small $\delta>0$ and $t\ge t_0(\delta)$
 \begin{equation}\label{eq:N}
 \begin{aligned}
 &\frac{v(z,t;s)}{v_1(z,t)}\to1\quad\text{as }t\to+\infty,\ \text{uniformly for }-\tfrac12\sqrt t\le z\le(1+\delta)\sqrt t,\\
@@ -175,7 +174,7 @@ where $u\ne0$, and $y=(2\alpha-u')/2u$ satisfies $y''=2y^3-2ty-(1+4\alpha)$.
 This recovers results of~\cite{IKO,WXZ} from the RH problem above. Equation~\eqref{eq:p34} is the Painlev\'e~XXXIV equation in the form of~\cite[(1.19)]{IKO}, and the second one is a form of Painlev\'e~II with the parameter $\pm(2\alpha+\frac12)$. The number $s$ does not occur in the equations and selects the solution.
 
 \paragraph{Remark (Tracy--Widom distribution).} For $\alpha=0$ we have $u=q^2$ with $q''=tq+2q^3$, and $\bbE X_t''=\mathrm{Ai}(t)^2$ gives $u\sim(1-s)\,\mathrm{Ai}(t)^2$ as $t\to+\infty$. Two integrations give the formula of Tracy and Widom~\cite{TW},
-\[F(t;s)=\exp\Bigl(-\int_t^\infty(x-t)\,q(x)^2\,\rmd x\Bigr),\qquad q(t)\sim\sqrt{1-s}\,\mathrm{Ai}(t),\quad t\to+\infty .\]
+\[F(t;s)=\exp\Bigl(-\int_t^\infty(x-t)\,q(x)^2\dd x\Bigr),\qquad q(t)\sim\sqrt{1-s}\,\mathrm{Ai}(t),\quad t\to+\infty .\]
 The RH problem contains $S^{-1}$, so it gives this for $s\ne0$. Since $F$ is entire in $s$, the formula holds also for the distribution function $F(t;0)$.
 
 For general $\beta$ let $\hbar=2/\beta$. Equation~\eqref{eq:pde} is
@@ -403,7 +402,7 @@ with known polynomials $p_k^\pm$, i.e.\ $V_k(c,\infty)-V_k(c-n,\infty)=p_k^+(c-n
 \[(z^2+a^2)\,\partial_z\ln\Bigl(\Bigl(\frac{z-\rmi a}{z+\rmi a}\Bigr)^c(z^2+a^2)^\alpha\Bigr)=2\rmi ac+2\alpha z,\qquad\partial_t\ln B=2\rmi ac+\calO(t^{-1}),\]
 and for $R_c$ by the symmetry of~\eqref{eq:pde}, which replaces $c$ by $c+\frac n2$, in agreement with $\partial_t\ln K=2\rmi a(c+\frac n2)+\calO(t^{-1})$. Let $k$ be the lowest order in which $\tilde V_k$ or $\tilde W_k$ is not zero. By~\eqref{eq:order} they have no poles, and by~\eqref{eq:diff} with $p_k^\pm=0$ they are equal and $n$-periodic in $c$. A periodic polynomial is constant, so $\tilde V_k=\tilde W_k=d_k$ does not depend on $c$. Subtracting $d_k\lambda^{-k}$ times the series solution and repeating the argument we find
 \[\calL\binom{v_c}{R_c}=\delta(t)\binom{v_c}{R_c},\qquad\delta=a^{-2}\sum_{k\ge0}d_k\lambda^{-k} .\]
-So $\calL$ annihilates the product with $\exp(-\int\delta\,\rmd t)$, which is a power of $-t$ times a series in $\lambda^{-1}$.
+So $\calL$ annihilates the product with $\exp(-\int\delta\dd t)$, which is a power of $-t$ times a series in $\lambda^{-1}$.
 
 It remains to find $d_0$, for which we take $c=0$. Let $h=2\alpha\xi/(\xi^2+1)$ be the logarithmic derivative of $(\xi^2+1)^\alpha$. The terms of order $a^{-2}$ in $\calL v_0=\delta v_0$ are
 \[\frac{h'+h^2}n-\frac\alpha{\xi^2+1}-(\xi^2+1)\,\partial_\xi V_1(0,\xi)=d_0 .\]
@@ -501,11 +500,11 @@ p_t+\frac1n\,p_{zz}+\Bigl(t-z^2+\frac{4\alpha}{nz}\Bigr)p_z+q\,p=0,\qquad q=\fra
 \end{equation}
 If $p$ is bounded by a power of $|z|$, this is equivalent to
 \begin{equation}\label{eq:volterra}
-p=B-\int_z^\infty p_w\,\rmd w,\qquad p_z(z,t)=n\int_z^\infty\Bigl(\frac wz\Bigr)^{4\alpha}\rme^{n(\theta(z)-\theta(w))}\,(p_t+q\,p)(w,t)\,\rmd w
+p=B-\int_z^\infty p_w\dd w,\qquad p_z(z,t)=n\int_z^\infty\Bigl(\frac wz\Bigr)^{4\alpha}\rme^{n(\theta(z)-\theta(w))}\,(p_t+q\,p)(w,t)\dd w
 \end{equation}
 with paths which go to infinity in the direction $\phi$ and on which $\Re\theta$ increases. In a closed sector inside $\varOmega_\phi$ there are such paths with $|w|\ge c|z|$ for large $|z|$: one goes along a curve $\Re w^3=\mathrm{const}$ to the sector around $\phi$ where $\Re w^3>0$, and then along a ray.
 
-\emph{Proof of \textup{(i)}.} The second integral in~\eqref{eq:volterra} is at most $C|z|^{-2}\sup|p_t+qp|$. So the $j$-th iteration, which starts from $p=B$, contains $j$ integrations over $|w|^{-2}|\rmd w|$ and at most $j$ derivatives in $t$. By Cauchy's estimate it is at most $(C/\rho|z|)^j\sup|B|$ in the disk whose radius is smaller by $\rho$. The sum converges for large $|z|$, and a solution with $B=0$ is zero. For the other $z$ we solve~\eqref{eq:pde} as an equation for $f_{zz}$ with initial values at some $z_0$. The $k$-th term of its series contains $2k$ integrations in $z$ and at most $k$ derivatives in $t$, so the series converges for all $z$.
+\emph{Proof of \textup{(i)}.} The second integral in~\eqref{eq:volterra} is at most $C|z|^{-2}\sup|p_t+qp|$. So the $j$-th iteration, which starts from $p=B$, contains $j$ integrations over $|w|^{-2}|{\dd} w|$ and at most $j$ derivatives in $t$. By Cauchy's estimate it is at most $(C/\rho|z|)^j\sup|B|$ in the disk whose radius is smaller by $\rho$. The sum converges for large $|z|$, and a solution with $B=0$ is zero. For the other $z$ we solve~\eqref{eq:pde} as an equation for $f_{zz}$ with initial values at some $z_0$. The $k$-th term of its series contains $2k$ integrations in $z$ and at most $k$ derivatives in $t$, so the series converges for all $z$.
 
 \emph{Proof of \textup{(ii)}.} If $p=\calO(|z|^m)$ on the ray, then by~\eqref{eq:volterra} $p_z=\calO(|z|^{m-2})$ in a smaller disk. After finitely many steps $p=B+\calO(|z|^{-1})$ with $B$ analytic in $t$. By the uniqueness in (i), which uses only the ray, $f$ is the solution in (i).
 
@@ -544,7 +543,7 @@ Let $d(x,\tau)$ be the real part of the coefficient of $p_x$. Its imaginary part
 Here we use that $p\to0$ as $x\to\infty$. We apply this three times, in intervals of $\tau$ of a small length $\rho$.
 
 \emph{The first two steps.} Let $d_*(x)=x^2-C_0\le d(x,\tau)$ with a constant $C_0$, let $x_0>\sqrt{C_0}$, and
-\[\varTheta(x)=n\int_{x_0}^xd_*(y)\,\rmd y .\]
+\[\varTheta(x)=n\int_{x_0}^xd_*(y)\dd y .\]
 Let $X(x,\tau)$ be the solution of $X_\tau=\frac14d_*(X)$, $X(x,0)=x$. Then $X_x=d_*(X)/d_*(x)$, and $X(x,-\rho)$ is bounded in $x$. For $-\rho\le\tau\le0$ let $\varPsi=\frac12\varTheta(X(x,\tau))$. Then
 \[\varPsi_\tau=\tfrac n8d_*(X)^2,\qquad\varPsi_x=\tfrac n2\,\frac{d_*(X)^2}{d_*(x)}\le\tfrac n2d_*(x),\qquad\varPsi_x\Bigl(d-\frac{\varPsi_x}n\Bigr)\ge\tfrac n4d_*(X)^2,\]
 and $\varPsi_{xx}\ge-nx\,d_*(X)^2/d_*(x)^2$, so~\eqref{eq:barrier} holds if $d_*(x_0)^2\ge8x_0/n$ and $x_0$ is large. At $\tau=-\rho$ the function $\varPsi$ is bounded, and at $\tau=0$ we get $|p|\le C\rme^{-\varTheta(x)/2}$. For $0\le\tau\le\rho$ let $\varPsi=\varTheta(x)-\frac12\varTheta(X(x,-\tau))$. Then $\varPsi_\tau=\frac n8d_*(X)^2$, the product in~\eqref{eq:barrier} is again at least $\frac n4d_*(X)^2$, and $\varPsi_{xx}\ge0$. At $\tau=\rho$ we get $|p|\le C\rme^{-\varTheta(x)}$.
@@ -559,7 +558,7 @@ Then $\varPsi_\tau=nx+\frac14C_1X^2$. As $d-\varPsi_x/n=\calO(1/x)+(A/x+C_1X^2/x
 \subsection{The diffusion for large \texorpdfstring{$x$}{x}}
 From here on $\alpha>-\frac12$. We solve~\eqref{eq:pde} for real $t$ by averages over a diffusion. Let $B$ be a Brownian motion and
 \begin{equation}\label{eq:sde}
-\rmd r=(x-r^2)\,\rmd x+\tfrac2{\sqrt\beta}\,\rmd B,\quad x\ge t,\qquad r(t)=z,
+\dd r=(x-r^2)\dd x+\tfrac2{\sqrt\beta}\dd B,\quad x\ge t,\qquad r(t)=z,
 \end{equation}
 where $r$ restarts at $+\infty$ after reaching $-\infty$. These explosions are the zeros of the solution $\varphi$ of the stochastic Airy equation
 \begin{equation}\label{eq:airy}
@@ -589,7 +588,7 @@ So $r$ stays in this strip during an interval of length $\frac\ell2$ with probab
 
 \emph{Proof of \textup{(i)} and \textup{(ii)}.} Without noise a solution which starts outside the strip comes in the time $C_\rho x_0^{-1/2}$, possibly after an explosion, to $|r-\sqrt x|\le\rho\sqrt x$ and stays there. This remains true with the noise if the oscillation of $B$ on all intervals of length $C_\rho x_0^{-1/2}$ is less than $c_\rho\sqrt{x_0}$, i.e.\ except for a probability $C\rme^{-cx_0^{3/2}}$. This gives (i), and (ii) follows with the intervals $[2^jx_0,2^{j+1}x_0]$.
 
-\emph{Proof of \textup{(iii)}.} By (i) and its proof we may assume that both solutions satisfy $|r-\sqrt x|\le\frac12\sqrt x$ in the second half of the interval. Their difference satisfies $\rmd(r-\tilde r)=-(r+\tilde r)(r-\tilde r)\,\rmd x$ plus noise, so before the meeting the average of $|r-\tilde r|$ decreases at least like $\rme^{-\sqrt{x_0}(x-x_0)}$. In the last part of length $x_0^{-1/2}$ two solutions at a distance $d$ fail to meet with probability at most $Cdx_0^{1/4}$.
+\emph{Proof of \textup{(iii)}.} By (i) and its proof we may assume that both solutions satisfy $|r-\sqrt x|\le\frac12\sqrt x$ in the second half of the interval. Their difference satisfies $\dd(r-\tilde r)=-(r+\tilde r)(r-\tilde r)\dd x$ plus noise, so before the meeting the average of $|r-\tilde r|$ decreases at least like $\rme^{-\sqrt{x_0}(x-x_0)}$. In the last part of length $x_0^{-1/2}$ two solutions at a distance $d$ fail to meet with probability at most $Cdx_0^{1/4}$.
 \end{proof}
 
 \subsection{The weighted average}
@@ -597,7 +596,7 @@ For real $t<T$ let
 \begin{equation}\label{eq:U}
 (U_{t,T}(s)f)(z)=\bbE\bigl[s^X\,|\varphi(T)|^{2\alpha}f(r(T))\bigr],
 \end{equation}
-where $X$ is taken in $(t,T)$. Since $|\varphi(T)|=\exp\int_t^Tr\,\rmd x$, by the Feynman--Kac formula this is the solution of~\eqref{eq:pde} which is equal to $f$ at $t=T$ and has boundary values of the form~\eqref{eq:bc}. We write $h=h_\alpha$ and $s=\rme^{-2\pi\rmi b}$. All constants are locally uniform in $\alpha$.
+where $X$ is taken in $(t,T)$. Since $|\varphi(T)|=\exp\int_t^Tr\dd x$, by the Feynman--Kac formula this is the solution of~\eqref{eq:pde} which is equal to $f$ at $t=T$ and has boundary values of the form~\eqref{eq:bc}. We write $h=h_\alpha$ and $s=\rme^{-2\pi\rmi b}$. All constants are locally uniform in $\alpha$.
 \begin{lemma}\label{lem:weight}
 \begin{enumerate}
 \item[\textup{(i)}] For $1\le t<T$
@@ -704,10 +703,10 @@ We compare $\bbE X_t$ with an average for complex $t$, where there are no explos
 \bbE\,r_\mu(0)=\ell_0'(\mu)+\calO(|\mu|^{-2})=-\sqrt\mu+\frac1{4\mu}\Bigl(\frac2\beta-1\Bigr)+\calO(|\mu|^{-2}).
 \end{equation}
 Let $k=\sqrt{x+\mu}$, $\Re k>0$, and $r_\mu=-k+\eta$. Then
-\[\eta(x)=-\int_x^\infty\rme^{-2\int_x^yk}\Bigl(k'\,\rmd y-\eta^2\,\rmd y+\tfrac2{\sqrt\beta}\,\rmd B\Bigr).\]
+\[\eta(x)=-\int_x^\infty\rme^{-2\int_x^yk}\Bigl(k'\dd y-\eta^2\dd y+\tfrac2{\sqrt\beta}\dd B\Bigr).\]
 The linear part of $\eta$ is Gaussian with $\bbE\eta^2=\frac1{\beta k}$ up to lower order, and each further order of the iteration is smaller by $|k|^{-3/2}$. The iteration converges except for an event of exponentially small probability. On this event $r_\mu(0)$ has moments bounded by powers of $|\mu|$, since it lies in the Weyl disk of a short interval. So $\bbE\eta(0)=-\frac1{2k}\bigl(k'-\frac1{\beta k}\bigr)+\calO(|k|^{-5})$ with $k'=\frac1{2k}$, which is~\eqref{eq:rho}.
 
-\emph{The mean.} By~\eqref{eq:rho} there is a holomorphic function $\ell$ in the upper half-plane with $\ell'(\mu)=\bbE\,r_\mu(0)$ and $\ell(\mu)-\ell_0(\mu)\to0$ as $\Re\mu\to+\infty$. The noise is stationary, so $\ell(\mu)-\ell(\mu+x)=-\int_0^x\bbE\,r_\mu(y)\,\rmd y$, which is the average of $\ln\varphi_\mu(0)-\ln\varphi_\mu(x)$. As $\mu\to t\in\bbR$, its imaginary part tends to $\pi$ times the mean number of zeros of $\varphi_t$ in $(0,x)$, and the number of zeros in $(0,\infty)$ has the law of $X_t$. Hence $\Im\ell(t+\rmi0)=\pi\,\bbE X_t$. For $t<0$ we have $\Im\ell_0(t+\rmi0)=\frac23\lambda+\frac\pi4(\frac2\beta-1)$. So $\Im(\ell-\ell_0)$ is harmonic in the half-plane $\Im\mu>0$, of at most polynomial growth, with boundary values which tend to $0$ at $+\infty$ and to $\pi d'$ at $-\infty$, where $d'=d-\frac14(\frac2\beta-1)$. By the Phragm\'en--Lindel\"of principle it is $d'\arg\mu+o(1)$ for $\epsilon<\arg\mu<\pi-\epsilon$, up to a harmonic polynomial which vanishes for real $\mu$, and by~\eqref{eq:rho} this polynomial is zero. So $\ell'-\ell_0'=d'\mu^{-1}+o(|\mu|^{-1})$ on the ray $\arg\mu=\frac\pi2$, and by~\eqref{eq:rho} $d'=0$.
+\emph{The mean.} By~\eqref{eq:rho} there is a holomorphic function $\ell$ in the upper half-plane with $\ell'(\mu)=\bbE\,r_\mu(0)$ and $\ell(\mu)-\ell_0(\mu)\to0$ as $\Re\mu\to+\infty$. The noise is stationary, so $\ell(\mu)-\ell(\mu+x)=-\int_0^x\bbE\,r_\mu(y)\dd y$, which is the average of $\ln\varphi_\mu(0)-\ln\varphi_\mu(x)$. As $\mu\to t\in\bbR$, its imaginary part tends to $\pi$ times the mean number of zeros of $\varphi_t$ in $(0,x)$, and the number of zeros in $(0,\infty)$ has the law of $X_t$. Hence $\Im\ell(t+\rmi0)=\pi\,\bbE X_t$. For $t<0$ we have $\Im\ell_0(t+\rmi0)=\frac23\lambda+\frac\pi4(\frac2\beta-1)$. So $\Im(\ell-\ell_0)$ is harmonic in the half-plane $\Im\mu>0$, of at most polynomial growth, with boundary values which tend to $0$ at $+\infty$ and to $\pi d'$ at $-\infty$, where $d'=d-\frac14(\frac2\beta-1)$. By the Phragm\'en--Lindel\"of principle it is $d'\arg\mu+o(1)$ for $\epsilon<\arg\mu<\pi-\epsilon$, up to a harmonic polynomial which vanishes for real $\mu$, and by~\eqref{eq:rho} this polynomial is zero. So $\ell'-\ell_0'=d'\mu^{-1}+o(|\mu|^{-1})$ on the ray $\arg\mu=\frac\pi2$, and by~\eqref{eq:rho} $d'=0$.
 \end{proof}
 
 \section{Verification scripts}\label{app:scripts}

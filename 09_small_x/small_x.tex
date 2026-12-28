@@ -33,7 +33,6 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\providecommand{\rmd}{\mathrm d}
 \newcommand{\Sine}{\mathrm{Sine}}
 \newcommand{\up}{{\uparrow}}\newcommand{\dn}{{\downarrow}}
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
@@ -58,7 +57,7 @@ The \emph{mode} $m_c(\lambda,z)$, $c\in\bbC$, is the solution on $\lambda>0$, $z
 F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x),\qquad s=\rme^{-2\pi\rmi b}.
 \end{equation}
 Let
-\[P_\beta(u;x)\coloneqq\int_{\bbR+\rmi Y}M_\beta(c;x)\,\rme^{2\pi\rmi cu}\,\rmd c,\qquad u\in\bbC .\]
+\[P_\beta(u;x)\coloneqq\int_{\bbR+\rmi Y}M_\beta(c;x)\,\rme^{2\pi\rmi cu}\dd c,\qquad u\in\bbC .\]
 This is an entire function of $u$ which does not depend on $Y\in\bbR$. By~\eqref{eq:exact} $P_\beta(M;x)=\bbP(X=M)$ for integers $M$, with the value $0$ for $M<0$.
 
 \subsection{The question, and earlier work}
@@ -107,7 +106,7 @@ The series converges absolutely, and the functions $g_v$ are entire and even. Fo
 with the coefficients understood as limits from $\Im u\ne0$.
 \end{theorem}
 Condition~\eqref{eq:D} holds for all irrational algebraic $\beta$ and for almost every $\beta$. It fails for rational $\beta$, where the coefficients have zero denominators.
-\paragraph{Remark.} The modes are $M_\beta(c;x)=\int P_\beta(u;x)\,\rme^{-2\pi\rmi cu}\,\rmd u$ over a line $\Im u=y$, so~\eqref{eq:main} and~\eqref{eq:exact} give both the modes and $F_\beta$ in terms of data at $x=0$. By~\eqref{eq:prob} $\bbP(X=M)\sim\gamma_Mx^{E_M}$ as $x\to0$.
+\paragraph{Remark.} The modes are $M_\beta(c;x)=\int P_\beta(u;x)\,\rme^{-2\pi\rmi cu}\dd u$ over a line $\Im u=y$, so~\eqref{eq:main} and~\eqref{eq:exact} give both the modes and $F_\beta$ in terms of data at $x=0$. By~\eqref{eq:prob} $\bbP(X=M)\sim\gamma_Mx^{E_M}$ as $x\to0$.
 \paragraph{Remark.} All terms of~\eqref{eq:main} are compatible with the duality $\beta\to4/\beta$, $x\to nx$, $v\to1+n(v-1)$: this map preserves $E_v$ and exchanges the shifts by $1$ and by $1/n$, and with a tilde for the objects of $4/\beta$
 \begin{equation}\label{eq:gdual}
 \gamma_v=n^{E_v-1}\tilde\gamma_{1+n(v-1)},\qquad g_v(\lambda)=\tilde g_{1+n(v-1)}(\lambda/n).
@@ -227,11 +226,11 @@ In~\eqref{eq:rec} $\varOmega=\omega^u$ has a fixed modulus $\ne1$, and $|\varOme
 
 \section{The half-turn}\label{sec:rule}
 Fix $y\neq0$. For $Y\in\bbR$ let $\calH_Y$ be the space of functions on the line $\Im u=y$ with
-\[\|f\|^2=\int|f(u)|^2\bigl(\rme^{4\pi Y\Re u}+\rme^{4\pi(Y+1)\Re u}\bigr)|\rmd u|<\infty .\]
+\[\|f\|^2=\int|f(u)|^2\bigl(\rme^{4\pi Y\Re u}+\rme^{4\pi(Y+1)\Re u}\bigr)|{\dd} u|<\infty .\]
 The Fourier transform identifies it with a space of functions of $c$ holomorphic in the strip $Y<\Im c<Y+1$, on which $T$ is the multiplication by $\rme^{-2\pi\rmi c}$ and $\varOmega$ the shift $c\to c-n$. So $(T,\varOmega)$ is the Weyl pair denoted by $(S,T)$ in~\cite{Stokes}. On $\calH_Y$ we have $\|T^{-1}\|\le\rme^{-2\pi Y}$, $\|T_1^{-1}\|\le\rme^{-2\pi Y/n}$. So for large $Y$ the operators $1-T=-T(1-T^{-1})$, $A$, $A_1$ are invertible, and by Lemma~\ref{lem:est} $e_\omega(B)$, $e_{\tilde\omega}(B_1)$ and $\Xi$ converge in norm and are invertible. Since $|D|=\mathrm{const}\cdot\rme^{-2\pi ny\Re u}$ on the line, $D$ is an isomorphism $\calH_Y\to\calH_{Y+ny}$, and so is $\hat\calS_\beta$.
 
 Let $R_c(\lambda,z)=\bigl(m_c(\lambda,z)-s\,m_c^\up(\lambda,z)\bigr)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, where $\up$ is the continuation from $z>0$ to $z<0$ above $\rmi$. By~\cite[Lemma 7]{Stokes} the functions $m_c(\lambda,z)$, $R_c(\lambda,z)$ of $c$ belong to all these spaces and form a horizontal family of admissible columns for the pair $(T,\varOmega)$. We denote their Fourier transforms by
-\[P(u;\lambda,z)=\int m_c(\lambda,z)\,\rme^{2\pi\rmi cu}\,\rmd c,\qquad R(u;\lambda,z)=\int R_c(\lambda,z)\,\rme^{2\pi\rmi cu}\,\rmd c,\]
+\[P(u;\lambda,z)=\int m_c(\lambda,z)\,\rme^{2\pi\rmi cu}\dd c,\qquad R(u;\lambda,z)=\int R_c(\lambda,z)\,\rme^{2\pi\rmi cu}\dd c,\]
 so $P_\beta(u;x)=P(u;\lambda,+\infty)$.
 \begin{proposition}\label{prop:rule}
 The family $(P,R)$, as a function of $(\lambda,z)$ with values in $\calH_Y$, $Y$ large, continues to all $\arg\lambda$. For $t=\lambda z$ fixed, $\lambda\neq0$,
@@ -398,7 +397,7 @@ Finally, the entries of $\Xi$ and $\Xi^{-1}$ at integers are inverse matrices, a
 
 \appendix
 \section{Modes at small \texorpdfstring{$x$}{x}}\label{app:small}
-Let $Y\neq0$, $\rho\in\bbR$, $0<\delta<\pi$, and let $\|\cdot\|$ be the norm of $L^2(\bbR+\rmi Y,\rme^{2\rho\Re c}|\rmd c|)$. On this space the operators $T^{\pm1}$, $(1-T)^{-1}$, $\varOmega^{\pm1}$ are bounded. Let $|\arg\lambda|\le\pi-\delta$ and $\psi=-\frac12\arg\lambda$. The lines $\pm\rmi+\rme^{\rmi\psi}\bbR$ cut the plane into a strip $S_0$ and half-planes $S_\pm$. On $S_\pm$ let $v(\lambda,z)=m_c(\lambda,z)$ be continued from $S_0$ through the right half-lines and $R(\lambda,z)=R_c(\lambda,z)$ through the left ones. On the right half-lines $\Re t\ge\epsilon|t|-C|\lambda|$ and on the left ones $\Re t\le-\epsilon|t|+C|\lambda|$, $t=\lambda z$, $\epsilon=\sin\frac\delta2$. Let $R^\circ=\rme^{-t}R$ and
+Let $Y\neq0$, $\rho\in\bbR$, $0<\delta<\pi$, and let $\|\cdot\|$ be the norm of $L^2(\bbR+\rmi Y,\rme^{2\rho\Re c}|{\dd} c|)$. On this space the operators $T^{\pm1}$, $(1-T)^{-1}$, $\varOmega^{\pm1}$ are bounded. Let $|\arg\lambda|\le\pi-\delta$ and $\psi=-\frac12\arg\lambda$. The lines $\pm\rmi+\rme^{\rmi\psi}\bbR$ cut the plane into a strip $S_0$ and half-planes $S_\pm$. On $S_\pm$ let $v(\lambda,z)=m_c(\lambda,z)$ be continued from $S_0$ through the right half-lines and $R(\lambda,z)=R_c(\lambda,z)$ through the left ones. On the right half-lines $\Re t\ge\epsilon|t|-C|\lambda|$ and on the left ones $\Re t\le-\epsilon|t|+C|\lambda|$, $t=\lambda z$, $\epsilon=\sin\frac\delta2$. Let $R^\circ=\rme^{-t}R$ and
 \[G(\lambda)=\sup\bigl(\|v\|+(1+|t|)^{2-n}\|R^\circ\|\bigr)\]
 over the three pieces without the discs $|z\mp\rmi|<\frac12$. It is finite by the definition of admissible columns.
 \begin{proposition}\label{prop:small}
@@ -411,7 +410,7 @@ Constants do not depend on $\lambda$.
 \[\|\partial_z^iv\|\le CG(1+|z|)^{-i},\qquad\|\partial_z^iR^\circ\|\le CG(1+|t|)^{n-2}(1+|z|)^{-i}.\]
 
 \emph{(ii) Large $t$.} For $|t|\ge3$ we have $\|\partial_zv\|\le CG|\lambda|^{-1}|z|^{-2}$. Indeed, let $\bar v$ be $v$, continued from the right ray, on $|z|>2/|\lambda|$ with a cut along the left ray. Its jump is a bounded operator applied to $R$, $\varOmega R$, so it is holomorphic and $\calO(G\rme^{-\epsilon|t|/2})$ near the cut, and the cut can be rotated away from $z$. Cauchy's formula gives
-\[\|\bar v(z)-\bar v(\infty)\|\le CG\,\frac{|\lambda|^{-1}}{|z|}+\frac{CG}{|z|}\int\rme^{-\epsilon|\lambda\zeta|/2}|\rmd\zeta|\le\frac{CG}{|t|},\]
+\[\|\bar v(z)-\bar v(\infty)\|\le CG\,\frac{|\lambda|^{-1}}{|z|}+\frac{CG}{|z|}\int\rme^{-\epsilon|\lambda\zeta|/2}|{\dd}\zeta|\le\frac{CG}{|t|},\]
 and Cauchy's estimate in discs of radius $c|z|$ gives the derivative. In the left part of $S_0$ the function $v$ is $T\bar v$ plus a bounded operator applied to $R$. In the same way $h=(-t)^{2-n}\rme^{-t}\varOmega R$, continued from the left ray and cut along the right one, has the jump $\calO(G\rme^{-\epsilon|t|/2})$, since the two continuations of $\varOmega R$ differ by the factor $\omega^{-1}$ up to a bounded operator applied to $v$~\cite[proof of Proposition 6]{Stokes}, and $\omega^{-1}$ is the ratio of the branches of $z^{n-2}$. So $\|\partial_zh\|\le CG|\lambda|^{-1}|z|^{-2}$.
 
 \emph{(iii) Derivative in $\lambda$.} By~\eqref{eq:pde} $n\lambda\partial_\lambda v=\partial_z(w\partial_zv)-\lambda w\partial_zv$. The first term is $\calO(G)$ by (i). The second is $\calO(G)$ by (i) for $|t|\le3$ and by (ii) for $|t|\ge3$. For $R^\circ$

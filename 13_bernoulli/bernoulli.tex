@@ -1,0 +1,302 @@
+\pdfoutput=1
+\documentclass[12pt,english]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[verbose,tmargin=2cm,bmargin=2cm,lmargin=1.6cm,rmargin=1.6cm]{geometry}
+\usepackage{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{txfonts}
+\usepackage{macros}
+\usepackage[activate={true,nocompatibility},final,verbose=silent,tracking=true,kerning=true,spacing=true,factor=1100,stretch=20,shrink=20]{microtype}
+\UseMicrotypeSet[protrusion]{basictext}
+\microtypecontext{spacing=nonfrench}
+\DisableLigatures[N]{encoding = *, family = *}
+\usepackage[footnotesize]{caption}
+\captionsetup{width=0.7\textwidth}
+\captionsetup[figure]{name=Fig.}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\nouppercase\rightmark}
+\rhead{\nouppercase\leftmark}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{\smallskipamount}
+\setlength{\parindent}{0pt}
+\usepackage[unicode=true,pdfusetitle,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,pdfborder={0 0 1},colorlinks=true]{hyperref}
+\input{bibstyle}
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\Airy}{\mathrm{Airy}}
+\newcommand{\Sine}{\mathrm{Sine}}
+\newcommand{\up}{{\uparrow}}\newcommand{\dn}{{\downarrow}}
+\renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
+
+
+\title{Points of \texorpdfstring{$\beta$}{beta}-ensembles in an interval and sums of independent Bernoulli variables}
+\author{Alexander Bogatskiy}\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+The number of points of a determinantal process with a Hermitian kernel in a given set is a sum of independent Bernoulli variables. Equivalently, all zeros of its generating function are real and negative. For the $\Sine_\beta$ process and one interval Matuzas proved the same at every $\beta>0$. We prove it for arcs and the circular ensemble, for half-lines and the Gaussian, Laguerre and Jacobi ensembles at every number of points, and for the $\Airy_\beta$ process. For unions of two intervals it is false when $\beta>2$. The number of points in an interval is the rotation number of a random walk on the projective line, and we show that the transition kernels of this walk are totally positive. The same argument gives the number of eigenvalues below a given energy of a one-dimensional Schr\"odinger operator with white noise. For the $\Sine_\beta$ process we show that the parameters of the Bernoulli variables increase with the length of the interval, and write the generating function at every $\beta>0$ as a Fredholm determinant on the interval, with a kernel that does not depend on its length.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+Let $X$ be the number of points of a random point process in a set $A$. For a determinantal process with a Hermitian kernel $K$ the generating function is the Fredholm determinant
+\begin{equation}\label{eq:det}
+\bbE[s^X]=\det\bigl(1+(s-1)K|_A\bigr)=\prod_j\bigl(1+(s-1)q_j\bigr),
+\end{equation}
+where $q_j\in[0,1]$ are the eigenvalues of $K|_A$. So $X$ has the law of a sum of independent Bernoulli variables with the parameters $q_j$~\cite{HKPV}. This is the source of limit theorems for $X$, from the central one of Costin and Lebowitz~\cite{CL} to the local one of Forrester and Lebowitz~\cite{FL}.
+
+The circular $\beta$-ensemble of $N$ points $\rme^{\rmi\theta_j}$ has the density proportional to $\prod_{i<j}|\rme^{\rmi\theta_i}-\rme^{\rmi\theta_j}|^\beta$. It is determinantal for $\beta=2$. We ask what remains of~\eqref{eq:det} for other $\beta$. Forrester and Kumar~\cite{FK} computed the distributions of single eigenvalues in the Laguerre and Jacobi $\beta$-ensembles for many integer $\beta$ and small $N$, and observed that the zeros in $s$ of the generating functions of the number of points in half-lines are real and negative in all cases. Matuzas~\cite[Theorem~9.1]{Matuzas} proved that for the $\Sine_\beta$ process and one interval the number of points is a sum of independent Bernoulli variables at every $\beta>0$.
+
+\subsection{Results}
+\begin{definition}
+A random variable $X$ with values in $\{0,1,2,\dots\}$ is a \emph{Bernoulli sum} if $\bbE[s^X]=\prod_j(1+(s-1)q_j)$ with $q_j\in[0,1]$, $\sum_jq_j<\infty$.
+\end{definition}
+\begin{theorem}\label{thm:main}
+Let $\beta>0$. The following numbers of points are Bernoulli sums.
+\begin{enumerate}
+\item[\textup{(i)}] The number of points of the circular $\beta$-ensemble in an arc, for every $N$.
+\item[\textup{(ii)}] The number of points in $(E,\infty)$, $E\in\bbR$, for the Gaussian, Laguerre and Jacobi $\beta$-ensembles, i.e.\ for the densities on $\bbR^N$, $(0,\infty)^N$ and $(0,1)^N$ proportional to $\prod_{i<j}|x_i-x_j|^\beta$ times
+\[\prod_j\rme^{-\beta x_j^2/4},\qquad\prod_jx_j^a\,\rme^{-x_j}\qquad\text{and}\qquad\prod_jx_j^a(1-x_j)^{a'},\qquad a,a'>-1,\]
+for every $N$.
+\item[\textup{(iii)}] The number of points of the $\Sine_\beta$ process in an interval, and of the $\Airy_\beta$ process in $(t,\infty)$, $t\in\bbR$.
+\end{enumerate}
+\end{theorem}
+Here $\Sine_\beta$ is the limit of the points $N\theta_j/2\pi$ of the circular ensemble~\cite{KS,VV,Nakano}, and $\Airy_\beta$ is the limit of $N^{1/6}(x_j-2\sqrt N)$ for the Gaussian ensemble~\cite{RRV}. The statement about $\Sine_\beta$ is the theorem of Matuzas. The proof in~\cite{Matuzas} exchanges the paths of independent copies of a diffusion at their first meeting. We prove total positivity of the steps of a random walk at finite $N$, and the limit $N\to\infty$ gives another proof for $\Sine_\beta$.
+
+\paragraph{Remark (unions of intervals).} For $\beta>2$ the theorem is false for unions of two arcs, already for $N=2$. If $X\le2$, then $\bbE[s^X]=1+\mu(s-1)+\frac\nu2(s-1)^2$ with $\mu=\bbE[X]$, $\nu=\bbE[X(X-1)]$, and the zeros are real if and only if $\mu^2\ge2\nu$. For two opposite arcs of the length $\varepsilon\to0$ we have $\mu=\frac{2\varepsilon}\pi$ and $\nu\sim2\varepsilon^2\rho$, where $\rho$ is the value of the two-point correlation function at opposite points,
+\[\pi^2\rho=\frac{2^{\beta-1}\,\Gamma(1+\frac\beta2)^2}{\Gamma(1+\beta)}.\]
+The logarithmic derivative of the right side is $\frac12\bigl(\frac{\Gamma'}\Gamma(1+\frac\beta2)-\frac{\Gamma'}\Gamma(\frac{1+\beta}2)\bigr)>0$ by the duplication formula, and for $\beta=2$ it is $1$. So $\mu^2<2\nu$ for $\beta>2$ and small $\varepsilon$. Hence for $\beta>2$ there is no Hermitian kernel for which~\eqref{eq:det} holds for all $A$, and the numbers $q_j$ belong to one interval.
+
+\paragraph{Remark (limit theorems).} Let $\sigma^2$ be the variance of a Bernoulli sum $X$, and $p_k=\bbP(X=k)$. Then $p_k^2\ge p_{k-1}p_{k+1}$, the distribution function of $(X-\bbE X)/\sigma$ differs from that of the normal law by $\calO(1/\sigma)$ with a universal constant, and
+\[\sup_k\Bigl|\sigma\,p_k-\frac1{\sqrt{2\pi}}\,\rme^{-(k-\bbE X)^2/2\sigma^2}\Bigr|\to0,\qquad\sigma\to\infty,\]
+since log-concavity turns a central limit theorem into a local one, see~\cite{FL}. By Theorem~\ref{thm:main} this holds at every $\beta$. For the circular ensemble a bound of Berry--Esseen type was found in~\cite{FTW}.
+
+The proof does not use the interaction of the points, only a representation of $X$ by independent variables. It applies to other operators of the second order.
+\begin{theorem}\label{thm:schr}
+Let $L>0$, $\sigma>0$, let $V$ be a bounded measurable function on $[0,L]$ and $B$ a Brownian motion. The number of eigenvalues below a given $E\in\bbR$ of the operator $-\frac{\dd^2}{\dd x^2}+V(x)+\sigma B'(x)$ on $[0,L]$ with the condition $\varphi(0)=0$ and the condition $\varphi(L)=0$ or $\varphi'(L)=h\varphi(L)$, $h\in\bbR$, is a Bernoulli sum.
+\end{theorem}
+For the operator see~\cite{FN}.
+
+\paragraph{Remark (long intervals).} Let $X$ be the number of points of the $\Sine_\beta$ process in $[0,x]$. As $x\to\infty$ the zeros of $\bbE[s^X]$ in a fixed annulus around $s=0$ satisfy a quantization condition, which for $\beta=2$ is a classical result of Slepian~\cite{Slepian}. For all $\beta$ it was found by Matuzas~\cite[Corollary~9.2]{Matuzas}, and it also follows from the expansion of $\bbE[s^X]$ in~\cite{LargeX}. The distance between neighboring values of $\ln|s|$ is asymptotic to $\beta\pi^2/2\ln(2\pi x)$.
+
+\begin{theorem}\label{thm:mono}
+Let $\beta>0$, and let $q_1(x)\ge q_2(x)\ge\dots$ be the parameters of the number of points of the $\Sine_\beta$ process in an interval of the length $x$. Then $q_1(x)>q_2(x)>\dots>0$, the functions $q_j$ are differentiable, and $q_j'(x)>0$ for all $x>0$ and $j$.
+\end{theorem}
+So all zeros of $\bbE[s^X]$ are simple. For $\beta=2$ the monotonicity follows from the variational principle for the eigenvalues of the sine kernel.
+
+Formula~\eqref{eq:det} has an analog for the $\Sine_\beta$ process and one interval. Let $W$ be a Brownian motion, $t>0$, and let $\alpha$ be the solution of
+\begin{equation}\label{eq:sde}
+\dd\alpha_\tau=\frac{\beta\pi t_\tau}2\dd\tau+2\sin\frac{\alpha_\tau}2\dd W_\tau,\qquad\alpha_0=0,\qquad t_\tau=t\,\rme^{-\beta\tau/4} .
+\end{equation}
+Killip and Stoiciu~\cite{KS} and Valk\'o and Vir\'ag~\cite{VV} proved that $\alpha_\infty/2\pi$ has the law of the number of points in an interval of the length $t$. The noise vanishes for $\alpha\in2\pi\bbZ$, so the phase $\alpha$ passes through these values only upward. For $0<t'<t$ let $M_\beta(t,t')$ be the expected number of its passages through $2\pi,4\pi,\dots$ while $t_\tau>t'$.
+\begin{theorem}\label{thm:det}
+Let $\beta>0$. The derivative $p_\beta(t,t')=\partial_tM_\beta(t,t')$ exists for $0<t'<t$, and $p_\beta\ge0$. Let $X$ be the number of points of the $\Sine_\beta$ process in $[0,x]$, $x>0$. For all $s\in\bbC$
+\begin{equation}\label{eq:Bdet}
+\bbE[s^X]=\det\bigl(1+(s-1)B_\beta\bigr)_{L^2(0,x)},\qquad B_\beta(t,t')=\begin{cases}1-p_\beta(t,t'),&t'<t,\\1,&t'\ge t,\end{cases}
+\end{equation}
+where the determinant is defined by its Fredholm series, which converges absolutely. Moreover,
+\begin{equation}\label{eq:moments}
+\bbE\binom Xk=\int_{x>t_1>\dots>t_k>0}p_\beta(t_1,t_2)\,p_\beta(t_2,t_3)\cdots p_\beta(t_{k-1},t_k)\dd t_1\cdots\dd t_k,\qquad k\ge1 .
+\end{equation}
+\end{theorem}
+The kernel $B_\beta$ is not symmetric. Like the sine kernel, it contains neither $s$ nor $x$. If $p_\beta$ is square integrable on $0<t'<t<x$, then the numbers $q_j\ne0$ of Theorem~\ref{thm:main} are the non-zero eigenvalues of $B_\beta$ on $L^2(0,x)$, since $1+(s-1)B_\beta$ is the sum of an invertible Volterra operator and an operator of rank one.
+
+\paragraph{Open problems.} (1) A self-adjoint operator with the eigenvalues $q_j$, defined without them, a closed formula for $p_\beta$, and for $\beta\ne2$ an analog of the differential operator which commutes with the sine kernel. (2) The dependence of $q_j$ on the arc or half-line for finite $N$.
+
+\paragraph{Organization.} Section~\ref{sec:tp} reduces the claim to total positivity. Sections~\ref{sec:circ} and~\ref{sec:half} prove parts (i) and (ii) of Theorem~\ref{thm:main}, Section~\ref{sec:lim} part (iii) and Theorem~\ref{thm:schr}, Section~\ref{sec:mono} Theorem~\ref{thm:mono}, and Section~\ref{sec:det} Theorem~\ref{thm:det}. Appendix~\ref{app:scripts} lists verification scripts.
+
+\section{Rotation numbers and total positivity}\label{sec:tp}
+We follow a point which moves at random on a circle, lifted to its cover $\bbR$ with the period $1$. For subsets of $\bbR$ we write $A<A'$ if every point of $A$ is less than every point of $A'$.
+\begin{definition}
+A Markov kernel $K(u,A)$ on $\bbR$ is \emph{totally positive} if $\det\bigl(K(u_i,A_j)\bigr)_{i,j=1}^k\ge0$ for all $k$, $u_1<\dots<u_k$ and Borel sets $A_1<\dots<A_k$. It is \emph{periodic} if $K(u+1,A+1)=K(u,A)$.
+\end{definition}
+Compositions of totally positive kernels are totally positive by the Cauchy--Binet formula. Kernels of nondecreasing maps are totally positive, and a weak limit of totally positive kernels is totally positive for sets $A_j$ whose boundaries have measure zero. If a kernel maps every interval $(m,m+1)$, $m\in\bbZ$, to itself and fixes its ends, it is enough to check it on one of them, since the matrix is block diagonal.
+\begin{lemma}\label{lem:edrei}
+Let $K$ be totally positive and periodic, $u,c\in\bbR$, and let $p_j=K(u,[c+j,c+j+1))$ be zero for $j<0$. If $F(s)=\sum_jp_js^j$ is entire, then
+\begin{equation}\label{eq:poisson}
+F(s)=\rme^{\gamma(s-1)}\prod_j\bigl(1+(s-1)q_j\bigr),\qquad\gamma\ge0,\quad q_j\in[0,1],\quad\sum_jq_j<\infty .
+\end{equation}
+If $p_j=0$ for large $j$, then $\gamma=0$.
+\end{lemma}
+\begin{proof}
+For $i_1<\dots<i_k$, $j_1<\dots<j_k$ we have $\det(p_{j_b-i_a})=\det K\bigl(u+i_a,[c+j_b,c+j_b+1)\bigr)\ge0$. So $(p_j)$ is a totally positive sequence, and by the theorem of Aissen, Edrei, Schoenberg and Whitney~\cite{AESW} $F(s)=Cs^m\rme^{\gamma s}\prod(1+a_js)/\prod(1-b_js)$ with $C,\gamma,a_j,b_j\ge0$ and $\sum(a_j+b_j)<\infty$. As $F$ is entire, there is no denominator. We set $q_j=a_j/(1+a_j)$, take $q_j=1$ for the factors $s$, and use $F(1)=1$.
+\end{proof}
+The factor $\rme^{\gamma(s-1)}$ is the generating function of a Poisson variable. If it occurs, then $\bbP(X\ge k)\ge\rme^{-\gamma}\gamma^k/k!$. We use this to exclude it.
+
+\section{Arcs}\label{sec:circ}
+\subsection{The phase}
+Let $0<\theta<2\pi$ and let $X$ be the number of points of the circular $\beta$-ensemble in an arc of the length $\theta$. Killip and Stoiciu~\cite{KS} found the following representation. Let $\gamma_0,\dots,\gamma_{N-2}$ be independent variables in the unit disk with densities proportional to $(1-|\gamma_k|^2)^{\beta(k+1)/2-1}$, and $\eta$ uniform in $[0,2\pi)$. For $|\gamma|<1$ let
+\begin{equation}\label{eq:mobius}
+\varUpsilon_\gamma(w)=\frac{w-\gamma}{1-\bar\gamma w}\cdot\frac{1-\bar\gamma}{1-\gamma}
+\end{equation}
+be the M\"obius transformation of the disk which maps $\gamma$ to $0$ and fixes $1$. We lift its action on $w=\rme^{\rmi\alpha}$ to an increasing function of $\alpha\in\bbR$ which fixes $2\pi\bbZ$. Let $\alpha_0=\theta$, and let $\alpha_{k+1}$ be the image of $\alpha_k$ under the lift of $\varUpsilon_{\gamma_k}$, plus $\theta$. Then $X$ has the law of the number of $m\in\{0,1,\dots\}$ with $2\pi m+\eta<\alpha_{N-1}$.
+
+\subsection{One step}
+\begin{lemma}\label{lem:step}
+Let $c>0$ and let $\gamma$ have the density proportional to $(1-|\gamma|^2)^{c-1}$ in the unit disk. The kernel of the map $\alpha\to\alpha'$, $\rme^{\rmi\alpha'}=\varUpsilon_\gamma(\rme^{\rmi\alpha})$, is totally positive. On $(0,2\pi)$ its density in $r'=-\cot\frac{\alpha'}2$ is proportional to
+\begin{equation}\label{eq:kernel}
+\Bigl(\sin\frac\alpha2\,\sin\frac{\alpha'}2\Bigr)^{c+1}\int_{-\infty}^\infty\frac{\dd v}{\bigl(2\cosh v-2\cos\frac{\alpha+\alpha'}2\bigr)^{c+1}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The density.} In the coordinate $r=-\cot\frac\alpha2$, which is the boundary value of the map $\rmi\frac{1+w}{1-w}$ of the disk to the upper half-plane with $0\to\rmi$ and $1\to\infty$, the transformation is $r'=(r-g)/y$, where $g+\rmi y$ is the image of $\gamma$. We have $1-|\gamma|^2=4y/(g^2+(1+y)^2)$, and $y^{-2}\dd g\dd y$ is proportional to $(1-|\gamma|^2)^{-2}$ times the area in the disk. So $(g,y)$ has the density proportional to
+\[\Bigl(\frac y{g^2+(1+y)^2}\Bigr)^{c+1}\frac1{y^2}.\]
+We put $g=r-yr'$, $|{\dd} g|=y\,|{\dd} r'|$ for given $y$. Then $g^2+(1+y)^2=(r^2+1)-2y(rr'-1)+y^2(r'^2+1)$. With $y=\rme^v\sin\frac{\alpha'}2/\sin\frac\alpha2$ this is $y\,\bigl(2\cosh v-2\cos\frac{\alpha+\alpha'}2\bigr)/\sin\frac\alpha2\sin\frac{\alpha'}2$, and the integral over $\dd y/y=\dd v$ is~\eqref{eq:kernel}.
+
+\emph{Total positivity.} Let $a=\frac{\alpha-\pi}2$, $a'=\frac{\alpha'-\pi}2$. These numbers are in $(-\frac\pi2,\frac\pi2)$, and the integral in~\eqref{eq:kernel} is $J(a+a')$ with
+\[J(\xi)=\int_{-\infty}^\infty\frac{\dd v}{(2\cosh v+2\cos\xi)^{c+1}},\qquad|\Re\xi|<\pi .\]
+Since $2\cosh v+2\cosh\tau=4\cosh\frac{v+\tau}2\cosh\frac{v-\tau}2$, for real $\tau$ the function $J(\rmi\tau)$ is, up to a constant, the convolution of $(\cosh)^{-c-1}$ with itself. The Fourier transform of $(\cosh)^{-c-1}$ is real and $\calO(\rme^{-(\frac\pi2-\epsilon)|k|})$ for every $\epsilon>0$. Let $\hat J(k)\ge0$ be its square, up to the constant. Then $J(\xi)=\int\rme^{k\xi}\hat J(k)\dd k$, first for $\xi\in\rmi\bbR$ and by continuation for $|\Re\xi|<\pi$. By the Cauchy--Binet formula
+\[\det J(a_i+a_j')=\int_{k_1<\dots<k_m}\det\bigl(\rme^{k_ia_j}\bigr)\det\bigl(\rme^{k_ia'_j}\bigr)\prod_i\hat J(k_i)\dd k_i\ge0\]
+for $a_1<\dots<a_m$, $a_1'<\dots<a_m'$, since determinants of this form are positive. The factors in front of the integral in~\eqref{eq:kernel} do not change the sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+Let $\alpha=2\pi u$. By Lemma~\ref{lem:step} the kernels of the steps $\alpha_k\to\alpha_{k+1}$ are totally positive and periodic in $u$. The last step is a limit of such kernels. As $c\to0$, the law of $\gamma$ tends to the uniform one on the unit circle, and $\varUpsilon_\gamma(w)\to1$ for $w\ne\gamma$. The lift takes $\alpha\in(0,2\pi)$ to a neighborhood of $0$ if $\alpha<\arg\gamma$ and of $2\pi$ if $\alpha>\arg\gamma$. In the limit $\alpha_{N-1}$ is moved to $2\pi X$, where $X$ is the number defined above with $\eta=\arg\gamma$. So $\bbP(X=j)=K(\frac\theta{2\pi},[j-\frac12,j+\frac12))$ with a totally positive periodic kernel $K$. As $X\le N$, Lemma~\ref{lem:edrei} proves the claim.
+\end{proof}
+
+\section{Half-lines}\label{sec:half}
+The Jacobi ensemble has the same representation as the circular one, with real coefficients $\gamma_k$. The other two ensembles are its limits.
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)}]
+\emph{The phase.} For the Jacobi ensemble let $x_j=\cos^2\frac{\theta_j}2$, $0<\theta_j<\pi$. Killip and Nenciu~\cite{KN} proved that the $2N$ numbers $\rme^{\pm\rmi\theta_j}$ are the zeros of the polynomial $Q_{2N}$ which is defined by
+\[Q_0=1,\qquad Q_{k+1}(w)=wQ_k(w)-\gamma_kQ_k^*(w),\qquad Q_k^*(w)=w^kQ_k(1/w),\]
+where $\gamma_{2N-1}=-1$, and $\gamma_0,\dots,\gamma_{2N-2}$ are independent variables in $(-1,1)$ with densities proportional to $(1-\gamma)^{\rho_k-1}(1+\gamma)^{\rho'_k-1}$, $\rho_k,\rho_k'>0$. On the circle let $\rme^{\rmi\alpha_k}=wQ_k(w)/Q_k^*(w)$, $w=\rme^{\rmi\theta}$. Then $\alpha_0=\theta$, and $\alpha_{k+1}$ is the image of $\alpha_k$ under the lift of the map $\varUpsilon_{\gamma_k}$ of~\eqref{eq:mobius}, plus $\theta$. Since $Q_{2N}=wQ_{2N-1}+Q_{2N-1}^*$, the numbers $\theta_j$ are the solutions of $\alpha_{2N-1}(\theta)\in\pi+2\pi\bbZ$ in $(0,\pi)$. The phase $\alpha_{2N-1}(\theta)$ increases strictly from $\alpha_{2N-1}(0)=0$. So for $E=\cos^2\frac\theta2$ we have $X=j$ if and only if $\alpha_{2N-1}(\theta)\in(2\pi j-\pi,2\pi j+\pi]$.
+
+\emph{One step.} For real $\gamma$ the map $\varUpsilon_\gamma$ fixes $\pm1$. In the coordinate $r=-\cot\frac\alpha2$ it is
+\[r'=\frac{1-\gamma}{1+\gamma}\,r .\]
+The factor $\frac{1-\gamma_k}{1+\gamma_k}$ has the law of a quotient $g/g'$, where $g$ and $g'$ are independent with the densities proportional to $g^{\rho_k-1}\rme^{-g}$ and $g'^{\rho'_k-1}\rme^{-g'}$. So the step is a multiplication by $g$ and a division by $g'$. Both preserve the sign of $r$. For $r>0$ the density of $r'=gr$ is $\exp(-r'/r)$ times functions of $r$ and of $r'$, and the density of $r'=r/g'$ is $\exp(-r/r')$ times such functions. Since $\det(\rme^{y_iy_j'})>0$ for $y_1<\dots<y_m$, $y_1'<\dots<y_m'$, and $-1/r$ increases with $r$, both kernels are totally positive. For $r<0$ the order of both variables is reversed. So the kernels of the steps $\alpha_k\to\alpha_{k+1}$ are totally positive and periodic in $u=\alpha/2\pi$, and Lemma~\ref{lem:edrei} with $c=-\frac12$ proves the claim for the Jacobi ensemble.
+
+\emph{Limits.} We put $x_j=x_j'/a'$, $a'\to\infty$. Then $x_j^a(1-x_j)^{a'}$ becomes a multiple of $x_j'^a\bigl(1-\frac{x_j'}{a'}\bigr)^{a'}\le x_j'^a\,\rme^{-x_j'}$, and the density tends to that of the Laguerre ensemble. For $a=a'\to\infty$ and $x_j=\frac12+\sqrt{\frac\beta{16a}}\,x_j'$ the weight is a multiple of $\bigl(1-\frac{\beta x_j'^2}{4a}\bigr)^a\le\rme^{-\beta x_j'^2/4}$, and the limit is the Gaussian ensemble. By dominated convergence the laws of $X$ converge. The generating functions are polynomials of degree at most $N$, and a limit of such polynomials with only real negative zeros has only real zeros. They are not positive, and with $\bbE[1^X]=1$ this gives the factorization with $q_j\in[0,1]$.
+\end{proof}
+The factor $\frac{1-\gamma}2=\frac g{g+g'}$ is a beta variable, and multiplication by it is in general not totally positive. Only the quotient occurs in the phase.
+
+\section{Limits and Schr\"odinger operators}\label{sec:lim}
+\begin{lemma}\label{lem:limit}
+Let Bernoulli sums $X_N$ converge in law to a finite variable $X$. Then $\bbE[s^X]$ has the form~\eqref{eq:poisson}.
+\end{lemma}
+\begin{proof}
+Let $q_{N,1}\ge q_{N,2}\ge\dots$ be the parameters of $X_N$ and $\mu_N$ their sum. Since $\bbP(X_N\le\frac{\mu_N}2)\le\rme^{-\mu_N/8}$, the numbers $\mu_N$ are bounded. So $|\bbE[s^{X_N}]|\le\rme^{\mu_N|s-1|}$ is locally bounded, and $\bbE[s^{X_N}]\to\bbE[s^X]$ locally uniformly. We pass to a subsequence for which $q_{N,j}\to q_j$ and $\mu_N\to\mu$. The product over $j>J$ is $\exp\bigl((s-1)\sum_{j>J}q_{N,j}+\calO(\sum_{j>J}q_{N,j}^2)\bigr)$, where the last sum is at most $q_{N,J}\mu_N\le\mu_N^2/J$. As $N\to\infty$ and then $J\to\infty$ we get~\eqref{eq:poisson} with $\gamma=\mu-\sum q_j$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(iii)}]
+The numbers of points converge in law by~\cite{KS,RRV}, so Lemma~\ref{lem:limit} applies, and we have to show that $\gamma=0$. For the $\Sine_\beta$ process $\bbP(X\ge k)=\exp\bigl(-\frac\beta2k^2\ln k+\calO(k^2)\bigr)$ by~\cite{HV}, which is smaller than $\rme^{-\gamma}\gamma^k/k!$ for $\gamma>0$ and large $k$. For the $\Airy_\beta$ process $\ln\bbE[s^X]$ is at most a power of $\ln s$ as $s\to+\infty$ by~\cite[Lemma 17]{SoftEdge}, which excludes a factor $\rme^{\gamma s}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:schr}]
+\emph{The diffusion.} Let $\varphi$ be the solution of $\dd\varphi'=(V-E)\varphi\dd x+\sigma\varphi\dd B$ with $\varphi(0)=0$, $\varphi'(0)=1$, and $\varphi'/\varphi=\cot\pi u$, $u(0)=0$. Then $u(x)$ is a diffusion on $\bbR$ whose coefficients are smooth and periodic in $u$ and bounded, and $u$ increases at the zeros of $\varphi$, where $u\in\bbZ$. By oscillation theory the number $X$ of eigenvalues below $E$ is the number of $m\ge0$ with $u(L)>m+u_h$, where $u_h\in(0,1]$, $\cot\pi u_h=h$, and $u_h=1$ for the condition $\varphi(L)=0$.
+
+\emph{Total positivity.} The kernel $K$ from $u(0)$ to $u(L)$ is periodic, and it is totally positive by the argument of Karlin and McGregor~\cite{KM}. For $u_1<\dots<u_k$ consider independent copies of the diffusion which start at these points. In
+\[\det K(u_i,A_j)=\sum_\pi\operatorname{sgn}\pi\;\bbP\bigl(\text{the copy }i\text{ ends in }A_{\pi(i)}\text{ for all }i\bigr)\]
+the paths for which two copies meet cancel, since after the first meeting the two copies can be exchanged. Copies which do not meet stay ordered, so only $\pi=1$ remains, and the determinant is a probability.
+
+\emph{Large $X$.} We show that $\bbP(X\ge k)\le C^k\rme^{-ck^4}$, where $c,C>0$ do not depend on $k$. Then $\bbE[s^X]$ is entire and $\gamma=0$ in Lemma~\ref{lem:edrei}. Let $r=\varphi'/\varphi$ start from $+\infty$ at $x_0$. If $\sigma|B(x)-B(x_0)|\le\frac{c_0}\ell$ on $[x_0,x_0+\ell]$, then $w=r-\sigma(B-B(x_0))$ satisfies
+\[w'=V-E-r^2\ge-C-2w^2-\frac{2c_0^2}{\ell^2},\]
+and for small $c_0$, $\ell$ it does not reach $-\infty$ on this interval. So by the strong Markov property the distance between a zero of $\varphi$ and the next one is less than $\ell$ with probability at most $C\rme^{-c/\ell^3}$, independently of the previous zeros. If $X\ge k+1$, there are $k$ such distances with the sum at most $L$, and at least $\frac k2$ of them are at most $\frac{2L}k$. There are at most $2^k$ choices of them, so $\bbP(X\ge k+1)\le2^k\bigl(C\rme^{-ck^3}\bigr)^{k/2}$ with other constants.
+\end{proof}
+
+\section{The dependence on the length}\label{sec:mono}
+Let $\alpha$ be the solution of~\eqref{eq:sde} which starts at $\alpha_0=2\pi u$, $u\in\bbR$. Its limit is in $2\pi\bbZ$ almost surely~\cite{VV}. Let $K_t(u,\cdot)$ be the law of $\alpha_\infty/2\pi$ and
+\begin{equation}
+\varPhi(t,u;s)=\sum_{j\in\bbZ}K_t(u,\{j\})\,s^j,\qquad\varPhi(t,u+1;s)=s\,\varPhi(t,u;s),\qquad\varPhi(t,0;s)=\bbE[s^X],
+\end{equation}
+where $X$ is the number of points in an interval of the length $t$. As in~\eqref{eq:back}, $\varPhi$ is smooth in $(t,u)$ for $t>0$ and
+\begin{equation}\label{eq:phase}
+\partial_t\varPhi=\partial_u\varPhi+\frac2{\pi^2\beta t}\sin^2(\pi u)\,\partial_u^2\varPhi,\qquad\text{so}\qquad\partial_t\varPhi=\partial_u\varPhi\quad\text{at }u=0 .
+\end{equation}
+Therefore the zeros in $s$ move with the length $t$ as they move with the initial phase $u$ at $u=0$. We show that for fixed $t$ they move to the right as $u$ increases. The reason is that for every $s<0$ the function $\varPhi$ has only one change of sign in $u$ per period.
+
+By the argument of Karlin and McGregor in the proof of Theorem~\ref{thm:schr} the kernel $K_t$ is totally positive and periodic. If $0\le u<1$, then $K_t(u,\{j\})=0$ for $j<0$. Also $K_t(u,\{0\})>0$: with positive probability the noise brings the phase close to $0$ and keeps it there until $t_\tau$ is small, and from a phase $\alpha_\tau\ge0$ with $\alpha_\tau+2\pi t_\tau<2\pi$ the limit is $0$ with positive probability, since its expectation is $\alpha_\tau+2\pi t_\tau$. By Lemma~\ref{lem:edrei} and the bound of~\cite{HV}, which holds for all $u$ since $K_t(u,[j,\infty))$ increases with $u$, all zeros of $\varPhi(t,u;\cdot)$ are real and negative.
+\begin{lemma}\label{lem:sign}
+Let $t>0$, $s<0$. If $u_1<u_2<u_3<u_1+1$, then $\varPhi(t,u_1;s)$, $-\varPhi(t,u_2;s)$, $\varPhi(t,u_3;s)$ are not all positive or all negative.
+\end{lemma}
+\begin{proof}
+Let $u_1\ge0$, and suppose that they are. On the points $u_k+i$, $k=1,2,3$, $0\le i<m$, the function $\varPhi=\sum_{j\ge0}K_t(\cdot,\{j\})s^j$ then has $3m-1$ changes of sign. We omit the terms with $j\ge m+J$. By periodicity this changes the value at $u_k+i$ by at most $|s|^i\sum_{j\ge J}K_t(u_k,\{j\})|s|^j$, which for large $J$, independent of $m$, is less than $|s|^i|\varPhi(t,u_k;s)|$. So the signs do not change. Since a totally positive matrix does not increase the number of changes of sign~\cite{Karlin}, $3m-1\le m+J-1$, which is false for large $m$.
+\end{proof}
+\begin{lemma}\label{lem:simple}
+For $t>0$, $s<0$ all zeros of $\varPhi(t,\cdot\,;s)$ in $u\in\bbR$ are simple.
+\end{lemma}
+\begin{proof}
+Let $u_0$ be a zero of order $a\ge2$ at $t=t_0$. We show that at a slightly earlier time there are $a$ simple zeros near $u_0$, which contradicts Lemma~\ref{lem:sign}.
+
+\emph{The order is finite.} If it is infinite and $u_0\in\bbZ$, then by~\eqref{eq:phase} all derivatives of $\varPhi(\cdot,u_0;s)$ vanish at $t_0$. But $\varPhi(x,0;s)=\bbE[s^X]$ is real analytic in $x>0$, as a locally uniformly convergent sum of analytic functions~\cite[Theorem 1]{Exactness},~\cite[Proposition 8]{Stokes}, and it tends to $1$ as $x\to0$. If $u_0\notin\bbZ$, we use that $\varPhi$ is real analytic in $u\notin\bbZ$, as a solution of a parabolic equation with analytic coefficients~\cite{Friedman}. So $\varPhi(t_0,\cdot\,;s)$ vanishes on an interval between two integers, and has zeros of infinite order at its ends.
+
+\emph{Earlier times.} Let $h=t_0-t$ and $w=u-u_0-h$. Then~\eqref{eq:phase} is
+\[\partial_h\varPhi=-\frac{2}{\pi^2\beta(t_0-h)}\sin^2\bigl(\pi(u_0+h+w)\bigr)\,\partial_w^2\varPhi .\]
+Let $\nu=3$ if $u_0\in\bbZ$ and $\nu=1$ otherwise. We give $h$ the weight $1$ and $w$ the weight $\frac\nu2$. The factor of $\partial_w^2$ consists of terms of weight at least $\nu-1$, and its part of the weight $\nu-1$ is $-gh^{\nu-1}$ with $g>0$. So the equation expresses the Taylor coefficients of $\varPhi$ at $h=w=0$ which contain $h$ by those of the same or a smaller weight. For $h=0$ the first term is $Cw^a$, $C\ne0$. Hence there are no terms of weight less than $\frac{a\nu}2$, and the sum of the terms of this weight is the solution of $\partial_hP=-gh^{\nu-1}\partial_w^2P$ with $P=Cw^a$ at $h=0$. It is
+\[P=C\sum_k\frac{a!}{k!\,(a-2k)!}\Bigl(-\frac{gh^\nu}\nu\Bigr)^kw^{a-2k},\]
+a Hermite polynomial in $w/h^{\nu/2}$, which has $a$ simple real zeros. As $h\to+0$, $h^{-a\nu/2}\varPhi$ tends to it uniformly for bounded $w/h^{\nu/2}$. So $\varPhi$ has at least $a\ge2$ changes of sign in a small interval.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:mono}]
+\emph{One zero.} Let $t>0$. For $s<0$ the function $\varPhi(t,\cdot\,;s)$ changes its sign under $u\to u+1$, so by Lemmas~\ref{lem:sign} and~\ref{lem:simple} it has exactly one zero $U(s)$ in $[0,1)$. Modulo $1$ it is a real analytic function of $s$.
+
+\emph{$U'>0$.} The function $\varPhi(t,u;\cdot)$ is not identically zero, so $U$ is not constant. If $U'(s_0)=0$, then $U(s)-U(s_0)$ has a zero of order at least $2$ at $s_0$, and for $u$ on one side of $U(s_0)$ the function $\varPhi(t,u;\cdot)$ has non-real zeros near $s_0$, which is impossible. So $U'$ has a constant sign. Since $\varPhi(t,u;0)=K_t(u,\{0\})>0$ for $0\le u<1$, we have $U(s)\to1$ from below as $s\to-0$, and $U'>0$.
+
+\emph{The length.} The zeros $s_j$ of $\varPhi(t,u;\cdot)$ are the solutions of $U(s)=u$ modulo $1$. Therefore they are simple and $\partial_us_j=1/U'(s_j)>0$. At $u=0$ by~\eqref{eq:phase} $\partial_ts_j=-\partial_t\varPhi/\partial_s\varPhi=-\partial_u\varPhi/\partial_s\varPhi=\partial_us_j>0$. The parameters are $q_j=(1-s_j)^{-1}$. They are in $(0,1)$, since $\bbP(X=0)>0$ and $\bbE[s^X]$ is not a polynomial in $s$.
+\end{proof}
+
+\section{The determinant}\label{sec:det}
+The phase restarts when it passes through a multiple of $2\pi$. We decompose the binomial coefficients of $X$ with respect to these passages.
+\begin{proof}[Proof of Theorem~\ref{thm:det}]
+\emph{The function $p_\beta$.} Since $\bbE\,\alpha_\tau=2\pi(t-t_\tau)$,
+\begin{equation}\label{eq:M}
+M_\beta(t,t')=t-t'-v(t,0),\qquad 0\le M_\beta(t,t')\le t-t',
+\end{equation}
+where $v(t,\alpha)$ is the expected fractional part of $\alpha_\tau/2\pi$ at $t_\tau=t'$ for the solution which starts at $\alpha$. The function $v$ is bounded, has the period $2\pi$ in $\alpha$, and satisfies
+\begin{equation}\label{eq:back}
+\partial_tv=2\pi\,\partial_\alpha v+\frac8{\beta t}\sin^2\!\frac\alpha2\;\partial_\alpha^2v,\qquad t>t' .
+\end{equation}
+The vector field $\sin\frac\alpha2\,\partial_\alpha$ vanishes at $\alpha=0$, but its commutator with the drift does not. So H\"ormander's condition holds everywhere, $v$ is smooth for $t>t'$, and $p_\beta$ exists. If the phase starts at a length $t_1>t$, then it is non-negative at the length $t$, and solutions keep their order. Hence $M_\beta(t,t')$ does not decrease in $t$, and $p_\beta\ge0$. By~\eqref{eq:M} $M_\beta(t,t')\to0$ as $t\to t'$, so $M_\beta(t,t')=\int_{t'}^tp_\beta(r,t')\dd r$.
+
+\emph{Moments.} Let $X_t=\alpha_\infty/2\pi$, $c_k(t)=\bbE\binom{X_t}k$, and let $t>\ell_1>\ell_2>\dots$ be the lengths $t_\tau$ at which $\alpha$ passes through $2\pi,4\pi,\dots$. If $2\pi i$ is reached only in the limit $\tau\to\infty$, we put $\ell_i=0$; this is possible for $i=X_t$ only. By the strong Markov property and the periodicity of~\eqref{eq:sde}, $X_t-i$ has for given $\ell_i$ the law of $X_{\ell_i}$, where $X_0=0$. Therefore the identity $\binom Xk=\sum_{i=1}^X\binom{X-i}{k-1}$ gives
+\begin{equation}
+c_k(t)=\bbE\sum_{i=1}^{X_t}c_{k-1}(\ell_i) .
+\end{equation}
+We have $c_1(t)=t$. Suppose that $c_{k-1}(t)=\int_0^t\psi_{k-1}(r)\dd r$ with $\psi_{k-1}\ge0$. All terms are non-negative, so we may change the order of integration:
+\begin{equation}
+c_k(t)=\int_0^t\psi_{k-1}(t')\,M_\beta(t,t')\dd t'=\int_0^t\psi_k(r)\dd r,\qquad\psi_k(r)=\int_0^rp_\beta(r,t')\,\psi_{k-1}(t')\dd t' .
+\end{equation}
+Since $\psi_1=1$, this is~\eqref{eq:moments} by induction.
+
+\emph{The determinant.} Let $t_1>\dots>t_k$. In the matrix $B_\beta(t_i,t_j)$ we subtract from each row the next one. The last row consists of ones, and in row $i<k$ the first $i$ entries are $0$ and the next one is $-p_\beta(t_i,t_{i+1})$. Hence
+\begin{equation}
+\det\bigl(B_\beta(t_i,t_j)\bigr)_{i,j=1}^k=\prod_{i=1}^{k-1}p_\beta(t_i,t_{i+1}),
+\end{equation}
+and the Fredholm series of~\eqref{eq:Bdet} is $\sum_k(s-1)^k\,\bbE\binom Xk$. By~\cite{HV} $\bbE[r^X]<\infty$ for all $r>0$, so the series converges absolutely to $\bbE[s^X]$.
+\end{proof}
+For $k=2$ formula~\eqref{eq:moments} says that $\int_0^tp_\beta(t,t')\dd t'=\int_0^t\rho_2(r)\dd r$, where $\rho_2(r)$ is the two-point correlation function at the distance $r$.
+
+\paragraph{The linear equation and the density of the ensemble.} Equation~\eqref{eq:back} can also be found from the density of the circular ensemble. Let $n=\frac\beta2$, let $f=s$ on the arc $(0,\theta)$ and $f=1$ on $(\theta,2\pi)$, and for $\phi\notin\bbR$
+\begin{equation}
+g(\phi,\theta;s)=\int_{(0,2\pi)^N}\prod_{j=1}^Nf(\theta_j)\Bigl(\frac{\sin\frac{\theta_j}2}{\sin\frac{\theta_j-\phi}2}\Bigr)^n\prod_{i<j}|\rme^{\rmi\theta_i}-\rme^{\rmi\theta_j}|^\beta\dd\theta_1\cdots\dd\theta_N .
+\end{equation}
+In the variables $\xi_j=\cot\frac{\theta_j}2$, $\zeta=\cot\frac\phi2$ the integral of $\sum_j\partial_{\xi_j}\bigl(\frac{1+\xi_j^2}{\zeta-\xi_j}\,\cdot\,\bigr)$, applied to the integrand, vanishes. This is the equation
+\begin{equation}\label{eq:loop}
+\partial_\theta g=-\frac2n\,\frac{\sin\frac\phi2\,\sin\frac{\theta-\phi}2}{\sin\frac\theta2}\Bigl(\partial_\phi^2g+\frac{n^2N^2}4\,g\Bigr) .
+\end{equation}
+Put $\theta=\frac{2\pi t}N$, $\lambda=\pi nt$, $\phi=\frac{2\kappa}{nN}$. As $N\to\infty$,~\eqref{eq:loop} becomes formally
+\begin{equation}\label{eq:loopbulk}
+n\,\partial_\lambda g=-\frac{\kappa(\lambda-\kappa)}\lambda\bigl(\partial_\kappa^2g+g\bigr) .
+\end{equation}
+On the other hand, in the variable $z=\cot\frac\alpha2$ equation~\eqref{eq:back} is $n\,\partial_\lambda v=\bigl(\frac1\lambda\partial_z-1\bigr)(1+z^2)\,\partial_zv$. If $\partial_zv=\int\rme^{\kappa z}g(\lambda,\kappa)\dd\kappa$ without boundary terms, then it is equivalent to~\eqref{eq:loopbulk}.
+
+\appendix
+\section{Verification scripts}\label{app:scripts}
+The following scripts, distributed with this paper, check the results. None of the proofs relies on them.
+\begin{description}
+\item[\texttt{phase\_steps.py}] Section~\ref{sec:circ}: the law of $X$ from the kernels~\eqref{eq:kernel} against exact values, the kernel against random M\"obius transformations, and the form of $J$. The number of points of the Laguerre ensemble in a half-line from the bidiagonal model of~\cite{DE}, against the density for $N=2$.
+\item[\texttt{arc\_zeros.py}] Theorem~\ref{thm:main}(i): the zeros for $N\le5$ and several $\beta$, from the density.
+\item[\texttt{unions\_of\_arcs.py}] The zeros for unions of two arcs, and their dependence on the length of one arc.
+\item[\texttt{jacobi.py}] Section~\ref{sec:half}: the law of $X$ for the Jacobi ensemble from the phase, against the density, and the zeros for $\beta=2,4,6$ and small $N$ in rational arithmetic.
+\item[\texttt{riccati.py}] The zeros for the number of positive eigenvalues of tridiagonal matrices with independent entries: the model of~\cite{DE} for the Gaussian ensemble, and other laws of the entries, with an example where the zeros are not real.
+\item[\texttt{monotone.py}] Theorem~\ref{thm:mono} and Section~\ref{sec:mono}: the zeros of $\varPhi(t,u;\cdot)$ from equation~\eqref{eq:phase} as functions of $t$ and of $u$, and the number of changes of sign in $u$.
+\item[\texttt{renewal\_operator.py}] Theorem~\ref{thm:det}: the determinant against the backward equation, for $\beta=1,2,2.7,4,6$. The function $p_\beta$ is computed from the equation for $\partial_\alpha v$.
+\item[\texttt{loop\_circular.py}] Equation~\eqref{eq:loop} for $N=1,2$ by quadrature.
+\end{description}
+\printbibliography
+\end{document}

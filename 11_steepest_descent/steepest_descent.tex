@@ -32,7 +32,6 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
-\providecommand{\rmd}{\mathrm d}
 \newcommand{\Sine}{\mathrm{Sine}}
 \newcommand{\up}{{\uparrow}}\newcommand{\dn}{{\downarrow}}
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
@@ -129,11 +128,11 @@ So the value of $v_c$ at $z=+\infty$ is the expansion~\eqref{eq:sum} of $M_\beta
 \subsection{Small $s$}\label{sec:small}
 Let now $s=\rme^{-\tau\lambda}$ with a fixed $0<\tau<1$, i.e.\ $c=-\rmi\tau\lambda/2\pi$ and its shifts by bounded real numbers. Let $\mathrm K,\mathrm E$ and $\mathrm K',\mathrm E'$ be the complete elliptic integrals with the parameters $1-a^2$ and $a^2$, where $0<a<1$ is the solution of
 \begin{equation}\label{eq:a}
-\tau=\mathrm E-a^2\mathrm K=\int_a^1\sqrt{\frac{t^2-a^2}{1-t^2}}\,\rmd t .
+\tau=\mathrm E-a^2\mathrm K=\int_a^1\sqrt{\frac{t^2-a^2}{1-t^2}}\dd t .
 \end{equation}
 In the plane cut along the slits $\pm\rmi[a,1]$ let $\rho(z)=\sqrt{(z^2+a^2)/(z^2+1)}$, $\rho(\infty)=1$. For $\Re z>0$ we define
 \begin{equation}\label{eq:uh}
-u(z)=\mathrm K-\int_z^{+\infty}\!\frac{\rmd\zeta}{(\zeta^2+1)\,\rho(\zeta)},\qquad h(z)=-\int_z^{+\infty}\frac{1-\rho(\zeta)}2\,\rmd\zeta,\qquad G(\tau)=\frac1\pi\int_0^\tau\bigl((1-a^2)\mathrm K'-\mathrm E'\bigr)\rmd\tau,
+u(z)=\mathrm K-\int_z^{+\infty}\!\frac{\dd\zeta}{(\zeta^2+1)\,\rho(\zeta)},\qquad h(z)=-\int_z^{+\infty}\frac{1-\rho(\zeta)}2\dd\zeta,\qquad G(\tau)=\frac1\pi\int_0^\tau\bigl((1-a^2)\mathrm K'-\mathrm E'\bigr)\dd\tau,
 \end{equation}
 and continue $u$, $h$ to $\Re z\le0$ through the gap $\rmi(-a,a)$. The function $u$ maps the plane without $\pm\rmi[a,\infty)$ onto the strip $|\Re u|<\mathrm K$, $|\Im u|<\mathrm K'$, and $z$ is an elliptic function of $u$ with the periods $2\mathrm K$, $4\rmi\mathrm K'$. Let $\vartheta(x)=\sum_{j\in\bbZ}(-1)^j\rme^{-2\pi j^2\mathrm K'/\mathrm K}\rme^{2\rmi jx}$ and
 \begin{equation}\label{eq:model}
@@ -253,7 +252,7 @@ The pair $(v^+,R^+)$ has no jump on $\rmi(1,\infty)$. On the slit $\rmi(a,1)$ th
 In the lower half-plane the same holds with $R_{c-n}$ instead of $R_c$.
 
 Suppose that $v_c$ and $R_c$ have the exponential orders $\rme^{\lambda h}$ and $\rme^{\lambda(z-h)}$ up to constants, as for~\eqref{eq:model}. On the slit $h-\frac z2$ has the boundary values $\mathrm{const}\mp\frac12\eta(t)$ at $z=\rmi t$ with
-\[\eta(t)=\int_t^1\sqrt{\frac{y^2-a^2}{1-y^2}}\,\rmd y,\qquad\eta(1)=0,\quad\eta(a)=\tau .\]
+\[\eta(t)=\int_t^1\sqrt{\frac{y^2-a^2}{1-y^2}}\dd y,\qquad\eta(1)=0,\quad\eta(a)=\tau .\]
 So the terms $s\,v^+$ and $(2-s)R^+$ in~\eqref{eq:slit} are smaller than the other two by the factors $\rme^{-\lambda(\tau-\eta)}$ and $\rme^{-\lambda\eta}$. The terms $s^{-1}(1-s)^2R$ and $s^{-1}v$ in $v^+$ and $R^+$ are relatively small too, by $\rme^{-\lambda\int_0^{|x|}\Re\rho}$ at $z=x+\rmi a$, and $\Re\rho>0$ for $x\neq0$, since $\rho^2\notin(-\infty,0]$. There remains the outer model
 \[v_{c,\mathrm{right}}=R_{c,\mathrm{left}},\quad R_{c,\mathrm{right}}=-v_{c,\mathrm{left}}\ \text{ on }\rmi(a,1),\]
 and the same with $R_{c-n}$ on $-\rmi(a,1)$. These equations say that $R_c$ is the continuation of $v_c$ through the upper slit, and $v_c$ that of $R_{c-n}$ through the lower one. The sign means that a circuit of an endpoint and back to the same sheet multiplies the solution by $-1$, i.e.\ it is a power $-\frac14$ of the distance.
@@ -265,11 +264,11 @@ and the same with $R_{c-n}$ on $-\rmi(a,1)$. These equations say that $R_c$ is t
 
 (iii) The two continuations together take $v_{c-n}(u)$ to its value at $u+4\rmi\mathrm K'$. We compare it with $v_c(u)$. Replacing $c$ by $c-n$ changes $\tau$ by $-2\pi\rmi n/\lambda$. We need three derivatives with respect to $\tau$:
 \begin{equation}\label{eq:G}
-\partial_\tau h=\frac{u-\mathrm K}{2\mathrm K}\ \text{(at fixed $z$)},\qquad\oint\rmd h=-2\rmi\bigl(\mathrm E'-(1-a^2)\mathrm K'\bigr)=2\pi\rmi\,G',\qquad G''=\frac{\mathrm K'}{\pi\mathrm K} ,
+\partial_\tau h=\frac{u-\mathrm K}{2\mathrm K}\ \text{(at fixed $z$)},\qquad\oint\dd h=-2\rmi\bigl(\mathrm E'-(1-a^2)\mathrm K'\bigr)=2\pi\rmi\,G',\qquad G''=\frac{\mathrm K'}{\pi\mathrm K} ,
 \end{equation}
-where $\oint$ is the increment along $u\to u+4\rmi\mathrm K'$. For the first one, equation~\eqref{eq:a} gives $\rmd\tau/\rmd a=-a\mathrm K$, while $\partial_a\rho=a/((z^2+1)\rho)$, so $\partial_ah=\frac a2(\mathrm K-u)$. The second is the integral of $-\rho/2$ around the segment $\rmi[-a,a]$, and the third is the increment of the first, divided by $2\pi\rmi$.
+where $\oint$ is the increment along $u\to u+4\rmi\mathrm K'$. For the first one, equation~\eqref{eq:a} gives $\dd\tau/\dd a=-a\mathrm K$, while $\partial_a\rho=a/((z^2+1)\rho)$, so $\partial_ah=\frac a2(\mathrm K-u)$. The second is the integral of $-\rho/2$ around the segment $\rmi[-a,a]$, and the third is the increment of the first, divided by $2\pi\rmi$.
 
-The terms of order $\lambda$ in $\ln v_{c-n}(u+4\rmi\mathrm K')-\ln v_c(u)$ are $-2\pi\rmi G'+\oint\rmd h=0$. The terms of order $1$ are
+The terms of order $\lambda$ in $\ln v_{c-n}(u+4\rmi\mathrm K')-\ln v_c(u)$ are $-2\pi\rmi G'+\oint\dd h=0$. The terms of order $1$ are
 \[-2\pi^2nG''-\rmi\pi(n-1)-2\pi\rmi n\,\frac{u+4\rmi\mathrm K'-\mathrm K}{2\mathrm K}+\ln\frac{\varPsi(u+4\rmi\mathrm K')}{\varPsi(u)} .\]
 We have $\vartheta(x+2\pi\rmi\mathrm K'/\mathrm K)=-\rme^{2\pi\mathrm K'/\mathrm K-2\rmi x}\vartheta(x)$. The branches of the logarithms are found at $x=\mp\frac\pi2$, where $\vartheta$ is positive on the vertical line. For $0<u<\mathrm K$
 \[\ln\frac{\varPsi(u+4\rmi\mathrm K')}{\varPsi(u)}=(2-n)\Bigl(\frac{2\pi\mathrm K'}{\mathrm K}-\frac{\rmi\pi u}{\mathrm K}\Bigr)-\frac12\Bigl(\frac{8\pi\mathrm K'}{\mathrm K}-\frac{4\pi\rmi u}{\mathrm K}+2\pi\rmi\Bigr)=-\frac{2\pi n\mathrm K'}{\mathrm K}+\frac{\rmi\pi nu}{\mathrm K}-\rmi\pi ,\]

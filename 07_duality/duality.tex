@@ -36,7 +36,6 @@
 \providecommand{\calD}{\mathcal D}
 \providecommand{\calF}{\mathcal F}
 \providecommand{\bbQ}{\mathbb Q}
-\providecommand{\rmd}{\mathrm d}
 \newcommand{\M}{\widehat M}
 \newcommand{\Sine}{\mathrm{Sine}}
 \newcommand{\CE}[2]{\mathrm C{#1}\mathrm E_{#2}}
@@ -139,7 +138,7 @@ Let $S(z):\calF_\mu\to\calF_{\mu+\gamma}$ be the vertex operator of charge $\gam
 \end{equation}
 where $(z_k-z_i)^{2t}=z_k^{2t}(1-z_i/z_k)^{2t}$ with the principal branch of the last factor, and the function depends on the choice of $\arg z_i$. By continuity~\eqref{eq:vertex} is defined for $|z_1|\le\dots\le|z_n|$. Let
 \begin{equation}\label{eq:W}
-W(z)=\int_{\arg z<\arg\tau_1<\dots<\arg\tau_{q-1}<\arg z+2\pi}S(\tau_{q-1})\cdots S(\tau_1)S(z)\rmd\tau_1\cdots\rmd\tau_{q-1},\qquad|\tau_i|=|z| .
+W(z)=\int_{\arg z<\arg\tau_1<\dots<\arg\tau_{q-1}<\arg z+2\pi}S(\tau_{q-1})\cdots S(\tau_1)S(z)\dd\tau_1\cdots\dd\tau_{q-1},\qquad|\tau_i|=|z| .
 \end{equation}
 
 \begin{lemma}\label{lem:W}
@@ -180,9 +179,9 @@ $K\ne0$. Moreover, $\langle\mu_k|W(1)|\mu_{k-1}\rangle\ne0$ for $1\le k\le N$ an
 \begin{proof}
 Let $\varepsilon=0$ and $\tau_i=\rme^{\rmi\phi_i}$. By~\eqref{eq:vertex} and~\eqref{eq:mu} the matrix element is, up to a phase,
 \begin{equation}
-\frac1{(q-1)!}\int_{(0,2\pi)^{q-1}}\prod_{i=1}^{q-1}\rme^{\rmi\nu\phi_i}|1-\rme^{\rmi\phi_i}|^{2t}\prod_{i<l}|\rme^{\rmi\phi_i}-\rme^{\rmi\phi_l}|^{2t}\rmd\phi,\qquad\nu=\gamma\mu_{k-1}+1+t(q-1)=p(2k-1-N).
+\frac1{(q-1)!}\int_{(0,2\pi)^{q-1}}\prod_{i=1}^{q-1}\rme^{\rmi\nu\phi_i}|1-\rme^{\rmi\phi_i}|^{2t}\prod_{i<l}|\rme^{\rmi\phi_i}-\rme^{\rmi\phi_l}|^{2t}\dd\phi,\qquad\nu=\gamma\mu_{k-1}+1+t(q-1)=p(2k-1-N).
 \end{equation}
-Here $1$ comes from $\rmd\tau_i$, and $t(q-1)$ from the passage to the absolute values. By Morris's integral~\cite{Forrester} it is equal, up to a sign, to
+Here $1$ comes from $\dd\tau_i$, and $t(q-1)$ from the passage to the absolute values. By Morris's integral~\cite{Forrester} it is equal, up to a sign, to
 \begin{equation}
 \frac{(2\pi)^{q-1}}{(q-1)!}\prod_{j=0}^{q-2}\frac{\Gamma(1+(j+2)t)\,\Gamma(1+(j+1)t)}{\Gamma(1+\nu+(j+1)t)\,\Gamma(1-\nu+(j+1)t)\,\Gamma(1+t)} .
 \end{equation}
@@ -207,12 +206,12 @@ Exchange now $p$ and $q$. The numbers $c$ and $h_k$ do not change. Hence $B_\var
 \subsection{Constants}
 It suffices to consider small $b$. Let $n=\beta/2$. By Binet's formula
 \begin{equation*}
-2\ln\Gamma(1+u)-\ln\Gamma(1+u+b)-\ln\Gamma(1+u-b)=-\int_0^\infty4\sinh^2\frac{bt}2\,\frac{\rme^{-(1+u)t}}{1-\rme^{-t}}\frac{\rmd t}t .
+2\ln\Gamma(1+u)-\ln\Gamma(1+u+b)-\ln\Gamma(1+u-b)=-\int_0^\infty4\sinh^2\frac{bt}2\,\frac{\rme^{-(1+u)t}}{1-\rme^{-t}}\frac{\dd t}t .
 \end{equation*}
 Summing over $u=nj$, $0\le j<N$, we obtain
-\[\ln C_\beta(b)=\lim_{N\to\infty}\left[\frac{2b^2}\beta\ln N-\int_0^\infty4\sinh^2\frac{bt}2\,\frac{\rme^{-t}(1-\rme^{-nNt})}{(1-\rme^{-t})(1-\rme^{-nt})}\frac{\rmd t}t\right].\]
+\[\ln C_\beta(b)=\lim_{N\to\infty}\left[\frac{2b^2}\beta\ln N-\int_0^\infty4\sinh^2\frac{bt}2\,\frac{\rme^{-t}(1-\rme^{-nNt})}{(1-\rme^{-t})(1-\rme^{-nt})}\frac{\dd t}t\right].\]
 In the same formula for $C_{4/\beta}(b')$ take $nN$ in place of $N$, which is allowed because the bracket has the derivative $\calO(N^{-2})$ in $N$ and converges as $N\to\infty$ along real values, and substitute $t\to nt$. The only changes are $\ln N\to\ln N+\ln n$ and the numerator $\rme^{-nt}$ in place of $\rme^{-t}$. Since
-\[\frac{\rme^{-t}-\rme^{-nt}}{(1-\rme^{-t})(1-\rme^{-nt})}=\frac1{\rme^t-1}-\frac1{\rme^{nt}-1},\qquad\int_0^\infty4\sinh^2\frac{bt}2\,\frac1{\rme^t-1}\frac{\rmd t}t=\ln\frac{\pi b}{\sin\pi b},\]
+\[\frac{\rme^{-t}-\rme^{-nt}}{(1-\rme^{-t})(1-\rme^{-nt})}=\frac1{\rme^t-1}-\frac1{\rme^{nt}-1},\qquad\int_0^\infty4\sinh^2\frac{bt}2\,\frac1{\rme^t-1}\frac{\dd t}t=\ln\frac{\pi b}{\sin\pi b},\]
 we get $\ln C_\beta(b)-\ln C_{4/\beta}(b')=-\frac{2b^2}\beta\ln n-\ln\frac{\pi b}{\sin\pi b}+\ln\frac{\pi b'}{\sin\pi b'}$, which is~\eqref{eq:Cdual}.
 
 \subsection{Formal modes}
@@ -244,7 +243,7 @@ In the first quotient the product over $j<J$ telescopes to $\prod_{j<J}\frac{j-b
 For~\eqref{eq:split} let $|b|<\min(1,m)$. By the product $\Gamma(1+u)^2/(\Gamma(1+u+b)\Gamma(1+u-b))=\prod_{i\ge1}(1-b^2/(i+u)^2)$,
 \[\ln C_{2n}(b)=-\gamma_nb^2-\sum_{k\ge2}\frac{b^{2k}}k\,S_n(k),\quad S_n(k)=\sum_{i\ge1,\,j\ge0}(i+nj)^{-2k},\quad\gamma_n=\lim_{J\to\infty}\Bigl(\sum_{j<J}\sum_{i\ge1}(i+nj)^{-2}-\frac{\ln J}n\Bigr).\]
 Divide the pairs $(i,j)$ into those with $i>j$ and those with $i\le j$. In the first set $i=j+i'$, $i'\ge1$, and $i+nj=i'+(n+1)j$. In the second $j=i+j'$, $j'\ge0$, and $i+nj=(n+1)(i+mj')$. Hence $S_n(k)=S_{n+1}(k)+(n+1)^{-2k}S_m(k)$. For $\gamma_n$ the first set gives $\gamma_{n+1}+\frac{\ln J}{n+1}+o(1)$. The second is the triangle $i\ge1$, $j'\ge0$, $i+j'<J$. It differs from the strip $j'<J$ by the sum over $i\ge J-j'$, which is
-\[\int_0^J\!\!\int_{J-t}^\infty\frac{\rmd\xi\,\rmd t}{(\xi+mt)^2}+o(1)=-\frac{\ln m}{1-m}+o(1).\]
+\[\int_0^J\!\!\int_{J-t}^\infty\frac{\dd\xi\dd t}{(\xi+mt)^2}+o(1)=-\frac{\ln m}{1-m}+o(1).\]
 Since $1-m=1/(n+1)$ and $\frac1{n+1}+\frac1{(n+1)^2m}=\frac1n$, this gives $\gamma_n=\gamma_{n+1}+(n+1)^{-2}\gamma_m+(n+1)^{-1}\ln m$, and~\eqref{eq:split} follows.
 \end{proof}
 Let $b_k=(b-kn)/(n+1)$. To obtain $r_k(b)=m^{-2(b+k)^2/(n+1)}C_{2n+2}(b+k)^2C_{2m}(b_k)^2/C_{2n}(b)^2=n^{-2k^2}P_k(b)^2$, note that $r_0(b)=1$ by~\eqref{eq:split} and $r_{-k}(b)=r_k(-b)$ since $C$ is even. Let $k\ge1$. Since $b_{i+1}=b_i-m$,~\eqref{eq:S} gives

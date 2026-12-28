@@ -35,7 +35,6 @@
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\Sine}{\mathrm{Sine}}
 \newcommand{\CE}[2]{\mathrm C{#1}\mathrm E_{#2}}
-\providecommand{\rmd}{\mathrm d}
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
 
 \title{A connection formula for counting statistics of circular and sine $\beta$-ensembles}
@@ -95,7 +94,7 @@ s\,\big(U_\omega[sf]\big)(s)=(U_\omega f)(s)-(1-s)^2\,(U_\omega f)(\omega s),
 \end{equation}
 where $[sf](s)=sf(s)$. It is an integral operator,
 \begin{equation}\label{eq:integral}
-(U_\omega f)(s)=\oint_{|t|=\rho}\calK(s,t)\,f(t)\,\frac{\rmd t}{2\pi\rmi\,t},\qquad\rho>2+|s|,
+(U_\omega f)(s)=\oint_{|t|=\rho}\calK(s,t)\,f(t)\,\frac{\dd t}{2\pi\rmi\,t},\qquad\rho>2+|s|,
 \end{equation}
 whose kernel is analytic in $|t|>2+|s|$, has limit $1$ as $s$ is fixed and $t\to\infty$, and satisfies
 \begin{equation}\label{eq:kernel}
@@ -157,7 +156,7 @@ Let $Z_N$ be the integral of~\eqref{eq:cbe} over $[0,2\pi]^N$. Fix $0<\theta_0<w
 \[Z_\theta(0)=0,\qquad Z_\theta(\theta_0)=\theta,\qquad Z_\theta(u)=u\quad(w\le u\le2\pi),\]
 affine on $[0,\theta_0]$ and on $[\theta_0,w]$. For $0<u_1<\dots<u_N<2\pi$ put $\Delta_{ij}(\theta)=Z_\theta(u_j)-Z_\theta(u_i)$, $i<j$, and consider
 \begin{equation}\label{eq:contour}
-P_{N,m}(\theta)=\frac{N!}{Z_N}\int\prod_{i<j}\left(2\sin\frac{\Delta_{ij}(\theta)}2\right)^{\beta}\prod_{i=1}^NZ_\theta'(u_i)\,\rmd u_i,
+P_{N,m}(\theta)=\frac{N!}{Z_N}\int\prod_{i<j}\left(2\sin\frac{\Delta_{ij}(\theta)}2\right)^{\beta}\prod_{i=1}^NZ_\theta'(u_i)\dd u_i,
 \end{equation}
 the integral being over ordered $u$ with exactly $m$ of them below $\theta_0$.
 \begin{lemma}\label{lem:contour}

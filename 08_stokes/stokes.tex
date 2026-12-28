@@ -33,7 +33,6 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\providecommand{\rmd}{\mathrm d}
 \newcommand{\Sine}{\mathrm{Sine}}
 \newcommand{\fb}{\mathsf b}
 \newcommand{\up}{{\uparrow}}\newcommand{\dn}{{\downarrow}}
@@ -72,7 +71,7 @@ For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function~\cite{JMMS},
 \subsection{Main results}
 Let $\fb=\sqrt n$. For $|\Im y|<\frac12(\fb+\fb^{-1})$ let
 \begin{equation}\label{eq:Phi}
-\Phi_\fb(y)=\exp\int_{\bbR+\rmi0}\frac{\rme^{-2\rmi yt}}{4\sinh(\fb t)\sinh(t/\fb)}\,\frac{\rmd t}t .
+\Phi_\fb(y)=\exp\int_{\bbR+\rmi0}\frac{\rme^{-2\rmi yt}}{4\sinh(\fb t)\sinh(t/\fb)}\,\frac{\dd t}t .
 \end{equation}
 It extends to a meromorphic function, $\Phi_\fb\to1$ as $\Re y\to-\infty$, $\Phi_\fb=\Phi_{1/\fb}$, and
 \begin{equation}\label{eq:Phidiff}
@@ -80,7 +79,7 @@ It extends to a meromorphic function, $\Phi_\fb\to1$ as $\Re y\to-\infty$, $\Phi
 \end{equation}
 Let $g(c)=\rme^{\rmi\pi(n-1)c/2n}\,\Phi_\fb\bigl(-\frac\rmi\fb(c-\frac{1-n}2)\bigr)$ and $(Pf)(c)=\rme^{-2\pi\rmi c^2/n}f(-c)$. For a function $f$ of $c$ such that $\phi=g^{-2}Pf$ is entire and decays in horizontal strips faster than any exponential, and for $y_0>0$, let
 \begin{equation}\label{eq:I}
-(\calS_\beta f)(c)=g(c)^2\int_{\bbR-\rmi y_0}\Phi_\fb(-\rmi\fb u)\,\hat\phi(u)\,\rme^{2\pi\rmi cu}\,\rmd u,\qquad\hat\phi(u)=\int_\bbR\phi(c)\,\rme^{-2\pi\rmi cu}\,\rmd c .
+(\calS_\beta f)(c)=g(c)^2\int_{\bbR-\rmi y_0}\Phi_\fb(-\rmi\fb u)\,\hat\phi(u)\,\rme^{2\pi\rmi cu}\dd u,\qquad\hat\phi(u)=\int_\bbR\phi(c)\,\rme^{-2\pi\rmi cu}\dd c .
 \end{equation}
 The integral~\eqref{eq:I} converges absolutely and does not depend on $y_0$. The modes $f=M_\beta(\cdot\,;x)$, $x>0$, satisfy the condition (Appendix~\ref{app:I}). We write $\calS_\beta M_\beta(c;x)$ for the value of $\calS_\beta M_\beta(\cdot\,;x)$ at $c$; the operator acts on the index and does not depend on $x$.
 \begin{theorem}[Half-turn]\label{thm:H}
@@ -124,7 +123,7 @@ S'^q=\frac{1-Z^q}{S^q},\qquad T'^q=\frac{(1-Z^q-S^q)^2}{Z^qS^{2q}},\qquad Z^q=(1
 \begin{theorem}[Borel summability]\label{thm:borel}
 Let $\beta$ be rational. For every $\delta>0$ the expansion~\eqref{eq:mode} holds in $|\arg x|\le\pi-\delta$ and is Gevrey of order $1$, uniformly for $c$ in compact sets. The series $V_c(t)=\sum_{i\ge1}c_i(\kappa,c)\,t^{i-1}/(i-1)!$ converges near $0$ and extends to a holomorphic function on $\bbC\setminus\rmi\bbR$, of at most exponential growth in closed subsectors, and for large $x>0$
 \begin{equation}\label{eq:borel}
-M_\beta(c;x)=C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\Bigl(1+\int_0^\infty\rme^{-\sigma t}\,V_c(t)\,\rmd t\Bigr).
+M_\beta(c;x)=C_\beta(c)^2\,\rme^{-\rmi c\sigma}\sigma^{-\kappa c^2}\Bigl(1+\int_0^\infty\rme^{-\sigma t}\,V_c(t)\dd t\Bigr).
 \end{equation}
 \end{theorem}
 \paragraph{Remark.} For $0<\arg x<\pi$ the functions $M_\beta(c;x)$ and $\rme^{-2\pi\rmi c^2/n}M_\beta(-c;\rme^{-\rmi\pi}x)$ are the Borel sums of one expansion, with $t$ on the right and on the left of the imaginary axis. Theorem~\ref{thm:H} expresses the first by the second, so for rational $\beta$ it gives the Stokes operator of the expansions~\eqref{eq:mode}.
@@ -213,7 +212,7 @@ The continuation to $0\le\arg\lambda<2\pi$ needs only that $S'$ is invertible.
 
 \subsection{Continuation of modes}
 For $Y>0$ and $\rho\in\bbR$ let $\calH_\rho$ be the space of holomorphic functions $f$ in $|\Im c|<Y$ with
-\[\|f\|^2=\sup_{|y|<Y}\int_\bbR|f(t+\rmi y)|^2\,\rme^{2\rho t}\,\rmd t<\infty .\]
+\[\|f\|^2=\sup_{|y|<Y}\int_\bbR|f(t+\rmi y)|^2\,\rme^{2\rho t}\dd t<\infty .\]
 It is a Hilbert space with an equivalent norm given by the boundary values. On it let $(Sf)(c)=\rme^{-2\pi\rmi c}f(c)$ and $(Tf)(c)=f(c-n)$. These operators are bounded and invertible, $TS=\omega ST$, and $\|T\|=\rme^{\rho n}$.
 \begin{lemma}\label{lem:col}
 Let $\lambda>0$ and $R_c(\lambda,z)=\bigl(m_c(\lambda,z)-s\,m_c^\up(\lambda,z)\bigr)/(1-s)^2$, $s=\rme^{-2\pi\rmi c}$, $c\notin\bbZ$. The functions $c\mapsto m_c(\lambda,z)$, $c\mapsto R_c(\lambda,z)$ extend to elements of $\calH_\rho$ for every $\rho$ and form a horizontal family of admissible columns for $(S,T)$. Its norms are bounded uniformly for $n$ and $\lambda$ in compact subsets of $(0,\infty)$.
@@ -256,7 +255,7 @@ The horizontal families $y^{(k)}(\lambda,F,b)$, $0\le k<p$, of~\cite[Lemma 7]{Ex
 \begin{proof}
 We go through~\cite[Section 2.3]{Exact} with the half-lines of $\pm\rmi+\bbR$ and their cuts replaced by those of $\pm\rmi+\rme^{\rmi\psi}\bbR$, $\psi=-\frac12\arg\lambda$. On them $\zeta=\lambda(z\mp\rmi)$ has argument $\frac12\arg\lambda$ or $\frac12\arg\lambda+\pi$, so $|\rme^{\mp\zeta}|\le\rme^{-c|\zeta|}$ on the right and the left half-lines, $c=\sin\frac\delta2$. The Kummer matrices have the same jumps on rotated rays and the same expansion. So~\cite[Lemma 4]{Exact} holds, with the same terms of the expansion, and~\cite[Lemmas 5, 6]{Exact} are algebraic consequences.
 
-In~\cite[Lemma 7]{Exact} the path $\Gamma$ on which $F$ and $|Q|$ are constant is given by $2q\Im\lambda'-4\Re\Sigma\ln|\lambda'|+4\Im\Sigma\arg\lambda'=\mathrm{const}$. Let $\frac\pi8\le\arg\lambda\le\pi-\delta$. Then $\Im\lambda\ge c|\lambda|$, and for large $|\lambda|$ the curve $\Gamma$ is a graph over $[\Re\lambda,\infty)$ on which $\Im\lambda'=\Im\lambda+\calO(1+|\ln|\lambda'/\lambda||)$. So $|\lambda'|\ge c'|\lambda|$ on $\Gamma$ and $\int_\Gamma|\lambda'|^{-1-m}|\rmd\lambda'|\le C_m|\lambda|^{-m}$. The quotients of exponentials in the integral equation are bounded by $C|\lambda'/\lambda|^A+C$ as before, and the contraction argument applies. The path ends in the sector $|\arg\lambda'|<\frac\pi8$, so by uniqueness this is the same solution. For $\arg\lambda<0$ the argument is the same.
+In~\cite[Lemma 7]{Exact} the path $\Gamma$ on which $F$ and $|Q|$ are constant is given by $2q\Im\lambda'-4\Re\Sigma\ln|\lambda'|+4\Im\Sigma\arg\lambda'=\mathrm{const}$. Let $\frac\pi8\le\arg\lambda\le\pi-\delta$. Then $\Im\lambda\ge c|\lambda|$, and for large $|\lambda|$ the curve $\Gamma$ is a graph over $[\Re\lambda,\infty)$ on which $\Im\lambda'=\Im\lambda+\calO(1+|\ln|\lambda'/\lambda||)$. So $|\lambda'|\ge c'|\lambda|$ on $\Gamma$ and $\int_\Gamma|\lambda'|^{-1-m}|{\dd}\lambda'|\le C_m|\lambda|^{-m}$. The quotients of exponentials in the integral equation are bounded by $C|\lambda'/\lambda|^A+C$ as before, and the contraction argument applies. The path ends in the sector $|\arg\lambda'|<\frac\pi8$, so by uniqueness this is the same solution. For $\arg\lambda<0$ the argument is the same.
 
 By~\cite{Exact} $m_{b-k+lp}$ is, up to a factor depending on $b$ only, the coefficient of $F^l$ in $v_0^{(k)}$, i.e.\ an integral over $|Q|=1$ at fixed $\lambda$. This gives the expansion for $c=b-k+lp$, $qc\notin\bbZ$, with the coefficients known for $x>0$. Since $h_c$ is entire in $c$, Cauchy's formula on small circles gives it for all $c$.
 \end{proof}

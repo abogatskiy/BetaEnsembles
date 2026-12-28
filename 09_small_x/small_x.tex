@@ -39,16 +39,16 @@
 
 
 \title{Counting statistics of the \texorpdfstring{$\Sine_\beta$}{Sine-beta} process in small intervals and irregular conformal blocks}
-\author{Alexander Bogatskiy}\date{December 26, 2026}
+\author{Alexander Bogatskiy}\date{December 27, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of length $x$. The large-$x$ expansion of $\bbE[s^X]$ is a sum of modes over the branches of $\ln s$, and the Fourier transform of a mode in the branch extends the probabilities $\bbP(X=M)$ to complex $M$. We show that for almost every $\beta$, including all irrational algebraic $\beta$, this function is a convergent series in powers of $x$ with explicit coefficients. The powers belong to the points $u+j+2l/\beta$, $j,l\ge0$. The power series are irregular conformal blocks of the Virasoro algebra with central charge $13-3\beta-12/\beta$. For $\beta=2$ expansions of this type are known for Painlev\'e~V tau functions. The proof diagonalizes the operator which continues the modes from $x$ to $-x$, by means of an operator commuting with it, and determines the constants from the backward equation.
+Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of length $x$. The large-$x$ expansion of $\bbE_\beta[s^X]$ is a sum of modes over the branches of $\ln s$, and the Fourier transform of a mode in the branch extends the probabilities $\bbP_\beta(X=M)$ to complex $M$. We show that for almost every $\beta$, including all irrational algebraic $\beta$, this function is a convergent series in powers of $x$ with explicit coefficients. The powers belong to the points $u+j+2l/\beta$, $j,l\ge0$. The power series are irregular conformal blocks of the Virasoro algebra with central charge $13-3\beta-12/\beta$. For $\beta=2$ expansions of this type are known for Painlev\'e~V tau functions. The proof diagonalizes the operator which continues the modes from $x$ to $-x$, by means of an operator commuting with it, and determines the constants from the backward equation.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 \subsection{Setting}
-Let $\beta>0$, $n=\beta/2$. Let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$~\cite{KS,VV}, and $F_\beta(x;s)=\bbE[s^X]$. With $\lambda=\pi nx$ and $w=1+z^2$ the backward equation of the process is $\calL f=0$,
+Let $\beta>0$, $n=\beta/2$. Let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$~\cite{KS,VV}, and $F_\beta(x;s)=\bbE_\beta[s^X]$, where $\bbE_\beta$ and $\bbP_\beta$ are the expectation and the probability over this process. With $\lambda=\pi nx$ and $w=1+z^2$ the backward equation of the process is $\calL f=0$,
 \begin{equation}\label{eq:pde}
 \calL=n\lambda\,\partial_\lambda-\partial_z(w\,\partial_z\,\cdot\,)+\lambda w\,\partial_z .
 \end{equation}
@@ -57,12 +57,16 @@ The \emph{mode} $m_c(\lambda,z)$, $c\in\bbC$, is the solution on $\lambda>0$, $z
 F_\beta(x;s)=\sum_{k\in\bbZ}M_\beta(b+k;x),\qquad s=\rme^{-2\pi\rmi b}.
 \end{equation}
 Let
-\[P_\beta(u;x)\coloneqq\int_{\bbR+\rmi Y}M_\beta(c;x)\,\rme^{2\pi\rmi cu}\dd c,\qquad u\in\bbC .\]
-This is an entire function of $u$ which does not depend on $Y\in\bbR$. By~\eqref{eq:exact} $P_\beta(M;x)=\bbP(X=M)$ for integers $M$, with the value $0$ for $M<0$.
+\begin{equation}\label{eq:P}
+P_\beta(u;x)\coloneqq\int_{\bbR+\rmi Y}M_\beta(c;x)\,\rme^{2\pi\rmi cu}\dd c,\qquad u\in\bbC .
+\end{equation}
+This is an entire function of $u$ which does not depend on $Y\in\bbR$. By~\eqref{eq:exact} $P_\beta(M;x)=\bbP_\beta(X=M)$ for integers $M$, with the value $0$ for $M<0$.
 
 \subsection{The question, and earlier work}
-Formula~\eqref{eq:exact} describes $F_\beta$ by its behavior at $x=\infty$. The question is how the modes behave at $x\to0$. The probabilities have the order $\bbP(X=M)\sim\mathrm{const}\cdot x^{E_M}$,
-\[E_u=u+nu(u-1),\]
+Formula~\eqref{eq:exact} describes $F_\beta$ by its behavior at $x=\infty$. The question is how the modes behave at $x\to0$. The probabilities have the order $\bbP_\beta(X=M)\sim\mathrm{const}\cdot x^{E_M}$,
+\begin{equation}\label{eq:E}
+E_u=u+nu(u-1),
+\end{equation}
 because of the repulsion $\prod|x_i-x_j|^\beta$ of the points. For $\beta=2$ the function $F_\beta$ is a Painlev\'e~V tau function~\cite{JMMS}. Convergent expansions of such functions at $0$, as Fourier series of irregular conformal blocks, were found in~\cite{GIL}, and the relation between the expansions at $0$ and at $\infty$ in~\cite{LNR}.
 
 \subsection{Main results}
@@ -77,7 +81,9 @@ Let $\varOmega=\omega^u$, $\varOmega_1=\tilde\omega\rme^{2\pi\rmi u}$. For irrat
 \end{equation}
 
 Let $\Gamma_2(\cdot)=\Gamma_2(\cdot\,|\,1,n)$ be Barnes' double gamma function, and
-\[\gamma_v=\frac{(2\pi n)^{nv(v-1)}(2\pi)^v}{\Gamma(v+1)}\,\frac{q(nv)}{q(0)},\qquad q(\nu)=\frac{\Gamma_2(1+2\nu)\,\Gamma_2(2-n+2\nu)}{\Gamma_2(1+\nu)^4\,\Gamma_2(1+n+\nu)\,\Gamma_2(2-n+\nu)} .\]
+\begin{equation}\label{eq:gamma}
+\gamma_v=\frac{(2\pi n)^{nv(v-1)}(2\pi)^v}{\Gamma(v+1)}\,\frac{q(nv)}{q(0)},\qquad q(\nu)=\frac{\Gamma_2(1+2\nu)\,\Gamma_2(2-n+2\nu)}{\Gamma_2(1+\nu)^4\,\Gamma_2(1+n+\nu)\,\Gamma_2(2-n+\nu)} .
+\end{equation}
 For integer $n\ge2$, where $\Gamma_2(2-n)$ is infinite, $q(0)$ stands for $\Gamma_2(1)^{-3}\,\Gamma_2(1+n)^{-1}$, so that $\gamma_v$ is continuous in $n$.
 
 Let $c^{(0)}_k(v)=\delta_{k0}$ and, for $m\ge1$,
@@ -89,24 +95,27 @@ where, with $d_i=2\sigma-n+i$ and $e=\sigma(\sigma+1-n)$,
 r_{-2}(\sigma)=\frac{e(\sigma-n)(\sigma-1)}{d_{-2}d_{-1}d_0d_1},\qquad r_{-1}(\sigma)=\frac{n(n-2)e}{d_{-2}d_0d_1d_2},\qquad r_0(\sigma)=-\frac{2e(e+n^2-2n)}{d_{-1}d_0d_2d_3},\\
 r_1(\sigma)=\frac{n(n-2)e}{d_0d_1d_2d_4},\qquad r_2(\sigma)=\frac{e(\sigma+1)(\sigma+2-n)}{d_1d_2d_3d_4} .
 \end{gather*}
-Let $g_v(\lambda)=\sum_{m\ge0}\lambda^{2m}\sum_{|k|\le2m}c_k^{(m)}(v)$.
+Let
+\begin{equation}\label{eq:g}
+g_v(\lambda)=\sum_{m\ge0}\lambda^{2m}\sum_{|k|\le2m}c_k^{(m)}(v).
+\end{equation}
 \begin{theorem}\label{thm:main}
 Let $n=\beta/2$ satisfy, with some $C$,
 \begin{equation}\label{eq:D}
 \operatorname{dist}(kn,\bbZ)\ge\rme^{-Ck},\qquad k=1,2,\dots
 \end{equation}
-For $\Im u\ne0$ and $x>0$
+Let $P_\beta(u;x)$ be the function~\eqref{eq:P}, and let $a_j(u)$, $b_l(u)$, $\gamma_v$, $E_v$, $g_v(\lambda)$ be given by~\eqref{eq:rec},~\eqref{eq:gamma},~\eqref{eq:E},~\eqref{eq:g}. For $\Im u\ne0$ and $x>0$
 \begin{equation}\label{eq:main}
 P_\beta(u;x)=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,\gamma_v\,x^{E_v}g_v(\pi nx),\qquad v=u+j+\frac ln .
 \end{equation}
 The series converges absolutely, and the functions $g_v$ are entire and even. For integers $M\ge0$
 \begin{equation}\label{eq:prob}
-\bbP(X=M)=\sum_{j\ge0}a_j(M)\,\gamma_{M+j}\,x^{E_{M+j}}g_{M+j}(\pi nx),
+\bbP_\beta(X=M)=\sum_{j\ge0}a_j(M)\,\gamma_{M+j}\,x^{E_{M+j}}g_{M+j}(\pi nx),
 \end{equation}
 with the coefficients understood as limits from $\Im u\ne0$.
 \end{theorem}
 Condition~\eqref{eq:D} holds for all irrational algebraic $\beta$ and for almost every $\beta$. It fails for rational $\beta$, where the coefficients have zero denominators.
-\paragraph{Remark.} The modes are $M_\beta(c;x)=\int P_\beta(u;x)\,\rme^{-2\pi\rmi cu}\dd u$ over a line $\Im u=y$, so~\eqref{eq:main} and~\eqref{eq:exact} give both the modes and $F_\beta$ in terms of data at $x=0$. By~\eqref{eq:prob} $\bbP(X=M)\sim\gamma_Mx^{E_M}$ as $x\to0$.
+\paragraph{Remark.} The modes are $M_\beta(c;x)=\int P_\beta(u;x)\,\rme^{-2\pi\rmi cu}\dd u$ over a line $\Im u=y$, so~\eqref{eq:main} and~\eqref{eq:exact} give both the modes and $F_\beta$ in terms of data at $x=0$. By~\eqref{eq:prob} $\bbP_\beta(X=M)\sim\gamma_Mx^{E_M}$ as $x\to0$.
 \paragraph{Remark.} All terms of~\eqref{eq:main} are compatible with the duality $\beta\to4/\beta$, $x\to nx$, $v\to1+n(v-1)$: this map preserves $E_v$ and exchanges the shifts by $1$ and by $1/n$, and with a tilde for the objects of $4/\beta$
 \begin{equation}\label{eq:gdual}
 \gamma_v=n^{E_v-1}\tilde\gamma_{1+n(v-1)},\qquad g_v(\lambda)=\tilde g_{1+n(v-1)}(\lambda/n).
@@ -119,12 +128,12 @@ L_k\,\xi_N(v)=\bigl(E_v+(k-1)\Delta+N-k\bigr)\,\xi_{N-k}(v),\qquad k\ge1 .
 So $\sum_N\zeta^N\xi_N(v)$ is, up to a power of $\zeta$, the projection to this module of a primary field of weight $\Delta$ at $\zeta$ applied to a primary state of weight $\Delta$~\cite{BPZ}. An \emph{irregular covector} $\langle\mu_1,\mu_2|$ of rank one is a linear functional on the module with $\langle\mu_1,\mu_2|v\rangle=1$ and
 \[\langle\mu_1,\mu_2|L_{-1}=\mu_1\langle\mu_1,\mu_2|,\qquad\langle\mu_1,\mu_2|L_{-2}=\mu_2\langle\mu_1,\mu_2|,\qquad\langle\mu_1,\mu_2|L_{-k}=0\quad(k\ge3).\]
 \begin{theorem}[Conformal blocks]\label{thm:block}
-For $\beta>0$ and $\Im v\ne0$
+Let $\beta>0$ and $\Im v\ne0$, let $\xi_N(v)$ be the vectors~\eqref{eq:xi}, and let $\langle\mu_1,\mu_2|$ be the irregular covector with $\mu_1=(1-\frac1n)\lambda$, $\mu_2=\frac{\lambda^2}{4n}$. The function~\eqref{eq:g} is
 \begin{equation}\label{eq:cb}
 g_v(\lambda)=\bigl\langle(1-\tfrac1n)\lambda,\tfrac{\lambda^2}{4n}\bigr|\;\rme^{-\rmi L_{-1}}\sum_{N\ge0}(2\rmi)^N\xi_N(v) .
 \end{equation}
 \end{theorem}
-The right side is the irregular block~\cite{Gaiotto} with two primary fields of weight $\Delta$ at the points $\pm\rmi$, an irregular singularity of rank one at infinity, and the intermediate weight $E_v$. So~\eqref{eq:main} is an expansion of $P_\beta$ in irregular blocks. The interval corresponds to the pair of fields, and $x$ to their distance. For integers $M$ which are large compared with $m$, a formula for the coefficient of $x^{2m}$ in $x^{-E_M}\,\bbP(X=M)$ in terms of the inverse Gram matrix of level $2m$ of the same Verma module, and its symmetry under $\beta\to4/\beta$, are given by Matuzas~\cite[supplement, Theorems S1.5 and S18.1]{Matuzas}.
+The right side is the irregular block~\cite{Gaiotto} with two primary fields of weight $\Delta$ at the points $\pm\rmi$, an irregular singularity of rank one at infinity, and the intermediate weight $E_v$. So~\eqref{eq:main} is an expansion of $P_\beta$ in irregular blocks. The interval corresponds to the pair of fields, and $x$ to their distance. For integers $M$ which are large compared with $m$, a formula for the coefficient of $x^{2m}$ in $x^{-E_M}\,\bbP_\beta(X=M)$ in terms of the inverse Gram matrix of level $2m$ of the same Verma module, and its symmetry under $\beta\to4/\beta$, are given by Matuzas~\cite[supplement, Theorems S1.5 and S18.1]{Matuzas}.
 
 The function $P_\beta(u;x)$ continues analytically to all $\arg x$ (Section~\ref{sec:rule}). The proof of Theorem~\ref{thm:main} begins with its values at $\rme^{\rmi\pi}x$. Let $T$ be the shift $u\to u-1$, $T_1$ the shift $u\to u-\frac1n$, and
 \begin{equation}\label{eq:B}
@@ -132,11 +141,11 @@ B=(1-\omega \varOmega)T^{-1},\qquad B_1=(\tilde\omega-\varOmega_1)T_1^{-1},\qqua
 \end{equation}
 where $(\omega;\omega)_k=\prod_{j=1}^k(1-\omega^j)$ is the $q$-Pochhammer symbol.
 \begin{theorem}\label{thm:rule}
-Let~\eqref{eq:D} hold and $D=\rme^{\rmi\pi E_u}$. Then
+Let~\eqref{eq:D} hold, let $B$, $B_1$, $e_\omega$ be as in~\eqref{eq:B}, and let $D=\rme^{\rmi\pi E_u}$ with $E_u$ as in~\eqref{eq:E}. For $x>0$ the function~\eqref{eq:P} satisfies
 \begin{equation}\label{eq:rule}
 P_\beta(\cdot\,;\rme^{\rmi\pi}x)=\hat\calS_\beta\,P_\beta(\cdot\,;x),\qquad \hat\calS_\beta=D\,e_\omega(B)^2e_{\tilde\omega}(B_1)^2 .
 \end{equation}
-The operator $\Xi=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,T^{-j}T_1^{-l}$ diagonalizes $\hat\calS_\beta$, i.e.\ $\hat\calS_\beta=\Xi D\Xi^{-1}$.
+The operator $\Xi=\sum_{j,l\ge0}a_j(u)\,b_l(u)\,T^{-j}T_1^{-l}$ with the coefficients~\eqref{eq:rec} diagonalizes $\hat\calS_\beta$, i.e.\ $\hat\calS_\beta=\Xi D\Xi^{-1}$.
 \end{theorem}
 These operators act on functions on lines $\Im u=y\ne0$ which decay sufficiently fast as $\Re u\to+\infty$ (the spaces $\calH_Y$ of Section~\ref{sec:rule} with large $Y$). So $\Xi^{-1}P_\beta$ is multiplied by $\rme^{\rmi\pi E_u}$ under the half-turn, as $x^{E_u}$ times an even function of $x$. In the variable $c$ the half-turn is the integral transform $\calS_\beta$ of~\cite[Theorem 1]{Stokes}, $M_\beta(c;\rme^{\rmi\pi}x)=\calS_\beta M_\beta(c;x)$, whose kernel is Faddeev's quantum dilogarithm $\Phi_{\mathsf b}$, $\mathsf b^2=n$. So on the modes $\hat\calS_\beta$ is $\calS_\beta$ conjugated by the Fourier transform.
 
@@ -144,7 +153,7 @@ These operators act on functions on lines $\Im u=y\ne0$ which decay sufficiently
 
 \section{Algebra}\label{sec:alg}
 \subsection{Relations}
-We have $T\varOmega=\omega^{-1}\varOmega T$, $B\varOmega=\omega \varOmega B$, and since $E_{u+1}-E_u=1+2nu$,
+In this section $n$ satisfies~\eqref{eq:D}, as in Theorem~\ref{thm:rule}, so that the series $e_\omega(B)$ and $e_{\tilde\omega}(B_1)$ are defined. We have $T\varOmega=\omega^{-1}\varOmega T$, $B\varOmega=\omega \varOmega B$, and since $E_{u+1}-E_u=1+2nu$,
 \begin{equation}\label{eq:D1}
 D^{-1}T^{-1}D=-\varOmega T^{-1},\qquad D^{-1}BD=-\varOmega B.
 \end{equation}
@@ -156,6 +165,7 @@ Let $Z=(1-T)^2\varOmega$ and, as in~\cite{Stokes},
 \[T'=T^{-1}(1-Z),\qquad \varOmega'=(\omega Z)^{-1}(1-T')^2 .\]
 Let $A=(1-T)^2T^{-1}=T^{-1}-2+T$, and let $A_1$ be the same expression in $T_1$.
 \begin{lemma}\label{lem:rel}
+Let $\hat\calS_\beta$ be the operator in~\eqref{eq:rule}.
 \begin{enumerate}
 \item[\textup{(a)}] $\hat\calS_\beta T=T'\hat\calS_\beta$ and $\hat\calS_\beta\varOmega=\varOmega'\hat\calS_\beta$.
 \item[\textup{(b)}] Let $f=\varOmega^{-1}-\omega$. Then $-\hat\calS_\beta\varOmega=(fT^{-1})\,\hat\calS_\beta\,(fT^{-1})^{-1}$, and $(1-T)^2fT^{-1}=\omega A(\varOmega^{-1}-1)$.
@@ -180,9 +190,10 @@ Let
 H=\varOmega+\omega \varOmega^{-1}+2(1-\varOmega^{-1})B+\omega^{-1}\varOmega^{-1}B^2,\qquad\tau(u)=\omega^u+\omega^{1-u}.
 \end{equation}
 \begin{lemma}\label{lem:t}
+Let $D=\rme^{\rmi\pi E_u}$, $K=e_\omega(B)$, and let $\Im u\ne0$.
 \begin{enumerate}
 \item[\textup{(a)}] $H$ commutes with $DK^2$.
-\item[\textup{(b)}] Let $\Xi_n=\sum_ja_j(u)T^{-j}$. Then $H\,\Xi_n=\Xi_n\tau$ and $DK^2=\Xi_nD\Xi_n^{-1}$.
+\item[\textup{(b)}] Let $\Xi_n=\sum_ja_j(u)T^{-j}$ with $a_j$ as in~\eqref{eq:rec}. Then $H\,\Xi_n=\Xi_n\tau$ and $DK^2=\Xi_nD\Xi_n^{-1}$.
 \item[\textup{(c)}] In the matrix $\Xi_n^{-1}T\,\Xi_n=(T_{uv})$ only $v\in\{u-1,u,u+1\}$ occur, and $T_{u,u-1}=1$.
 \end{enumerate}
 \end{lemma}
@@ -214,7 +225,7 @@ T_{uv}\,\varepsilon_{uv},\qquad\varepsilon_{uv}=\omega\Bigl(\frac{\omega\tau(v)-
 
 \subsection{Estimates}
 \begin{lemma}\label{lem:est}
-Let~\eqref{eq:D} hold. Then it holds for $1/n$, and $|(\omega;\omega)_k|^{-1}\le C^k$. For $\Im u$ in a compact subset of $\bbR\setminus0$ the entries of $\Xi$ and $\Xi^{-1}$ at $(u,u+j+\frac ln)$ are bounded by $C^{j+l}$.
+Let~\eqref{eq:D} hold. Then it holds for $1/n$, and $|(\omega;\omega)_k|^{-1}\le C^k$ for $k\ge1$ with some $C=C(n)$. Let $\Xi$ be the operator in Theorem~\ref{thm:rule}. For $\Im u$ in a compact subset of $\bbR\setminus0$ the entries of $\Xi$ and $\Xi^{-1}$ at $(u,u+j+\frac ln)$, i.e.\ their coefficients of $T^{-j}T_1^{-l}$, are bounded by $C^{j+l}$, where $C$ depends only on $n$ and this subset.
 \end{lemma}
 \begin{proof}
 If $p\neq0$ is the integer nearest to $m/n$, then $\operatorname{dist}(pn,\bbZ)\le n|\frac mn-p|$, which gives the first statement. The identity
@@ -233,7 +244,7 @@ Let $R_c(\lambda,z)=\bigl(m_c(\lambda,z)-s\,m_c^\up(\lambda,z)\bigr)/(1-s)^2$, $
 \[P(u;\lambda,z)=\int m_c(\lambda,z)\,\rme^{2\pi\rmi cu}\dd c,\qquad R(u;\lambda,z)=\int R_c(\lambda,z)\,\rme^{2\pi\rmi cu}\dd c,\]
 so $P_\beta(u;x)=P(u;\lambda,+\infty)$.
 \begin{proposition}\label{prop:rule}
-The family $(P,R)$, as a function of $(\lambda,z)$ with values in $\calH_Y$, $Y$ large, continues to all $\arg\lambda$. For $t=\lambda z$ fixed, $\lambda\neq0$,
+Let~\eqref{eq:D} hold. The family $(P,R)$ of the Fourier transforms of $m_c$ and $R_c$, as a function of $(\lambda,z)$ with values in $\calH_Y$, $Y$ large, continues to all $\arg\lambda$. For $t=\lambda z$ fixed, $\lambda\neq0$,
 \begin{equation}\label{eq:PR}
 P|_{\rme^{\rmi\pi}\lambda}=\hat\calS_\beta\,P|_\lambda,\qquad R|_{\rme^{\rmi\pi}\lambda}=-\hat\calS_\beta\varOmega\,R|_\lambda ,
 \end{equation}
@@ -249,8 +260,8 @@ By Lemma~\ref{lem:rel}(c) $\hat\calS_\beta P_\beta=\frac1nA_1^{-1}A\Lambda\hat\c
 \emph{Step 3: $\alpha$ is constant.} The component $c-n$ of a column is obtained from the component $c$ by fixed linear operations~\cite[Introduction]{Exact}, so $\alpha(c-n)=\alpha(c)$. By duality $\alpha(c-1)=\alpha(c)$. Since $\alpha$ is holomorphic, it is constant. So $(V,R_V)=\alpha(P,R)$.
 
 \emph{Step 4: $\alpha=1$.} At $z=\infty$ we have $\hat\calS_\beta P_\beta(\cdot\,;x)=\alpha P_\beta(\cdot\,;\rme^{\rmi\pi}x)$. The coefficients of $T^{-k}T_1^{-l}$ in $D^{-1}\hat\calS_\beta$ are entire in $u$ and bounded by $C^{k+l}$ locally uniformly, so the left side is entire in $u$. Let $u=i$ be an integer. The coefficients with $l\ge1$ vanish, since $\varOmega_1=\tilde\omega$. So
-\[(\hat\calS_\beta P_\beta)(i;x)=\sum_{k\ge i}U_{ik}\,\bbP(X=k),\]
-where $U_{ik}$ is the matrix of $DK^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $T$ is the multiplication by $s$, $(\varOmega f)(s)=f(\omega s)$, $U1=1$ and $UT=T'U$. Since $(T'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. It follows that $\alpha\sum_{i\ge0}P_\beta(i;\rme^{\rmi\pi}x)=\sum_{i\ge0}(\hat\calS_\beta P_\beta)(i;x)$, and the right side is $\sum_{i,k}U_{ik}\bbP(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE|s|^X<\infty$. For the left side we apply~\cite[Theorem 2]{Stokes} to $(P,R)$ itself. The operators $T$, $T'$, $1-T$, $1-T'$ are invertible on $\calH_Y$ for large $Y$, so $P_\beta(\cdot\,;\rme^{\rmi\theta}x)$, $0\le\theta\le\pi$, is continuous in $\theta$ with values in $\calH_Y$, for both signs of $y$. By the maximum principle in the strip $|\Im u|\le|y|$ we get $|P_\beta(i;\rme^{\rmi\theta}x)|\le C(Y)\,\rme^{-2\pi Yi}$ for $i\ge0$, uniformly in $\theta$ and locally uniformly in $x$. Hence $\sum_{i\ge0}P_\beta(i;\rme^{\rmi\theta}x)$ is the analytic continuation of $\sum_{i\ge0}\bbP(X=i)=1$, and it is equal to $1$. So $\alpha=1$.
+\[(\hat\calS_\beta P_\beta)(i;x)=\sum_{k\ge i}U_{ik}\,\bbP_\beta(X=k),\]
+where $U_{ik}$ is the matrix of $DK^2$ on functions on $\bbZ$. For $i<0$ it contains the factor $\prod_{j=1}^{k-i}(1-\omega^{i+j})$, which is zero for $k\ge0$. We identify a function $f(i)$ with the polynomial $\sum_is^if(i)$. Then $T$ is the multiplication by $s$, $(\varOmega f)(s)=f(\omega s)$, $U1=1$ and $UT=T'U$. Since $(T'f)(1)=f(1)$ we get $(Us^k)(1)=1$ for all $k\ge0$, i.e.\ $\sum_iU_{ik}=1$. It follows that $\alpha\sum_{i\ge0}P_\beta(i;\rme^{\rmi\pi}x)=\sum_{i\ge0}(\hat\calS_\beta P_\beta)(i;x)$, and the right side is $\sum_{i,k}U_{ik}\bbP_\beta(X=k)=1$; the sum converges absolutely, because $|U_{ik}|\le C^k$ and $\bbE_\beta|s|^X<\infty$. For the left side we apply~\cite[Theorem 2]{Stokes} to $(P,R)$ itself. The operators $T$, $T'$, $1-T$, $1-T'$ are invertible on $\calH_Y$ for large $Y$, so $P_\beta(\cdot\,;\rme^{\rmi\theta}x)$, $0\le\theta\le\pi$, is continuous in $\theta$ with values in $\calH_Y$, for both signs of $y$. By the maximum principle in the strip $|\Im u|\le|y|$ we get $|P_\beta(i;\rme^{\rmi\theta}x)|\le C(Y)\,\rme^{-2\pi Yi}$ for $i\ge0$, uniformly in $\theta$ and locally uniformly in $x$. Hence $\sum_{i\ge0}P_\beta(i;\rme^{\rmi\theta}x)$ is the analytic continuation of $\sum_{i\ge0}\bbP_\beta(X=i)=1$, and it is equal to $1$. So $\alpha=1$.
 
 \emph{Step 5: finite $z$.} By~\cite[Theorem 2]{Stokes} the column at $\lambda'$ is $(P^\dn,-\varOmega'^{-1}M_\up^{-1}R)$ at $(\rme^{\rmi\pi}\lambda',-z')$, where $M_\up$ is the continuation $\up$. So $\hat\calS_\beta P|_{\lambda'}=P^\dn$ and $-\varOmega'\hat\calS_\beta R|_{\lambda'}=-\hat\calS_\beta\varOmega R|_{\lambda'}=M_\up^{-1}R$. In the proof of that theorem it is shown that $P^\dn$ and $M_\up^{-1}R$, as functions of $z'$ near the ends of the rays $\lambda'z'\to\pm\infty$, are the continuations of $P$ and $R$ at fixed $t=\lambda'z'$ in the sectors stated here. This is~\eqref{eq:PR}. The operators in it are invertible, so~\eqref{eq:PR} continues the family to all $\arg\lambda$.
 \end{proof}
@@ -292,7 +303,7 @@ where the dots are entire functions of $t$ without constant term; $\psi_\sigma\t
 
 \subsection{A full turn}
 \begin{lemma}\label{lem:turn}
-Let $\Im u\neq0$. Under the turn $t\to\rme^{2\pi\rmi}t$ at fixed $\lambda$, $|\lambda|<|t|$, the functions $p(u;\lambda,z)$ and $\varrho(u;\lambda,z)$ are linear combinations of two solutions which are multiplied by $\omega^u$ and by $\omega^{1-u}$.
+Let $\Im u\neq0$. Under the turn $t\to\rme^{2\pi\rmi}t$ at fixed $\lambda$, $|\lambda|<|t|$, $t=\lambda z$, the functions $p(u;\lambda,z)$ and $\varrho(u;\lambda,z)$ of~\eqref{eq:p} are linear combinations of two solutions which are multiplied by $\omega^u$ and by $\omega^{1-u}$.
 \end{lemma}
 \begin{proof}
 For $z<0$ the relations of an admissible column~\cite[Definition 1]{Stokes} give $P^\up-P^\dn=-A(1-\varOmega)R$. By~\eqref{eq:p},~\eqref{eq:trace} and Lemma~\ref{lem:t}(b) this is
@@ -306,7 +317,7 @@ In~\eqref{eq:ser} $m_0=m_1=0$. There is a function $\phi(u)$, holomorphic for $\
 \begin{equation}\label{eq:hm}
 h_m(u;t)=\phi(u)\sum_{|k|\le2m}c^{(m)}_k(u)\,\psi_{nu+k}(t),
 \end{equation}
-where $c_k^{(m)}(u)$ are the coefficients~\eqref{eq:ck}, and $\varrho_0(u;t)$ is a multiple of $\psi^-_{nu}(t)$.
+where $c_k^{(m)}(u)$ are the coefficients~\eqref{eq:ck} and $\psi_\sigma$, $\psi^-_\sigma$ the functions~\eqref{eq:psi}, and $\varrho_0(u;t)$ is a multiple of $\psi^-_{nu}(t)$.
 \end{lemma}
 \begin{proof}
 By Lemma~\ref{lem:turn} the exponents of $h_m$ and $\varrho_m$ at $t=0$ are in $nu+\bbZ$ and $n-1-nu+\bbZ$. Let a multiple of $\psi_{nv}$ or $\psi^-_{nv}$, $E_v=E_u+2m$, be a term of $h_m$ or $\varrho_m$ with these exponents. With $u_0=\frac{n-1}{2n}$ we have $E_v=n(v-u_0)^2+\mathrm{const}$ and $v-u_0=\pm(u-u_0+\frac rn)$, $r\in\bbZ$, so $2r(u-u_0)+\frac{r^2}n=2m$. Since $u\notin\bbR$, $r=0$ and $m=0$. Real $v$ do not occur, since their exponents are real and those of $h_m$, $\varrho_m$ are not. In particular the lowest terms in~\eqref{eq:ser} have $m=0$, and for $m\ge1$ the solution of~\eqref{eq:K} with these exponents, bounded at $+\infty$, is unique.
@@ -331,7 +342,7 @@ By~\eqref{eq:diag} and Lemma~\ref{lem:turn} the turn $\lambda\to\rme^{2\pi\rmi}\
 \end{equation}
 This is Legendre's equation in the variable $\rmi z$.
 \begin{lemma}\label{lem:leg}
-Continued along $\bbR$ to $z\to-\infty$, the solution $z^{-\nu-1}(1+\calO(z^{-2}))$ contains $|z|^\nu(1+\calO(z^{-2}))$ with the coefficient
+Continued along $\bbR$ to $z\to-\infty$, the solution $Q(z)=z^{-\nu-1}(1+\calO(z^{-2}))$, $z\to+\infty$, of $\partial_z\bigl((1+z^2)\,\partial_zQ\bigr)=\nu(\nu+1)Q$ contains $|z|^\nu(1+\calO(z^{-2}))$ with the coefficient
 \[\theta(\nu)=(2\nu+1)\,4^\nu\,\frac{\Gamma(\nu+\frac12)^2}{\Gamma(\nu+1)^2} .\]
 \end{lemma}
 \begin{proof}
@@ -347,7 +358,7 @@ p(u;\lambda,+\infty)=\phi(u)\,\lambda^{E_u}g_u(\lambda) .
 \end{equation}
 The left side is defined for all $\lambda\neq0$, so $g_u$ is entire. We put $p(u;x)\coloneqq p(u;\pi nx,+\infty)$.
 \begin{proposition}\label{prop:k}
-$\phi(u)=\chi_\pm\,(\pi n)^{-E_u}\gamma_u$ for $\pm\Im u>0$, with constants $\chi_\pm$, and~\eqref{eq:gdual} holds.
+The function $\phi(u)$ in Lemma~\ref{lem:blocks} is $\chi_\pm\,(\pi n)^{-E_u}\gamma_u$ for $\pm\Im u>0$, with $\gamma_u$ as in~\eqref{eq:gamma} and constants $\chi_\pm$. Moreover,~\eqref{eq:gdual} holds.
 \end{proposition}
 \begin{proof}
 \emph{The shift by $1$.} We compare the terms $\lambda^{E'_{u-1}}|z|^\nu=\lambda^{E_{u-1}}|t|^\nu$ of~\eqref{eq:conn} at $z\to-\infty$. On the left the coefficient is given by~\eqref{eq:pminus} and Lemma~\ref{lem:leg}. The three $\ell_v$ have different eigenvalues $\rme^{2\pi\rmi E_v}$ under the turn of $\lambda$ at fixed $t$, so on the right only $\ell_{u-1}$ contributes. At order $\lambda^{E_{u-1}}$ we have $\ell_{u-1}=\phi(u-1)\psi_\nu^\up+k\psi^-_\nu$ with some number $k$. The term $\lambda^{E_{u-1}}|t|^{n-1-\nu}$ of $\ell_{u-1}$ has the eigenvalue $\rme^{2\pi\rmi E'_{u-2}}$ under the turn at fixed $z$, which does not occur in $p(u)$, so its coefficient is zero. By~\eqref{eq:psi}
@@ -370,7 +381,7 @@ Since $P=\Xi p$, we have proved~\eqref{eq:main} up to the factors $\chi_\pm$. Th
 \section{Integers}\label{sec:int}
 It remains to show $\chi_\pm=1$ and~\eqref{eq:prob}. We let $u=M\pm\rmi y$, $y\to0$, $M\ge0$ an integer.
 \begin{lemma}\label{lem:gauss}
-Let $x$ be in a compact subset of $|\arg x|\le\frac\pi2$, $x\ne0$. For every $\rho$ we have $|P_\beta(u;x)|\le C_\rho \,\rme^{-\rho (\Re u)^2}$ in $|\Im u|\le1$, $\Re u\ge0$.
+Let $x$ be in a compact subset of $|\arg x|\le\frac\pi2$, $x\ne0$. For every $\rho>0$ there is $C_\rho$ such that the function~\eqref{eq:P} satisfies $|P_\beta(u;x)|\le C_\rho \,\rme^{-\rho (\Re u)^2}$ in $|\Im u|\le1$, $\Re u\ge0$.
 \end{lemma}
 \begin{proof}
 Let $\Im u=\pm1$ and $r>|\lambda|$. By~\eqref{eq:block} and the maximum principle for $\phi(u)\,g_u(\lambda)$
@@ -378,7 +389,7 @@ Let $\Im u=\pm1$ and $r>|\lambda|$. By~\eqref{eq:block} and the maximum principl
 where $|\arg\lambda'|\le\frac\pi2$ suffices because $g_u$ is even, and $P$ is estimated by~\cite[(2.7)]{Stokes}. Since $\Re E_u=n(\Re u)^2+\calO(1+|u|)$ and $r$ is arbitrary, the bound holds for $p$ on these lines, and by Lemma~\ref{lem:est} for $P=\Xi p$. In the strip the function $P_\beta(u;x)\,\rme^{\rho u^2}$ is $\calO(\rme^{2\rho (\Re u)^2})$, so the bound follows from the Phragm\'en--Lindel\"of principle.
 \end{proof}
 \begin{lemma}\label{lem:int}
-For $0<|y|\le1$ and $u=M+\rmi y$ the entries of $\Xi$ and $\Xi^{-1}$ at $(u,u+j+\frac ln)$ are bounded by $C\rme^{C(M+j+l)^2}$ and have limits as $y\to0$. The limits are zero for $l\ge1$.
+For $0<|y|\le1$ and $u=M+\rmi y$ with an integer $M\ge0$ the entries at $(u,u+j+\frac ln)$ of the operators $\Xi^{\pm1}$ in Lemma~\ref{lem:est} are bounded by $C\rme^{C(M+j+l)^2}$, $C=C(n)$, and have limits as $y\to0$. The limits are zero for $l\ge1$.
 \end{lemma}
 \begin{proof}
 The divisors in~\eqref{eq:rec} are $\omega^j-1$ and $1-\omega^{1-j-2u}$. By $|r\rme^{\rmi\mu}-1|\ge\frac12|\rme^{\rmi\mu}-1|$ and~\eqref{eq:D} they are at least $\rme^{-C(M+j+1)}$ if $2M+j\neq1$. In the case $M=0$, $j=1$ the divisor cancels, $a_1(u)=2(1-\omega^{u+1})/\bigl((\omega-1)(1+\omega^u)\bigr)$. So a product of at most $j$ factors gives the bound for $\Xi_n$. For $\Xi_1$ the divisors at $u+\frac in$ are $\tilde\omega^l-1$ and $1-\tilde\omega^{-1-l-2i}\rme^{-4\pi\rmi u}$, which do not vanish for $l\ge1$, $i\ge0$, and the factor $\tilde\omega-\varOmega_1$ in~\eqref{eq:rec} tends to zero as $y\to0$. The entries of $\Xi^{-1}$ satisfy recursions with the same divisors and factors.
@@ -386,13 +397,13 @@ The divisors in~\eqref{eq:rec} are $\omega^j-1$ and $1-\omega^{1-j-2u}$. By $|r\
 \begin{proof}[End of the proof of Theorem~\ref{thm:main}]
 By the two lemmas we can pass to the limit $y\to0$ in $p=\Xi^{-1}P$ at $z=+\infty$. The limit from $\pm y>0$ is
 \begin{equation}\label{eq:pint}
-p(M;x)=\sum_{j\ge0}(\Xi^{-1})_{M,M+j}\,\bbP(X=M+j)=\chi_\pm\,\gamma_M\,x^{E_M}\,g_M(\pi nx).
+p(M;x)=\sum_{j\ge0}(\Xi^{-1})_{M,M+j}\,\bbP_\beta(X=M+j)=\chi_\pm\,\gamma_M\,x^{E_M}\,g_M(\pi nx).
 \end{equation}
 Here $\gamma_M$ is finite and non-zero, since $\Gamma_2$ has no zeros and its poles are at $-i-jn$, $i,j\ge0$. The coefficients of $g_u$ are finite at $u=M$: $k(k+2nM+1-n)=2nm$ would give $k(k+1)=0$ and $k(2M-1)=2m$, so $m=0$, and $2nM+2k-n+i\ne0$ for integers $k,i$. The convergence is uniform for $x$ in the compact sets of Lemma~\ref{lem:gauss}, so by the maximum principle $g_u\to g_M$ locally uniformly and $g_M$ is entire.
 
-Let $M=0$ and $x\to0$. For $k\ge1$ and $x\le1$ we have $\bbP(X=k)\le\bbP(X\ge1)^{1/2}\,\bbP(X\ge k)^{1/2}$, where $\bbP(X\ge1)\le x$, and the second factor decreases faster than $\rme^{-\rho k^2}$ for every $\rho$ by Lemma~\ref{lem:gauss} at $x=1$. So the sum in~\eqref{eq:pint} tends to $1$. Since $E_0=0$ and $\gamma_0=g_0(0)=1$, we get $\chi_\pm=1$.
+Let $M=0$ and $x\to0$. For $k\ge1$ and $x\le1$ we have $\bbP_\beta(X=k)\le\bbP_\beta(X\ge1)^{1/2}\,\bbP_\beta(X\ge k)^{1/2}$, where $\bbP_\beta(X\ge1)\le x$, and the second factor decreases faster than $\rme^{-\rho k^2}$ for every $\rho$ by Lemma~\ref{lem:gauss} at $x=1$. So the sum in~\eqref{eq:pint} tends to $1$. Since $E_0=0$ and $\gamma_0=g_0(0)=1$, we get $\chi_\pm=1$.
 
-Finally, the entries of $\Xi$ and $\Xi^{-1}$ at integers are inverse matrices, and by Lemmas~\ref{lem:gauss},~\ref{lem:int} the double series for $\Xi\Xi^{-1}P$ converges absolutely. So $\bbP(X=M)=\sum_ja_j(M)\,p(M+j;x)$, which is~\eqref{eq:prob}.
+Finally, the entries of $\Xi$ and $\Xi^{-1}$ at integers are inverse matrices, and by Lemmas~\ref{lem:gauss},~\ref{lem:int} the double series for $\Xi\Xi^{-1}P$ converges absolutely. So $\bbP_\beta(X=M)=\sum_ja_j(M)\,p(M+j;x)$, which is~\eqref{eq:prob}.
 \end{proof}
 
 \appendix
@@ -401,7 +412,7 @@ Let $Y\neq0$, $\rho\in\bbR$, $0<\delta<\pi$, and let $\|\cdot\|$ be the norm of 
 \[G(\lambda)=\sup\bigl(\|v\|+(1+|t|)^{2-n}\|R^\circ\|\bigr)\]
 over the three pieces without the discs $|z\mp\rmi|<\frac12$. It is finite by the definition of admissible columns.
 \begin{proposition}\label{prop:small}
-There is $C=C(n,Y,\rho,\delta)$ with $G(\lambda)\le C|\lambda|^{-C}$ for $0<|\lambda|\le1$, $|\arg\lambda|\le\pi-\delta$. Hence~\eqref{eq:small} holds.
+The function $G$ just defined satisfies, with some $C=C(n,Y,\rho,\delta)$, $G(\lambda)\le C|\lambda|^{-C}$ for $0<|\lambda|\le1$, $|\arg\lambda|\le\pi-\delta$. Hence~\eqref{eq:small} holds.
 \end{proposition}
 \begin{proof}
 Constants do not depend on $\lambda$.
@@ -457,7 +468,7 @@ A solution of the homogeneous equation with an exponent $nv+k$, $k\in\bbZ$, exis
 The following scripts, distributed with this paper, check the results. None of the proofs relies on numerical values.
 \begin{description}
 \item[\texttt{algebra.py}] The identities between Laurent polynomials in Section~\ref{sec:alg}, in exact arithmetic with symbolic $\omega$ and $\varOmega$, and the relation for $\psi_\sigma''-\psi_\sigma'$ in the proof of Lemma~\ref{lem:blocks}, coefficient by coefficient at rational points.
-\item[\texttt{small\_x.py}] The coefficients~\eqref{eq:rec} as eigenvectors of $\hat\calS_\beta$; the shift~\eqref{eq:shift} and the duality~\eqref{eq:gdual}; Lemma~\ref{lem:leg}; the sums $\sum_M\bbP(X=M)=1$ and $\sum_MM\,\bbP(X=M)=x$ from~\eqref{eq:prob}; the duality of $P_\beta(u;x)$ at complex $u$ from~\eqref{eq:main}. All for two irrational values of $n$.
+\item[\texttt{small\_x.py}] The coefficients~\eqref{eq:rec} as eigenvectors of $\hat\calS_\beta$; the shift~\eqref{eq:shift} and the duality~\eqref{eq:gdual}; Lemma~\ref{lem:leg}; the sums $\sum_M\bbP_\beta(X=M)=1$ and $\sum_MM\,\bbP_\beta(X=M)=x$ from~\eqref{eq:prob}; the duality of $P_\beta(u;x)$ at complex $u$ from~\eqref{eq:main}. All for two irrational values of $n$.
 \item[\texttt{blocks.py}] Theorem~\ref{thm:block} through order $\lambda^{10}$ in exact arithmetic, and the two changes of variables in Appendix~\ref{app:block}, symbolically.
 \end{description}
 

@@ -38,12 +38,12 @@
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
 
 \title{A connection formula for counting statistics of circular and sine $\beta$-ensembles}
-\author{Alexander Bogatskiy}\date{December 26, 2026}
+\author{Alexander Bogatskiy}\date{December 27, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Let $F_\beta(x;s)=\bbE[s^X]$, where $X$ is the number of points of the $\Sine_\beta$ process in an interval of length $x$. We show that for every $\beta>0$ the function $F_\beta(\cdot;s)$ continues analytically to negative lengths, and that
+Let $F_\beta(x;s)=\bbE_\beta[s^X]$, where $X$ is the number of points of the $\Sine_\beta$ process in an interval of length $x$, and $\bbE_\beta$ is the expectation over this process. We show that for every $\beta>0$ the function $F_\beta(\cdot;s)$ continues analytically to negative lengths, and that
 \[F_\beta(\rme^{\rmi\pi}x;s)=\big(U_\omega F_\beta(x;\cdot)\big)(s),\qquad \omega=\rme^{\rmi\pi\beta},\]
 where $U_\omega$ is an explicit linear operator on functions of $s$, built from $q$-multinomial coefficients. The same formula holds for the circular $\beta$-ensemble of any size and arcs shorter than a half-circle. For rational $\beta$ it is a relation between values of $F_\beta$ at finitely many points $s$, and for integer $\beta$ it shows that $F_\beta(x;s)$ is an entire function of $x$.
 \end{abstract}
@@ -55,7 +55,9 @@ For $\beta>0$ let $\CE\beta N$ be the random set of $N$ points $\rme^{\rmi u_1},
 \prod_{1\le i<j\le N}\left|\rme^{\rmi u_i}-\rme^{\rmi u_j}\right|^\beta .
 \end{equation}
 The rescaled angles $Nu_j/2\pi$ converge as $N\to\infty$ to the $\Sine_\beta$ process, which has one point per unit length on average~\cite{KS,VV,Nakano}. For $\theta\in(0,2\pi)$ let $P_{N,m}(\theta)$ be the probability that the arc of angles $[0,\theta]$ contains exactly $m$ points of $\CE\beta N$, and for $x>0$ let $P_m(x)$ be the probability that the interval $[0,x]$ contains exactly $m$ points of $\Sine_\beta$. Their generating functions are
-\[F_{N}(\theta;s)=\sum_{m=0}^NP_{N,m}(\theta)\,s^m,\qquad F_\beta(x;s)=\sum_{m\ge0}P_m(x)\,s^m .\]
+\begin{equation}\label{eq:gen}
+F_{N}(\theta;s)=\sum_{m=0}^NP_{N,m}(\theta)\,s^m,\qquad F_\beta(x;s)=\sum_{m\ge0}P_m(x)\,s^m .
+\end{equation}
 The second series converges for all $s$ (Lemma~\ref{lem:bound}), so $F_\beta(x;\cdot)$ is entire.
 
 \subsection{The question, and earlier work}
@@ -77,11 +79,11 @@ W_m(s)\coloneqq\sum_{a+k+b=m}\left[\begin{matrix}m\\a,k,b\end{matrix}\right]_\om
 For an entire function $f(s)=\sum_mf_ms^m$ let $(U_\omega f)(s)\coloneqq\sum_mf_mW_m(s)$. We take $|\omega|=1$. Then $|W_m(s)|\le(2+|s|)^m$, since $W_m$ is majorized by the sum at $\omega=1$, so the series converges locally uniformly and $U_\omega f$ is entire.
 
 \begin{theorem}\label{thm:finite}
-Let $\beta>0$, $\omega=\rme^{\rmi\pi\beta}$, $N\ge1$. The probabilities $P_{N,m}$ continue analytically from $(0,\pi)$ through the upper half disc to $(-\pi,0)$, and for $0<\theta<\pi$
+Let $\beta>0$, $\omega=\rme^{\rmi\pi\beta}$, $N\ge1$ and $s\in\bbC$. The probabilities $P_{N,m}(\theta)$, $0\le m\le N$, in~\eqref{eq:gen} continue analytically from $(0,\pi)$ through the upper half disc to $(-\pi,0)$, and for $0<\theta<\pi$ their generating function satisfies
 \[F_N(\rme^{\rmi\pi}\theta;s)=\big(U_\omega F_N(\theta;\cdot)\big)(s).\]
 \end{theorem}
 \begin{theorem}\label{thm:sine}
-Let $\beta>0$, $\omega=\rme^{\rmi\pi\beta}$. The function $F_\beta(\cdot;s)$ continues analytically from $x>0$ to the universal cover of $\bbC\setminus\{0\}$, and
+Let $\beta>0$, $\omega=\rme^{\rmi\pi\beta}$ and $s\in\bbC$. The generating function $F_\beta(\cdot;s)$ in~\eqref{eq:gen} continues analytically from $x>0$ to the universal cover of $\bbC\setminus\{0\}$, and
 \begin{equation}\label{eq:main}
 F_\beta(\rme^{\rmi\pi}x;s)=\big(U_\omega F_\beta(x;\cdot)\big)(s).
 \end{equation}
@@ -101,7 +103,7 @@ whose kernel is analytic in $|t|>2+|s|$, has limit $1$ as $s$ is fixed and $t\to
 (st-1)\,\calK(s,t)+(1-s)^2\,\calK(\omega s,t)=st.
 \end{equation}
 \begin{corollary}\label{cor:rational}
-Let $\beta=2p/r$ with coprime integers $p,r\ge1$, so that $\omega$ is a primitive $r$-th root of unity. Then for $s^r\ne2$
+Let $\beta=2p/r$ with coprime integers $p,r\ge1$, so that $\omega=\rme^{\rmi\pi\beta}$ is a primitive $r$-th root of unity, and let $W_m$ be the polynomials~\eqref{eq:W}. Then for $x>0$ and $s\in\bbC$ with $s^r\ne2$
 \begin{equation}\label{eq:rational}
 F_\beta(\rme^{\rmi\pi}x;s)=\sum_{t^r=2-s^r}a_t(s)\,F_\beta(x;t),\qquad a_t(s)=\frac1r\sum_{m=0}^{r-1}t^{-m}W_m(s).
 \end{equation}
@@ -109,7 +111,7 @@ F_\beta(\rme^{\rmi\pi}x;s)=\sum_{t^r=2-s^r}a_t(s)\,F_\beta(x;t),\qquad a_t(s)=\f
 For instance, for odd $\beta$ and $s^2\ne2$
 \[F_\beta(-x;s)=\sum_{t=\pm\sqrt{2-s^2}}\frac{t+2-s}{2t}\,F_\beta(x;t).\]
 \begin{corollary}\label{cor:entire}
-For integer $\beta$ the function $F_\beta(\cdot;s)$ is entire.
+For integers $\beta\ge1$ and $s\in\bbC$ the function $F_\beta(\cdot;s)$ in~\eqref{eq:gen} is entire.
 \end{corollary}
 
 \section{The operator $U_\omega$}\label{sec:U}
@@ -117,11 +119,11 @@ The identities of this section are polynomial in $\omega$, so they may be proved
 \[e(z)=\sum_{m\ge0}\frac{z^m}{[m]_\omega!},\qquad E(z)=\sum_{m\ge0}\omega^{m(m-1)/2}\frac{z^m}{[m]_\omega!} .\]
 By the $q$-binomial theorem~\cite{Andrews}, $E(-z)\,e(z)=1$ and $e(\omega z)=(1-(1-\omega)z)\,e(z)$.
 \begin{proposition}\label{prop:U}
-The polynomials~\eqref{eq:W} have the generating function
+The polynomials~\eqref{eq:W} have, for formal $\omega$, the generating function
 \begin{equation}\label{eq:gf}
 G(z,s)=\sum_{m\ge0}W_m(s)\frac{z^m}{[m]_\omega!}=\frac{e(z)^2}{e(sz)},
 \end{equation}
-they satisfy $W_0=1$ and
+where $e(z)$ is the series above. For all $\omega$ they satisfy $W_0=1$ and
 \begin{equation}\label{eq:rec}
 W_{m+1}(s)=\frac{W_m(s)-(1-s)^2W_m(\omega s)}{s},
 \end{equation}
@@ -139,7 +141,7 @@ converges for $|t|>2+|s|$, and~\eqref{eq:integral} follows, since the integral o
 \end{proof}
 
 \begin{lemma}\label{lem:lucas}
-Let $\omega$ be a primitive $r$-th root of unity. Then $W_{m+r}(s)=(2-s^r)\,W_m(s)$.
+Let $r\ge1$, and let $\omega$ be a primitive $r$-th root of unity. Then the polynomials~\eqref{eq:W} satisfy $W_{m+r}(s)=(2-s^r)\,W_m(s)$ for $m\ge0$.
 \end{lemma}
 \begin{proof}
 Write $m=m_0+m_1r$ with $0\le m_0<r$. By the $q$-Lucas theorem~\cite[Theorem 2.4]{Sagan}, the $q$-multinomial coefficient of $(a_0+a_1r,\,k_0+k_1r,\,b_0+b_1r)$ with $0\le a_0,k_0,b_0<r$ equals the ordinary multinomial coefficient of $(a_1,k_1,b_1)$ times the $q$-multinomial coefficient of $(a_0,k_0,b_0)$ if $a_0+k_0+b_0=m_0$, and vanishes otherwise. Moreover $\omega^{k(k-1)/2}(-s)^k$ with $k=k_0+k_1r$ equals $\omega^{k_0(k_0-1)/2}(-s)^{k_0}(-s^r)^{k_1}$. Therefore~\eqref{eq:W} factorizes into $(1-s^r+1)^{m_1}\,W_{m_0}(s)$.
@@ -160,7 +162,7 @@ P_{N,m}(\theta)=\frac{N!}{Z_N}\int\prod_{i<j}\left(2\sin\frac{\Delta_{ij}(\theta
 \end{equation}
 the integral being over ordered $u$ with exactly $m$ of them below $\theta_0$.
 \begin{lemma}\label{lem:contour}
-The integral~\eqref{eq:contour} is analytic in $\theta$ in the disc $|\theta|<\pi$ cut along $(-\pi,0]$ and, if $w<\pi$, along $[w,\pi)$. It has continuous boundary values on the cuts, and for $\theta\in(0,w)$ it is the probability $P_{N,m}(\theta)$.
+The integral~\eqref{eq:contour} is analytic in $\theta$ in the disc $|\theta|<\pi$ cut along $(-\pi,0]$ and, if $w<\pi$, along $[w,\pi)$. It has continuous boundary values on the cuts, and for $\theta\in(0,w)$ it is the probability $P_{N,m}(\theta)$ in~\eqref{eq:gen}.
 \end{lemma}
 \begin{proof}
 For $\theta\in(0,w)$ the function $Z_\theta$ is an increasing bijection of $[0,2\pi]$ taking $\theta_0$ to $\theta$, and the last claim is a change of variables. Both $\Delta=\Delta_{ij}$ and $2\pi-\Delta$ are affine in $\theta$, and they are non-negative at $\theta=0$ and at $\theta=w$, where $Z_\theta$ is non-decreasing. Hence neither of them takes values in $(-\infty,0]$ outside the cuts. The function $h(\Delta)=2\sin\frac\Delta2/\Delta(2\pi-\Delta)$ has no zeros in the strip $-2\pi<\Re\Delta<4\pi$ and is positive on $(-2\pi,4\pi)$. The strip contains all $\Delta_{ij}$: we have $\Re\Delta_{ij}(\theta)=\Delta_{ij}(\Re\theta)$, and for real $|\theta|<\pi$ the function $Z_\theta$ decreases by less than $\pi$ and its values fill an interval shorter than $3\pi$. So
@@ -180,13 +182,13 @@ Let $m$ points lie on $S$, and read their classes from left to right. This gives
 \section{The sine process}\label{sec:sine}
 Fix $R>0$ and let $N>2R$. In this section $\theta_0=2\pi R/N$ and $w=2\theta_0$, and we write $P_{N,m}(x)$ for the continuation of $P_{N,m}(2\pi x/N)$ given by Lemma~\ref{lem:contour}. It is analytic for $|x|<R$, $x\notin(-R,0]$.
 \begin{lemma}\label{lem:sub}
-Let $\langle\cdot\rangle_J$ be the expectation in $\CE\beta J$, let $P(z)=\prod_{l=1}^J|\rme^{\rmi z}-\rme^{\rmi u_l}|$, and let $\Im z_i\ge0$, $i=1,\dots,K$. Then $\big\langle\prod_iP(z_i)^\beta\big\rangle_J\le\langle P(0)^{K\beta}\rangle_J$.
+Let $J,K\ge1$ be integers, let $\langle\cdot\rangle_J$ be the expectation in the ensemble $\CE\beta J$ of the points $\rme^{\rmi u_1},\dots,\rme^{\rmi u_J}$, see~\eqref{eq:cbe}, let $P(z)=\prod_{l=1}^J|\rme^{\rmi z}-\rme^{\rmi u_l}|$, and let $\Im z_i\ge0$, $i=1,\dots,K$. Then $\big\langle\prod_iP(z_i)^\beta\big\rangle_J\le\langle P(0)^{K\beta}\rangle_J$.
 \end{lemma}
 \begin{proof}
 Since $\prod_iP(z_i)^\beta\le\frac1K\sum_iP(z_i)^{K\beta}$, it suffices to treat one value $z$. The function $\langle P(z)^{K\beta}\rangle_J$ of $\zeta=\rme^{\rmi z}$ is subharmonic, being an average of positive powers of moduli of polynomials, and it depends only on $|\zeta|$. Hence it does not decrease with $|\zeta|$.
 \end{proof}
 \begin{lemma}\label{lem:bound}
-For every $A\ge1$ the sums $\sum_mA^m\,|P_{N,m}(x)|$ are bounded uniformly in $N>2R$ and in $|x|\le R$, $x\notin(-R,0]$, including the boundary values on the cut.
+Let $R>0$, and for $N>2R$ let $P_{N,m}(x)$ be the continuation of $P_{N,m}(2\pi x/N)$ given by Lemma~\ref{lem:contour} with $\theta_0=2\pi R/N$ and $w=2\theta_0$. For every $A\ge1$ the sums $\sum_mA^m\,|P_{N,m}(x)|$ are bounded uniformly in $N>2R$ and in $|x|\le R$, $x\notin(-R,0]$, including the boundary values on the cut.
 \end{lemma}
 \begin{proof}
 By symmetry under complex conjugation we may assume $\Im x\ge0$. Put $\theta=2\pi x/N$ and $n=\beta/2$. In~\eqref{eq:contour} one has $0\le\Im Z_\theta\le\theta_0\le\pi$ and $|Z'_\theta|\le3$, and $Z_\theta$ is the identity outside the window $[0,w]$. Let $K$ variables lie in the window. For two of them $\left|2\sin\frac\Delta2\right|\le|\Delta|\,\rme^{|\Im\Delta|/2}\le c\,|u_j-u_i|$, $c=3\rme^{\pi/2}$. For $z=Z_\theta(u_i)$ in the window and $y=u_j$ outside it, $\left|2\sin\frac{z-y}2\right|=\rme^{\Im z/2}\,|\rme^{\rmi z}-\rme^{\rmi y}|$. We integrate the variables outside the window over the whole circle, apply Lemma~\ref{lem:sub}, and note that at most $K$ variables lie below $\theta_0$. This gives

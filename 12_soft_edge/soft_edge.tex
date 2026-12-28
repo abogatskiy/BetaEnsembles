@@ -40,7 +40,7 @@
 
 
 \title{A Riemann--Hilbert problem for the soft edge at every \texorpdfstring{$\beta>0$}{beta>0} and the Painlev\'e XXXIV equation}
-\author{Alexander Bogatskiy}\date{December 26, 2026}
+\author{Alexander Bogatskiy}\date{December 27, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
@@ -54,8 +54,8 @@ Let $\beta>0$ and $n=\beta/2$. We consider the integrals
 \frac1{Z_N}\int_{\bbR^N}\prod_{1\le i<j\le N}|x_i-x_j|^\beta\,\prod_{j=1}^N|x_j-E|^{2\alpha}\,s^{\mathbf 1(x_j>E)}\,\rme^{-\beta x_j^2/4}\dd x_j,\qquad\alpha>-\tfrac12,
 \end{equation}
 where $\mathbf 1(x>E)$ is $1$ for $x>E$ and $0$ otherwise, and $Z_N$ is the integral with $\alpha=0$, $s=1$. For these values the integrand, divided by $Z_N$, is the probability density of the Gaussian $\beta$-ensemble of $N$ particles $x_j$. We denote the average over this ensemble by $\langle\,\cdot\,\rangle$. So~\eqref{eq:ens} is the average of $\prod_j|x_j-E|^{2\alpha}s^{\mathbf 1(x_j>E)}$, i.e.\ the partition function in a weight with a root singularity and a jump at the point $E$. We are interested in the soft edge, where $E=2\sqrt N+N^{-1/6}t$ is close to the largest particles. In this scale the particles converge to the $\Airy_\beta$ process~\cite{RRV}. Let $X_t$ be the number of its points in $(t,\infty)$. For $\alpha=0$ the limit of~\eqref{eq:ens} is
-\[F(t;s)=\bbE\bigl[s^{X_t}\bigr],\]
-and $F(t;0)$ is the distribution function of the largest particle, the Tracy--Widom distribution with the parameter $\beta$~\cite{TW,RRV}.
+\[F(t;s)=\bbE_\beta\bigl[s^{X_t}\bigr],\]
+where $\bbE_\beta$ is the expectation over the $\Airy_\beta$ process, and $F(t;0)$ is the distribution function of the largest particle, the Tracy--Widom distribution with the parameter $\beta$~\cite{TW,RRV}.
 
 For $\alpha\ne0$ we denote the limit of~\eqref{eq:ens} also by $F(t;s)$, up to a factor which does not depend on $s$. It is defined in Proposition~\ref{prop:as}.
 
@@ -131,14 +131,14 @@ To get a solution of the RH problem from $v$ we continue its algebraic part into
 R_\pm(z,t;s)=\frac{v-s_\pm P_\pm}{1-s_\pm}.
 \end{equation}
 \begin{proposition}\label{prop:dec}
-Let $v$ be a solution of~\eqref{eq:pde}, entire in $z$ and $t$, which satisfies~\eqref{eq:bc} locally uniformly in $t\in\bbC$, and let $s_\pm\ne1$. Then $v$ is algebraic in $\varOmega_0$, and the following functions exist, are unique and are entire solutions of~\eqref{eq:pde}.
+Let $v$ be a solution of~\eqref{eq:pde}, entire in $z$ and $t$, which satisfies~\eqref{eq:bc} locally uniformly in $t\in\bbC$, and let $s_\pm=\rme^{\mp2\pi\rmi\alpha}s\ne1$. Then $v$ is algebraic in $\varOmega_0$ in the sense of~\eqref{eq:types}, and the following functions exist, are unique and are entire solutions of~\eqref{eq:pde}.
 \begin{enumerate}
 \item[\textup{(i)}] $v=P_++f_+=P_-+f_-$, where $P_\pm$ is algebraic in $\varOmega_{\pm2\pi/3}$ with the same coefficient $F$ as $v$, and $f_\pm$ is exponential in $\varOmega_{\pm\pi/3}$. The functions~\eqref{eq:RR} are exponential in $\varOmega_\pi$.
 \item[\textup{(ii)}] $R_-=P'+Q'$, where $P'$ is algebraic in $\varOmega_{2\pi/3}$ and $Q'$ is exponential in $\varOmega_{\pi/3}$. The function
 \begin{equation}\label{eq:vt}
 \tilde v=R_--\omega s_+\,Q'
 \end{equation}
-is algebraic in $\varOmega_0$ and has boundary values of the form~\eqref{eq:bc} with $\omega s$ in place of $s$.
+with $\omega=\rme^{2\pi\rmi n}$ is algebraic in $\varOmega_0$ and has boundary values of the form~\eqref{eq:bc} with $\omega s$ in place of $s$.
 \end{enumerate}
 \end{proposition}
 It remains to identify $\tilde v$ with the function $v$ for $\omega s$. For this we need uniqueness under a condition as $t\to+\infty$. For large $t$ the characteristics $\frac{\dd z}{\dd t}=t-z^2$ of~\eqref{eq:pde} approach $z=\sqrt t$. Let $v_1$ be a solution which is positive for real $z$, $t$. We use the condition that for every small $\delta>0$ and $t\ge t_0(\delta)$
@@ -152,20 +152,20 @@ It remains to identify $\tilde v$ with the function $v$ for $\omega s$. For this
 Let $\alpha>-\frac12$. There is a solution $v_1(z,t)$ of~\eqref{eq:pde}, entire in $z$ and $t$ and positive for real $z$, $t$, such that the following holds.
 \begin{enumerate}
 \item[\textup{(i)}] For every $s\in\bbC$ equation~\eqref{eq:pde} has exactly one solution $v(z,t;s)$, entire in $z$ and $t$, with~\eqref{eq:N} and with~\eqref{eq:bc} locally uniformly in $t\in\bbC$. It is entire in $s$, and $v(z,t;1)=v_1(z,t)$.
-\item[\textup{(ii)}] For $s_\pm\ne1$ the function~\eqref{eq:vt} satisfies~\eqref{eq:N}.
+\item[\textup{(ii)}] For $s_\pm=\rme^{\mp2\pi\rmi\alpha}s\ne1$ the function~\eqref{eq:vt} satisfies~\eqref{eq:N}.
 \end{enumerate}
-For $\alpha=0$ we have $v_1=1$ and $F(t;s)=\bbE[s^{X_t}]$.
+For $\alpha=0$ we have $v_1=1$ and $F(t;s)=\bbE_\beta[s^{X_t}]$.
 \end{proposition}
 From now on $v(z,t;s)$ is this solution for $\alpha>-\frac12$, and $F(t;s)$ is its coefficient in~\eqref{eq:bc}.
 \begin{theorem}\label{thm:shift}
-Let $\alpha>-\frac12$, $s\ne0$, and $\omega^js_\pm\ne1$ for all $j\in\bbZ$. Then the functions~\eqref{eq:RR} are related by $R_-(z,t;s)=R_+(z,t;\omega s)$, and $(v,R_+)$ solves the RH problem.
+Let $\alpha>-\frac12$, $s\ne0$, $\omega=\rme^{2\pi\rmi n}$, $s_\pm=\rme^{\mp2\pi\rmi\alpha}s$, and $\omega^js_\pm\ne1$ for all $j\in\bbZ$. Let $v(z,t;s)$ be the solution in Proposition~\ref{prop:as} and $P_\pm$ its functions in Proposition~\ref{prop:dec}. Then the functions~\eqref{eq:RR} are related by $R_-(z,t;s)=R_+(z,t;\omega s)$, and $(v,R_+)$ solves the RH problem~\eqref{eq:PQ}.
 \end{theorem}
 For $\alpha=0$ the rotation $T$ is that of the $\Sine_\beta$ process~\cite[Theorem 3]{AllBeta}. It does not depend on $\alpha$.
 
 \subsection{\texorpdfstring{$\beta=2$}{beta=2}}
 For $\beta=2$ we have $T=1$ and $R_+=R_-$.
 \begin{theorem}\label{thm:p34}
-Let $\beta=2$, and let $(v,R)$ be a solution of the RH problem, differentiable in $t$, whose entries satisfy~\eqref{eq:pde} and have nonzero leading coefficients. Let $v\sim F(t)z^{2\alpha}$, $z\to+\infty$. Then $u=-(\ln F)''$ satisfies
+Let $\beta=2$, and let $(v,R)$ be a solution of the RH problem~\eqref{eq:PQ}, differentiable in $t$, whose entries satisfy~\eqref{eq:pde} and have nonzero leading coefficients. Let $v\sim F(t)z^{2\alpha}$, $z\to+\infty$. Then $u=-(\ln F)''$ satisfies
 \begin{equation}\label{eq:p34}
 u''=4u^2+2tu+\frac{(u')^2-(2\alpha)^2}{2u}
 \end{equation}
@@ -173,7 +173,7 @@ where $u\ne0$, and $y=(2\alpha-u')/2u$ satisfies $y''=2y^3-2ty-(1+4\alpha)$.
 \end{theorem}
 This recovers results of~\cite{IKO,WXZ} from the RH problem above. Equation~\eqref{eq:p34} is the Painlev\'e~XXXIV equation in the form of~\cite[(1.19)]{IKO}, and the second one is a form of Painlev\'e~II with the parameter $\pm(2\alpha+\frac12)$. The number $s$ does not occur in the equations and selects the solution.
 
-\paragraph{Remark (Tracy--Widom distribution).} For $\alpha=0$ we have $u=q^2$ with $q''=tq+2q^3$, and $\bbE X_t''=\mathrm{Ai}(t)^2$ gives $u\sim(1-s)\,\mathrm{Ai}(t)^2$ as $t\to+\infty$. Two integrations give the formula of Tracy and Widom~\cite{TW},
+\paragraph{Remark (Tracy--Widom distribution).} For $\alpha=0$ we have $u=q^2$ with $q''=tq+2q^3$, and $\bbE_\beta X_t''=\mathrm{Ai}(t)^2$ gives $u\sim(1-s)\,\mathrm{Ai}(t)^2$ as $t\to+\infty$. Two integrations give the formula of Tracy and Widom~\cite{TW},
 \[F(t;s)=\exp\Bigl(-\int_t^\infty(x-t)\,q(x)^2\dd x\Bigr),\qquad q(t)\sim\sqrt{1-s}\,\mathrm{Ai}(t),\quad t\to+\infty .\]
 The RH problem contains $S^{-1}$, so it gives this for $s\ne0$. Since $F$ is entire in $s$, the formula holds also for the distribution function $F(t;0)$.
 
@@ -196,7 +196,7 @@ where $V_0=W_0=1$ and $V_k$, $W_k$ are polynomials in $\frac1{\xi-\rmi}$, $\frac
 C_\beta(c,\alpha)=\lim_{N\to\infty}N^{2c^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma(1+\alpha+nj)^2}{\Gamma(1+\alpha+nj+c)\,\Gamma(1+\alpha+nj-c)} .
 \end{equation}
 \begin{theorem}\label{thm:formal}
-Let $n>0$ and $\Re\alpha>-\frac12$. The functions of $c$ below are meromorphic.
+Let $n>0$, $\Re\alpha>-\frac12$ and $\lambda=(-t)^{3/2}$, $t<0$. The functions of $c$ below are meromorphic.
 \begin{enumerate}
 \item[\textup{(i)}] There is a function $K(c)$ for which the leading terms of~\eqref{eq:outer} can be matched if and only if
 \begin{equation}\label{eq:B}
@@ -212,12 +212,12 @@ satisfies~\eqref{eq:B}, and the general solution is its product with an $n$-peri
 \begin{equation}\label{eq:g}
 g(t)=(-t)^{\alpha(\alpha+1-n)/2n}\Bigl(1+\sum_{k\ge1}\frac{g_k}{\lambda^k}\Bigr)
 \end{equation}
-with numbers $g_k$ such that the product of $g(t)$ and the solution in \textup{(ii)} satisfies~\eqref{eq:pde}. For $\alpha=0$ we have $g=1$.
+with numbers $g_k$, which depend on $\alpha$ and $n$, such that the product of $g(t)$ and the solution in \textup{(ii)} satisfies~\eqref{eq:pde}. For $\alpha=0$ we have $g=1$.
 \end{enumerate}
 \end{theorem}
 The series are asymptotic, in general not convergent. A sum of $g(t)\,v_c$ over $c\in b+\bbZ$ has the boundary values~\eqref{eq:bc} with $s=\rme^{-2\pi\rmi b}$. This suggests the following.
 \begin{conjecture}\label{conj}
-Let $\beta>0$, $\alpha>-\frac12$ and $s=\rme^{-2\pi\rmi b}$, $0<|s|\le1$, $|\Re b|<\frac12$. As $t\to-\infty$, to all orders,
+Let $\beta>0$, $\alpha>-\frac12$ and $s=\rme^{-2\pi\rmi b}$, $0<|s|\le1$, $|\Re b|<\frac12$. As $t\to-\infty$, the function $F(t;s)$ of Proposition~\ref{prop:as} satisfies, to all orders in $\lambda^{-1}$, $\lambda=(-t)^{3/2}$,
 \begin{equation}\label{eq:conj}
 F(t;s)\sim A_\beta(\alpha)\,g(t)\sum_{k\in\bbZ}B(b+k)\sum_{i\ge0}\frac{V_i(b+k,\infty)}{\lambda^i},
 \end{equation}
@@ -229,23 +229,23 @@ Let $n=p/q$ in lowest terms. We take the representation of~\eqref{eq:ST} on $\bb
 \begin{theorem}\label{thm:exact}
 Let $n=p/q$, $b\in\bbC$, $\Re\alpha>-\frac12$.
 \begin{enumerate}
-\item[\textup{(i)}] For every $t\in\bbR$ the space of solutions of the RH problem with values in $\bbC^q$ has dimension $p$, and each solution is the value at $t$ of a unique horizontal family.
+\item[\textup{(i)}] For every $t\in\bbR$ the space of solutions of the RH problem~\eqref{eq:PQ} with values in $\bbC^q$ has dimension $p$, and each solution is the value at $t$ of a unique horizontal family.
 \item[\textup{(ii)}] For every $n$-periodic function $\psi$ on $b+\frac1q\bbZ$ there is a unique horizontal family with
 \begin{equation}\label{eq:psi}
 v_j\sim g(t)\sum_{c\in b-jn+\bbZ}\psi(c)\,v_c,\qquad t\to-\infty,
 \end{equation}
-to all orders in $\lambda^{-1}$, with $v_c$, $g$ from Theorem~\ref{thm:formal}, uniformly in $\Re\xi\ge\epsilon$ for every $\epsilon>0$. All horizontal families are of this form.
+to all orders in $\lambda^{-1}=(-t)^{-3/2}$, with $v_c$, $g$ from Theorem~\ref{thm:formal}, uniformly in $\Re\xi\ge\epsilon$, $\xi=z/\sqrt{-t}$, for every $\epsilon>0$. All horizontal families are of this form.
 \end{enumerate}
 \end{theorem}
 For irrational $n$ the dimension is $n$ in the sense of the trace on the rotation algebra, as for the $\Sine_\beta$ process, see Section~\ref{sec:exact}.
 
 For $\beta=2/q$ we have $p=1$, so the RH problem determines $(v,R)$ up to a factor independent of $z$, and equation~\eqref{eq:pde} determines it up to a factor independent of $t$. This factor is a function of $s^q$.
 \begin{theorem}\label{thm:const}
-Let $\beta=2/q$, $q\in\bbN$, and $\alpha>-\frac12$. Then~\eqref{eq:conj} holds for all $s=\rme^{-2\pi\rmi b}$, $b\in\bbC$, where $A_\beta(\alpha)\ne0$ does not depend on $t$, $s$, and $A_\beta(0)=1$. So Conjecture~\ref{conj} is true for these $\beta$.
+Let $\beta=2/q$, $q\in\bbN$, and $\alpha>-\frac12$. Then the expansion~\eqref{eq:conj} of Conjecture~\ref{conj} holds for all $s=\rme^{-2\pi\rmi b}$, $b\in\bbC$, where $A_\beta(\alpha)\ne0$ does not depend on $t$, $s$, and $A_\beta(0)=1$. So Conjecture~\ref{conj} is true for these $\beta$.
 \end{theorem}
 \paragraph{Remark (the conjectures for $\alpha=0$).} Let $C_\beta(c)=C_\beta(c,0)$. This is the constant of the $\Sine_\beta$ process, which enters there squared, once for each end of the interval. Let $\beta=2/q$, $|\Re b|<\frac12$ and $s=\rme^{-2\pi\rmi b}$. Then, as $t\to-\infty$,
 \begin{equation}\label{eq:leading}
-\bbE\bigl[s^{X_t}\bigr]=\exp\Bigl(-2\pi\rmi b\Bigl(\tfrac2{3\pi}(-t)^{3/2}+\tfrac14\bigl(\tfrac2\beta-1\bigr)\Bigr)\Bigr)\bigl(8(-t)^{3/2}\bigr)^{-2b^2/\beta}\bigl(C_\beta(b)+o(1)\bigr).
+\bbE_\beta\bigl[s^{X_t}\bigr]=\exp\Bigl(-2\pi\rmi b\Bigl(\tfrac2{3\pi}(-t)^{3/2}+\tfrac14\bigl(\tfrac2\beta-1\bigr)\Bigr)\Bigr)\bigl(8(-t)^{3/2}\bigr)^{-2b^2/\beta}\bigl(C_\beta(b)+o(1)\bigr).
 \end{equation}
 Indeed, by~\eqref{eq:Bsol} the right side is the term $k=0$ in~\eqref{eq:conj}. The term with $k\ne0$ is smaller by a factor of order $\lambda^{-2\Re((b+k)^2-b^2)/\beta}$, and $\Re((b+k)^2-b^2)=k^2+2k\Re b>0$.
 
@@ -358,7 +358,7 @@ Here $\theta(\pm\rmi a)=\pm\frac23\rmi\lambda$. Let $D_\nu$ be the parabolic cyl
 \varPhi^\pm_c(\zeta)=\rme^{\zeta^2/4}\binom{D_{\nu_\pm}(\zeta)}{\frac{\Gamma(1+\nu_\pm)}{\sqrt{2\pi}}\,\rme^{\pm\rmi\pi\nu_\pm/2}\,D_{-\nu_\pm-1}(\pm\rmi\zeta)} .
 \end{equation}
 \begin{lemma}\label{lem:local}
-Let $s=\rme^{-2\pi\rmi c}$. If $(v,R_\pm)=\varPhi^\pm_c$ near $\pm\rmi a$, then~\eqref{eq:PQ} gives $P_\pm=\rme^{\pm\rmi\pi\nu_\pm}\rme^{\zeta^2/4}D_{\nu_\pm}(-\zeta)$. As $\zeta\to\infty$, $v$ and $P_\pm$ have the expansion $\zeta^{\nu_\pm}(1+\dots)$, and $R_\pm$ and $Q_\pm$ the expansion $\mathrm{const}\cdot\rme^{\zeta^2/2}\zeta^{-\nu_\pm-1}(1+\dots)$, in the half-planes around the directions at $\pm\rmi a$ which lead into their sectors.
+Let $s=\rme^{-2\pi\rmi c}$, $\nu_\pm=\alpha\pm c$, and let $\zeta$ and $\varPhi^\pm_c(\zeta)$ be as in~\eqref{eq:zeta} and~\eqref{eq:F}. If $(v,R_\pm)=\varPhi^\pm_c$ near $\pm\rmi a$, then~\eqref{eq:PQ} gives $P_\pm=\rme^{\pm\rmi\pi\nu_\pm}\rme^{\zeta^2/4}D_{\nu_\pm}(-\zeta)$. As $\zeta\to\infty$, $v$ and $P_\pm$ have the expansion $\zeta^{\nu_\pm}(1+\dots)$, and $R_\pm$ and $Q_\pm$ the expansion $\mathrm{const}\cdot\rme^{\zeta^2/2}\zeta^{-\nu_\pm-1}(1+\dots)$, in the half-planes around the directions at $\pm\rmi a$ which lead into their sectors.
 \end{lemma}
 \begin{proof}
 The formulas at $-\rmi a$ are the complex conjugates of those at $\rmi a$ with $-\bar c$, $\bar\alpha$ in place of $c$, $\alpha$. So we take the upper signs and write $\nu=\nu_+$, $s_+=\rme^{-2\pi\rmi\nu}$. The connection formula~\cite[\S12.2]{DLMF}
@@ -421,7 +421,7 @@ Let $\sigma_j\in b-jn+\bbZ$ be the number with $0\le\Re\sigma_j<1$, and
 \end{equation}
 Near $\rmi$ the jumps connect $v_j$ and $R_j$, and near $-\rmi$ they connect $v_j$ and $R_{j+1}$. In the regions of Fig.~\ref{fig:deform} the index $v_j$ stands for the algebraic function of the pair ($v$ or $P_\pm$) and $R_j$ for the exponential one, and $\mathsf D$ is continued across the two upper and the two lower curves accordingly. Let $\mathsf D=\diag(\mathsf D_{v_j},\mathsf D_{R_j})$.
 \begin{lemma}\label{lem:frame}
-Let $\Re\alpha>-\frac12$, and let $n\notin\bbZ$ or $\Re b\notin\bbZ$. There are $\lambda_0$, $\delta>0$ and constant diagonal matrices $\varLambda(\lambda)$, such that for $\lambda\ge\lambda_0$ there is an invertible matrix $Y=\mathsf D\varLambda\mathsf E\varLambda^{-1}$, entire in $z$ after the transformation~\eqref{eq:PQ} to $(v,R)$, with $\mathsf E=1+\calO(\lambda^{-\delta})$ outside the circles of Fig.~\ref{fig:deform} and $\mathsf E=1+\calO(1/\xi)$ as $\xi\to\infty$. The numbers $\lambda_0$ and $\|\varLambda\|\|\varLambda^{-1}\|\lambda^{-C}$ are bounded by powers of $1+|\Im b|$, and for $n\notin\bbZ$ the numbers $\delta$, $C$ do not depend on $b$.
+Let $n=p/q$, $\Re\alpha>-\frac12$, and let $n\notin\bbZ$ or $\Re b\notin\bbZ$. There are $\lambda_0$, $\delta>0$ and constant diagonal matrices $\varLambda(\lambda)$, such that for $\lambda\ge\lambda_0$ there is an invertible matrix $Y=\mathsf D\varLambda\mathsf E\varLambda^{-1}$, with $\mathsf D$ as in~\eqref{eq:D}, entire in $z$ after the transformation~\eqref{eq:PQ} to $(v,R)$, with $\mathsf E=1+\calO(\lambda^{-\delta})$ outside the circles of Fig.~\ref{fig:deform} and $\mathsf E=1+\calO(1/\xi)$ as $\xi\to\infty$. The numbers $\lambda_0$ and $\|\varLambda\|\|\varLambda^{-1}\|\lambda^{-C}$ are bounded by powers of $1+|\Im b|$, and for $n\notin\bbZ$ the numbers $\delta$, $C$ do not depend on $b$.
 \end{lemma}
 \begin{proof}
 \emph{Parametrix.} Near $\rmi$ let $\mathsf P$ be the matrix with the rows $v_j$, $R_j$ of $\varPhi_c^+$ and $\dot\varPhi{}_c^+$ from~\eqref{eq:F} with $c=\sigma_j$, $\nu_+=\alpha+\sigma_j$, multiplied from the left by $\mathsf D^{-1}$ and from the right by a diagonal analytic matrix such that its diagonal entries tend to $1$. Near $-\rmi$ we use $\varPhi_c^-$ with $c=\sigma_j-1$, $\nu_-=\alpha+1-\sigma_j$ for the rows $v_j$, $R_{j+1}$. The expansions of Lemma~\ref{lem:local} hold with the error $\calO((1+|\nu_\pm|)^2\zeta^{-2})$ for $|\zeta|\ge C(1+|\nu_\pm|)$, as one sees by iterating the integral equation for $\zeta^{-\nu_\pm}h$. Since $\dot\varPhi{}_c^\pm$ is smaller by $\zeta^{-1}$ in the first row and larger by $\zeta$ in the second one, on the circles the diagonal entries are $1+\calO(\lambda^{-1})$, and at $\rmi$
@@ -477,7 +477,7 @@ and $\chi(b)=\chi(b+\frac1q)$. We show that $\chi$ is constant. First we bound $
 
 \emph{The form of $\chi$.} The function $\chi$ is an analytic function of $s^q\in\bbC\setminus\{0\}$ without zeros. So $\chi=s^{qm}\rme^h$ with $m\in\bbZ$ and $h$ analytic in the same domain. By the bound $\Re h$ grows at most like a power of $\ln|s|$, so $h$ is constant and $\chi=\chi(0)\,s^{qm}$.
 
-\emph{The integer $m$.} Let $\alpha=0$. For $b=0$ we have $v=1$ and $\sum v_c\to1$, so $\chi(0)=1$. The relation~\eqref{eq:chi} holds locally uniformly in $b$, so we may differentiate its value at $z=+\infty$ at $b=0$. By~\eqref{eq:Bsol}, where $C_\beta(c,0)$ is even in $c$, $\bbE X_t=\frac{2\lambda}{3\pi}+\frac14(\frac2\beta-1)+qm+o(1)$. By Lemma~\ref{lem:mean} $m=0$. Both sides of~\eqref{eq:chi} are continuous in $\alpha\in(-\frac12,\infty)$, if $v_1$ is normalized by $v_1(0,0)=1$. So $\chi(b)/\chi(0)=s^{qm}$ is continuous in $\alpha$, and $m=0$ for all $\alpha$. This is~\eqref{eq:conj} with $A_\beta(\alpha)=\chi(0)$.
+\emph{The integer $m$.} Let $\alpha=0$. For $b=0$ we have $v=1$ and $\sum v_c\to1$, so $\chi(0)=1$. The relation~\eqref{eq:chi} holds locally uniformly in $b$, so we may differentiate its value at $z=+\infty$ at $b=0$. By~\eqref{eq:Bsol}, where $C_\beta(c,0)$ is even in $c$, $\bbE_\beta X_t=\frac{2\lambda}{3\pi}+\frac14(\frac2\beta-1)+qm+o(1)$. By Lemma~\ref{lem:mean} $m=0$. Both sides of~\eqref{eq:chi} are continuous in $\alpha\in(-\frac12,\infty)$, if $v_1$ is normalized by $v_1(0,0)=1$. So $\chi(b)/\chi(0)=s^{qm}$ is continuous in $\alpha$, and $m=0$ for all $\alpha$. This is~\eqref{eq:conj} with $A_\beta(\alpha)=\chi(0)$.
 \end{proof}
 
 \appendix
@@ -488,9 +488,9 @@ In this section solutions of~\eqref{eq:pde} are analytic in $t$, except where $t
 \begin{lemma}\label{lem:given}
 Let $\alpha\in\bbC$, $\phi\in\{0,\pm\frac{2\pi}3\}$.
 \begin{enumerate}
-\item[\textup{(i)}] For every function $B(t)$ analytic in a disk there is exactly one solution of~\eqref{eq:pde} in this disk which is algebraic in $\varOmega_\phi$ with the coefficient $B$. It is entire in $z$.
+\item[\textup{(i)}] For every function $B(t)$ analytic in a disk there is exactly one solution of~\eqref{eq:pde} in this disk which is algebraic in $\varOmega_\phi$, in the sense of~\eqref{eq:types}, with the coefficient $B$. It is entire in $z$.
 \item[\textup{(ii)}] If a solution is bounded by a power of $|z|$ on the ray $\arg z=\phi$, uniformly for $t$ in a disk, then it is algebraic in $\varOmega_\phi$ for $t$ in this disk.
-\item[\textup{(iii)}] There is $C$ such that for $K\ge C$, $|t-K|\le1$ and $\|B\|=\sup_{|t-K|\le2}|B(t)|$ the solution $f$ in \textup{(i)} satisfies $|f|\le K^C(1+|z|)^{2\Re\alpha}\|B\|$ for real $z\ge\sqrt K$ if $\phi=0$, and for real $z\le\sqrt K$ if $\phi=\pm\frac{2\pi}3$.
+\item[\textup{(iii)}] There is $C=C(\alpha,n)$ such that for $K\ge C$, $|t-K|\le1$ and $\|B\|=\sup_{|t-K|\le2}|B(t)|$ the solution $f$ in \textup{(i)} satisfies $|f|\le K^C(1+|z|)^{2\Re\alpha}\|B\|$ for real $z\ge\sqrt K$ if $\phi=0$, and for real $z\le\sqrt K$ if $\phi=\pm\frac{2\pi}3$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -528,8 +528,8 @@ with paths which go to infinity in the direction $\phi$ and on which $\Re\theta$
 \begin{lemma}\label{lem:rec}
 Let $\alpha\in\bbC$, $\phi\in\{\pi,\pm\frac\pi3\}$, and let $f$ be a solution of~\eqref{eq:pde} for $t$ in a disk.
 \begin{enumerate}
-\item[\textup{(i)}] If $z^{-2\alpha}f\to0$ as $z\to\infty$, $\arg z=\phi$, uniformly in $t$, then $f$ is exponential in $\varOmega_\phi$.
-\item[\textup{(ii)}] Let $\phi=\pi$, and let $f$ be as in \textup{(i)}. For every $\delta>0$ there is $K_\delta$ such that if $K\ge K_\delta$, the disk is $|t-K|<3$ and $|f|\le M|z|^{2\Re\alpha}$ for $z\le-\sqrt K$, then the coefficient of $f$ satisfies $|G(t)|\le M\exp\bigl((-\frac23n+\delta)K^{3/2}\bigr)$ for $|t-K|\le2$.
+\item[\textup{(i)}] If $z^{-2\alpha}f\to0$ as $z\to\infty$, $\arg z=\phi$, uniformly in $t$, then $f$ is exponential in $\varOmega_\phi$ in the sense of~\eqref{eq:types}.
+\item[\textup{(ii)}] Let $\phi=\pi$, and let $f$ be as in \textup{(i)}. For every $\delta>0$ there is $K_\delta$ such that if $K\ge K_\delta$, the disk is $|t-K|<3$ and $|f|\le M|z|^{2\Re\alpha}$ for $z\le-\sqrt K$, then the coefficient $G$ of $f$ in~\eqref{eq:types} satisfies $|G(t)|\le M\exp\bigl((-\frac23n+\delta)K^{3/2}\bigr)$ for $|t-K|\le2$.
 \end{enumerate}
 \end{lemma}
 The recessive ray is one on which~\eqref{eq:pde} becomes a parabolic equation with a drift directed from infinity, if $t$ moves in a suitable direction. In a finite time this drift removes everything except the exponentially small part.
@@ -560,11 +560,11 @@ From here on $\alpha>-\frac12$. We solve~\eqref{eq:pde} for real $t$ by averages
 \begin{equation}\label{eq:sde}
 \dd r=(x-r^2)\dd x+\tfrac2{\sqrt\beta}\dd B,\quad x\ge t,\qquad r(t)=z,
 \end{equation}
-where $r$ restarts at $+\infty$ after reaching $-\infty$. These explosions are the zeros of the solution $\varphi$ of the stochastic Airy equation
+where $r$ restarts at $+\infty$ after reaching $-\infty$. In this appendix $\bbE$ and $\bbP$ are the expectation and the probability over $B$. These explosions are the zeros of the solution $\varphi$ of the stochastic Airy equation
 \begin{equation}\label{eq:airy}
 \varphi''=\Bigl(x+\frac2{\sqrt\beta}\,B'(x)\Bigr)\varphi,\qquad\varphi(t)=1,\quad\varphi'(t)=z,
 \end{equation}
-since $r=\varphi'/\varphi$. Let $X$ be their number. For $z=+\infty$ it has the law of $X_t$~\cite{RRV}.
+since $r=\varphi'/\varphi$. Let $X$ be their number. For $z=+\infty$ it has the distribution of $X_t$~\cite{RRV}.
 
 The confluent hypergeometric function $k_\alpha(y)={}_1F_1(-\alpha;\frac12;-y^2)$ satisfies $k''+2yk'-4\alpha k=0$. It is positive, since it equals $\rme^{-y^2}{}_1F_1(\frac12+\alpha;\frac12;y^2)$, and $c(1+y^2)^\alpha\le k_\alpha(y)\le C(1+y^2)^\alpha$. Let
 \[h_\alpha(r,x)=k_\alpha(y),\qquad y=(n\sqrt x)^{1/2}(r+\sqrt x).\]
@@ -574,7 +574,7 @@ A direct calculation, in which $2yk'-4\alpha k=\calO((1+y^2)^{-1})k$ is used, gi
 \end{equation}
 So $h_\alpha$ is almost a solution of~\eqref{eq:pde}, up to a factor depending on $x$.
 \begin{lemma}\label{lem:relax}
-For every $\delta\in(0,\frac12)$ there are $c,C>0$ such that for $x_0\ge1$, $0\le\ell\le x_0$ and all values of $r$ at $x_0$ the following holds.
+For every $\delta\in(0,\frac12)$ there are $c,C>0$, depending on $\beta$ and $\delta$, such that for $x_0\ge1$, $0\le\ell\le x_0$ and every solution $r$ of~\eqref{eq:sde}, with any value at $x_0$, the following holds.
 \begin{enumerate}
 \item[\textup{(i)}] The probability of $|r(x)-\sqrt x|>\delta\sqrt x$ at $x=x_0+\ell$ is at most $Cx_0^C\rme^{-c\sqrt{x_0}\,\ell}$.
 \item[\textup{(ii)}] If $r(x_0)\ge-\frac23\sqrt{x_0}$, the probability of an explosion after $x_0$ is at most $C\rme^{-cx_0^{3/2}}$.
@@ -598,6 +598,7 @@ For real $t<T$ let
 \end{equation}
 where $X$ is taken in $(t,T)$. Since $|\varphi(T)|=\exp\int_t^Tr\dd x$, by the Feynman--Kac formula this is the solution of~\eqref{eq:pde} which is equal to $f$ at $t=T$ and has boundary values of the form~\eqref{eq:bc}. We write $h=h_\alpha$ and $s=\rme^{-2\pi\rmi b}$. All constants are locally uniform in $\alpha$.
 \begin{lemma}\label{lem:weight}
+Let $\alpha>-\frac12$, $h=h_\alpha$ as in~\eqref{eq:h}, $s=\rme^{-2\pi\rmi b}$, and let $U_{t,T}(s)$ be the operator~\eqref{eq:U}.
 \begin{enumerate}
 \item[\textup{(i)}] For $1\le t<T$
 \[(U_{t,T}(1)h(\cdot,T))(z)=h(z,t)\exp\Bigl(\tfrac{4\alpha}3\bigl(T^{3/2}-t^{3/2}\bigr)+\calO\bigl(T^{3/4}-t^{3/4}\bigr)\Bigr).\]
@@ -619,7 +620,7 @@ For (ii) let $\varrho>1$ be so close to $1$ that $\varrho\alpha>-\frac12$. By H\
 where $\varphi$, $r$, $X$, $B$ belong to $t$. The right side is analytic in $\eta'$, and we use it as the definition of $U$ for complex $t$, $T$ with $T-t>0$. For $\eta'=\rmi\eta$ we have $|Z|=\rme^{n\eta^2L/4}$.
 
 \begin{lemma}\label{lem:v1}
-There is a solution $v_1(z,t)$ of~\eqref{eq:pde}, entire in $z$ and $t$ and positive for real $z$, $t$, which satisfies~\eqref{eq:bc} with $s=1$ locally uniformly in $t\in\bbC$, and $v_1(\cdot,t)=U_{t,t+L}(1)\,v_1(\cdot,t+L)$ for $L>0$. For every $\eta_0>0$, uniformly in $z\in\bbR$ and $|\Im t|\le\eta_0$,
+There is a solution $v_1(z,t)$ of~\eqref{eq:pde}, entire in $z$ and $t$ and positive for real $z$, $t$, which satisfies~\eqref{eq:bc} with $s=1$ locally uniformly in $t\in\bbC$, and $v_1(\cdot,t)=U_{t,t+L}(1)\,v_1(\cdot,t+L)$ for $L>0$, where $U$ is the operator~\eqref{eq:U},~\eqref{eq:gir}. For every $\eta_0>0$, uniformly in $z\in\bbR$ and $|\Im t|\le\eta_0$,
 \begin{equation}\label{eq:v1}
 |v_1(z,t)|=(1+|z|)^{2\alpha}\exp\Bigl(-\tfrac{4\alpha}3(\Re t)^{3/2}+o\bigl((\Re t)^{3/2}\bigr)\Bigr),\qquad\Re t\to+\infty .
 \end{equation}
@@ -642,9 +643,10 @@ is a solution of~\eqref{eq:pde} for $\Re t>K_0$, $|\Im t|<\eta_0$. It is positiv
 \end{proof}
 
 \begin{lemma}\label{lem:vs}
+Let $v_1$ be the solution in Lemma~\ref{lem:v1}, $U$ the operator~\eqref{eq:U},~\eqref{eq:gir}, and $s=\rme^{-2\pi\rmi b}$.
 \begin{enumerate}
 \item[\textup{(i)}] The limit $v(z,t;s)=\lim_{L\to\infty}(U_{t,t+L}(s)v_1(\cdot,t+L))(z)$ exists for $z\in\bbR$, $t,s\in\bbC$. It is entire in $t$ and $s$, and $(1+z^2)^{-\alpha}v(z,t;s)$ is bounded uniformly in $z\in\bbR$ and $t,s$ in compact sets.
-\item[\textup{(ii)}] For a fixed $s$ the function $v$ satisfies~\eqref{eq:N}. The second bound in~\eqref{eq:N} holds in the disks $|t-K|\le3$ with $K$ in place of $t$ on the right side, for $K\ge K_\delta$.
+\item[\textup{(ii)}] For a fixed $s$ the function $v$ satisfies~\eqref{eq:N}. The second bound in~\eqref{eq:N} holds in the disks $|t-K|\le3$ with $K$ in place of $t$ on the right side, for $K\ge K_\delta$ with some $K_\delta$.
 \item[\textup{(iii)}] For real $z$, $t$ we have $|v(z,t;s)|\le(1+|z|)^{2\alpha}\exp\bigl(C(1+|t|)^C(1+|\Im b|)^C\bigr)$, where $C$ depends only on $\alpha$, $\beta$.
 \end{enumerate}
 \end{lemma}
@@ -662,7 +664,7 @@ For real $t$ and $z\ge-\frac12\sqrt t$ the difference $v-v_1$ is the limit of th
 
 \subsection{Proof of Proposition~\ref{prop:as}}
 \begin{proof}
-\emph{The function $v$.} It satisfies~\eqref{eq:pde} for real $t$ and is analytic in $t$, so~\eqref{eq:pde} holds for complex $t$, and $v$ is entire in $z$ as in the proof of Lemma~\ref{lem:given}(i). For real $t$ the limits of $(1+z^2)^{-\alpha}v$ at $z=\pm\infty$ exist and differ by the factor $s$, since for $z\to-\infty$ there is one more zero of $\varphi$ close to $t$. By Vitali's theorem and Lemma~\ref{lem:vs}(i) this holds locally uniformly in $t\in\bbC$, which is~\eqref{eq:bc}. Condition~\eqref{eq:N} is Lemma~\ref{lem:vs}(ii). For $\alpha=0$ we have $v_1=1$ and $v=\bbE[s^X]$, so $F(t;s)=\bbE[s^{X_t}]$.
+\emph{The function $v$.} It satisfies~\eqref{eq:pde} for real $t$ and is analytic in $t$, so~\eqref{eq:pde} holds for complex $t$, and $v$ is entire in $z$ as in the proof of Lemma~\ref{lem:given}(i). For real $t$ the limits of $(1+z^2)^{-\alpha}v$ at $z=\pm\infty$ exist and differ by the factor $s$, since for $z\to-\infty$ there is one more zero of $\varphi$ close to $t$. By Vitali's theorem and Lemma~\ref{lem:vs}(i) this holds locally uniformly in $t\in\bbC$, which is~\eqref{eq:bc}. Condition~\eqref{eq:N} is Lemma~\ref{lem:vs}(ii). For $\alpha=0$ we have $v_1=1$ and $v=\bbE[s^X]$. At $z=+\infty$ the number $X$ has the distribution of $X_t$, so $F(t;s)=\bbE_\beta[s^{X_t}]$.
 
 \emph{Uniqueness.} Let $w$ be a solution with~\eqref{eq:bc} and~\eqref{eq:N}. For real $t<T$ we have $w(\cdot,t)=U_{t,T}(s)w(\cdot,T)$. We compare this with $U_{t,T}(s)v_1(\cdot,T)$. We fix $\delta$ in~\eqref{eq:N}. For $|r(T)-\sqrt T|\le\delta\sqrt T$ we have $w=(1+o(1))v_1$, and the average of $|s|^X|\varphi(T)|^{2\alpha}v_1$ is bounded as $T\to\infty$, as in the proof of Lemma~\ref{lem:vs}. The other values of $r(T)$ have a probability at most $C\rme^{-cT^{3/2}}$, and for them $|w|+v_1\le v_1\rme^{\delta_1T^{3/2}}$ by~\eqref{eq:N} and~\eqref{eq:v1}, for every $\delta_1>0$ and large $T$. So by Lemma~\ref{lem:weight}(ii) this part of the average tends to zero, and $w=\lim U_{t,T}(s)v_1(\cdot,T)=v$. For $s=1$ this is $v_1$.
 
@@ -677,7 +679,7 @@ It remains to bound $\tilde v$ for all $z$. For $-\sqrt K\le z\le\sqrt K$ this f
 
 \section{Independence of \texorpdfstring{$t$}{t}}\label{app:t}
 \begin{lemma}\label{lem:allt}
-Let $n=p/q$, $\Re\alpha>-\frac12$, and let the cokernel of the RH problem with values in $\bbC^q$ be zero for large $-t$. Then for all $t\in\bbR$ it is zero, the space of solutions has the same dimension, and every solution is the value at $t$ of a unique horizontal family.
+Let $n=p/q$, $\Re\alpha>-\frac12$, and let the cokernel of the RH problem~\eqref{eq:PQ} with values in $\bbC^q$ be zero for large $-t$. Then for all $t\in\bbR$ it is zero, the space of solutions has the same dimension, and every solution is the value at $t$ of a unique horizontal family, i.e.\ of a family of solutions which satisfies~\eqref{eq:pde}.
 \end{lemma}
 \begin{proof}
 The jumps do not depend on $t$, and the operator in~\eqref{eq:pde} maps families of columns with the conditions at infinity to such columns, since in both types~\eqref{eq:types} the leading terms cancel. By the argument of~\cite[Theorem~12]{AllBeta}, a coherent module with a connection is locally free: the cokernels at any two $t$ are isomorphic, so they are zero, and every solution extends to a unique horizontal family. The frame at infinity which this argument needs is constructed as in~\cite[Section 4]{AllBeta}, with six sectors and with $R_-$ and $TQ_+$ as the exponential entries in the upper half-plane, so that neighboring sectors differ by scalar factors and exponentially small terms. No frame at finite points is needed, since the columns are entire.
@@ -685,17 +687,17 @@ The jumps do not depend on $t$, and the operator in~\eqref{eq:pde} maps families
 
 \section{Two lemmas on the number of points}\label{app:prob}
 \begin{lemma}\label{lem:growth}
-Let $s=\rme^{-2\pi\rmi b}$ and $t_-=\max(-t,0)$. There is $C$ depending on $\beta$, such that $\bbE|s|^X\le\exp\bigl(C(1+t_-)^{3/2}(1+|\Im b|)^C\bigr)$ for all $z,t\in\bbR$.
+Let $s=\rme^{-2\pi\rmi b}$ and $t_-=\max(-t,0)$. Let $X$ be the number of explosions of the solution of~\eqref{eq:sde}. There is $C$ depending on $\beta$ such that $\bbE|s|^X\le\exp\bigl(C(1+t_-)^{3/2}(1+|\Im b|)^C\bigr)$ for all $z,t\in\bbR$.
 \end{lemma}
 \begin{proof}
 Let $|s|>1$, and let $r$ start from $+\infty$ at $x_0\ge t$ and $h\le c_0(1+t_-)^{-1/2}$. If $|B|\le c_0/h$ on $[x_0,x_0+h]$, then $r-\frac2{\sqrt\beta}B$ satisfies a Riccati inequality which excludes an explosion before $x_0+h$, for small $c_0$. So the probability of an explosion is at most $C\rme^{-c/h^3}$. The solutions are monotone in the initial value, hence the number of explosions in an interval of length $h$ exceeds $k+1$ with probability at most $(C\rme^{-c/h^3})^k$ for every initial value. If $h$ is a small multiple of $(1+t_-)^{-1/2}(1+\ln|s|)^{-1/3}$, the average of $|s|^X$ over an interval is at most $2|s|$. In the same way the probability of an explosion after $x_1>0$ for the start from $+\infty$ at $x_1$ is at most $C\rme^{-cx_1^{3/2}}$, so the factor of $[x_1,\infty)$ is at most $2|s|$ for $x_1=C(1+\ln|s|)$. There are at most $(x_1+t_-+1)/h$ intervals.
 \end{proof}
 
 \begin{lemma}\label{lem:mean}
-Suppose that $\bbE X_t=\frac{2\lambda}{3\pi}+d+o(1)$ as $t\to-\infty$. Then $d=\frac14(\frac2\beta-1)$.
+Let $X_t$ be the number of points of the $\Airy_\beta$ process in $(t,\infty)$. Suppose that $\bbE_\beta X_t=\frac2{3\pi}(-t)^{3/2}+d+o(1)$ as $t\to-\infty$ with some number $d$. Then $d=\frac14(\frac2\beta-1)$.
 \end{lemma}
 \begin{proof}
-We compare $\bbE X_t$ with an average for complex $t$, where there are no explosions. For $\Im\mu>0$ let $\varphi_\mu$ be the solution of $\varphi''=(x+\mu+\frac2{\sqrt\beta}B')\varphi$ which decays as $x\to+\infty$, and $r_\mu=\varphi_\mu'/\varphi_\mu$. Let
+Let $\lambda=(-t)^{3/2}$. We compare $\bbE_\beta X_t$ with an average for complex $t$, where there are no explosions. For $\Im\mu>0$ let $\varphi_\mu$ be the solution of $\varphi''=(x+\mu+\frac2{\sqrt\beta}B')\varphi$ which decays as $x\to+\infty$, and $r_\mu=\varphi_\mu'/\varphi_\mu$. Let
 \[\ell_0(\mu)=-\tfrac23\mu^{3/2}+\tfrac14\bigl(\tfrac2\beta-1\bigr)\ln\mu .\]
 
 \emph{Asymptotics of the average.} We show that as $\mu\to\infty$, $0<\arg\mu\le\frac\pi2$, $\Im\mu\ge\epsilon$,
@@ -706,7 +708,7 @@ Let $k=\sqrt{x+\mu}$, $\Re k>0$, and $r_\mu=-k+\eta$. Then
 \[\eta(x)=-\int_x^\infty\rme^{-2\int_x^yk}\Bigl(k'\dd y-\eta^2\dd y+\tfrac2{\sqrt\beta}\dd B\Bigr).\]
 The linear part of $\eta$ is Gaussian with $\bbE\eta^2=\frac1{\beta k}$ up to lower order, and each further order of the iteration is smaller by $|k|^{-3/2}$. The iteration converges except for an event of exponentially small probability. On this event $r_\mu(0)$ has moments bounded by powers of $|\mu|$, since it lies in the Weyl disk of a short interval. So $\bbE\eta(0)=-\frac1{2k}\bigl(k'-\frac1{\beta k}\bigr)+\calO(|k|^{-5})$ with $k'=\frac1{2k}$, which is~\eqref{eq:rho}.
 
-\emph{The mean.} By~\eqref{eq:rho} there is a holomorphic function $\ell$ in the upper half-plane with $\ell'(\mu)=\bbE\,r_\mu(0)$ and $\ell(\mu)-\ell_0(\mu)\to0$ as $\Re\mu\to+\infty$. The noise is stationary, so $\ell(\mu)-\ell(\mu+x)=-\int_0^x\bbE\,r_\mu(y)\dd y$, which is the average of $\ln\varphi_\mu(0)-\ln\varphi_\mu(x)$. As $\mu\to t\in\bbR$, its imaginary part tends to $\pi$ times the mean number of zeros of $\varphi_t$ in $(0,x)$, and the number of zeros in $(0,\infty)$ has the law of $X_t$. Hence $\Im\ell(t+\rmi0)=\pi\,\bbE X_t$. For $t<0$ we have $\Im\ell_0(t+\rmi0)=\frac23\lambda+\frac\pi4(\frac2\beta-1)$. So $\Im(\ell-\ell_0)$ is harmonic in the half-plane $\Im\mu>0$, of at most polynomial growth, with boundary values which tend to $0$ at $+\infty$ and to $\pi d'$ at $-\infty$, where $d'=d-\frac14(\frac2\beta-1)$. By the Phragm\'en--Lindel\"of principle it is $d'\arg\mu+o(1)$ for $\epsilon<\arg\mu<\pi-\epsilon$, up to a harmonic polynomial which vanishes for real $\mu$, and by~\eqref{eq:rho} this polynomial is zero. So $\ell'-\ell_0'=d'\mu^{-1}+o(|\mu|^{-1})$ on the ray $\arg\mu=\frac\pi2$, and by~\eqref{eq:rho} $d'=0$.
+\emph{The mean.} By~\eqref{eq:rho} there is a holomorphic function $\ell$ in the upper half-plane with $\ell'(\mu)=\bbE\,r_\mu(0)$ and $\ell(\mu)-\ell_0(\mu)\to0$ as $\Re\mu\to+\infty$. The noise is stationary, so $\ell(\mu)-\ell(\mu+x)=-\int_0^x\bbE\,r_\mu(y)\dd y$, which is the average of $\ln\varphi_\mu(0)-\ln\varphi_\mu(x)$. As $\mu\to t\in\bbR$, its imaginary part tends to $\pi$ times the mean number of zeros of $\varphi_t$ in $(0,x)$, and the number of zeros in $(0,\infty)$ has the distribution of $X_t$. Hence $\Im\ell(t+\rmi0)=\pi\,\bbE_\beta X_t$. For $t<0$ we have $\Im\ell_0(t+\rmi0)=\frac23\lambda+\frac\pi4(\frac2\beta-1)$. So $\Im(\ell-\ell_0)$ is harmonic in the half-plane $\Im\mu>0$, of at most polynomial growth, with boundary values which tend to $0$ at $+\infty$ and to $\pi d'$ at $-\infty$, where $d'=d-\frac14(\frac2\beta-1)$. By the Phragm\'en--Lindel\"of principle it is $d'\arg\mu+o(1)$ for $\epsilon<\arg\mu<\pi-\epsilon$, up to a harmonic polynomial which vanishes for real $\mu$, and by~\eqref{eq:rho} this polynomial is zero. So $\ell'-\ell_0'=d'\mu^{-1}+o(|\mu|^{-1})$ on the ray $\arg\mu=\frac\pi2$, and by~\eqref{eq:rho} $d'=0$.
 \end{proof}
 
 \section{Verification scripts}\label{app:scripts}

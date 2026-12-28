@@ -42,17 +42,17 @@
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
 
 \title{Duality between \texorpdfstring{$\beta$}{beta} and \texorpdfstring{$4/\beta$}{4/beta}, and a shift identity for the counting statistics of the \texorpdfstring{$\Sine_\beta$}{Sine-beta} process}
-\author{Alexander Bogatskiy}\date{December 26, 2026}
+\author{Alexander Bogatskiy}\date{December 27, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of length $x$. The large-$x$ expansion of $\bbE[s^X]$ is a sum of modes, one for each branch of $\ln s$. We show that the duality $\beta\leftrightarrow4/\beta$, with a rescaling of $x$ and of $\ln s$, maps the expansion of a mode to the expansion of a mode, up to an elementary factor. We then prove that the expansion of a mode at $\beta$ is a sum of products of expansions of modes at $\beta+2$ and at $2\beta/(\beta+2)$. We also show that for coprime $p,q$ every $q$-th point of $\Sine_{2p/q}$ and every $p$-th point of $\Sine_{2q/p}$ form the same point process up to scale, which gives a linear relation between the generating functions at $\beta$ and $4/\beta$ for rational $\beta$.
+Let $X$ be the number of points of the $\Sine_\beta$ process in an interval of length $x$. The large-$x$ expansion of $\bbE_\beta[s^X]$ is a sum of modes, one for each branch of $\ln s$. We show that the duality $\beta\leftrightarrow4/\beta$, with a rescaling of $x$ and of $\ln s$, maps the expansion of a mode to the expansion of a mode, up to an elementary factor. We then prove that the expansion of a mode at $\beta$ is a sum of products of expansions of modes at $\beta+2$ and at $2\beta/(\beta+2)$. We also show that for coprime $p,q$ every $q$-th point of $\Sine_{2p/q}$ and every $p$-th point of $\Sine_{2q/p}$ form the same point process up to scale, which gives a linear relation between the generating functions at $\beta$ and $4/\beta$ for rational $\beta$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 \subsection{Setting}
-Let $\beta>0$, let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$~\cite{KS,VV}, and $F_\beta(x;s)=\bbE[s^X]$. Throughout, $s=\rme^{-2\pi\rmi b}$. Let
+Let $\beta>0$, let $X$ be the number of points of the $\Sine_\beta$ process of density one in an interval of length $x$~\cite{KS,VV}, and $F_\beta(x;s)=\bbE_\beta[s^X]$, where $\bbE_\beta$ is the expectation over this process. Throughout, $s=\rme^{-2\pi\rmi b}$. Let
 \begin{equation}\label{eq:C}
 C_\beta(b)=\lim_{N\to\infty}N^{2b^2/\beta}\prod_{j=0}^{N-1}\frac{\Gamma(1+\frac{\beta j}2)^2}{\Gamma(1+\frac{\beta j}2+b)\,\Gamma(1+\frac{\beta j}2-b)} ,
 \end{equation}
@@ -73,11 +73,11 @@ Dualities $\beta\leftrightarrow4/\beta$ are known for averages of characteristic
 
 \subsection{Main results}
 \begin{theorem}[Duality]\label{thm:dual}
-Let $\beta>0$, $x'=\beta x/2$ and $b'=2b/\beta$. As meromorphic functions of $b$,
+Let $\beta>0$, $x'=\beta x/2$ and $b'=2b/\beta$. As meromorphic functions of $b$, the constants~\eqref{eq:C} satisfy
 \begin{equation}\label{eq:Cdual}
 C_\beta(b)=\Bigl(\frac\beta2\Bigr)^{-2b^2/\beta}\frac2\beta\,\frac{\sin\pi b}{\sin\pi b'}\,C_{4/\beta}(b'),
 \end{equation}
-and as formal expansions
+and as formal expansions the modes~\eqref{eq:mode} satisfy
 \begin{equation}\label{eq:Mdual}
 \Bigl(\frac\beta2\Bigr)^2\frac{\M_\beta(b;x)}{\sin^2\pi b}=\frac{\M_{4/\beta}(b';x')}{\sin^2\pi b'} .
 \end{equation}
@@ -86,7 +86,7 @@ and as formal expansions
 \[\lim_{x\to\infty}\frac{F_\beta(x;s)}{F_{4/\beta}(x';s^{2/\beta})}=\Bigl(\frac{2\sin\pi b}{\beta\sin\pi b'}\Bigr)^2 .\]
 
 \begin{theorem}[Shift identity]\label{thm:shift}
-Let $\beta>0$, $n=\beta/2$, $m=n/(n+1)$ and $b\in\bbC$. As formal expansions,
+Let $\beta>0$, $n=\beta/2$, $m=n/(n+1)$ and $b\in\bbC$. As formal expansions, the modes~\eqref{eq:mode} satisfy
 \begin{equation}\label{eq:SI}
 \M_{2n}(b;x)=\sum_{k\in\bbZ}\M_{2n+2}(b+k;mx)\,\M_{2m}\Bigl(\frac{b-kn}{n+1};x\Bigr).
 \end{equation}
@@ -106,7 +106,7 @@ For $p=1$ this is Forrester's theorem.
 \begin{equation}\label{eq:rational}
 \frac1{q^2}\sum_{j=0}^{q-1}\frac{F_{2p/q}(x;s_j)}{\sin^2\pi b_j}=\frac1{p^2}\sum_{k=0}^{p-1}\frac{F_{2q/p}(\frac{px}q;s'_k)}{\sin^2\pi b'_k}.
 \end{equation}
-Indeed, if $Y$ is the number of points of the decimated process in the interval, then $\bbE\,s^{qY}=\sum_j\bigl(\frac{\sin\pi qb_j}{q\sin\pi b_j}\bigr)^2F_{2p/q}(x;s_j)$, and similarly from the other side, where $\sin^2\pi qb_j=\sin^2\pi pb'_k$ for all $j,k$. When both sides are expanded into modes, the terms correspond one to one by~\eqref{eq:Mdual}.
+Indeed, if $Y$ is the number of points of the decimated process in the interval and $\bbE$ is the expectation over the decimated process, then $\bbE\,s^{qY}=\sum_j\bigl(\frac{\sin\pi qb_j}{q\sin\pi b_j}\bigr)^2F_{2p/q}(x;s_j)$, and similarly from the other side, where $\sin^2\pi qb_j=\sin^2\pi pb'_k$ for all $j,k$. When both sides are expanded into modes, the terms correspond one to one by~\eqref{eq:Mdual}.
 
 \paragraph{Remark.} Theorem~\ref{thm:dual} holds for the modes themselves: for $x>0$, as meromorphic functions of $b$~\cite[Theorem 4]{Stokes}
 \begin{equation}\label{eq:Mfun}
@@ -125,7 +125,7 @@ The density of the points which are kept is represented by a product of primary 
 
 \subsection{Free field}
 Let $t=\frac pq$, $\gamma=\sqrt{2t}$, $\omega=\rme^{2\pi\rmi t}$. Let $a_m$, $m\in\bbZ$, be the Heisenberg algebra $[a_m,a_l]=m\delta_{m+l,0}$, and $\calF_\mu$ its Fock module with the highest weight vector $|\mu\rangle$, $a_0|\mu\rangle=\mu|\mu\rangle$. The operators
-\begin{equation}
+\begin{equation}\label{eq:Lm}
 L_m=\tfrac12\sum_l{:}a_{m-l}a_l{:}-e(m+1)a_m,\qquad e=\frac{t-1}\gamma,
 \end{equation}
 form the Virasoro algebra with central charge
@@ -142,7 +142,7 @@ W(z)=\int_{\arg z<\arg\tau_1<\dots<\arg\tau_{q-1}<\arg z+2\pi}S(\tau_{q-1})\cdot
 \end{equation}
 
 \begin{lemma}\label{lem:W}
-$[L_m,W(z)]=\partial_z(z^{m+1}W(z))$ for all $m\in\bbZ$.
+For the operators $L_m$ in~\eqref{eq:Lm} and $W(z)$ in~\eqref{eq:W} we have $[L_m,W(z)]=\partial_z(z^{m+1}W(z))$ for all $m\in\bbZ$.
 \end{lemma}
 \begin{proof}
 This is known for other integration cycles, see Tsuchiya and Wood~\cite[Proposition 3.22]{TW}. The commutator with $S(\tau_i)$ is a total derivative in $\tau_i$. The boundary terms, and the terms from the differentiation of the end points in $\partial_zW$, vanish, since the integrand contains the factor $(\cdot)^{2t}$, $t>0$, for any two points which coincide.
@@ -157,7 +157,7 @@ R_\varepsilon(z_1,\dots,z_N)=\langle\mu_N|W(z_N)\cdots W(z_1)|\mu_0\rangle .
 Since $q\gamma=\sqrt{2pq}$, $W(z_k)$ acts from $\calF_{\mu_{k-1}}$ to $\calF_{\mu_k}$.
 
 \begin{lemma}\label{lem:phase}
-Let $z_j=\rme^{\rmi\theta_j}$. Then $\prod_jz_j\,R_0=Kf_{p,q}(\theta_1,\dots,\theta_N)$ with a constant $K$.
+Let $z_j=\rme^{\rmi\theta_j}$, $0\le\theta_1<\dots<\theta_N<2\pi$, and let $R_0$ be the function~\eqref{eq:mu} at $\varepsilon=0$. Then $\prod_jz_j\,R_0(z_1,\dots,z_N)=Kf_{p,q}(\theta_1,\dots,\theta_N)$ with a constant $K$ which depends on $p,q,N$.
 \end{lemma}
 \begin{proof}
 For $\varepsilon=0$, $\gamma\mu_0=-t(n-1)-1$. For $\arg z_k-\arg z_i=\delta\in(2\pi m,2\pi(m+1))$ and $|z_i|=|z_k|=1$ the branch in~\eqref{eq:vertex} gives
@@ -174,7 +174,7 @@ for $q\ge2$. As $\omega$ is a primitive root of unity of degree $q$, this is $0$
 \end{proof}
 
 \begin{lemma}\label{lem:nonzero}
-$K\ne0$. Moreover, $\langle\mu_k|W(1)|\mu_{k-1}\rangle\ne0$ for $1\le k\le N$ and small $|\varepsilon|$.
+The constant $K$ in Lemma~\ref{lem:phase} is not zero. Moreover, with $W$ as in~\eqref{eq:W} and $\mu_k$ as in~\eqref{eq:mu}, $\langle\mu_k|W(1)|\mu_{k-1}\rangle\ne0$ for $1\le k\le N$ and small $|\varepsilon|$.
 \end{lemma}
 \begin{proof}
 Let $\varepsilon=0$ and $\tau_i=\rme^{\rmi\phi_i}$. By~\eqref{eq:vertex} and~\eqref{eq:mu} the matrix element is, up to a phase,
@@ -216,7 +216,7 @@ we get $\ln C_\beta(b)-\ln C_{4/\beta}(b')=-\frac{2b^2}\beta\ln n-\ln\frac{\pi b
 
 \subsection{Formal modes}
 \begin{lemma}\label{lem:uniq}
-Let $\omega_1,\dots,\omega_J\in\bbR$ be distinct, $\alpha_j\in\bbC$, $h_j(x)=\sum_{r<R}d_{jr}x^{-r}$, and $g(x)=\sum_j\rme^{-2\pi\rmi\omega_jx}x^{-\alpha_j}h_j(x)=\calO(x^{-K})$ as $x\to\infty$. Then $d_{jr}=0$ whenever $\Re\alpha_j+r<K$.
+Let $\omega_1,\dots,\omega_J\in\bbR$ be distinct, $\alpha_j\in\bbC$, $h_j(x)=\sum_{r=0}^{R-1}d_{jr}x^{-r}$ with $d_{jr}\in\bbC$, $K\in\bbR$, and $g(x)=\sum_j\rme^{-2\pi\rmi\omega_jx}x^{-\alpha_j}h_j(x)=\calO(x^{-K})$ as $x\to\infty$. Then $d_{jr}=0$ whenever $\Re\alpha_j+r<K$.
 \end{lemma}
 \begin{proof}
 Otherwise let $\rho<K$ be the least value of $\Re\alpha_j+r$ with $d_{jr}\ne0$. For each $j$ at most one $r$ attains it, and $x^\rho g(x)=\sum_{j\in T}d_j\rme^{-2\pi\rmi\omega_jx-\rmi\epsilon_j\ln x}+o(1)$, $\epsilon_j=\Im\alpha_j$, while the left side is $o(1)$. Fix $j_0\in T$, multiply by $\rme^{2\pi\rmi\omega_{j_0}x}$ and integrate over $[X,X+L]$. For $j\ne j_0$ the integral is at most $C_j(1+|\epsilon_j|L/X)$ by an integration by parts, and the integral of the term $j_0$ has the absolute value $|d_{j_0}|L(1+o(1))$. Let $X\to\infty$ and then $L\to\infty$.
@@ -231,7 +231,7 @@ Let first $\kappa=2/n$, $n=1,2,\dots$, and $b\in(0,1/n)$. Apply~\eqref{eq:ration
 In this section $n>0$, $m=n/(n+1)$.
 \subsection{Constants}
 \begin{lemma}\label{lem:C}
-As meromorphic functions of $b$,
+Let $n>0$ and $m=n/(n+1)$. As meromorphic functions of $b$, the constants~\eqref{eq:C} satisfy
 \begin{gather}
 \frac{C_{2n}(b+1)}{C_{2n}(b)}=\frac{\Gamma((1+b)/n)}{\Gamma(-b/n)},\qquad\frac{C_{2n}(b-n)}{C_{2n}(b)}=n^{2b-n}\frac{\Gamma(1-b)}{\Gamma(1+b-n)},\label{eq:S}\\
 C_{2n}(b)=\Bigl(1+\frac1n\Bigr)^{b^2/(n+1)}C_{2n+2}(b)\,C_{2m}(b/(n+1)).\label{eq:split}

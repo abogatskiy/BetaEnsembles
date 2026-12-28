@@ -38,7 +38,7 @@
 \renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
 
 \title{A Dyson--Gunson theorem for circular and sine $\beta$-ensembles with $\beta_1+\beta_2=2$}
-\author{Alexander Bogatskiy}\date{December 26, 2026}
+\author{Alexander Bogatskiy}\date{December 27, 2026}
 
 \begin{document}
 \maketitle
@@ -64,6 +64,7 @@ D_m\,\CE{\frac2m}{mN}\ \text{ is distributed as }\ \CE{2m}{N}.
 See~\cite{Survey} for a survey. We are not aware of an earlier relation that superimposes ensembles with two different values of $\beta$.
 
 \subsection{Main results}
+We use the ensembles $\CE\beta n$ defined by~\eqref{eq:cbe}, and the decimation $D_m$, which keeps the points whose labels are congruent modulo $m$ to a uniform random $r\in\bbZ/m$.
 \begin{theorem}\label{thm:main}
 Let $m\ge2$, $N\ge1$ and $M\ge0$ be integers with $|M-N|\le1$, and let $A$ and $B$ be independent, distributed as $\CE{\frac2m}{mN-M}$ and $\CE{\frac{2(m-1)}m}{M}$. Then $D_m(A\cup B)$ is distributed as $\CE{2(m-1)}{N}$.
 \end{theorem}
@@ -71,25 +72,25 @@ Let $m\ge2$, $N\ge1$ and $M\ge0$ be integers with $|M-N|\le1$, and let $A$ and $
 The two values of $\beta$ on the left add to $2$, and for $M=N$ the two ensembles have equal values of $\beta$ times the number of points. For $m=2$ and $M=N$ this is Dyson's conjecture.
 
 \begin{theorem}\label{thm:bulk}
-Let $m\ge2$, let $A$ be the process $\Sine_{2/m}$ rescaled to density $m-1$, and let $B$ be an independent $\Sine_{2(m-1)/m}$ process of density $1$. Then $D_m(A\cup B)$ is the $\Sine_{2(m-1)}$ process.
+Let $m\ge2$ be an integer, let $A$ be the process $\Sine_{2/m}$ rescaled to density $m-1$, and let $B$ be an independent $\Sine_{2(m-1)/m}$ process of density $1$. Then $D_m(A\cup B)$ is the $\Sine_{2(m-1)}$ process.
 \end{theorem}
 
-Let $F_\beta(x;s)=\bbE\left[s^X\right]$, where $X$ is the number of points of $\Sine_\beta$ in an interval of length $x$. For $t\ne0$ put
+Let $F_\beta(x;s)=\bbE_\beta\left[s^X\right]$, where $X$ is the number of points of $\Sine_\beta$ in an interval of length $x>0$, and $\bbE_\beta$ is the expectation over this process. For $t\ne0$ put
 \begin{equation}\label{eq:ct}
 c_t=\frac{(1+t+\dots+t^{m-1})^2}{m^2t^{m-1}} .
 \end{equation}
 
 \begin{corollary}\label{cor:F}
-For $m\ge2$, $x>0$ and $0<|S|\le1$,
+For integers $m\ge2$, $x>0$ and $S\in\bbC$ with $0<|S|\le1$,
 \begin{equation}\label{eq:F}
 F_{2(m-1)}(x;S)=\sum_{t^m=S}c_t\,F_{2/m}\bigl((m-1)x;t\bigr)\,F_{2(m-1)/m}(x;t).
 \end{equation}
 \end{corollary}
 For $m=2$ this reads $F_2(x;S)=\sum_{t^2=S}c_t\,F_1(x;t)^2$ with $c_t=(1+t)^2/(4t)$.
 
-Theorem~\ref{thm:main} and~\eqref{eq:forrester} give the same law in two ways.
+Theorem~\ref{thm:main} and~\eqref{eq:forrester} give the same distribution in two ways.
 \begin{corollary}\label{cor:two}
-Let $m\ge3$, let $A$, $B$ be as in Theorem~\ref{thm:main} with $M=N$, and let $P$ be distributed as $\CE{\frac2{m-1}}{(m-1)N}$. Then $D_m(A\cup B)$ and $D_{m-1}P$ have the same law.
+Let $m\ge3$ be an integer, let $A$, $B$ be as in Theorem~\ref{thm:main} with $M=N$, and let $P$ be distributed as $\CE{\frac2{m-1}}{(m-1)N}$. Then $D_m(A\cup B)$ and $D_{m-1}P$ have the same distribution.
 \end{corollary}
 
 \subsection{Method and organization}
@@ -133,7 +134,7 @@ Here $u_\tau,v_\tau,w_\tau$ are non-negative integers, the sum is over $u_\tau+v
 is the Gaussian multinomial coefficient; $\eta_\tau=p_\tau$ if $\tau=\tau_1$ and $\eta_\tau=1$ otherwise, $\zeta_\tau=p_\tau$ if $\tau=\tau_2$ and $\zeta_\tau=1$ otherwise, and $\varepsilon=p_{\tau_1}$ if $\tau_1=\tau_2$ and $\varepsilon=1$ otherwise.
 
 \begin{proposition}\label{prop:cross}
-Let $\theta_1$ pass from the left to the right of $\theta_2$, through the upper or the lower half-plane, with no other $\theta_j$ in between. Then the continuation of $\rho_\mu$ is $\rho_\mu(\theta_2,\theta_1,\theta_3,\dots,\theta_N)$.
+Let $\mu\in\bbR$, and let $\rho_\mu$ be the function~\eqref{eq:D}. Let $\theta_1$ pass from the left to the right of $\theta_2$, through the upper or the lower half-plane, with no other $\theta_j$ in between. Then the continuation of $\rho_\mu$ is $\rho_\mu(\theta_2,\theta_1,\theta_3,\dots,\theta_N)$.
 \end{proposition}
 
 \begin{proof}
@@ -156,7 +157,7 @@ So only the term with $i=i'=0$ remains, with coefficient $1$, and it is $\rho_\m
 
 \section{Zeros, growth, and proof of Theorem~\ref{thm:main}}\label{sec:end}
 \begin{proposition}\label{prop:zeros}
-Let $y_2,\dots,y_N$ be distinct points of the unit circle. There is a holomorphic function $L_\mu$ on $\bbC\setminus\{0\}$ such that $\rho_\mu=y_1^{m\mu}L_\mu(y_1)$ for $y_1$ on the arcs of the circle. It vanishes to order at least $2(m-1)$ at each of $y_2,\dots,y_N$.
+Let $\mu\in\bbR$, and let $\rho_\mu$ be the function~\eqref{eq:D}, expressed through $y_j=\rme^{\rmi\theta_j}$. Let $y_2,\dots,y_N$ be distinct points of the unit circle. There is a holomorphic function $L_\mu$ on $\bbC\setminus\{0\}$ such that $\rho_\mu=y_1^{m\mu}L_\mu(y_1)$ for $y_1$ on the arcs of the circle. It vanishes to order at least $2(m-1)$ at each of $y_2,\dots,y_N$.
 \end{proposition}
 \begin{proof}
 Continue $\rho_\mu$ in $\theta_1$ along the real axis, passing the points $\theta_2,\dots,\theta_N$ above or below. By Proposition~\ref{prop:cross} the values on the successive arcs are those of $\rho_\mu$ with the angles in their new order, whichever sides are chosen. Here the proposition is applied after a cyclic relabeling of the angles, which multiplies $\rho_\mu$ by a power of $\rme^{2\pi\rmi\mu m}$, the same before and after the passage. After a full turn the angles in increasing order are $\theta_2,\dots,\theta_N,\theta_1+2\pi$, and compared with~\eqref{eq:D} the point $\theta_1$ and the string that ended at it have been translated by $2\pi$. So the continuation equals $\rme^{2\pi\rmi\mu m}\rho_\mu$. Continuation into $0<|y_1|<1$ and into $|y_1|>1$ meets no singularity. Hence $L_\mu=y_1^{-m\mu}\rho_\mu$ is single-valued and holomorphic on $\bbC\setminus\{0,y_2,\dots,y_N\}$. Near $y_k$ the paths of integration have bounded length and the integrand is bounded, all exponents being positive. So the singularity at $y_k$ is removable.
@@ -176,7 +177,7 @@ f(j,l)=\frac{j(n_a-j)+(m-1)\,l(n_b-l)}m .
 \end{equation}
 
 \begin{proposition}\label{prop:growth}
-Let $|M-N|\le1$. Then $L_0$ is a Laurent polynomial whose exponents lie in $[-(m-1)(N-1),(m-1)(N-1)]$.
+Let $|M-N|\le1$. Then the function $L_0$, i.e.\ $L_\mu$ of Proposition~\ref{prop:zeros} for $\mu=0$, is a Laurent polynomial whose exponents lie in $[-(m-1)(N-1),(m-1)(N-1)]$.
 \end{proposition}
 \begin{proof}
 Let $c_\nu(\mu)$ be the Laurent coefficients of $L_\mu$, and let first $\mu$ be irrational. After a rotation we may assume that $1$ is different from $y_2,\dots,y_N$. By Lemma~\ref{lem:uniform} only finitely many $c_\nu(\mu)$ with $\nu<0$ are non-zero. Therefore
@@ -204,13 +205,13 @@ Both sets are distributed as $\CE{2(m-1)}N$, by Theorem~\ref{thm:main} and by~\e
 
 \section{The bulk limit}\label{sec:bulk}
 \begin{proof}[Proof of Theorem~\ref{thm:bulk}]
-Take $M=N$ and multiply the angles by $N/2\pi$. As $N\to\infty$, the ensembles $A$, $B$ of Theorem~\ref{thm:main} and $\CE{2(m-1)}N$ converge in law to $\Sine_{2/m}$ of density $m-1$, to $\Sine_{2(m-1)/m}$ of density $1$, and to $\Sine_{2(m-1)}$: circular ensembles have scaling limits~\cite{KS}, which coincide with those of Gaussian ensembles~\cite[Cor.~1.7]{Nakano}, that is with the processes of~\cite{VV}. By independence, $A\cup B$ converges to the independent superposition. Let $W$ be a bounded interval. Since $r$ is uniform, the set $D_m(A\cup B)\cap W$ is obtained from $(A\cup B)\cap W$ by labeling its points from the left, beginning with a label which is uniform on $\bbZ/m$ and independent of the configuration. This operation is continuous at configurations without multiple points and without points on $\partial W$, which have probability one in the limit.
+Take $M=N$ and multiply the angles by $N/2\pi$. As $N\to\infty$, the ensembles $A$, $B$ of Theorem~\ref{thm:main} and $\CE{2(m-1)}N$ converge in distribution to $\Sine_{2/m}$ of density $m-1$, to $\Sine_{2(m-1)/m}$ of density $1$, and to $\Sine_{2(m-1)}$: circular ensembles have scaling limits~\cite{KS}, which coincide with those of Gaussian ensembles~\cite[Cor.~1.7]{Nakano}, that is with the processes of~\cite{VV}. By independence, $A\cup B$ converges to the independent superposition. Let $W$ be a bounded interval. Since $r$ is uniform, the set $D_m(A\cup B)\cap W$ is obtained from $(A\cup B)\cap W$ by labeling its points from the left, beginning with a label which is uniform on $\bbZ/m$ and independent of the configuration. This operation is continuous at configurations without multiple points and without points on $\partial W$, which have probability one in the limit.
 \end{proof}
 
 \begin{lemma}\label{lem:dec}
-Let $P$ be a simple point process on the line, $W$ a bounded interval, $X$ the number of points of $P$ in $W$, and $Y$ the number of points of $D_mP$ in $W$. For $S\ne0$,
+Let $m\ge2$ be an integer, and let $P$ be a simple point process on the line, $W$ a bounded interval, $X$ the number of points of $P$ in $W$, and $Y$ the number of points of the $m$-th decimation $D_mP$ in $W$. For $S\in\bbC\setminus\{0\}$ and the coefficients~\eqref{eq:ct},
 \[\bbE\left[S^Y\right]=\sum_{t^m=S}c_t\,\bbE\left[t^X\right]\]
-whenever the expectations converge absolutely.
+whenever the expectations converge absolutely. Here $\bbE$ is the expectation over $P$ and, on the left, also over the residue class $r\in\bbZ/m$ in the definition of $D_m$.
 \end{lemma}
 \begin{proof}
 Let $X=k=qm+\varrho$ with $0\le\varrho<m$. Since $r$ is uniform, $Y=q+1$ with probability $\varrho/m$ and $Y=q$ otherwise. So $\bbE[S^Y\mid X=k]=h(k)$ with $h(k)=S^q\left(1+\varrho(S-1)/m\right)$, and it suffices that $h(k)=\sum_tc_tt^k$ for all $k\ge0$. Both sides are multiplied by $S$ if $k$ is replaced by $k+m$, so let $0\le k<m$. Then
@@ -231,7 +232,7 @@ In this appendix $g_a,g_b>0$ are arbitrary, $p_\tau=\rme^{-\rmi\pi g_\tau}$, and
 Fix real numbers $\theta_2$, $d>0$, $x_-<\theta_2-d$ and $x_+>\theta_2+d$ with $x_+-x_-\le2\pi$, and finitely many \emph{fixed} points and fixed intervals of integration in $[x_+,x_-+2\pi]$. Let $\theta_1(t)=\theta_2+d\,\rme^{\rmi\pi(1-t)}$, $0\le t\le1$, which passes from $\theta_2-d$ to $\theta_2+d$ above $\theta_2$. The strings $S_1,S_2,S_3$ consist of $k_1,k_2,k_3$ ordered points on paths from $x_-$ to $\theta_1$, from $\theta_1$ to $\theta_2$ and from $\theta_2$ to $x_+$. For an assignment $\sigma$ of species to the points of the strings, let $J_\sigma(\theta_1)$ be the integral over straight segments of the product of all pair factors and exponentials, for $\theta_1$ near $\theta_2-d$. For $N\ge3$ the sum~\eqref{eq:D} is a sum of integrals $J_\sigma$, with $x_-=\theta_N-2\pi$, $x_+=\theta_3$ and $k_1=k_2=k_3=m-1$. Fixed points do not move and are omitted from the notation.
 
 \begin{theorem}\label{thm:phase}
-Let $\theta_1,\theta_2$ have species $\tau_1,\tau_2$, and let $\sigma$ run over the assignments with given numbers of points of each species. The continuation of $\sum_\sigma J_\sigma$ to $\theta_1=\theta_2+d$ through the upper half-plane equals
+Let $\theta_1,\theta_2$ have species $\tau_1,\tau_2$, and let $\sigma$ run over the assignments with given numbers of points of each species. Let $w_\mu$ be the product~\eqref{eq:w}. The continuation of $\sum_\sigma J_\sigma$ to $\theta_1=\theta_2+d$ through the upper half-plane equals
 \[\sum_{i=0}^{k_1}\sum_{i'=0}^{k_3}\ \sum_{\text{species}}\ C\int w_\mu,\]
 where the integral is over $k_1-i$ ordered points in $(x_-,\theta_2)$, $k_2+i+i'$ ordered points in $I=(\theta_2,\theta_2+d)$, $k_3-i'$ ordered points in $(\theta_2+d,x_+)$ and the fixed intervals, the sum over species is over all species of these points with the given numbers, and $C$ is given by~\eqref{eq:C} with $(-1)^{m-1}$ replaced by $(-1)^{k_2}$ and with $v_a+v_b=k_2$, $k_a+k_b=k_2+i+i'$. Continuation through the lower half-plane is given by the same formula with every $p_\tau$ replaced by $p_\tau^{-1}$.
 \end{theorem}
@@ -249,7 +250,7 @@ The points $\theta_1(t)=Z_t(\theta_2-d)$ and $\theta_2(t)=Z_t(\theta_2)$ move th
 \end{figure}
 
 \begin{lemma}\label{lem:order}
-Let $u<v$ and $0<t<1$. If $\Re Z_t(u)=\Re Z_t(v)$, then $\Im Z_t(u)>\Im Z_t(v)$. In particular $Z_t$ is injective for $0\le t<1$.
+Let $Z_t$ be the map~\eqref{eq:paths}, $x_-\le u<v\le x_+$ and $0<t<1$. If $\Re Z_t(u)=\Re Z_t(v)$, then $\Im Z_t(u)>\Im Z_t(v)$. In particular $Z_t$ is injective for $0\le t<1$.
 \end{lemma}
 \begin{proof}
 It suffices to show that $u,v\in[u_0,\theta_2+d]$, where $h$ is decreasing. The real part $X_t=(1-t)u+tX(u)$ has slope $1-2t$ on $[\theta_2-d,\theta_2]$ and increases on the rest of $[x_-,x_+]$. So $X_t(u)=X_t(v)$ implies $t\ge\frac12$, and then $X_t\ge\theta_2$ on $[\theta_2-d,x_+]$. Hence, if $u<\theta_2-d$, then $v\ge\theta_2-d$ and $X_t(u)\ge\theta_2$, so that $X(u)\ge X_t(u)\ge\theta_2$ and $u\ge u_0$. If $v>\theta_2$, then $v=X_t(v)=X_t(u)\le X_t(\theta_2-d)\le\theta_2+d$.
@@ -280,17 +281,17 @@ and Theorem~\ref{thm:phase} applies to each term. In the result, translate the $
 We keep the notation of Section~\ref{sec:end}, with $y=r\rme^{\rmi\phi}$ the variable $y_1$ and $0<r<1$.
 
 \begin{lemma}\label{lem:uniform}
-There are $C_0,K_0$, independent of $\phi$, with $|L_\mu(r\rme^{\rmi\phi})|\le C_0r^{-K_0}$. Consequently only finitely many $c_\nu(\mu)$ with $\nu<0$ are non-zero.
+Let $\mu\in\bbR$, and let $L_\mu(y)=\sum_\nu c_\nu(\mu)\,y^\nu$ be the Laurent expansion of the function of Proposition~\ref{prop:zeros}. There are $C_0,K_0$, independent of $r\in(0,1)$ and $\phi\in\bbR$, with $|L_\mu(r\rme^{\rmi\phi})|\le C_0r^{-K_0}$. Consequently only finitely many $c_\nu(\mu)$ with $\nu<0$ are non-zero.
 \end{lemma}
 \begin{proof}
 Continue $\rho_\mu$ radially from $\rme^{\rmi\phi}$ (if $\rme^{\rmi\phi}$ is some $y_k$, take the limit in $\phi$). The two strings adjacent to $y$ run along the circle to $\rme^{\rmi\phi}$ and then along the radius. For points $y',y''$ with $r\le|y'|,|y''|\le1$ a pair factor has modulus $\left(|y'-y''|/|y'y''|^{1/2}\right)^{g}\le(2/r)^g$, and the total length of the paths, measured by $|\dd y/y|$, is $\calO(1+\ln\frac1r)$. So $|\rho_\mu|\le Cr^{-K}$ with $C,K$ independent of $\phi$, and the same holds for $L_\mu$ with another exponent. The second statement follows from Cauchy's estimate on the circles $|y|=r\to0$.
 \end{proof}
 
 \begin{lemma}\label{lem:mellin}
-Let $\phi=0$. Every pole of the function $\calM$ of~\eqref{eq:mellin} has the form $z=f(j,l)-(j+l)\mu-q$ with $f$ as in~\eqref{eq:fjl} and an integer $q\ge0$.
+Let $\mu\in\bbR$, let $1$ be different from the points $y_2,\dots,y_N$ of Proposition~\ref{prop:zeros}, and let $0<r_0<1$. Every pole of the function $\calM(z)$ of~\eqref{eq:mellin} has the form $z=f(j,l)-(j+l)\mu-q$ with integers $j,l,q\ge0$ and $f$ as in~\eqref{eq:fjl}.
 \end{lemma}
 \begin{proof}
-For $r<r_0$ call the points of the two adjacent strings on the segment $(r,r_0)$ \emph{inner} and all others, including $y_2,\dots,y_N$, \emph{outer}. Outer points lie on the unit circle or on $[r_0,1]$, and their ranges do not depend on $r$. The integral is a finite sum over the numbers and species of inner points and the interleaving of the two strings. In each such term the inner points are $r=t_0<t_1<\dots<t_n<t_{n+1}=r_0$ with $n\le2(m-1)$. Put $t_k=x_kt_{k+1}$, $0<x_k<1$; then $\frac{\dd r}{r}\prod_{k=1}^n\frac{\dd t_k}{t_k}=\prod_{k=0}^n\frac{\dd x_k}{x_k}$. A pair of inner points $k<l$ of species $\tau$ contributes $(t_k/t_l)^{-g_\tau/2}(1-t_k/t_l)^{g_\tau}$, where $t_k/t_l=x_k\cdots x_{l-1}$; an inner point $t_k$ and an outer point $y'$ contribute $t_k^{-g_\tau/2}(1-t_k/y')^{g_\tau}$ times a factor that depends only on $y'$. Collecting powers, the term is a constant times
+Here $\phi=0$, i.e.\ $y=r$. For $r<r_0$ call the points of the two adjacent strings on the segment $(r,r_0)$ \emph{inner} and all others, including $y_2,\dots,y_N$, \emph{outer}. Outer points lie on the unit circle or on $[r_0,1]$, and their ranges do not depend on $r$. The integral is a finite sum over the numbers and species of inner points and the interleaving of the two strings. In each such term the inner points are $r=t_0<t_1<\dots<t_n<t_{n+1}=r_0$ with $n\le2(m-1)$. Put $t_k=x_kt_{k+1}$, $0<x_k<1$; then $\frac{\dd r}{r}\prod_{k=1}^n\frac{\dd t_k}{t_k}=\prod_{k=0}^n\frac{\dd x_k}{x_k}$. A pair of inner points $k<l$ of species $\tau$ contributes $(t_k/t_l)^{-g_\tau/2}(1-t_k/t_l)^{g_\tau}$, where $t_k/t_l=x_k\cdots x_{l-1}$; an inner point $t_k$ and an outer point $y'$ contribute $t_k^{-g_\tau/2}(1-t_k/y')^{g_\tau}$ times a factor that depends only on $y'$. Collecting powers, the term is a constant times
 \[\int\dd\lambda(\text{outer})\int_{(0,1)^{n+1}}\prod_{k=0}^nx_k^{z+e_k}\,\Psi(x,\text{outer})\prod_{k=0}^n\frac{\dd x_k}{x_k},\]
 where $\dd\lambda$ is a finite measure, $\Psi$ is the product of all factors $(1-x_k\cdots x_{l-1})^{g_\tau}$ and $(1-t_k/y')^{g_\tau}$ and of bounded factors independent of $x$, and $e_k$ collects the pairs having exactly one point in the \emph{cluster} $\{t_0,\dots,t_k\}$ and the factors $t^\mu$ of the cluster: if it has $j$ points of species $a$ and $l$ of species $b$, $j+l=k+1$, then $e_k=(j+l)\mu-f(j,l)$.
 

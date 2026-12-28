@@ -1,5 +1,5 @@
 """M/(g G J) at Im c=y of either sign and at rational beta.
-beta=2: M from the Borel sum (beta2_borel), J by quadrature; G=Phi_1^{-2} by the integral (1.4) of 08_stokes."""
+beta=2: M from the Borel sum (beta2_borel), J by quadrature; G=Phi_1^{-2} by the integral (1.5) of 08_stokes."""
 import mpmath as mp
 from beta2 import gam
 mp.mp.dps=30

@@ -1,7 +1,7 @@
 """Factorization  Xi = A * prod_{N>=0} D^N b D^-N,  Im u<0, both towers (matrices on u+i h, upper triangular):
  tower 1  (h=1,   w=e^{2 pi i n}):  A=e(w t)^2, b=e(Z')e(Z)^2 e(wZ)^2, Z=-W^{-1}t, Z'=W^{-1}t^2, W=e^{2 pi i n u}
  tower 1/n(h=1/n, w1=e^{2 pi i/n}): A=e(t)^2,   b=e(Z')e(w1 Z)^2 e(Z)^2, Z=-W1^{-1}t, Z'=W1^{-1}t^2,  W1=w1 e^{2 pi i u}
-t=shift by +h, e(X)=sum X^k/(w;w)_k, D=e^{i pi E_u}.  Xi from the recursions (1.3) of 09_small_x."""
+t=shift by +h, e(X)=sum X^k/(w;w)_k, D=e^{i pi E_u}.  Xi from the recursions (1.5) of 09_small_x."""
 import mpmath as mp
 mp.mp.dps=60
 def test(n,u,m=9,NN=60):

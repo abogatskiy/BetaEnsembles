@@ -1,7 +1,7 @@
 """Checks for stokes.tex.  (1) S_n = sum Z^l/(q;q)_l, Z=(1-s)^2 T, q=1/w: S_n s^{-1} = N S_n and (wZ) S_n T^P = (1-N)^2 S_n, T^P = w s^{-2} T^{-1},
 order by order in T at irrational n (operators sum a_l(c) T^l stored as lists of functions). (2) g_n(c)/g_{1/n}(c/n) = sin(pi c)/sin(pi c/n).
 (3) coefficient of u in the resonant terms of log Phi_b(-i b u) at n=p/q: sum = (u/q) log(1-(-1)^{p+q} X), X=e^{-2 pi i p u}.
-(4) the integral (1.4) against (1.5) and, at n=1, the dilogarithm; g(c+p)^2 = eps (1-S)^2 g(c)^2; f* = F'."""
+(4) the integral (1.5) against (1.6) and, at n=1, the dilogarithm; g(c+p)^2 = eps (1-S)^2 g(c)^2; f* = F'."""
 from mpmath import mp; mp.dps=30
 from faddeev import Dgauge
 n=mp.sqrt(2)-mp.mpf(1)/3; w=mp.expjpi(2*n); s=lambda c:mp.expjpi(-2*c); L=7

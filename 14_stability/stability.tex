@@ -1,0 +1,403 @@
+\pdfoutput=1
+\documentclass[12pt,english]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[verbose,tmargin=2cm,bmargin=2cm,lmargin=1.6cm,rmargin=1.6cm]{geometry}
+\usepackage{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{amssymb,mlmodern}
+\usepackage{tikz}
+\usepackage{macros}
+\usepackage[activate={true,nocompatibility},final,verbose=silent,tracking=true,kerning=true,spacing=true,factor=1100,stretch=20,shrink=20]{microtype}
+\UseMicrotypeSet[protrusion]{basictext}
+\microtypecontext{spacing=nonfrench}
+\usepackage[footnotesize]{caption}
+\captionsetup{width=0.7\textwidth}
+\captionsetup[figure]{name=Fig.}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\nouppercase\rightmark}
+\rhead{\nouppercase\leftmark}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{\smallskipamount}
+\setlength{\parindent}{0pt}
+\usepackage[unicode=true,pdfusetitle,bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,pdfborder={0 0 1},colorlinks=true]{hyperref}
+\input{bibstyle}
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\Airy}{\mathrm{Airy}}
+\newcommand{\Sine}{\mathrm{Sine}}
+\renewcommand{\le}{\leqslant}\renewcommand{\ge}{\geqslant}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}
+\allowdisplaybreaks
+
+\title{\texorpdfstring{Log-gases with $\beta\le2$ are strongly Rayleigh}{Log-gases with beta at most 2 are strongly Rayleigh}}
+\author{Alexander Bogatskiy}\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Consider $N$ particles on a finite set of points of the complex plane, with probabilities proportional to $\prod_{i<j}|x_i-x_j|^\beta$ and to a product of one-particle weights. For $\beta=2$ this is a determinantal measure, and its generating polynomial is real stable. Measures with this property are called strongly Rayleigh. We prove that the measure is strongly Rayleigh for all $0<\beta\le2$ and every $N$. For $\beta>2$ and $N\ge2$ this is false. It follows that for $\beta\le2$ the numbers of particles in disjoint sets are negatively associated, and that the number of particles in any set is a sum of independent Bernoulli variables. This holds for the two-dimensional Coulomb gas in any external potential, for $\beta$-ensembles on a line or a circle, and for the limits $\Sine_\beta$ and $\Airy_\beta$. For finite $N$ the numbers of particles in two disjoint sets have the joint distribution of a system of $N$ free fermions. Every bounded linear statistic is close to a normal variable if its variance is large, and a particle fixed at a point displaces exactly one particle of the gas. The proof is a maximum principle on the space of configurations of the points. It starts from the determinant at $\beta=2$ and uses the $L^1$ norm of quadratic differentials on the sphere.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+In a log-gas $N$ particles in the plane, or on a line or a circle, repel each other, and the probability density contains the factor $\prod_{i<j}|x_i-x_j|^\beta$. The logarithm is the Coulomb potential of the plane, so this is a gas of charges at the inverse temperature $\beta$. On a line or a circle it is called a $\beta$-ensemble. For $\beta=1,2,4$ and suitable weights the particles on the line are eigenvalues of random real symmetric, complex Hermitian and quaternionic matrices. For $\beta=2$ the particles are free fermions, on a line as well as in the plane, i.e.\ the process is determinantal with a Hermitian kernel. Then the number of particles in a set is a sum of independent Bernoulli variables, whose parameters are the eigenvalues of the kernel on this set~\cite{HKPV}, and the numbers of particles in disjoint sets are negatively associated~\cite[Theorem~3.7]{LyonsICM}. We ask which of these properties need the kernel, and which follow from the repulsion.
+
+Borcea, Br\"and\'en and Liggett~\cite{BBL} showed that such properties follow from one property of the generating function, namely the absence of zeros in a product of half-planes.
+
+A polynomial $P(z_1,\dots,z_m)$ with real coefficients is \emph{real stable} if it is not $0$ whenever $\Im z_i>0$ for all $i$. In one variable this means that all zeros are real. We study this property for log-gases. Let $x_1,\dots,x_m\in\bbC$ be distinct points, which we call \emph{sites}, and let $\beta>0$ and $1\le N\le m$. The polynomial
+\begin{equation}\label{eq:P}
+P_N(z)=\sum_{|A|=N}\ \prod_{\substack{i,j\in A\\ i<j}}|x_i-x_j|^\beta\prod_{i\in A}z_i,\qquad A\subset\{1,\dots,m\},
+\end{equation}
+is, up to a factor, the generating polynomial of $N$ particles on the sites which interact by $\prod|x_i-x_j|^\beta$: for weights $w_i>0$ the coefficients of $P_N(w_1z_1,\dots,w_mz_m)/P_N(w)$ are the probabilities of the sets $A$ of occupied sites. A probability measure on the subsets of a finite set is called \emph{strongly Rayleigh} if its generating polynomial is real stable. The factors $w_i>0$ do not affect stability, so the gas is strongly Rayleigh for all weights if and only if $P_N$ is real stable. In terms of statistical mechanics $P_N(z)$ is the partition function of $N$ particles with the one-particle measure $\nu_z=\sum_iz_i\delta_{x_i}$, i.e.
+\[P_N(z)=\frac1{N!}\int\prod_{1\le i<j\le N}|y_i-y_j|^\beta\prod_{i=1}^N\nu_z(\dd y_i),\]
+since the product vanishes if two particles are at the same site, and every set $A$ of $N$ sites is obtained from $N!$ orders of the particles. So $z_i$ is the fugacity at the site $x_i$.
+
+Since $P_N$ is homogeneous of degree $N$, we have $P_N(\rme^{\rmi\theta}z)=\rme^{\rmi N\theta}P_N(z)$. A common rotation of all $z_i$ does not affect the zeros, and the upper half-plane in the definition of stability can be replaced by any open half-plane with $0$ on its boundary. Thus the stability of $P_N$ is a statement of the type of the Lee--Yang theorem, about zeros of a partition function in complex fugacities.
+
+For $\beta=2$ the polynomial $P_N$ is real stable, since by the Cauchy--Binet formula it is the determinant of the matrix $\bigl(\sum_iz_ix_i^k\bar x_i^l\bigr)_{0\le k,l<N}$. For $N=2$ and $\beta\le2$ stability follows from a theorem of Schoenberg~\cite{Schoenberg}, by which the matrix $|x_i-x_j|^\beta$ has only one positive eigenvalue. Anari, Liu, Oveis Gharan and Vinzant~\cite[Theorem~1.7]{ALOV} proved that a strongly log-concave homogeneous polynomial, linear in every variable, remains strongly log-concave if all its coefficients are raised to a power $\alpha\in[0,1]$. Since determinants give real stable polynomials, for every positive semidefinite Hermitian matrix $L$ and $0<\alpha\le1$ the polynomial
+\begin{equation}\label{eq:power}
+\sum_{|A|=N}\det(L_A)^\alpha\prod_{i\in A}z_i,\qquad L_A=(L_{ij})_{i,j\in A},
+\end{equation}
+is strongly log-concave, or Lorentzian in the terminology of~\cite{BH}. With $L_{ij}=\sum_{k<N}x_i^k\bar x_j^k$ and $\alpha=\frac\beta2$ this is $P_N$. For homogeneous polynomials with non-negative coefficients this property is weaker than real stability. Zhang~\cite{Zhang} proved it for sites on the line and derived from it a central limit theorem for linear statistics of the Gaussian $\beta$-ensemble. For $\beta=2$ Forrester and Lebowitz~\cite{FL} derived a local limit theorem for the number of eigenvalues in an interval from the fact that the zeros of its generating function are real. They remark that they have no way to establish this property of the zeros for general $\beta$, and that for $\beta=1$ and $4$ the Pfaffian formulas give no immediate information on it. For the $\Sine_\beta$ process and one interval Matuzas~\cite{Matuzas} proved that they are real at every $\beta>0$.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+Let $0<\beta\le2$ and $1\le N\le m$, and let $x_1,\dots,x_m\in\bbC$ be distinct. Then the polynomial $P_N(z)$ in the variables $z=(z_1,\dots,z_m)$, defined by~\eqref{eq:P}, is real stable. Equivalently, $P_N(z)\ne0$ if $z_1,\dots,z_m$ are in one open half-plane with $0$ on its boundary.
+\end{theorem}
+\paragraph{Remark (the threshold).} For $\beta>2$ and every $N\ge2$ this is false. Let $x_1,\dots,x_4$ be the fourth roots of unity. The eigenvalues of the matrix $|x_i-x_j|^\beta$ are $2^\beta+2\cdot2^{\beta/2}$, $2^\beta-2\cdot2^{\beta/2}$ and twice $-2^\beta$. For $\beta>2$ two of them are positive, while a real stable quadratic form with non-negative coefficients has only one positive eigenvalue. For $N>2$ we add $N-2$ other sites. The derivative of $P_N$ in their variables, taken at $0$ in all of them, is $P_2$ for the four sites up to positive factors at the variables, and these operations preserve real stability.
+
+\paragraph{Remark (other determinants).} For general matrices $L$ the polynomial~\eqref{eq:power} is not real stable, so the theorem uses the special form of the Vandermonde determinant. Let $N=3$, and let $L$ be the Gram matrix of the vectors $e_1$, $e_2$, $e_3$, $e_1+e_2$, $e_1+e_3$, $e_2+e_3$, $e_1+e_2+e_3$ in $\bbR^3$. At $z=(2,2,2,t,-1,t,2)$ the polynomial~\eqref{eq:power} is
+\[(8-4^\alpha)\,t^2+16\,t+16 .\]
+Its discriminant is $64(4^\alpha-4)$, so for $0<\alpha<1$ its zeros are not real. The question for which determinantal measures the powers remain strongly Rayleigh was raised by Mariet, Sra and Jegelka~\cite{MSJ}.
+
+The theorem passes to continuous distributions of the particles, for which we understand the strongly Rayleigh property as statement (a) of the following corollary. Let $\nu$ be a positive measure on $\bbC$ with $\int(1+|x|)^{\beta(N-1)}\nu(\dd x)<\infty$, which is not concentrated on less than $N$ points. We consider $N$ random points $x_1,\dots,x_N\in\bbC$ with the distribution
+\begin{equation}\label{eq:density}
+\bbP_\beta(\dd x_1,\dots,\dd x_N)=\frac1Z\prod_{1\le i<j\le N}|x_i-x_j|^\beta\prod_{i=1}^N\nu(\dd x_i),\qquad Z=\int_{\bbC^N}\prod_{1\le i<j\le N}|x_i-x_j|^\beta\prod_{i=1}^N\nu(\dd x_i) .
+\end{equation}
+The expectation $\bbE_\beta$ is the integral over the positions of all particles with respect to this measure,
+\begin{equation}\label{eq:mean}
+\bbE_\beta[\varPhi]=\int_{\bbC^N}\varPhi(x_1,\dots,x_N)\,\bbP_\beta(\dd x_1,\dots,\dd x_N),
+\end{equation}
+and $\operatorname{Var}_\beta$ is the variance. These also depend on $N$ and $\nu$, which we omit from the notation.
+For a measure $\nu$ with a density on the line or on the unit circle~\eqref{eq:density} is a $\beta$-ensemble. For $\nu=\rme^{-V}\dd^2x$ it is the Coulomb gas in the plane in an external potential.
+
+For $\beta>0$ and $\nu=\rme^{-\beta x^2/4}\dd x$ on the line~\eqref{eq:density} is the Gaussian $\beta$-ensemble. Its limits in the bulk~\cite{ValkoVirag} and at the upper edge~\cite{RRV} are the point processes on $\bbR$
+\begin{equation}\label{eq:limits}
+\Sine_\beta=\lim_{N\to\infty}\Bigl\{\frac{\sqrt N}\pi\,x_i\Bigr\}_{i=1}^N,\qquad\Airy_\beta=\lim_{N\to\infty}\bigl\{N^{1/6}(x_i-2\sqrt N)\bigr\}_{i=1}^N,
+\end{equation}
+where the limits are in distribution. For functions of the points of these processes $\bbP_\beta$ and $\bbE_\beta$ are the probability and the expectation with respect to the process.
+\begin{corollary}\label{cor:ens}
+Let $0<\beta\le2$, let $x_1,\dots,x_N$ have the distribution~\eqref{eq:density}, let $A_1,\dots,A_k\subset\bbC$ be disjoint Borel sets, and let $X_j$ be the number of the points $x_i$ in $A_j$.
+\begin{enumerate}
+\item[\textup{(a)}] The polynomial $\bbE_\beta\bigl[s_1^{X_1}\cdots s_k^{X_k}\bigr]$ in the variables $s_1,\dots,s_k$ is real stable.
+\item[\textup{(b)}] All zeros $s\in\bbC$ of the polynomial $\bbE_\beta[s^{X_1}]$ are real and not positive, and $X_1$ has the distribution of a sum of independent Bernoulli variables with the parameters $\frac1{1-s}$, one for each zero $s$ counted with its multiplicity.
+\item[\textup{(c)}] The numbers $X_1,\dots,X_k$ are negatively associated: for $1\le l<k$ and bounded functions $\varphi$ and $\psi$ which are nondecreasing in every variable
+\[\bbE_\beta\bigl[\varphi(X_1,\dots,X_l)\,\psi(X_{l+1},\dots,X_k)\bigr]\le\bbE_\beta\bigl[\varphi(X_1,\dots,X_l)\bigr]\,\bbE_\beta\bigl[\psi(X_{l+1},\dots,X_k)\bigr] .\]
+\end{enumerate}
+Now let $X_j$ be the number of points of one of the processes~\eqref{eq:limits} in $A_j$, where every $A_j\subset\bbR$ is a finite union of intervals, bounded in the case of $\Sine_\beta$ and bounded from below in the case of $\Airy_\beta$. Then $\bbE_\beta\bigl[s_1^{X_1}\cdots s_k^{X_k}\bigr]$ is an entire function of $s_1,\dots,s_k$ without zeros with $\Im s_j>0$ for all $j$, and \textup{(b)}, with finitely or infinitely many zeros and Bernoulli variables, and \textup{(c)} hold.
+\end{corollary}
+For $\beta=2$ the corollary is known~\cite{HKPV,Lyons,LyonsICM,BBL}.
+
+The next corollary concerns all particles at once.
+\begin{corollary}\label{cor:lin}
+Let $0<\beta\le2$, $N\ge2$, and let $x_1,\dots,x_N$ have the distribution~\eqref{eq:density}.
+\begin{enumerate}
+\item[\textup{(a)}] Let $h$ be a bounded measurable function on $\bbC$ with values in a sector $\{z\ne0:\ a\le\arg z\le b\}$, $b-a<\pi$. Then $\bbE_\beta\prod_ih(x_i)\ne0$.
+\item[\textup{(b)}] Let $f$ be a bounded measurable real function on $\bbC$, and let $\omega(f)=\sup f-\inf f$. Let $F=\sum_{i=1}^Nf(x_i)$ be the sum of its values at the particles, and suppose that $\sigma^2=\operatorname{Var}_\beta F>0$. Then
+\[\sup_{t\in\bbR}\Bigl|\bbP_\beta\Bigl(\frac{F-\bbE_\beta F}\sigma\le t\Bigr)-\frac1{\sqrt{2\pi}}\int_{-\infty}^t\rme^{-u^2/2}\dd u\Bigr|\le C\,\frac{\omega(f)}\sigma\]
+with a universal constant $C$.
+\item[\textup{(c)}] For every symmetric measurable function $\varPhi=\varPhi(x_1,\dots,x_N)$ with $\bbE_\beta\varPhi^2<\infty$
+\[\operatorname{Var}_\beta\varPhi\le\sum_{i=1}^N\bbE_\beta\operatorname{Var}_\beta\bigl(\varPhi\,\big|\,x_j,\,j\ne i\bigr).\]
+\item[\textup{(d)}] Let $a\in\bbC$, and let $y_1,\dots,y_{N-1}$ have the distribution~\eqref{eq:density} for $N-1$ particles, with the same measure $\nu(\dd x)$ or with $|x-a|^\beta\nu(\dd x)$ in its place. The two systems can be defined on one probability space such that $\{y_1,\dots,y_{N-1}\}$ is obtained from $\{x_1,\dots,x_N\}$ by removing one particle.
+\end{enumerate}
+\end{corollary}
+For $\beta>2$ these statements are false in general. For even $\beta$ and one arc of a circle the Bernoulli property remains true, as a consequence of Corollary~\ref{cor:ens}(b) at the dual value $\frac4\beta$.
+\begin{corollary}\label{cor:even}
+Let $k,N\ge1$ be integers and $\beta=2k$. Let $x_1,\dots,x_N$ have the distribution~\eqref{eq:density}, where $\nu$ is the arc length on the unit circle. Let $X$ be the number of these points in an arc. All zeros $s\in\bbC$ of the polynomial $\bbE_\beta[s^X]$ are real and not positive, and $X$ has the distribution of a sum of independent Bernoulli variables with the parameters $\frac1{1-s}$, one for each zero $s$ counted with its multiplicity.
+\end{corollary}
+For one arc this is true at every $\beta>0$~\cite{Bernoulli}, and here it follows from stability. The proofs are in Section~\ref{sec:ens}.
+
+\subsection{Interpretation and consequences}
+Except for the integrability Corollary~\ref{cor:ens} contains no condition on the measure $\nu$, on the sets or on $N$. For $\beta=1$ it applies to eigenvalues of real symmetric matrices, which form a Pfaffian process without a Hermitian kernel.
+
+\paragraph{The Coulomb gas in the plane.} For $\beta=2$ and $\nu=\rme^{-|x|^2}\dd^2x$ the particles are the eigenvalues of a matrix with independent complex Gaussian entries (the Ginibre ensemble). For $\beta=2$ this process is determinantal, and the properties in Corollary~\ref{cor:ens} are usually derived from the kernel. For other $\beta$ no such formula is known for the correlation functions of the plane gas. Nevertheless for all $\beta<2$ the number of particles in a region of any shape is a sum of independent Bernoulli variables, the numbers in disjoint regions are negatively associated, and the statements of Corollary~\ref{cor:lin} hold, in any external potential. These properties follow from the repulsion and do not need a determinantal structure.
+
+\paragraph{Free fermions.} By Corollary~\ref{cor:ens}(b) every set $A$ has parameters $q_j\in[0,1]$ which play the role of the eigenvalues of a kernel on $A$. For two sets there is a complete analogy. Let $A_1,A_2$ be disjoint sets for~\eqref{eq:density} with $0<\beta\le2$. There are positive semidefinite real symmetric $N\times N$ matrices with $M_0+M_1+M_2=1$ and
+\begin{equation}\label{eq:lax}
+\bbE_\beta\bigl[s_1^{X_1}s_2^{X_2}\bigr]=\det(M_0+s_1M_1+s_2M_2) .
+\end{equation}
+To see this, let $X_0=N-X_1-X_2$. By Corollary~\ref{cor:ens}(a) the form $\bbE_\beta[s_0^{X_0}s_1^{X_1}s_2^{X_2}]$ of degree $N$ is real stable, so it is hyperbolic with respect to all vectors with positive coordinates. By the theorem of Helton--Vinnikov and Lewis--Parrilo--Ramana (the Lax conjecture)~\cite{LPR} a hyperbolic form in three variables is a determinant $\det(s_0M_0+s_1M_1+s_2M_2)$, where $M_0+M_1+M_2=1$ because the form is $1$ at $(1,1,1)$. The eigenvalues of $M_i$ are non-negative, since they are limits of the zeros of the form on lines in positive directions. For $\beta=2$ formula~\eqref{eq:lax} also holds with Hermitian matrices $M_i$ whose entries are the integrals of $\varphi_k\bar\varphi_l$ over $A_i$, where $\varphi_1,\dots,\varphi_N$ are the wave functions of the $N$ fermions. By the Cauchy--Binet formula~\eqref{eq:lax} is the joint distribution of the numbers of points of a determinantal process with $N$ points in two disjoint sets. So for two given sets the numbers of particles have the same joint distribution as for some system of $N$ free fermions. 
+
+This is a statement about numbers of particles in two given sets, and not a determinantal formula for the correlation functions. It covers the integrals of all correlation functions $\rho_{k+l}$ over $A_1^k\times A_2^l$, since these are the factorial moments of $(X_1,X_2)$. But the matrices depend on the pair of sets, while for $\beta=2$ the same functions $\varphi_k$ serve all sets. For three or more sets the argument does not apply, since a hyperbolic form in more than three variables is in general not a determinant of this kind. What remains for any number of sets is stability, and with it the inequalities below.
+
+\paragraph{One-particle functions.} The matrices $M_i$ are not unique, since~\eqref{eq:lax} only determines a determinant. But for one set $A$ with the number $X$ of particles some of their entries have a meaning. Let $x$ be a site outside $A$, and let $A_1=A$ and $A_2=\{x\}$. Then $M_2$ has rank at most one, since at most one particle is at $x$. In a basis in which $M_1$ is diagonal with the eigenvalues $q_j$, the diagonal entries of $M_2$ are numbers $\rho_{(j)}(x)\ge0$, and~\eqref{eq:lax} gives
+\begin{equation}\label{eq:orbitals}
+\frac{\bbE_\beta\bigl[s^X\,1_{x\text{ is occupied}}\bigr]}{\bbE_\beta\bigl[s^X\bigr]}=\sum_j\frac{\rho_{(j)}(x)}{1+(s-1)q_j} .
+\end{equation}
+If the $q_j$ are different, the $\rho_{(j)}(x)$ are determined by this partial fraction expansion. In this case it decomposes at $s=1$ the density outside $A$ into $N$ non-negative parts, one for each Bernoulli variable, and the total mass of $\rho_{(j)}$ outside $A$ is $1-q_j$. For $\beta=2$ we have $\rho_{(j)}=|\varphi_j|^2$, where $\varphi_j$ are the eigenfunctions of the kernel on $A$, continued to the complement. These are combinations of the first $N$ orthogonal polynomials. The matrices $M_i$ cannot in general be chosen as the values $M(A_i)$ of one matrix-valued measure, as for $\beta=2$. For $N=2$ the values at the sites would represent the matrix $|x_i-x_j|^\beta$, up to factors, as a Gram matrix in the space of Hermitian $2\times2$ matrices with the quadratic form $\det$. This space has dimension $4$, but for $0<\beta<2$ the matrix is invertible for any number of sites.
+
+\paragraph{Entropy and information.} Let $q^{(1)}_j$, $q^{(2)}_j$ and $q^{(12)}_j$ be the Bernoulli parameters of $X_1$, $X_2$ and $X_1+X_2$. By~\eqref{eq:lax} they are the eigenvalues of $M_1$, $M_2$ and $M_1+M_2$. So they satisfy the inequalities for the eigenvalues of a sum of two matrices, e.g.\ the sum of the $r$ largest numbers $q^{(12)}_j$ is at most the sum of the $r$ largest $q^{(1)}_j$ and the $r$ largest $q^{(2)}_j$. Let $h(q)=-q\ln q-(1-q)\ln(1-q)$. The mutual information of the two numbers has the bound
+\begin{equation}\label{eq:info}
+I(X_1;X_2)\le\sum_jh(q^{(1)}_j)+\sum_jh(q^{(2)}_j)-\sum_jh(q^{(12)}_j),\qquad0<\beta\le2 .
+\end{equation}
+Indeed, the right side is the quantum mutual information of two regions in the system of free fermions described above, since the entropy of free fermions in a region is the sum of $h$ over the eigenvalues of the correlation matrix. The numbers of particles are obtained by a measurement in each region, and this does not increase the mutual information~\cite{Lindblad}. The right side depends only on the distributions of the three numbers $X_1$, $X_2$, $X_1+X_2$.
+
+\paragraph{Linear statistics.} Statement (b) of Corollary~\ref{cor:lin} is a central limit theorem for every family of functions with $\omega(f)/\sigma\to0$. It needs no smoothness of $f$, no assumption on the potential or on the equilibrium measure, and $f$, $\nu$ and $N$ may vary together. For $\beta=2$ Soshnikov~\cite{Soshnikov} proved the convergence for bounded functions if $\sigma^2$ grows at least as a power of $\bbE_\beta\sum_i|f(x_i)|$. For numbers of particles in arcs of the circular $\beta$-ensemble there is a Berry--Esseen theorem at all $\beta>0$~\cite{FTW}. For a fixed smooth function $f$, all $\beta>0$ and smooth potentials whose equilibrium measure is supported on one interval, Lambert, Ledoux and Webb~\cite{LLW} proved a central limit theorem with a rate. There $\sigma^2$ has a finite limit as $N\to\infty$, so (b) does not give convergence. By (a) with $h=\rme^{\zeta f}$ the function $\bbE_\beta\,\rme^{\zeta F}$ has no zeros in the strip $|\Im\zeta|<\pi/\omega(f)$. In terms of statistical mechanics, the free energy is analytic in the strength $\zeta$ of an additional potential $-\zeta f$, in a strip whose width does not depend on $N$. For even $\beta$ and complex polynomial potentials which are regular and have an equilibrium measure with connected support, Guionnet, Kozlowski and Little~\cite{GKL} proved that the partition function is not $0$ for large $N$, and found the asymptotic expansion of its logarithm.
+
+\paragraph{Screening.} The particles $y_i$ in (d) with the measure $|x-a|^\beta\nu(\dd x)$ are the gas in the presence of an additional particle fixed at $a$. So a particle fixed at $a$ displaces exactly one particle and leaves the others in their places, if the two systems are coupled suitably. This is a form of screening which holds for finite $N$ and in any external potential. For $\beta=2$ such couplings follow from the stochastic domination of determinantal processes with ordered kernels, which was proved by Lyons~\cite{Lyons} for finite sets and by Goldman~\cite{Goldman} for continuous kernels, see~\cite[Theorem~3.8]{LyonsICM}. For the Ginibre process, the limit of the gas in the plane as $N\to\infty$, Goldman also proved that a fixed particle displaces exactly one particle. For the $\Sine_\beta$ process at all $\beta>0$ Valk\'o and Vir\'ag~\cite{VVPalm} described the process with a particle fixed at a point by the random operator whose eigenvalues are the points of $\Sine_\beta$, with another boundary condition. With the measure $\nu$ itself (d) says that the gas of $N$ particles is obtained from the gas of $N-1$ particles in the same potential by adding one particle. For example, the largest of $N$ particles on a line is stochastically increasing in $N$.
+
+\paragraph{Resampling.} For independent particles (c) is the Efron--Stein inequality, so the repulsion does not make it worse. Equivalently, consider the Markov chain which in every step removes a random particle and places it again according to its conditional distribution, given the others. Its spectral gap on symmetric functions is at least $\frac1N$, for any potential, also for one with several deep wells. For particles on sites this is contained in~\cite[Theorems~1.1 and~1.7]{ALOV}, and it does not need real stability.
+
+\paragraph{Correlations and gaps.} Let $\nu$ have a continuous density with respect to the length or the area. Applied to small sets, Corollary~\ref{cor:ens}(c) gives for the correlation functions $\rho_k$
+\begin{equation}\label{eq:rho2}
+\rho_{k+l}(x_1,\dots,x_k,y_1,\dots,y_l)\le\rho_k(x_1,\dots,x_k)\,\rho_l(y_1,\dots,y_l),\qquad0<\beta\le2,
+\end{equation}
+for all distinct points. In particular, a particle at $x$ does not raise the density at any other point. The inequality in Corollary~\ref{cor:ens}(c) also holds for two nonincreasing functions, so for disjoint sets
+\[\bbP_\beta(X_1=0,\,X_2=0)\le\bbP_\beta(X_1=0)\,\bbP_\beta(X_2=0),\]
+i.e.\ an empty set makes it less probable that another set is empty.
+
+\paragraph{The meaning of $\beta=2$.} A stronger repulsion does not make the dependence more negative. For large $\beta$ the particles are expected to be close to a lattice, and then a particle at $x$ raises the density at the other points of the lattice. This effect appears exactly at $\beta=2$. In the example of the fourth roots of unity with $N=2$ particles and equal weights each site is occupied with probability $\frac12$, and two opposite sites are both occupied with probability
+\[\frac1{2+4\cdot2^{-\beta/2}},\]
+which is greater than $\frac14$ if and only if $\beta>2$. The generating function of the number of particles at these two sites is proportional to $2^\beta(s^2+1)+4\cdot2^{\beta/2}s$, and for $\beta>2$ its zeros are not real. If we concentrate $\nu$ near these four points and, with a large mass, near $N-2$ other points, and choose the masses near the four points such that they compensate the interaction with the other points, we see that for every $\beta>2$ and $N\ge2$ all three statements of Corollary~\ref{cor:ens} are false for some $\nu$. For the $\Sine_\beta$ process, normalized to the intensity $1$, the same threshold is known from the correlation function $\rho_2(0,r)$ at large distances. Forrester predicted and Assiotis~\cite{Assiotis} proved that $\rho_2(0,r)-1$ is asymptotic to $-1/(\pi^2\beta r^2)$ for $\beta<2$ and to a positive multiple of $r^{-4/\beta}\cos2\pi r$ for $\beta>2$. Corollary~\ref{cor:ens} extends the first case to all distances. By monotone convergence its statement (c) holds for $\varphi=X_1$, $\psi=X_2$, and $\rho_2$ is continuous~\cite{QV}, so for small intervals we obtain $\rho_2(0,r)\le1$ for all $r>0$ if $\beta\le2$. For $\beta>2$ this is false by the second case.
+
+\paragraph{Calogero--Sutherland particles.} The density~\eqref{eq:density} with $\nu=\rme^{-x^2}\dd x$ on the line is the square of the wave function $\prod_{i<j}|x_i-x_j|^\lambda\,\rme^{-\sum x_i^2/2}$, $\lambda=\frac\beta2$, which is an eigenfunction of the Hamiltonian~\cite{Calogero}
+\[-\sum_i\partial_i^2+\sum_ix_i^2+2\lambda(\lambda-1)\sum_{i<j}\frac1{(x_i-x_j)^2}\]
+and describes its ground state for $\lambda\ge\frac12$. For particles on a circle~\cite{Sutherland} $\nu$ is the length. The interaction vanishes at $\lambda=1$, is attractive for $\lambda<1$ and repulsive for $\lambda>1$. So Corollary~\ref{cor:ens} applies to free fermions with an additional attraction: in these states the number of particles in any set is a sum of independent Bernoulli variables, and the numbers in disjoint sets are negatively associated. The repulsion for $\lambda>1$ creates the order described above, and in the limit of many particles negative association fails.
+
+\paragraph{Anyons in a strong magnetic field.} Consider $N$ anyons in the plane with the statistics parameter $\alpha\in[0,1]$, where $\alpha=0$ describes bosons and $\alpha=1$ fermions, in a magnetic field which is antiparallel to the flux tubes of the anyons. In suitable units
+\[\prod_{i<j}|x_i-x_j|^\alpha\;\rme^{-\frac12\sum_i|x_i|^2}\]
+is an exact ground state, in the gauge in which the wave functions are symmetric~\cite{DVO}. It belongs to the lowest Landau level. Its square is the density~\eqref{eq:density} with $\beta=2\alpha$, so the range $0<\beta\le2$ corresponds to the statistics between bosons and fermions. Thus the number of anyons in any region is a sum of independent Bernoulli variables, as for free fermions, and an anyon fixed at a point displaces exactly one anyon. For $\alpha=1$ this is the filled lowest Landau level of the integer quantum Hall effect. Laughlin's wave functions~\cite{Laughlin} for the filling $\frac1m$ have $\beta=2m$, so Corollaries~\ref{cor:ens} and~\ref{cor:lin} do not apply to them if $m>1$.
+
+\paragraph{Characteristic polynomials.} Let $p_N(t)=\bbE_\beta\prod_i(t-x_i)$ for~\eqref{eq:density} with a measure $\nu$ on the line for which these averages exist, and let $0<\beta\le2$. For $\beta=2$ these are the orthogonal polynomials of $\nu$, and for $\beta=1$ and even $N$ the skew-orthogonal polynomials of even degree~\cite{Eynard}. The classical properties of orthogonal polynomials remain true: $p_N$ has only real zeros, and the zeros of $p_{N-1}$ and $p_N$ interlace. Indeed, if we add a site to~\eqref{eq:P} and move it to infinity, the theorem shows that $P_N(z)+\eta P_{N-1}(z)$ is real stable in $z$ and $\eta$. We insert $z_i=w_i(t-x_i)$ with $w_i>0$, which has a positive imaginary part if $t$ has. So a combination of $p_N$ and $p_{N-1}$ with any real coefficients has only real zeros, first for particles on sites and then in the limit for the measure $\nu$.
+
+Now let $\nu$ have a compact support in the plane. The zeros of $p_N$ are in the convex hull of the support. For $\beta=2$ this is Fej\'er's theorem on orthogonal polynomials. Indeed, for $t$ outside the convex hull the numbers $t-x$, $x\in\operatorname{supp}\nu$, are in a sector with an opening less than $\pi$, so $p_N(t)\ne0$ by Corollary~\ref{cor:lin}(a).
+
+\paragraph{Fluctuations.} By Corollary~\ref{cor:ens}(b) the classical theorems on sums of independent variables apply to the number $X$ of particles in any set $A$. Let $\sigma^2$ be its variance. Then $\sigma^2\le\bbE_\beta X$, and Bernstein's inequality gives
+\[\bbP_\beta\bigl(|X-\bbE_\beta X|\ge a\bigr)\le2\exp\Bigl(-\frac{a^2}{2\sigma^2+\frac23a}\Bigr),\qquad a>0 .\]
+For the circular ensemble and an arc of the length $\ell$ Najnudel and Vir\'ag~\cite{NV} proved that $\sigma^2\le C_\beta\ln(2+N\ell)$ for all $\beta>0$, with a constant $C_\beta$ which depends only on $\beta$, and a similar bound for intervals and the Gaussian ensemble. The distribution function of $(X-\bbE_\beta X)/\sigma$ differs from that of the normal distribution by at most $C/\sigma$ with a universal constant $C$. The sequence $p_k=\bbP_\beta(X=k)$ is log-concave, and if $A$, $\nu$ and $N$ vary such that $\sigma\to\infty$, then
+\[\sup_k\Bigl|\sigma\,p_k-\frac1{\sqrt{2\pi}}\,\rme^{-(k-\bbE_\beta X)^2/2\sigma^2}\Bigr|\to0 .\]
+For $\beta=2$ this local limit theorem is due to Forrester and Lebowitz~\cite{FL}. For one interval in the bulk they also proved it for the Gaussian symplectic ensemble, and for the orthogonal ensemble they obtained it for sums of two consecutive probabilities. For several sets and finite $N$, Corollary~\ref{cor:ens}(a) and a theorem of Michelen and Sahasrabudhe~\cite{MS} give the joint central limit theorem for $(X_1,\dots,X_k)$ under the single condition that the largest eigenvalue $\sigma^2$ of the covariance matrix tends to $\infty$ and that this matrix divided by $\sigma^2$ has a limit. For particles on sites, Theorem~\ref{thm:main} and a theorem of Pemantle and Peres~\cite{PP} give
+\[\bbP_\beta\bigl(f-\bbE_\beta f\ge a\bigr)\le\rme^{-a^2/8N},\qquad a>0,\]
+for every function $f$ of the set of occupied sites which changes by at most $1$ if one site is added or removed.
+
+\subsection{Idea of the proof}\label{sec:plan}
+We go from $\beta=2$ to smaller values. If zeros enter the product of half-planes at some $\beta<2$, we look at configurations of sites for which this happens first. Such a configuration is critical with respect to displacements of the sites. For a critical configuration the second derivatives of $P_N$ give a real symmetric matrix $S_{ab}$ with only one positive eigenvalue, for which
+\[\sum_{a,b}\frac{S_{ab}}{(z-x_a)(z-x_b)}=0\qquad\text{for all }z .\]
+In a space with a Lorentz metric this is the equation of a null curve, and the real part of its integral is a harmonic conformal map of the sphere, i.e.\ a minimal surface. Its area is not negative. On the other hand, the area is proportional to $\sum S_{ab}\ln|x_a-x_b|$, and this is the derivative of $P_N$ in $\beta$. So the sign of this derivative is known, and it shows that zeros do not enter if $\beta$ decreases.
+
+The first configuration may not exist, since sites can collide. We therefore maximize not $\beta$, but $\beta-\epsilon g$ with a function $g$ of the configuration which tends to infinity at collisions. The area inequality has room for the small gradient of $g$. We also replace the half-plane by a smaller sector. Then there are no zeros at $\beta=2$, not even on the boundary, and all inequalities are strict.
+
+Section~\ref{sec:tools} contains the area inequality and the function $g$, Section~\ref{sec:sector} the proof of Theorem~\ref{thm:main}, and Section~\ref{sec:ens} the proofs of the corollaries. Appendix~\ref{app:scripts} lists verification scripts.
+
+\section{Quadratic differentials}\label{sec:tools}
+Let $x_1,\dots,x_m\in\bbC$ be distinct. The area element of the plane is denoted by $\dd^2z$. If a sum $\sum_a\frac{r_a}{z-x_a}$ is $\calO(z^{-4})$ at infinity, it is an integrable quadratic differential on the sphere with simple poles at the sites. The $L^1$ norm $\int|\cdot|\,\dd^2z$ of quadratic differentials is invariant under M\"obius maps.
+\begin{lemma}[Area inequality]\label{lem:area}
+Let $x_1,\dots,x_m\in\bbC$ be distinct, and let $S$ be a real symmetric $m\times m$ matrix with $S_{aa}=0$ and $\sum_bS_{ab}=0$ for all $a$, which has at most one positive eigenvalue. Then
+\[-4\pi\sum_{a<b}S_{ab}\ln|x_a-x_b|\ \le\ 2\int\Bigl|\sum_a\frac{r_a}{z-x_a}\Bigr|\dd^2z,\qquad r_a=\sum_{b\ne a}\frac{S_{ab}}{x_a-x_b} .\]
+\end{lemma}
+\begin{proof}
+Let $S(v,w)=\sum S_{ab}v_aw_b$ for $v,w\in\bbC^m$. We claim that $S(v,\bar v)\le|S(v,v)|$. Both sides do not change if we multiply $v$ by a number of modulus $1$. So we may assume that $S(v,v)$ is real, i.e.\ $v=p+\rmi q$ with real $p,q$ and $S(p,q)=0$. Then
+\[S(v,\bar v)=S(p,p)+S(q,q),\qquad S(v,v)=S(p,p)-S(q,q).\]
+The numbers $S(p,p)$ and $S(q,q)$ are not both positive, since $S$ has at most one positive eigenvalue. This gives the claim.
+
+We take $v_a=\frac1{z-x_a}$ and integrate over $z$. Since $\frac1{(z-x_a)(z-x_b)}=\frac1{x_a-x_b}\bigl(\frac1{z-x_a}-\frac1{z-x_b}\bigr)$, we have $S(v,v)=2\sum_a\frac{r_a}{z-x_a}$. For the left side we integrate over $|z|<R$ and use
+\[\int_{|z|<R}\frac{\dd^2z}{(z-x_a)(\bar z-\bar x_b)}=2\pi\ln R-2\pi\ln|x_a-x_b|+o(1),\qquad R\to\infty,\ a\ne b .\]
+(For $x_a=0$ the mean value of the integrand over $|z|=\rho$ is $0$ if $\rho<|x_b|$, and $\rho^{-2}$ if $\rho>|x_b|$.) The terms with $\ln R$ cancel, since $\sum_{a,b}S_{ab}=0$.
+\end{proof}
+If the right side is $0$, the vectors $v$ form a null curve, and the lemma says that the area described in Section~\ref{sec:plan} is not negative.
+
+The next lemma provides the function $g$. By $\partial_{x_a}=\frac12(\partial_{\Re x_a}-\rmi\,\partial_{\Im x_a})$ we denote the complex derivative.
+\begin{lemma}\label{lem:g}
+For every $m$ there are a number $C$ and a smooth function $g(x_1,\dots,x_m)\ge0$ of distinct points $x_1,\dots,x_m\in\bbC$ with the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] $g$ is invariant under M\"obius maps.
+\item[\textup{(b)}] Every sequence of configurations on which $g$ is bounded has a subsequence which, after suitable M\"obius maps, converges to a configuration of $m$ distinct points of $\bbC$.
+\item[\textup{(c)}] $\displaystyle\int\Bigl|\sum_a\frac{\partial_{x_a}g}{z-x_a}\Bigr|\dd^2z\le C$ for all distinct $x_1,\dots,x_m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $m\le3$ we take $g=0$. Let $m\ge4$. We define $g$ as the sum of $\ln(2+\ln^2|t|)$ over all ordered quadruples of sites, where $t=\frac{(x_1-x_3)(x_2-x_4)}{(x_1-x_4)(x_2-x_3)}\in\bbC\setminus\{0,1\}$ is the cross ratio of the quadruple $(x_1,x_2,x_3,x_4)$. This gives (a).
+
+(b) With $t$ also $1-t$ is the cross ratio of an ordered quadruple. So if $g$ is bounded, all cross ratios stay in a compact subset of $\bbC\setminus\{0,1\}$. We move three sites to three fixed points. Then the other sites stay away from them and from each other in the metric of the sphere. A subsequence converges to $m$ distinct points of the sphere, and one more M\"obius map moves the limit into $\bbC$.
+
+(c) We compute for one quadruple
+\[\sum_a\frac{\partial_{x_a}t}{z-x_a}=t\Bigl(\frac1{z-x_1}-\frac1{z-x_2}\Bigr)\Bigl(\frac1{z-x_3}-\frac1{z-x_4}\Bigr) .\]
+This is an integrable quadratic differential. To find its norm we move the quadruple to $(t,1,0,\infty)$ and get
+\[|t|\,|1-t|\int\frac{\dd^2z}{|z|\,|z-1|\,|z-t|} .\]
+The integral is $\calO(|\ln|t||)$ as $t\to0$, $\calO(|\ln|1-t||)$ as $t\to1$ and $\calO(|t|^{-1}\ln|t|)$ as $t\to\infty$. We multiply by
+\[|\partial_t\ln(2+\ln^2|t|)|=\frac{|\ln|t||}{|t|\,(2+\ln^2|t|)}\]
+and see that the product is bounded.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:sector}
+For $0<\theta<\pi$ let
+\[\varSigma_\theta=\{z\ne0:\ 0\le\arg z\le\pi-\theta\} .\]
+\begin{theorem}\label{thm:sector}
+Let $0<\beta\le2$, $0<\theta<\pi$, and let $x_1,\dots,x_m\in\bbC$ be distinct. Then the polynomial~\eqref{eq:P} satisfies $P_N(z)\ne0$ for $1\le N\le m$ and all $z_1,\dots,z_m\in\varSigma_\theta$.
+\end{theorem}
+This implies Theorem~\ref{thm:main}: if $\Im z_i>0$ for all $i$, then for small $\theta$ the numbers $\rme^{-\rmi\theta/2}z_i$ are in $\varSigma_\theta$, and $P_N$ is homogeneous.
+
+We prove Theorem~\ref{thm:sector} by induction on $m$. For $N=m$ the polynomial is a monomial. For $N=1$ it is $\sum z_i$, which is not $0$, since the sector is convex and closed up to the point $0$. Let $2\le N<m$, and let the theorem be true for less than $m$ sites. We write $E=(x_1,\dots,x_m)$ and $P(z;E,\beta)$ for $P_N(z)$. A M\"obius map multiplies $|x_i-x_j|$ by a product of positive factors which depend on $i$ and on $j$. So it only changes the variables $z_i$ by positive factors and $P$ by a positive factor.
+
+\subsection{The maximum}
+\emph{The case $\beta=2$.} After multiplication of $z$ by $\rme^{\rmi\theta/2}$ we have $\Im z_i>0$. By the Cauchy--Binet formula $P$ is the determinant of the matrix $\sum_iz_iv_iv_i^*$ with $v_i=(1,x_i,\dots,x_i^{N-1})^{\mathrm T}$. Its imaginary part $\sum_i\Im z_i\,v_iv_i^*$ is positive definite, so it is invertible, and $P\ne0$.
+
+\emph{The set $U$.} Suppose that the theorem is false for a configuration $E_1$, a number $\beta_1<2$ and an angle $\theta_1$. We let the angle depend on $\beta$,
+\begin{equation}\label{eq:angle}
+\theta(\beta)=\theta_0+\delta(2-\beta),\qquad\theta_0,\delta>0,\qquad\theta(\beta_1)=\theta_1,
+\end{equation}
+where $\delta$ is so small that $\theta(\beta)<\pi$ for $\beta\ge0$. We choose $0<\beta_0<\beta_1$, and with $g$ and $C$ from Lemma~\ref{lem:g} a number $\epsilon>0$ with
+\begin{equation}\label{eq:eps}
+\epsilon\,g(E_1)<\beta_1-\beta_0,\qquad\epsilon\,C<\pi\beta_0 .
+\end{equation}
+Let $U$ be the set of pairs $(E,\beta)$, $\beta_0\le\beta\le2$, for which $P(\,\cdot\,;E,\beta)$ has a zero with all $z_i\in\varSigma_{\theta(\beta)}$. It contains $(E_1,\beta_1)$.
+\begin{lemma}\label{lem:max}
+The function $\beta-\epsilon g(E)$ has a maximum on $U$, and $\beta_0<\beta<2$ at the maximum.
+\end{lemma}
+\begin{proof}
+We take a sequence in $U$ for which the function tends to its supremum. On it $g$ is bounded. By Lemma~\ref{lem:g}(b) we may assume that $E$ converges to a configuration of distinct points. Let $\beta$ and all $\arg z_i$ converge, too.
+
+We may also assume that all ratios $|z_i/z_j|$ have limits in $[0,\infty]$. If all these limits are finite, we normalize $z$ by $\max|z_i|=1$. The limit is a zero in the sector, and the limit of $(E,\beta)$ is in $U$. Otherwise we divide the sites into groups such that the limit of $|z_i/z_j|$ is in $(0,\infty)$ in each group, and is $0$ or $\infty$ for sites of different groups. The main contribution to $P$ comes from the sets $A$ which fill the groups in the order of decreasing $|z_i|$. After division by its order of magnitude $P$ tends to the product of the variables of the full groups and of $P_n(z')$ for the last, partly or completely filled group. Here $1\le n\le$ the number of its sites, which is less than $m$, and the variables $z'_i$ are $z_i$ up to positive factors. The limit is not $0$ by the induction hypothesis, and this contradicts $P=0$.
+
+So the maximum exists. It is at least $\beta_1-\epsilon g(E_1)>\beta_0$, and $g\ge0$, so $\beta>\beta_0$. By the case $\beta=2$ we have $\beta<2$.
+\end{proof}
+
+\subsection{The extremal zero}
+Let $(E,\beta)$ be a pair for which the maximum is attained, and let $z$ be a zero of $P=P(\,\cdot\,;E,\beta)$ with all $z_a\in\varSigma_{\theta(\beta)}$. By the choice of $(E,\beta)$
+\begin{equation}\label{eq:outside}
+(E',\beta')\notin U\qquad\text{if}\qquad\beta'-\epsilon g(E')>\beta-\epsilon g(E) .
+\end{equation}
+In particular, there are pairs outside $U$ arbitrarily close to $(E,\beta)$. We use this in the following form: the zero $z$ is not \emph{persistent}, i.e.\ it is not true that for all $(E',\beta')$ near $(E,\beta)$ there is a zero in the sector near $z$. Let
+\[W_{ab}=z_az_b\,\partial_a\partial_bP(z) .\]
+\begin{lemma}\label{lem:zero}
+All $z_a$ are on the boundary of the sector. There are a number $u$, $|u|=1$, and real numbers $y_a$ with
+\[z_a\partial_aP(z)=u\,y_a,\qquad y_a>0\ \text{ if }\arg z_a=0,\qquad y_a<0\ \text{ if }\arg z_a=\pi-\theta(\beta),\qquad\sum_ay_a=0 .\]
+The real matrix $S=-\Im(u^{-1}W)$ satisfies $S_{aa}=0$, $\sum_bS_{ab}=0$ and has at most one positive eigenvalue.
+\end{lemma}
+\begin{proof}
+\emph{First derivatives.} Up to positive factors at the variables $\partial_aP$ is the polynomial $P_{N-1}$ for the sites different from $x_a$. By the induction hypothesis $\partial_aP(z)\ne0$. If we change the modulus and the argument of $z_a$, then
+\begin{equation}\label{eq:dz}
+\dd P=\sum_az_a\partial_aP\,(\dd\ln|z_a|+\rmi\,\dd\arg z_a) .
+\end{equation}
+The changes of $\ln|z_a|$ are arbitrary, and the changes of $\arg z_a$ are arbitrary inside the sector and have one sign on its boundary. These changes form a convex cone. Suppose that the corresponding values of $\dd P$ fill the plane $\bbC$. Then the values for the interior of the cone also fill $\bbC$, so there is a change with $\dd P=0$ which moves all variables on the boundary into the sector. Since $\partial_aP\ne0$, by the implicit function theorem $P$ has zeros near $z$ with all variables inside the sector. Such a zero also exists for all $(E',\beta')$ near $(E,\beta)$, so $z$ is persistent. This would be so if $z_a$ were inside the sector for some $a$, or if two of the numbers $z_a\partial_aP$ were not real multiples of each other. So all $z_a$ are on the boundary and $z_a\partial_aP=u\,y_a$ with real $y_a\ne0$. Let $\eta_a=1$ if $\arg z_a=0$ and $\eta_a=-1$ otherwise. If $z_a$ moves into the sector, $u^{-1}\dd P$ is $\rmi$ times a positive multiple of $\eta_ay_a$. As the zero is not persistent, these numbers have the same sign for all $a$, and we choose $u$ such that they are positive. By Euler's formula $u\sum y_a=NP=0$.
+
+\emph{Second derivatives.} $S_{aa}=0$, since $P$ is linear in every variable. By Euler's formula for $\partial_aP$ we have $\sum_bW_{ab}=(N-1)z_a\partial_aP=(N-1)u\,y_a$, so $\sum_bS_{ab}=0$. It remains to show that $\sum S_{ab}t_at_b\le0$ for all real vectors $t$ which are orthogonal to $y$. Let $\sum y_at_a=0$. Then
+\[u^{-1}P(z_1\rme^{\tau t_1},\dots,z_m\rme^{\tau t_m})=\frac{\tau^2}2\Bigl(\sum_{a,b}u^{-1}W_{ab}t_at_b+\sum_ay_at_a^2\Bigr)+\calO(\tau^3) .\]
+If the claim is false for $t$, the imaginary part of this number is negative and of the order $\tau^2$. We compensate it by moving some $z_a$ into the sector, and the real part by a change of $|z_a|$, both of the order $\tau^2$. This gives another zero for the same pair $(E,\beta)$, for which not all variables are on the boundary of the sector. We have shown that this is impossible.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\fill[gray!15] (0,0)--(4,0) arc (0:150:4 and 2.6)--cycle;
+\draw (0,0)--(4.6,0); \draw (0,0)--(150:4.4);
+\foreach \x in {1.2,2.3,3.4} {\fill (\x,0) circle (1.6pt); \draw[->] (\x,.08)--(\x,.55);}
+\foreach \x in {1.4,2.7} {\fill (150:\x) circle (1.6pt); \draw[->] (150:\x)++(60:.08)--++(60:.47);}
+\draw (-.9,0) arc (180:150:.9); \draw[dashed] (0,0)--(-4.2,0);
+\node at (-1.25,.3) {$\theta$}; \node[below] at (2.3,-.05) {$y_a>0$}; \node[left] at (-2.45,1.05) {$y_a<0$};
+\end{tikzpicture}
+\caption{The variables $z_a$ at an extremal zero are on the two sides of the sector $\varSigma_\theta$. If one of them moves in the direction of the arrow, the value of $u^{-1}P$ moves in the direction $+\rmi$.}\label{fig:sector}
+\end{figure}
+
+\subsection{The contradiction}
+We now vary the sites and $\beta$. As in Lemma~\ref{lem:zero}, let $(E,\beta)$ be a pair for which $\beta-\epsilon g(E)$ has its maximum on $U$, let $z$ be a zero of $P(\,\cdot\,;E,\beta)$ with all $z_a\in\varSigma_{\theta(\beta)}$, and let $u$ and $y_a$ be the numbers which this lemma provides. The numbers $\delta$ and $\epsilon$ are those in~\eqref{eq:angle} and~\eqref{eq:eps}, and $g$ is the function of Lemma~\ref{lem:g}. Let $\dd P$ be the differential of $P(z;E,\beta)$ with respect to $E$ and $\beta$ for fixed $z$.
+\begin{lemma}\label{lem:first}
+Let $Y>0$ be the sum of $|y_a|$ over all $a$ with $\arg z_a=\pi-\theta(\beta)$. There is a number $\mu\ge0$ with
+\[\Im(u^{-1}\dd P)=\delta\,Y\dd\beta+\mu\,(\dd\beta-\epsilon\,\dd g) .\]
+\end{lemma}
+\begin{proof}
+Consider a change of $(E,\beta)$ with $\dd\beta-\epsilon\,\dd g>0$. By~\eqref{eq:outside} it leads out of $U$. The angle of the sector changes by $\dd\theta=-\delta\,\dd\beta$. If the variables stay on the boundary, those with $\arg z_a=\pi-\theta$ are turned by $\delta\,\dd\beta$, and by~\eqref{eq:dz} this changes $\Im(u^{-1}P)$ by $-\delta Y\dd\beta$. Suppose that $\Im(u^{-1}\dd P)-\delta Y\dd\beta<0$. Then we can compensate this number by moving some $z_a$ into the sector and the real part by a change of $|z_a|$, and obtain a zero in the sector. This is a contradiction. So the linear form $\Im(u^{-1}\dd P)-\delta Y\dd\beta$ is not negative on the half-space $\dd\beta-\epsilon\,\dd g>0$. Hence it is a non-negative multiple of $\dd\beta-\epsilon\,\dd g$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:sector}]
+We compute the left side of Lemma~\ref{lem:first}. The number $W_{ab}$ is the sum of those terms of $P(z)$ which contain the sites $x_a$ and $x_b$, so
+\[\dd P=\sum_{a<b}W_{ab}\,\dd\bigl(\beta\ln|x_a-x_b|\bigr),\qquad
+\partial_\beta P=\sum_{a<b}W_{ab}\ln|x_a-x_b|,\qquad\partial_{x_a}P=\frac\beta2\sum_{b\ne a}\frac{W_{ab}}{x_a-x_b} .\]
+In the last formula the complex derivative is applied to $P$ as a function of $x_a$ and $\bar x_a$. The matrix $u^{-1}W$ has the imaginary part $-S$. Thus Lemma~\ref{lem:first} says
+\begin{equation}\label{eq:critical}
+-\sum_{a<b}S_{ab}\ln|x_a-x_b|=\delta Y+\mu,\qquad r_a=\sum_{b\ne a}\frac{S_{ab}}{x_a-x_b}=\frac{2\epsilon\mu}\beta\,\partial_{x_a}g .
+\end{equation}
+By Lemma~\ref{lem:zero} we can apply Lemma~\ref{lem:area} to $S$. With Lemma~\ref{lem:g}(c) and~\eqref{eq:eps} we obtain
+\[4\pi(\delta Y+\mu)\le\frac{4\epsilon\mu}\beta\int\Bigl|\sum_a\frac{\partial_{x_a}g}{z-x_a}\Bigr|\dd^2z\le\frac{4\epsilon C}{\beta}\,\mu\le4\pi\mu .\]
+This is impossible, since $\delta Y>0$. So the set $U$ is empty, and Theorem~\ref{thm:sector} is proved.
+\end{proof}
+
+\section{From sites to ensembles}\label{sec:ens}
+We derive Corollary~\ref{cor:ens} from Theorem~\ref{thm:main} by approximation. A limit of sums of independent Bernoulli variables can contain a Poisson variable. For $\Sine_\beta$ and $\Airy_\beta$ this is excluded by the following bound, since the generating function of a Poisson variable with the mean $\rho$ is $\rme^{\rho(s-1)}$.
+\begin{lemma}\label{lem:growth}
+Let $\beta>0$, and let $Y$ be the number of points of the process $\Sine_\beta$ in a bounded interval, or of the process $\Airy_\beta$ in a half-line $(t,\infty)$, $t\in\bbR$. Let $\bbE_\beta[s^Y]$, $s>0$, be the generating function of $Y$. Then $\frac1s\ln\bbE_\beta[s^Y]\to0$ as $s\to+\infty$.
+\end{lemma}
+\begin{proof}
+For $\Sine_\beta$ this follows from $\bbP_\beta(Y\ge k)=\exp\bigl(-\frac\beta2k^2\ln k+\calO(k^2)\bigr)$, see~\cite{HV}. For $\Airy_\beta$ we use the description of $Y$ in~\cite{RRV}. Let $B$ be a Brownian motion, and let $p$ be the solution of
+\[\dd p=(x+t-p^2)\dd x+\tfrac2{\sqrt\beta}\dd B,\qquad x\ge0,\qquad p(0)=+\infty,\]
+which starts again from $+\infty$ whenever it reaches $-\infty$. Then $Y$ is the number of these explosions. We bound separately their number on short intervals and near $x=\infty$. The constants $C,c>0$ depend only on $\beta$ and $t$.
+
+\emph{Short intervals.} Let $p$ start from $+\infty$ at $x_0$, and let $0<\ell\le(1+|t|)^{-1/2}$. If $\frac2{\sqrt\beta}|B(x)-B(x_0)|\le\frac1\ell$ on $[x_0,x_0+\ell]$, then $h=p-\frac2{\sqrt\beta}(B-B(x_0))$ satisfies there
+\[h'=x+t-p^2\ge-|t|-2h^2-\frac2{\ell^2}\ge-2h^2-\frac3{\ell^2} .\]
+A solution of $h'=-2h^2-3\ell^{-2}$ needs the time $\frac{\pi\ell}{\sqrt6}>\ell$ to pass from $+\infty$ to $-\infty$. So the next explosion comes before $x_0+\ell$ with probability at most $C\rme^{-c/\ell^3}$. By the strong Markov property an interval of length $\ell$ contains more than $k$ explosions with probability at most $(C\rme^{-c/\ell^3})^k$, for every initial value of $p$.
+
+\emph{Large $x$.} If $p$ starts from $+\infty$ at $x=L$, the number of explosions after $L$ has the distribution of $Y$ with $t+L$ instead of $t$. The probability that it is not $0$ is the probability that the largest point of the process is greater than $t+L$, and by~\cite{RRV} it is at most $C\rme^{-cL^{3/2}}$. This bound decreases with $L$, so it also holds for the starts at later points. Hence for every value of $p(L)$ there are more than $k$ explosions after $L$ with probability at most $(C\rme^{-cL^{3/2}})^k$.
+
+\emph{Conclusion.} For large $s$ let $\ell=c'(\ln s)^{-1/3}$ and $L=(\ln s)^{2/3}/c'$ with a small $c'>0$. Then $C\rme^{-c/\ell^3}$ and $C\rme^{-cL^{3/2}}$ are at most $\frac1{2s}$. So each of the at most $\frac L\ell+1$ intervals of length $\ell$ in $[0,L]$, and the half-line $[L,\infty)$, contributes to $\bbE_\beta[s^Y]$ a factor of at most $1+s\sum_{k\ge0}2^{-k}=1+2s$. Since $\frac L\ell=\frac{\ln s}{c'^2}$, we get $\ln\bbE_\beta[s^Y]=\calO(\ln^2s)$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:ens}]
+\emph{Finite $N$.} Let $A_0$ be the complement of $\bigcup A_j$, $s_0=1$, and let $\mu_j$ be the restriction of $\nu$ to $A_j$. We approximate every $\mu_j$ weakly by positive measures $\mu_j^\epsilon$ with finitely many atoms, at different sites for different $j$. We first restrict $\nu$ to a bounded set, which is justified by the integrability condition. The function $\prod|x_i-x_j|^\beta$ is continuous and vanishes if two points coincide. So the numbers of particles on the sites of $\mu_j^\epsilon$, for $N$ particles with the weights given by $\mu^\epsilon_j$, converge in distribution to $(X_0,\dots,X_k)$. Their generating function is a positive multiple of $P_N$ with $z_i=s_j\,\mu_j^\epsilon(\{x_i\})$ for the sites $x_i$ of $\mu_j^\epsilon$. It is real stable in $s_0,\dots,s_k$, and so is the limit. For $s_0\to1$ we get (a).
+
+A real stable polynomial in one variable has only real zeros. If its coefficients are non-negative, they are not positive, and $\bbE_\beta[s^{X_1}]=\prod_j(1+(s-1)q_j)$ with $q_j\in(0,1]$. The $j$-th factor vanishes at $s_j=1-\frac1{q_j}$, so $q_j=\frac1{1-s_j}$. This is (b). For the measure on the sites (c) is a theorem of Borcea, Br\"and\'en and Liggett: strongly Rayleigh measures are negatively associated~\cite[Theorem~4.9]{BBL}. The inequality is preserved in the limit.
+
+\emph{Limits.} Let $X_i^{(N)}$ be the numbers of eigenvalues of the Gaussian $\beta$-ensemble in the rescaled sets $A_i$, and $X^{(N)}=\sum_{i\ge1}X_i^{(N)}$. Suppose first that with probability $1$ the ends of the intervals are not points of the limit process. Then these numbers converge jointly in distribution to $X_i$ and to $X=\sum_{i\ge1}X_i$ by~\cite{ValkoVirag,RRV}; for half-lines and $\Airy_\beta$ we use the joint convergence of the largest eigenvalues. By (b) $X^{(N)}$ is a sum of independent Bernoulli variables with parameters $q_i$. The probability that such a sum is less than half of its mean is exponentially small in the mean, so the means are bounded, and for $s\ge1$
+\[\bbE_\beta\bigl[s^{X^{(N)}}\bigr]=\prod_i\bigl(1+(s-1)q_i\bigr)\le\rme^{(s-1)\bbE_\beta X^{(N)}}\]
+is bounded in $N$. Hence the generating functions converge uniformly on compact sets of $\bbC^k$ to $\bbE_\beta[s_1^{X_1}\cdots s_k^{X_k}]$, which is entire. It is $1$ at $s=(1,\dots,1)$, so by Hurwitz's theorem it has no zeros with $\Im s_i>0$ for all $i$. Statement (c) passes to the limit. Since the points $x$ which belong to the process with a positive probability form a countable set, we can approximate any disjoint intervals by disjoint intervals without such ends, from inside at an open end and from outside at a closed end. The numbers of points converge with probability $1$ and are bounded by the number of points in a larger union of intervals, so all statements pass to this limit as well.
+
+For (b) the limit of the products $\prod_j(1+(s-1)q_j)$ with bounded $\sum q_j$ is a product of the same form times $\rme^{\rho(s-1)}$, $\rho\ge0$. Let $I$ be an interval which contains $A_1$, bounded or bounded from below respectively, and $Y$ the number of points in $I$. Since $X_1\le Y$, we have $\rme^{\rho(s-1)}\le\bbE_\beta[s^{X_1}]\le\bbE_\beta[s^Y]$ for $s\ge1$, and Lemma~\ref{lem:growth} gives $\rho=0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lin}]
+(a) We multiply $h$ by a constant and assume $h=|h|\,\rme^{\rmi\varphi}$ with $|\varphi|\le c<\frac\pi2$. Let
+\[H(\tau)=\bbE_\beta\prod_i|h(x_i)|\,\rme^{\rmi\tau\varphi(x_i)},\qquad|\Re\tau|<\frac\pi{2c} .\]
+If $|h|$ and $\varphi$ have finitely many values, then $H(\tau)=\bbE_\beta\prod_js_j^{X_j}$ for a partition of $\bbC$ into sets $A_j$ and numbers $s_j$ with $\Re s_j>0$. This polynomial is homogeneous and real stable by Corollary~\ref{cor:ens}(a), so $H(\tau)\ne0$. In general we approximate $|h|$ and $\varphi$ uniformly by such functions. Then $H$ is a limit of functions without zeros, uniform on compact sets. Since $H(0)>0$, Hurwitz's theorem gives $H\ne0$, and $\tau=1$ is in the strip.
+
+(b) First let $f=\inf f+\frac{\omega(f)}n\,k$ with a function $k$ with values in $\{0,\dots,n\}$. Then $X=\sum_ik(x_i)$ is an integer between $0$ and $nN$. By (a) with $h=\rme^{\zeta k}$ we have $\bbE_\beta\,\rme^{\zeta X}\ne0$ for $|\Im\zeta|<\frac\pi n$, so all zeros $s\ne0$ of $\bbE_\beta[s^X]$ satisfy $|\arg s|\ge\frac\pi n$. The zero $s=0$ disappears if we subtract from $X$ its smallest value. By a theorem of Michelen and Sahasrabudhe~\cite[Theorem~1.4]{MS} the distribution function of $(X-\bbE_\beta X)/\sigma_X$ differs from that of the normal distribution by at most $C\frac n{\pi\sigma_X}$, where $\sigma_X$ is the standard deviation of $X$. Since $\sigma=\frac{\omega(f)}n\sigma_X$, this is the claim. Every $f$ is a uniform limit of such functions as $n\to\infty$, and the inequality passes to the limit at the points of continuity of the distribution function of $F$, hence at all points.
+
+(c) First let the particles be on sites. The chain which removes a random particle and places it again according to its conditional distribution is reversible with respect to the probability distribution of the set of occupied sites. Its Dirichlet form is $\frac1N\sum_i\bbE_\beta\operatorname{Var}_\beta(\varPhi\,|\,x_j,j\ne i)$. The generating polynomial is real stable, hence strongly log-concave, and by~\cite{ALOV} the spectral gap of the chain is at least $\frac1N$. This is (c). In general we may assume that $\varPhi$ is bounded and continuous, since such functions are dense and both sides are continuous with respect to the second moment. We restrict $\nu$ to a large disk and approximate it weakly by measures on sites. With $w(y)=\prod_{j\ge2}|y-x_j|^\beta$ we have
+\[\bbE_\beta\bigl(\bbE_\beta[\varPhi\,|\,x_2,\dots,x_N]\bigr)^2=\frac1Z\int\frac{\bigl(\int\varPhi(y,x_2,\dots,x_N)\,w(y)\,\nu(\dd y)\bigr)^2}{\int w(y)\,\nu(\dd y)}\prod_{2\le i<j}|x_i-x_j|^\beta\prod_{j\ge2}\nu(\dd x_j),\]
+with $Z$ from~\eqref{eq:density}. Since $w$ has at most $N-1$ zeros and $\nu$ is not concentrated on them, the denominator is positive, and the fraction is a continuous function of $x_2,\dots,x_N$. Hence both sides of (c) converge. Finally the radius of the disk tends to $\infty$.
+
+(d) First let the particles be on sites different from $a$. We add the site $a$ with any positive weight. If $a$ is empty, the others have the distribution of $N$ particles with $\nu$, and if $a$ is occupied, the distribution of $N-1$ particles with $|x-a|^\beta\nu$. By Theorem~\ref{thm:main} the generating polynomial for all sites is real stable, and then by~\cite[Proposition~2.2]{PP} the two conditional distributions have a coupling of the required form. As $a\to\infty$ we may replace $|x-a|^\beta$ by $|x-a|^\beta|a|^{-\beta}\to1$, which gives the case of the measure $\nu$. For general $\nu$ we approximate as in the proof of Corollary~\ref{cor:ens}, by sites different from $a$. We order the particles such that $y_i=x_i$ for $i<N$. These equations hold also for a weak limit of the couplings.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:even}]
+Consider $kN$ particles on the circle with the exponent $\frac2k$, and keep every $k$-th of them in the cyclic order, starting with a random one. By a theorem of Forrester~\cite[Theorem~2]{Forrester09} the kept particles have the distribution of $N$ particles with the exponent $2k$. We use his relation for the circular Jacobi ensembles with the factor $\prod_j|1-x_j|^{2/k}$, i.e.\ for the $kN-1$ particles in the presence of one fixed at $1$, from which the counting starts. A random rotation gives the statement above. For the expectation $\bbE_{2/k}$ and the probability $\bbP_{2/k}$ of the $kN$ particles the measure $\nu$ is the arc length. We write $\bbE$ and $\bbP$ without an index if they include the random choice of the first kept particle.
+
+Let $X$ be the number of all particles in the arc, $p_m=\bbP_{2/k}(X=m)$, and let $Y$ be the number of those which are kept, so that $\bbE[\sigma^Y]$ is the generating function in the corollary. Let $X=kq+r$ with the remainder $0\le r<k$. Among $k$ consecutive particles exactly one is kept, and the remaining $r$ particles contain a kept one with probability $\frac rk$. So $Y=q+1$ with probability $\frac rk$, and otherwise $Y=q$. Hence
+\[\bbP(Y=n)=\frac1k\sum_m\max(k-|m-kn|,0)\,p_m .\]
+Since $\bigl(\frac{1-s^k}{1-s}\bigr)^2=\sum_{l=0}^{2k-2}(k-|l-k+1|)s^l$, the sum is the coefficient of $s^{kn+k-1}$ in $(1-s^k)^2\sum_ja_js^j$, where
+\[\sum_{j\ge0}a_js^j=\frac{\bbE_{2/k}[s^X]}{(1-s)^2} .\]
+With $b_n=a_{kn+k-1}$ this means
+\[\bbE[\sigma^Y]=\frac{(1-\sigma)^2}k\sum_{n\ge0}b_n\sigma^n .\]
+By Corollary~\ref{cor:ens}(b) all zeros of $\bbE_{2/k}[s^X]$ are real and not positive, so the sequence $(a_j)$ is totally positive, i.e.\ all minors of the matrix $(a_{i-j})$ are non-negative, where $a_j=0$ for $j<0$. The matrix $(b_{i-j})$ consists of the rows with the numbers $ki+k-1$ and the columns with the numbers $kj$ of this matrix, so $(b_n)$ is also totally positive. By a theorem of Aissen, Edrei, Schoenberg and Whitney~\cite{AESW,Edrei} the function $\sum_nb_n\sigma^n$ is a product of a constant, a power of $\sigma$, an exponential function $\rme^{\gamma\sigma}$ and factors $1+\alpha_i\sigma$ and $(1-\delta_i\sigma)^{-1}$ with $\alpha_i,\delta_i>0$. In particular all its zeros are real and not positive. The polynomial $\bbE[\sigma^Y]$ is $1$ at $\sigma=1$, so its zeros are among them, and the parameters follow as in Corollary~\ref{cor:ens}(b).
+\end{proof}
+
+\appendix
+\section{Verification scripts}\label{app:scripts}
+The following scripts, distributed with this paper, check the results. None of the proofs relies on them.
+\begin{description}
+\item[\texttt{stability\_search.py}] Theorem~\ref{thm:main}: the minimum of $\partial_iP_N\,\partial_jP_N-P_N\,\partial_i\partial_jP_N$ over sites on the line and the real variables, for $N\le5$. It finds violations for $\beta>2$ and none for $\beta\le2$.
+\item[\texttt{two\_sets.py}] Equation~\eqref{eq:lax}: the form $\bbE_\beta[s_0^{X_0}s_1^{X_1}s_2^{X_2}]$ has only real zeros on lines in the direction $(1,1,1)$, for random sites, weights and sets. For $\beta>2$ this fails.
+\item[\texttt{planar\_sites.py}] The same search for sites in the plane, $N=3,4$.
+\item[\texttt{sector\_extremal.py}] Section~\ref{sec:sector}: extremal zeros in the sector for given sites in the plane, $N\le4$, and values $\beta>2$, for which they exist. The script checks all statements of Lemma~\ref{lem:zero}, and the integral formula and the inequality in the proof of Lemma~\ref{lem:area}.
+\item[\texttt{one\_particle.py}] Formula~\eqref{eq:orbitals}: $\rho_{(j)}\ge0$ and the total mass $1-q_j$ outside $A$, for random sites in the plane.
+\item[\texttt{mutual\_information.py}] The inequality~\eqref{eq:info} and the inequality for the sums of the largest Bernoulli parameters, for random sites, weights and sets.
+\item[\texttt{consequences.py}] Corollary~\ref{cor:lin} for random sites in the plane and $N=3$: a search for zeros in (a), the spectral gap in (c), and the coupling (d) by linear programming. For $\beta=3$ all three statements fail.
+\item[\texttt{other\_determinants.py}] The formula in the remark on other determinants, in exact arithmetic.
+\item[\texttt{characteristic.py}] Section~1.3: real zeros of $p_N$ and interlacing with $p_{N-1}$ for random weights on seven sites, $N\le4$.
+\item[\texttt{decimation.py}] Corollary~\ref{cor:even}: the formula for $\bbP(Y=n)$ for $\beta=4$, $N=2$, by quadrature of the densities at $\beta=1$ and $4$, and the zeros of $\bbE[\sigma^Y]$ for $\beta=4,6,8$, $N=4$.
+\end{description}
+\printbibliography
+\end{document}
